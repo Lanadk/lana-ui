@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Bibliothèque de composants React themable (Tailwind CSS v4), graphiques MUI X optionnels.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lanadk/lana-ui.git"
+  },
+  "homepage": "https://lanadk.github.io/lana-ui/",
   "type": "module",
   "sideEffects": [
     "**/*.css"
