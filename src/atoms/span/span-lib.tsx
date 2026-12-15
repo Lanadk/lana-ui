@@ -3,11 +3,11 @@
 import React from 'react';
 
 export interface SpanLibProps {
-    /** Contenu à afficher */
+    /** Content to display */
     children?: React.ReactNode;
-    /** Callback au clic (optionnel) : le texte devient un vrai `<button>` */
+    /** Click callback (optional): the text becomes a real `<button>` */
     onClick?: () => void;
-    /** Nom accessible du bouton, quand son contenu n'en donne pas (icône seule, « × »…) */
+    /** Accessible name of the button, when its content does not give one (icon only, "×"…) */
     ariaLabel?: string;
     /** Additional classes */
     className?: string;

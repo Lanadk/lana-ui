@@ -14,7 +14,7 @@ export default function PageHeaderPage() {
         <div>
             <PageHeaderLib
                 title="Page Header"
-                subtitle="Composant header de page avec titre et sous-titre pour uniformiser les en-têtes"
+                subtitle="Page header component with title and subtitle for consistent headers"
             />
 
             <PageContentLib>

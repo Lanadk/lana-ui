@@ -12,7 +12,7 @@ export default function TooltipPage() {
         <div>
             <PageHeaderLib
                 title="Tooltip"
-                subtitle="Bulle d'aide courte, au survol et au focus clavier (libellé d'une icône) : menu replié"
+                subtitle="Short help bubble, on hover and keyboard focus (an icon's label): collapsed menu"
             />
 
             <PageContentLib>

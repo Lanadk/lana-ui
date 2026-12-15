@@ -8,27 +8,27 @@ import { TabSectionProvider } from "@/template/sections/tab-section/tab-section-
 import { TabBarLib } from "@/template/sections/tab-section/tab-bar-lib";
 
 interface TabLayoutProps {
-    /** Titre affiché dans le PageHeaderLib (sans `header`) */
+    /** Title shown in the PageHeaderLib (without `header`) */
     title?: string;
-    /** Sous-titre affiché dans le PageHeaderLib (sans `header`) */
+    /** Subtitle shown in the PageHeaderLib (without `header`) */
     subtitle?: string;
-    /** Header custom, toujours visible au-dessus des onglets */
+    /** Custom header, always visible above the tabs */
     header?: React.ReactNode;
-    /** Sections, une par onglet */
+    /** Sections, one per tab */
     sections: AnchorSection[];
-    /** Nom accessible de la barre d'onglets (défaut : "Sections") */
+    /** Accessible name of the tab bar (default: "Sections") */
     tabsLabel?: string;
-    /** Contenu : une `TabPanelLib` par section, même `id` */
+    /** Content: one `TabPanelLib` per section, same `id` */
     children: React.ReactNode;
 }
 
 /**
  * TabLayout
- * Template générique : header pleine largeur, barre d'onglets, puis une
- * section à la fois sur toute la largeur. Pour une page trop longue en
- * défilement (comparer : AnchorLayout, toutes les sections et une nav latérale).
+ * Generic template: full-width header, tab bar, then one
+ * section at a time across the full width. For a page too long to
+ * scroll through (compare: AnchorLayout, all sections and a side nav).
  *
- * Usage :
+ * Usage:
  *   <TabLayout header={<ProfileHeader … />} sections={SECTIONS}>
  *     {SECTIONS.map((s) => (
  *       <TabPanelLib key={s.id} id={s.id}>…</TabPanelLib>

@@ -2,25 +2,25 @@ import React from 'react';
 import {IconLibType} from "@/types/icons.types";
 
 interface ButtonLibProps {
-    /** Texte du bouton */
+    /** Button text */
     text?: string;
-    /** Icône à gauche du texte (optionnel) */
+    /** Icon left of the text (optional) */
     icon?: IconLibType;
-    /** Variante visuelle du bouton */
+    /** Visual variant of the button */
     variant?: 'primary' | 'secondary' | 'tertiary';
-    /** Taille du bouton */
+    /** Button size */
     size?: 'small' | 'medium' | 'large';
-    /** Callback au clic */
+    /** Click callback */
     onClick?: () => void;
     /** Button type */
     type?: "button" | "submit" | "reset";
     /** Disabled mode */
     disabled?: boolean;
-    /** Nom accessible, obligatoire pour un bouton sans texte (icône seule). */
+    /** Accessible name, required for a button without text (icon only). */
     ariaLabel?: string;
-    /** Id de l'élément qui décrit le bouton (ex. la raison pour laquelle il est désactivé). */
+    /** Id of the element that describes the button (e.g. why it is disabled). */
     ariaDescribedBy?: string;
-    /** Classe ajoutée à celles de la variante (forme propre à une molécule). */
+    /** Class added to the variant's classes (a shape specific to a molecule). */
     className?: string;
 }
 

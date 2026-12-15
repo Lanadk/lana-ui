@@ -1,8 +1,8 @@
 /**
- * Sélection des séries affichées sur un radar : un clic ajoute ou retire une
- * série. Il reste toujours au moins une série (un radar vide ne dit rien), et
- * au-delà de `max` la plus ancienne sélection cède sa place à la nouvelle —
- * plus de 3-4 polygones superposés deviennent illisibles.
+ * Selection of the series shown on a radar: a click adds or removes a
+ * series. At least one series always remains (an empty radar says nothing), and
+ * beyond `max` the oldest selection gives way to the new one —
+ * more than 3-4 overlapping polygons become unreadable.
  */
 export function toggleRadarSelection(selected: readonly string[], id: string, max: number): string[] {
     if (selected.includes(id)) {
@@ -12,10 +12,10 @@ export function toggleRadarSelection(selected: readonly string[], id: string, ma
     return next.length > Math.max(1, max) ? next.slice(next.length - Math.max(1, max)) : next;
 }
 
-/** Sélection initiale : les ids demandés qui existent, sinon la première série. */
+/** Initial selection: the requested ids that exist, otherwise the first series. */
 export function initialRadarSelection(seriesIds: readonly string[], wanted: readonly string[] | undefined, max: number): string[] {
     const valid = (wanted ?? []).filter((id) => seriesIds.includes(id)).slice(0, Math.max(1, max));
     if (valid.length > 0) return valid;
-    const [premiere] = seriesIds;
-    return premiere !== undefined ? [premiere] : [];
+    const [firstId] = seriesIds;
+    return firstId !== undefined ? [firstId] : [];
 }

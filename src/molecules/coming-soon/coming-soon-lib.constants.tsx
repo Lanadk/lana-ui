@@ -2,25 +2,25 @@ import React from "react";
 import { ComingSoonLib } from "@/molecules/coming-soon/coming-soon-lib";
 import { KpiCardLib } from "@/molecules/cards/kpi-card/kpi-card-lib";
 
-const CODE_DEFAUT = `<ComingSoonLib>
+const CODE_DEFAULT = `<ComingSoonLib>
   <KpiCardLib kpiValue="60" kpiLabel="note" />
 </ComingSoonLib>
 `;
 
-const CODE_LIBELLE = `<ComingSoonLib label="Arrive avec la version 2">
+const CODE_LABEL = `<ComingSoonLib label="Arriving with version 2">
   …
 </ComingSoonLib>
 `;
 
-const CODE_FLOU = `<ComingSoonLib blur={2}>   // léger : on devine le contenu (défaut : 6)
+const CODE_BLUR = `<ComingSoonLib blur={2}>   // light: the content can be guessed (default: 6)
   …
 </ComingSoonLib>
 `;
 
 export const getComingSoonSections = () => [
     {
-        title: "Par défaut — « Disponible bientôt » sur un aperçu flouté",
-        code: CODE_DEFAUT,
+        title: "Default — “Coming soon” over a blurred preview",
+        code: CODE_DEFAULT,
         component: (
             <div className="w-64">
                 <ComingSoonLib>
@@ -30,19 +30,19 @@ export const getComingSoonSections = () => [
         ),
     },
     {
-        title: "Mention personnalisée",
-        code: CODE_LIBELLE,
+        title: "Custom label",
+        code: CODE_LABEL,
         component: (
             <div className="w-64">
-                <ComingSoonLib label="Arrive avec la version 2">
-                    <KpiCardLib kpiValue="42 %" kpiLabel="taux de présence" />
+                <ComingSoonLib label="Arriving with version 2">
+                    <KpiCardLib kpiValue="42 %" kpiLabel="attendance rate" />
                 </ComingSoonLib>
             </div>
         ),
     },
     {
-        title: "Intensité du flou — `blur` en px (2 léger, 6 par défaut, 10 fort)",
-        code: CODE_FLOU,
+        title: "Blur strength — `blur` in px (2 light, 6 default, 10 strong)",
+        code: CODE_BLUR,
         component: (
             <div className="flex flex-wrap gap-4">
                 {[2, 6, 10].map((blur) => (

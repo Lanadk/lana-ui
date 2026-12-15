@@ -14,14 +14,14 @@ import {CsvColumn} from "@/_core/export/csv";
 
 const columns: ColumnDef<DemoPerson>[] = [
     {
-        id: "prenom",
-        header: "Prénom",
-        cell: (a) => a.prenom,
+        id: "firstName",
+        header: "First name",
+        cell: (a) => a.firstName,
     },
     {
-        id: "nom",
-        header: "Nom",
-        cell: (a) => a.nom,
+        id: "lastName",
+        header: "Last name",
+        cell: (a) => a.lastName,
     },
     {
         id: "profession",
@@ -29,19 +29,19 @@ const columns: ColumnDef<DemoPerson>[] = [
         cell: (a) => a.profession,
     },
     {
-        id: "naissance",
-        header: "Naissance",
-        cell: (a) => a.date_naissance,
+        id: "birthDate",
+        header: "Date of birth",
+        cell: (a) => a.birthDate,
     },
 ];
 
 const CODE_NO_PAGINATION = `import { TableLib } from "lana-ui";
 
 const columns = [
-  { id: "prenom", header: "Prénom", cell: (a) => a.prenom },
-  { id: "nom", header: "Nom", cell: (a) => a.nom },
+  { id: "firstName", header: "First name", cell: (a) => a.firstName },
+  { id: "lastName", header: "Last name", cell: (a) => a.lastName },
   { id: "profession", header: "Profession", cell: (a) => a.profession },
-  { id: "naissance", header: "Naissance", cell: (a) => a.date_naissance },
+  { id: "birthDate", header: "Date of birth", cell: (a) => a.birthDate },
 ];
 
 <TableLib
@@ -92,7 +92,7 @@ function TableNoPaginationExample() {
             rows={people}
             columns={columns}
             getRowKeyAction={(a) => a.id}
-            emptyLabel="Aucune personne"
+            emptyLabel="Nobody"
         />
     );
 }
@@ -113,7 +113,7 @@ function TableStripedExample() {
             rows={people}
             columns={columns}
             getRowKeyAction={(a) => a.id}
-            emptyLabel="Aucune personne"
+            emptyLabel="Nobody"
             striped
         />
     );
@@ -124,7 +124,7 @@ const CODE_HIGHLIGHT = `<TableLib
   columns={columns}
   getRowKeyAction={(a) => a.id}
   striped
-  highlightedRowKey="1003" // ex. la ligne d'où l'on vient
+  highlightedRowKey="1003" // e.g. the row the user came from
 />
 `;
 
@@ -159,7 +159,7 @@ function TableWithLocalPaginationExample() {
                 rows={pageRows}
                 columns={columns}
                 getRowKeyAction={(a) => a.id}
-                emptyLabel="Aucune personne"
+                emptyLabel="Nobody"
             />
 
             <TablePaginationLib
@@ -194,7 +194,7 @@ function TableWithFilterNoPaginationExample() {
                 rows={filtered}
                 columns={columns}
                 getRowKeyAction={(a) => a.id}
-                emptyLabel="Aucune personne"
+                emptyLabel="Nobody"
             />
         </div>
     );
@@ -229,7 +229,7 @@ function TableWithFilterAndLocalPaginationExample() {
                 onQueryChange={handleQueryChange}
             />
 
-            <TableLib rows={pageRows} columns={columns} getRowKeyAction={(a) => a.id} emptyLabel="Aucune personne"/>
+            <TableLib rows={pageRows} columns={columns} getRowKeyAction={(a) => a.id} emptyLabel="Nobody"/>
 
             <TablePaginationLib
                 page={page}
@@ -273,10 +273,10 @@ function TableWithFilterExportAndLocalPaginationExample() {
 
     const PEOPLE_CSV_COLUMNS: CsvColumn<DemoPerson>[] = [
         {header: "id", value: (a) => a.id},
-        {header: "prenom", value: (a) => a.prenom},
-        {header: "nom", value: (a) => a.nom},
+        {header: "firstName", value: (a) => a.firstName},
+        {header: "lastName", value: (a) => a.lastName},
         {header: "profession", value: (a) => a.profession},
-        {header: "date_naissance", value: (a) => a.date_naissance},
+        {header: "birthDate", value: (a) => a.birthDate},
     ];
 
     return (
@@ -289,10 +289,10 @@ function TableWithFilterExportAndLocalPaginationExample() {
             />
 
             <TableExportActions
-                title="Personnes"
-                hint={`Export : ${filtered.length} résultat(s) filtré(s)`}
+                title="People"
+                hint={`Export: ${filtered.length} filtered result(s)`}
                 onExportAction={(format) => exportRows(filtered, format, {
-                        filenameBase: "personnes_export",
+                        filenameBase: "people_export",
                         csvColumns: PEOPLE_CSV_COLUMNS,
                         delimiter: ";",
                         includeBom: true,
@@ -305,7 +305,7 @@ function TableWithFilterExportAndLocalPaginationExample() {
                 rows={pageRows}
                 columns={columns}
                 getRowKeyAction={(a) => a.id}
-                emptyLabel="Aucune personne"
+                emptyLabel="Nobody"
             />
 
             <TablePaginationLib
@@ -322,38 +322,38 @@ function TableWithFilterExportAndLocalPaginationExample() {
 
 export const getTableSections = () => [
     {
-        title: "Table — sans pagination (liste courte)",
+        title: "Table — no pagination (short list)",
         code: CODE_NO_PAGINATION,
         component: <TableNoPaginationExample/>,
     },
     {
-        title: "Table — lignes zébrées (striped)",
+        title: "Table — striped rows",
         code: CODE_STRIPED,
         component: <TableStripedExample/>,
     },
     {
-        title: "Table — ligne mise en évidence (highlightedRowKey)",
+        title: "Table — highlighted row (highlightedRowKey)",
         code: CODE_HIGHLIGHT,
         component: <TableHighlightExample/>,
     },
     {
-        title: "Table — pagination locale (client-side)",
+        title: "Table — local pagination (client-side)",
         code: CODE_LOCAL_PAGINATION,
         component: <TableWithLocalPaginationExample/>,
     },
     {
-        title: "Table + FilterBar (client-side) — sans pagination",
-        code: "// Voir implémentation dans table.constants.tsx",
+        title: "Table + FilterBar (client-side) — no pagination",
+        code: "// See the implementation in table-lib.constants.tsx",
         component: <TableWithFilterNoPaginationExample/>,
     },
     {
-        title: "Table + FilterBar (client-side) — pagination locale",
-        code: "// Voir implémentation dans table.constants.tsx",
+        title: "Table + FilterBar (client-side) — local pagination",
+        code: "// See the implementation in table-lib.constants.tsx",
         component: <TableWithFilterAndLocalPaginationExample/>,
     },
     {
         title: "Table + FilterBar + Export (CSV / JSON)",
-        code: "// Export basé sur les résultats filtrés (pas la pagination)",
+        code: "// Export based on the filtered results (not the pagination)",
         component: <TableWithFilterExportAndLocalPaginationExample/>,
     },
 ];

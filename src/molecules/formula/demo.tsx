@@ -12,7 +12,7 @@ export default function FormulaPage() {
         <div>
             <PageHeaderLib
                 title="Formula"
-                subtitle="Formule mathématique d'un indicateur, avec la légende de chacun de ses symboles"
+                subtitle="Mathematical formula of an indicator, with a legend for each of its symbols"
             />
 
             <PageContentLib>

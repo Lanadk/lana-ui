@@ -14,7 +14,7 @@ export default function DeviceFramePage() {
         <div>
             <PageHeaderLib
                 title="Device Frame"
-                subtitle="Cadre de tablette ou de téléphone autour d'un contenu : maquette de l'app sur l'accueil"
+                subtitle="Tablet or phone frame around some content: an app mockup for a landing page"
             />
 
             <PageContentLib>

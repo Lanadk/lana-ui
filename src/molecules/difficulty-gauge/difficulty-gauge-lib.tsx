@@ -6,7 +6,7 @@ import { cn } from "@/_core/utils/cn";
 
 export type DifficultyLevel = 1 | 2 | 3 | 4 | 5;
 
-// Hauteurs croissantes en px, façon égaliseur — évite le cliché des étoiles.
+// Increasing heights in px, equalizer style — avoids the star rating cliché.
 const BAR_HEIGHTS = [6, 10, 14, 18, 22];
 
 function colorForLevel(level: DifficultyLevel): string {
@@ -16,13 +16,13 @@ function colorForLevel(level: DifficultyLevel): string {
 }
 
 export interface DifficultyGaugeLibProps {
-    /** Niveau de difficulté, de 1 (facile) à 5 (expert) */
+    /** Difficulty level, from 1 (easy) to 5 (expert) */
     level: DifficultyLevel;
-    /** Libellé affiché à côté de la jauge (déduit du niveau par défaut) */
+    /** Label shown next to the gauge (derived from the level by default) */
     label?: string;
-    /** Masquer le libellé texte à côté des barres */
+    /** Hide the text label next to the bars */
     showLabel?: boolean;
-    /** Taille de la jauge */
+    /** Gauge size */
     size?: "small" | "medium";
     className?: string;
 }

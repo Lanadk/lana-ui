@@ -10,7 +10,7 @@ import {
 
 function Trigger({ input }: { input: NotificationInput }) {
     const { notify } = useNotifications();
-    return <button type="button" onClick={() => notify(input)}>Notifier</button>;
+    return <button type="button" onClick={() => notify(input)}>Notify</button>;
 }
 
 const renderWith = (input: NotificationInput) =>
@@ -20,48 +20,48 @@ describe("NotificationLib", () => {
     beforeEach(() => jest.useFakeTimers());
     afterEach(() => jest.useRealTimers());
 
-    it("affiche une erreur (role alert), puis la retire après sa durée", () => {
-        renderWith({ message: "Chargement impossible.", variant: "error" });
+    it("shows an error (role alert), then removes it after its duration", () => {
+        renderWith({ message: "Could not load.", variant: "error" });
 
-        fireEvent.click(screen.getByText("Notifier"));
-        expect(screen.getByRole("alert")).toHaveTextContent("Chargement impossible.");
+        fireEvent.click(screen.getByText("Notify"));
+        expect(screen.getByRole("alert")).toHaveTextContent("Could not load.");
 
         act(() => jest.advanceTimersByTime(DEFAULT_NOTIFICATION_DURATION_MS));
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
-    it("une information est annoncée poliment (role status)", () => {
-        renderWith({ message: "Données à jour." });
+    it("an info is announced politely (role status)", () => {
+        renderWith({ message: "Data up to date." });
 
-        fireEvent.click(screen.getByText("Notifier"));
+        fireEvent.click(screen.getByText("Notify"));
 
-        expect(screen.getByRole("status")).toHaveTextContent("Données à jour.");
+        expect(screen.getByRole("status")).toHaveTextContent("Data up to date.");
     });
 
-    it("lance l'action puis ferme la notification", () => {
+    it("runs the action then closes the notification", () => {
         const onRetry = jest.fn();
-        renderWith({ message: "Échec.", variant: "error", action: { label: "Réessayer", onClick: onRetry } });
+        renderWith({ message: "Failed.", variant: "error", action: { label: "Retry", onClick: onRetry } });
 
-        fireEvent.click(screen.getByText("Notifier"));
-        fireEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+        fireEvent.click(screen.getByText("Notify"));
+        fireEvent.click(screen.getByRole("button", { name: "Retry" }));
 
         expect(onRetry).toHaveBeenCalledTimes(1);
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
-    it("se ferme avec le bouton « Fermer la notification »", () => {
-        renderWith({ message: "Échec.", variant: "error" });
+    it("closes with the “Close the notification” button", () => {
+        renderWith({ message: "Failed.", variant: "error" });
 
-        fireEvent.click(screen.getByText("Notifier"));
-        fireEvent.click(screen.getByRole("button", { name: "Fermer la notification" }));
+        fireEvent.click(screen.getByText("Notify"));
+        fireEvent.click(screen.getByRole("button", { name: "Close the notification" }));
 
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
-    it("suspend la fermeture automatique au survol", () => {
-        renderWith({ message: "Échec.", variant: "error" });
+    it("pauses auto-dismiss on hover", () => {
+        renderWith({ message: "Failed.", variant: "error" });
 
-        fireEvent.click(screen.getByText("Notifier"));
+        fireEvent.click(screen.getByText("Notify"));
         fireEvent.mouseEnter(screen.getByRole("alert"));
         act(() => jest.advanceTimersByTime(DEFAULT_NOTIFICATION_DURATION_MS * 2));
         expect(screen.getByRole("alert")).toBeInTheDocument();
@@ -71,19 +71,19 @@ describe("NotificationLib", () => {
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 
-    it("n'empile pas deux fois le même message", () => {
-        renderWith({ message: "Échec.", variant: "error" });
+    it("does not stack the same message twice", () => {
+        renderWith({ message: "Failed.", variant: "error" });
 
-        fireEvent.click(screen.getByText("Notifier"));
-        fireEvent.click(screen.getByText("Notifier"));
+        fireEvent.click(screen.getByText("Notify"));
+        fireEvent.click(screen.getByText("Notify"));
 
         expect(screen.getAllByRole("alert")).toHaveLength(1);
     });
 
-    it("reste affichée tant qu'on ne la ferme pas avec duration: 0", () => {
+    it("stays shown until closed with duration: 0", () => {
         renderWith({ message: "Permanent.", variant: "error", duration: 0 });
 
-        fireEvent.click(screen.getByText("Notifier"));
+        fireEvent.click(screen.getByText("Notify"));
         act(() => jest.advanceTimersByTime(60_000));
 
         expect(screen.getByRole("alert")).toBeInTheDocument();

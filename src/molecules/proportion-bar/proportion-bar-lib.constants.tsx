@@ -2,18 +2,18 @@ import React from "react";
 import { ProportionBarLib } from "@/molecules/proportion-bar/proportion-bar-lib";
 
 const SEGMENTS = [
-    { id: "a", label: "Catégorie A", value: 42, color: "var(--lana-chart-1)" },
-    { id: "b", label: "Catégorie B", value: 27, color: "var(--lana-chart-2)" },
-    { id: "c", label: "Catégorie C", value: 21, color: "var(--lana-chart-3)" },
-    { id: "d", label: "Catégorie D", value: 9, color: "var(--lana-chart-4)" },
-    { id: "e", label: "Catégorie E", value: 4, color: "var(--lana-chart-5)" },
+    { id: "a", label: "CategoryA", value: 42, color: "var(--lana-chart-1)" },
+    { id: "b", label: "CategoryB", value: 27, color: "var(--lana-chart-2)" },
+    { id: "c", label: "CategoryC", value: 21, color: "var(--lana-chart-3)" },
+    { id: "d", label: "CategoryD", value: 9, color: "var(--lana-chart-4)" },
+    { id: "e", label: "CategoryE", value: 4, color: "var(--lana-chart-5)" },
 ];
 
 const CODE = `<ProportionBarLib
-  ariaLabel="Répartition des 103 éléments par catégorie"
+  ariaLabel="Breakdown of the 103 items by category"
   segments={[
-    { id: "a", label: "Catégorie A", value: 42, color: "var(--lana-chart-1)" },
-    { id: "b", label: "Catégorie B", value: 27, color: "var(--lana-chart-2)" },
+    { id: "a", label: "CategoryA", value: 42, color: "var(--lana-chart-1)" },
+    { id: "b", label: "CategoryB", value: 27, color: "var(--lana-chart-2)" },
     …
   ]}
 />
@@ -21,8 +21,8 @@ const CODE = `<ProportionBarLib
 
 export const getProportionBarSections = () => [
     {
-        title: "Répartition d'un total : barre segmentée et légende (valeur, pourcentage)",
+        title: "Breakdown of a total: segmented bar and legend (value, percentage)",
         code: CODE,
-        component: <ProportionBarLib segments={SEGMENTS} ariaLabel="Répartition des 103 éléments par catégorie" />,
+        component: <ProportionBarLib segments={SEGMENTS} ariaLabel="Breakdown of the 103 items by category" />,
     },
 ];

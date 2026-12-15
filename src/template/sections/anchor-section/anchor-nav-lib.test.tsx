@@ -22,39 +22,39 @@ beforeEach(() => {
 });
 
 const SECTIONS = [
-    { id: "s-un", label: "Section un", icon: Gauge },
-    { id: "s-deux", label: "Section deux", icon: Gauge },
+    { id: "s-one", label: "Section one", icon: Gauge },
+    { id: "s-two", label: "Section two", icon: Gauge },
 ];
 
-/** Sections rendues seulement après coup, comme les Chiffres clés (spinner tant que les données chargent). */
+/** Sections rendered only later, like data-driven sections (spinner while data loads). */
 function Page() {
     const [ready, setReady] = useState(false);
     return (
-        <AnchorSectionProvider initialId="s-un">
+        <AnchorSectionProvider initialId="s-one">
             <AnchorNavLib sections={SECTIONS} />
-            <button onClick={() => setReady(true)}>charger</button>
+            <button onClick={() => setReady(true)}>load</button>
             {ready && SECTIONS.map((s) => <div key={s.id} id={s.id} />)}
         </AnchorSectionProvider>
     );
 }
 
 describe("AnchorNavLib", () => {
-    it("suit le défilement même quand les sections apparaissent après le montage de la nav", async () => {
+    it("follows scrolling even when sections appear after the nav mounts", async () => {
         render(<Page />);
         const observer = observers[0];
         expect(observer!.observed.size).toBe(0);
 
         await act(async () => {
-            screen.getByText("charger").click();
+            screen.getByText("load").click();
         });
-        // MutationObserver : rappel en micro-tâche
+        // MutationObserver: callback in a microtask
         await act(async () => {});
 
         expect(observer!.observed.size).toBe(2);
 
-        act(() => observer!.callback([{ isIntersecting: true, target: document.getElementById("s-deux")! }]));
+        act(() => observer!.callback([{ isIntersecting: true, target: document.getElementById("s-two")! }]));
 
-        expect(screen.getByText("Section deux").closest("a")).toHaveClass("sidebar-link--active");
-        expect(screen.getByText("Section un").closest("a")).not.toHaveClass("sidebar-link--active");
+        expect(screen.getByText("Section two").closest("a")).toHaveClass("sidebar-link--active");
+        expect(screen.getByText("Section one").closest("a")).not.toHaveClass("sidebar-link--active");
     });
 });

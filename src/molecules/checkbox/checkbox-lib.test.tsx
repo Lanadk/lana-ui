@@ -20,8 +20,8 @@ describe('CheckboxLib', () => {
     });
 
     it('renders a label when provided', () => {
-        render(<CheckboxLib isChecked={false} onToggle={jest.fn()} label="Répartition par âge" />);
-        expect(screen.getByText('Répartition par âge')).toBeInTheDocument();
+        render(<CheckboxLib isChecked={false} onToggle={jest.fn()} label="Breakdown by age" />);
+        expect(screen.getByText('Breakdown by age')).toBeInTheDocument();
     });
 
     it('calls onToggle when clicked', () => {

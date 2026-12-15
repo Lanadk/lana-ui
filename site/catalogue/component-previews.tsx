@@ -50,14 +50,14 @@ import { getAnchorSectionLibSections } from "@/template/sections/anchor-section/
 import { getTabSectionLibSections } from "@/template/sections/tab-section/tab-section-lib.constants";
 
 /*
- * Aperçus du catalogue : on réutilise une section des pages de démo (la plus
- * représentative, choisie par son index) pour ne pas maintenir deux exemples.
- * Les démos interactives attendent un état : l'aperçu étant inerte, on leur
- * passe des valeurs fixes et des setters vides.
+ * Catalog previews: reuse a section of the demo pages (the most
+ * representative one, picked by index) so as not to maintain two examples.
+ * Interactive demos expect state: since the preview is inert, they get
+ * fixed values and no-op setters.
  */
 const noop = () => {};
 
-// `width` : largeur de rendu du composant (l'aperçu fait au moins 560 px de large).
+// `width`: render width of the component (the preview is at least 560 px wide).
 export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     // Atoms
     '/atoms/button': { width: 440, render: () => getButtonSections("", noop)[0]?.component },
@@ -66,7 +66,7 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     '/atoms/badge': { width: 440, render: () => getBadgeSections()[3]?.component },
     '/atoms/badge-avatar': { width: 520, render: () => getAvatarSections()[0]?.component },
     // Molecules
-    '/molecules/input': { width: 440, render: () => getInputSections("", noop, "", noop, "Désactivé")[1]?.component },
+    '/molecules/input': { width: 440, render: () => getInputSections("", noop, "", noop, "Disabled")[1]?.component },
     '/molecules/select': { width: 440, render: () => getSelectSections("", noop, "", noop, "", noop)[1]?.component },
     '/molecules/checkbox': { width: 440, render: () => getCheckboxSections(true, noop, true, noop, [], noop)[3]?.component },
     '/molecules/toggle-switch': { width: 440, render: () => getToggleSwitchSections(true, noop, false, noop, true, noop, false, noop, true, noop)[0]?.component },

@@ -2,15 +2,15 @@ import React from "react";
 import { FormulaLib } from "@/molecules/formula/formula-lib";
 
 const CODE_FRACTION = `<FormulaLib
-  label="Taux de présence"
+  label="Attendance rate"
   result="τ"
   numerator="Σ_{d,j} 𝟙[A_{d,j} ∧ P_{d,j}]"
   denominator="Σ_{d,j} 𝟙[A_{d,j}]"
   factor="× 100"
   legend={[
-    { symbol: "d, j", description: "une personne, un jour" },
-    { symbol: "A_{d,j}", description: "la personne d est attendue le jour j" },
-    { symbol: "P_{d,j}", description: "la personne d est présente le jour j" },
+    { symbol: "d, j", description: "a person, a day" },
+    { symbol: "A_{d,j}", description: "person d is expected on day j" },
+    { symbol: "P_{d,j}", description: "person d is present on day j" },
   ]}
 />
 `;
@@ -18,39 +18,39 @@ const CODE_FRACTION = `<FormulaLib
 const CODE_SIMPLE = `<FormulaLib
   result="N_{j}"
   numerator="Σ_{d} 𝟙[P_{d,j}]"
-  legend={[{ symbol: "N_{j}", description: "nombre de personnes présentes le jour j" }]}
-  note="Une personne compte une fois, quel que soit le nombre de ses passages ce jour-là."
+  legend={[{ symbol: "N_{j}", description: "number of people present on day j" }]}
+  note="A person counts once, however many times they came that day."
 />
 `;
 
 export const getFormulaSections = () => [
     {
-        title: "Fraction, facteur et légende",
+        title: "Fraction, factor and legend",
         code: CODE_FRACTION,
         component: (
             <FormulaLib
-                label="Taux de présence"
+                label="Attendance rate"
                 result="τ"
                 numerator="Σ_{d,j} 𝟙[A_{d,j} ∧ P_{d,j}]"
                 denominator="Σ_{d,j} 𝟙[A_{d,j}]"
                 factor="× 100"
                 legend={[
-                    { symbol: "d, j", description: "une personne, un jour" },
-                    { symbol: "A_{d,j}", description: "la personne d est attendue le jour j" },
-                    { symbol: "P_{d,j}", description: "la personne d est présente le jour j" },
+                    { symbol: "d, j", description: "a person, a day" },
+                    { symbol: "A_{d,j}", description: "person d is expected on day j" },
+                    { symbol: "P_{d,j}", description: "person d is present on day j" },
                 ]}
             />
         ),
     },
     {
-        title: "Expression sans fraction, avec note",
+        title: "Expression without a fraction, with a note",
         code: CODE_SIMPLE,
         component: (
             <FormulaLib
                 result="N_{j}"
                 numerator="Σ_{d} 𝟙[P_{d,j}]"
-                legend={[{ symbol: "N_{j}", description: "nombre de personnes présentes le jour j" }]}
-                note="Une personne compte une fois, quel que soit le nombre de ses passages ce jour-là."
+                legend={[{ symbol: "N_{j}", description: "number of people present on day j" }]}
+                note="A person counts once, however many times they came that day."
             />
         ),
     },

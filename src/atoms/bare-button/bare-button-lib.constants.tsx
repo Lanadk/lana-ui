@@ -5,7 +5,7 @@ import { Star } from "lucide-react";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { TooltipLib } from "@/molecules/tooltip/tooltip-lib";
 
-const CODE_TOOLTIP = `<TooltipLib content="Favori : ajouté aux favoris">
+const CODE_TOOLTIP = `<TooltipLib content="Favorite: added to favorites">
   <BareButtonLib aria-label="Favori">
     <Star aria-hidden className="size-6" />
   </BareButtonLib>
@@ -31,15 +31,15 @@ function DemoClic() {
 
 export const getBareButtonSections = () => [
     {
-        title: "Déclencheur d'une bulle (Tab puis focus clavier)",
+        title: "Trigger of a tooltip (Tab, then keyboard focus)",
         code: CODE_TOOLTIP,
         component: (
-            <TooltipLib content="Favori : ajouté aux favoris">
+            <TooltipLib content="Favorite: added to favorites">
                 <BareButtonLib aria-label="Favori">
                     <Star aria-hidden className="size-6" />
                 </BareButtonLib>
             </TooltipLib>
         ),
     },
-    { title: "Contenu cliquable", code: CODE_CLIC, component: <DemoClic /> },
+    { title: "Clickable content", code: CODE_CLIC, component: <DemoClic /> },
 ];

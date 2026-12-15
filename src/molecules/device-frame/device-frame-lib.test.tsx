@@ -4,15 +4,15 @@ import "@testing-library/jest-dom";
 import { DeviceFrameLib } from "@/molecules/device-frame/device-frame-lib";
 
 describe("DeviceFrameLib", () => {
-    it("affiche le contenu dans l'écran ; le cadre et la barre d'état sont masqués aux lecteurs d'écran", () => {
-        const { container } = render(<DeviceFrameLib time="18:30"><p>Contenu</p></DeviceFrameLib>);
+    it("shows the content in the screen; the frame and status bar are hidden from screen readers", () => {
+        const { container } = render(<DeviceFrameLib time="18:30"><p>Content</p></DeviceFrameLib>);
 
-        expect(screen.getByText("Contenu").closest(".device-frame__content")).toBeInTheDocument();
+        expect(screen.getByText("Content").closest(".device-frame__content")).toBeInTheDocument();
         expect(container.querySelector(".device-frame__status")).toHaveAttribute("aria-hidden", "true");
         expect(container.querySelector(".device-frame__time")).toHaveTextContent("18:30");
     });
 
-    it("téléphone par défaut (Dynamic Island) ; tablette : caméra frontale, sans Dynamic Island", () => {
+    it("phone by default (Dynamic Island); tablet: front camera, no Dynamic Island", () => {
         const { container: phone } = render(<DeviceFrameLib><p>A</p></DeviceFrameLib>);
         expect(phone.firstChild).toHaveClass("device-frame--phone");
         expect(phone.querySelector(".device-frame__island")).toBeInTheDocument();

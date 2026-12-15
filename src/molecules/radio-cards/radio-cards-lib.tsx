@@ -5,39 +5,39 @@ import React, { useId } from "react";
 export interface RadioCardOption {
     id: string;
     label: string;
-    /** Ce que l'option implique, en une ou deux phrases. */
+    /** What the option implies, in one or two sentences. */
     description?: string;
-    /** Petite étiquette à côté du nom (ex. « par défaut »). */
+    /** Small tag next to the name (e.g. "default"). */
     badge?: string;
 }
 
 export interface RadioCardsLibProps {
-    /** Titre du groupe (`legend`). */
+    /** Group title (`legend`). */
     legend: string;
     options: RadioCardOption[];
-    /** Id de l'option cochée ; null : aucune (réglage hors des options proposées). */
+    /** Id of the checked option; null: none (setting outside the offered options). */
     value: string | null;
-    /** Appelé quand une option est choisie, y compris en cliquant celle déjà cochée. */
+    /** Called when an option is chosen, including by clicking the one already checked. */
     onSelect: (id: string) => void;
     className?: string;
 }
 
 /**
  * RadioCardsLib
- * Choix unique présenté en cartes (vrais boutons radio, clavier natif) :
- * grille sur grand écran, petites cartes sur deux colonnes sur téléphone.
+ * Single choice presented as cards (real radio buttons, native keyboard):
+ * grid on large screens, small cards in two columns on phones.
  */
 export function RadioCardsLib({ legend, options, value, onSelect, className = "" }: RadioCardsLibProps) {
-    const nom = useId();
+    const name = useId();
     return (
         <fieldset className={`radio-cards ${className}`}>
-            <legend className="radio-cards__legende">{legend}</legend>
-            <div className="radio-cards__liste">
+            <legend className="radio-cards__legend">{legend}</legend>
+            <div className="radio-cards__list">
                 {options.map((o) => (
-                    <label key={o.id} className="radio-cards__carte">
+                    <label key={o.id} className="radio-cards__card">
                         <input
                             type="radio"
-                            name={nom}
+                            name={name}
                             className="radio-cards__radio"
                             checked={value === o.id}
                             onChange={() => onSelect(o.id)}
@@ -45,11 +45,11 @@ export function RadioCardsLib({ legend, options, value, onSelect, className = ""
                                 if (value === o.id) onSelect(o.id);
                             }}
                         />
-                        <span className="radio-cards__nom">
+                        <span className="radio-cards__name">
                             {o.label}
                             {o.badge && <span className="radio-cards__badge">{o.badge}</span>}
                         </span>
-                        {o.description && <span className="radio-cards__texte">{o.description}</span>}
+                        {o.description && <span className="radio-cards__text">{o.description}</span>}
                     </label>
                 ))}
             </div>

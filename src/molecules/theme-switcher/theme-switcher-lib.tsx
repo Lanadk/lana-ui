@@ -15,18 +15,18 @@ const THEMES: { value: Theme; icon: IconType }[] = [
 ]
 
 export interface ThemeSwitcherLibProps {
-    /** `vertical` pour une colonne étroite (ex. barre latérale repliée). */
+    /** `vertical` for a narrow column (e.g. collapsed sidebar). */
     orientation?: "horizontal" | "vertical";
     className?: string;
 }
 
 /**
- * Change de thème sans transition : sinon chaque élément animé (bouton, tuile, et surtout les
- * graphiques MUI, qui animent `fill`) fond vers ses nouvelles couleurs à sa propre vitesse.
- * La classe `theme-switching` (globals.css) coupe les transitions ; elle n'est retirée qu'après
- * un recalcul forcé des styles (`offsetHeight`) avec la classe du nouveau thème posée. Retirée
- * avant ce recalcul (au bout de quelques images, ou avec `disableTransitionOnChange` de
- * next-themes), le navigateur voit le changement de couleur avec les transitions rétablies.
+ * Switches theme without transitions: otherwise every animated element (button, tile, and above all
+ * MUI charts, which animate `fill`) fades to its new colors at its own speed.
+ * The `theme-switching` class turns transitions off; it is removed only after
+ * a forced style recalculation (`offsetHeight`) with the new theme class set. Removed
+ * before that recalculation (after a few frames, or with `disableTransitionOnChange` from
+ * next-themes), the browser sees the color change with transitions back on.
  */
 function switchTheme(setTheme: (theme: Theme) => void, theme: Theme) {
     const root = document.documentElement;
@@ -40,8 +40,8 @@ function switchTheme(setTheme: (theme: Theme) => void, theme: Theme) {
         finish();
         return;
     }
-    // next-themes pose la classe du thème dans un effet, après ce gestionnaire de clic.
-    // Filet : si la classe n'arrive jamais, les transitions (survols…) ne restent pas coupées.
+    // next-themes sets the theme class in an effect, after this click handler.
+    // Safety net: if the class never comes, transitions (hovers…) do not stay off.
     const fallback = setTimeout(() => {
         observer.disconnect();
         finish();
@@ -57,9 +57,9 @@ function switchTheme(setTheme: (theme: Theme) => void, theme: Theme) {
 }
 
 /**
- * Sélecteur de thème (Light, Dark, Accessible) : trois boutons radio en icônes,
- * avec un indicateur qui glisse vers le thème choisi. Pas de panneau à ouvrir :
- * il tient dans la barre latérale, ouverte (horizontal) comme repliée (vertical).
+ * Theme selector (Light, Dark, Accessible): three icon radio buttons,
+ * with an indicator sliding to the chosen theme. No panel to open:
+ * it fits in the sidebar, expanded (horizontal) or collapsed (vertical).
  */
 export function ThemeSwitcherLib({ orientation = "horizontal", className = "" }: ThemeSwitcherLibProps) {
     const [mounted, setMounted] = useState(false)
@@ -72,7 +72,7 @@ export function ThemeSwitcherLib({ orientation = "horizontal", className = "" }:
         setMounted(true)
     }, [])
 
-    // Le thème n'est connu qu'au montage (localStorage) : rien n'est coché avant, pour un rendu serveur identique.
+    // The theme is only known on mount (localStorage): nothing is checked before, for an identical server render.
     const activeIndex = mounted ? THEMES.findIndex((t) => t.value === theme) : -1
 
     return (
@@ -83,7 +83,7 @@ export function ThemeSwitcherLib({ orientation = "horizontal", className = "" }:
             className={`theme-switch ${orientation === "vertical" ? "theme-switch--vertical" : ""} ${className}`}
         >
             {activeIndex >= 0 && (
-                // Remonté au changement d'orientation, sinon il glisserait en diagonale d'un axe à l'autre.
+                // Remounted on orientation change, otherwise it would slide diagonally from one axis to the other.
                 <span
                     key={orientation}
                     aria-hidden="true"

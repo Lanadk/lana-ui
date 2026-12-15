@@ -3,7 +3,7 @@ import { whereConditions } from "@/_core/filtering/filter-bar-where";
 
 export type AnyRow = object;
 
-/** Valeur d'un champ désigné par la FilterBar (une chaîne : la ligne n'est pas indexable par son type). */
+/** Value of a field targeted by the FilterBar (a string: the row cannot be indexed by its type). */
 function fieldValue(row: AnyRow, field: string): unknown {
     return (row as Record<string, unknown>)[field];
 }
@@ -21,9 +21,9 @@ function getFirstOrderBy(orderBy: FilterBarQuery["orderBy"]) {
 function match(rowValue: unknown, operator: string, filterValue: unknown): boolean {
     if (filterValue === undefined || filterValue === null) return true;
 
-    // Champ multi-valué (ex: les deux groupes d'une paire) : la ligne matche
-    // si AU MOINS UNE des valeurs matche — "égal à SOC" garde toutes les
-    // paires dont SOC fait partie, quel que soit le côté.
+    // Multi-valued field (e.g. both members of a pair): the row matches
+    // if AT LEAST ONE of the values matches — "equals A" keeps every
+    // pair that includes A, whichever side.
     if (Array.isArray(rowValue)) {
         return rowValue.some((v) => match(v, operator, filterValue));
     }

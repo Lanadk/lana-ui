@@ -4,68 +4,68 @@ import "@testing-library/jest-dom";
 import { OrgChartLib } from "@/molecules/org-chart/org-chart-lib";
 
 describe("OrgChartLib", () => {
-    it("toolbar sur la ligne des contrôles, attributs posés sur le conteneur de l'arbre", () => {
+    it("toolbar on the controls row, attributes set on the tree container", () => {
         const { container } = render(
             <OrgChartLib
-                root={{ id: "r", title: "Direction", children: [{ id: "a", title: "Pôle A" }] }}
+                root={{ id: "r", title: "Management", children: [{ id: "a", title: "Team A" }] }}
                 showExpandControls
-                toolbar={<span>Onglets</span>}
-                treeProps={{ id: "arbre", role: "tabpanel" }}
+                toolbar={<span>Tabs</span>}
+                treeProps={{ id: "tree", role: "tabpanel" }}
             />
         );
 
         const controls = container.querySelector(".org-chart-lib__controls")!;
-        expect(controls).toHaveTextContent("Onglets");
-        expect(controls).toContainElement(screen.getByRole("button", { name: "Tout déplier" }));
-        expect(screen.getByRole("tabpanel")).toHaveAttribute("id", "arbre");
-        expect(screen.getByRole("tabpanel")).toHaveTextContent("Pôle A");
-        expect(screen.getByRole("tabpanel")).not.toHaveTextContent("Onglets");
+        expect(controls).toHaveTextContent("Tabs");
+        expect(controls).toContainElement(screen.getByRole("button", { name: "Expand all" }));
+        expect(screen.getByRole("tabpanel")).toHaveAttribute("id", "tree");
+        expect(screen.getByRole("tabpanel")).toHaveTextContent("Team A");
+        expect(screen.getByRole("tabpanel")).not.toHaveTextContent("Tabs");
     });
 
-    it("pyramide : feuilles d'un même parent en rangée, sous-arbres empilés ; mêmes listes et replis", () => {
+    it("pyramid: leaves of the same parent in a row, stacked subtrees; same lists and collapsing", () => {
         const { container } = render(
             <OrgChartLib
-                layout="pyramide"
+                layout="pyramid"
                 root={{
-                    id: "r", title: "Direction",
+                    id: "r", title: "Management",
                     children: [
-                        { id: "a", title: "Pôle A", href: "/a", children: [{ id: "a1", title: "Bruno" }, { id: "a2", title: "Chloé", note: "jusqu'au 01/03/2026" }] },
-                        { id: "b", variant: "group", title: "Pôle B", children: [{ id: "b1", title: "David" }] },
+                        { id: "a", title: "Team A", href: "/a", children: [{ id: "a1", title: "Bruno" }, { id: "a2", title: "Chloé", note: "until 03/01/2026" }] },
+                        { id: "b", variant: "group", title: "Team B", children: [{ id: "b1", title: "David" }] },
                     ],
                 }}
             />
         );
 
-        expect(container.querySelector(".org-chart-lib--pyramide")).toBeInTheDocument();
+        expect(container.querySelector(".org-chart-lib--pyramid")).toBeInTheDocument();
         expect(container.querySelectorAll(".org-chart-lib__pyr-children--stack")).toHaveLength(1);
         expect(container.querySelectorAll(".org-chart-lib__pyr-children--row")).toHaveLength(2);
-        expect(screen.getByRole("link", { name: "Pôle A" })).toHaveAttribute("href", "/a");
-        expect(screen.getByText("jusqu'au 01/03/2026")).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: "Team A" })).toHaveAttribute("href", "/a");
+        expect(screen.getByText("until 03/01/2026")).toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole("button", { name: "Replier « Pôle A »" }));
+        fireEvent.click(screen.getByRole("button", { name: "Collapse “Team A”" }));
         expect(screen.queryByText("Bruno")).not.toBeInTheDocument();
         expect(screen.getByText("David")).toBeInTheDocument();
     });
 
-    it("sélecteur Arbre / Pyramide : état interne, ou contrôlé par la page", () => {
-        const root = { id: "r", title: "Direction", children: [{ id: "a", title: "Pôle A" }] };
+    it("Tree / Pyramid selector: internal state, or controlled by the page", () => {
+        const root = { id: "r", title: "Management", children: [{ id: "a", title: "Team A" }] };
         const { container, rerender } = render(<OrgChartLib root={root} showLayoutToggle />);
 
-        expect(screen.getByRole("button", { name: "Arbre" })).toHaveAttribute("aria-pressed", "true");
-        fireEvent.click(screen.getByRole("button", { name: "Pyramide" }));
-        expect(screen.getByRole("button", { name: "Pyramide" })).toHaveAttribute("aria-pressed", "true");
-        expect(container.querySelector(".org-chart-lib--pyramide")).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Tree" })).toHaveAttribute("aria-pressed", "true");
+        fireEvent.click(screen.getByRole("button", { name: "Pyramid" }));
+        expect(screen.getByRole("button", { name: "Pyramid" })).toHaveAttribute("aria-pressed", "true");
+        expect(container.querySelector(".org-chart-lib--pyramid")).toBeInTheDocument();
 
         const onLayoutChange = jest.fn();
-        rerender(<OrgChartLib root={root} showLayoutToggle layout="arbre" onLayoutChange={onLayoutChange} />);
-        fireEvent.click(screen.getByRole("button", { name: "Pyramide" }));
-        expect(onLayoutChange).toHaveBeenCalledWith("pyramide");
-        // Contrôlé : l'affichage ne change que si la page le décide.
-        expect(container.querySelector(".org-chart-lib--arbre")).toBeInTheDocument();
+        rerender(<OrgChartLib root={root} showLayoutToggle layout="tree" onLayoutChange={onLayoutChange} />);
+        fireEvent.click(screen.getByRole("button", { name: "Pyramid" }));
+        expect(onLayoutChange).toHaveBeenCalledWith("pyramid");
+        // Controlled: the layout only changes if the page decides so.
+        expect(container.querySelector(".org-chart-lib--tree")).toBeInTheDocument();
     });
 
-    it("toolbar={null} réserve la ligne (vide) ; sans toolbar, pas de ligne", () => {
-        const root = { id: "r", title: "Direction" };
+    it("toolbar={null} reserves the (empty) row; without toolbar, no row", () => {
+        const root = { id: "r", title: "Management" };
         const { container, rerender } = render(<OrgChartLib root={root} showExpandControls toolbar={null} />);
         expect(container.querySelector(".org-chart-lib__toolbar")).toBeEmptyDOMElement();
 
@@ -73,85 +73,85 @@ describe("OrgChartLib", () => {
         expect(container.querySelector(".org-chart-lib__toolbar")).toBeNull();
     });
 
-    it("rend l'arbre en listes imbriquées, avec liens et mentions", () => {
+    it("renders the tree as nested lists, with links and notes", () => {
         render(
             <OrgChartLib
                 root={{
-                    id: "r", title: "Direction",
+                    id: "r", title: "Management",
                     children: [
-                        { id: "a", title: "Pôle A", href: "/a", children: [{ id: "a1", title: "Bruno", note: "jusqu'au 01/03/2026" }] },
+                        { id: "a", title: "Team A", href: "/a", children: [{ id: "a1", title: "Bruno", note: "until 03/01/2026" }] },
                     ],
                 }}
             />
         );
 
-        expect(screen.getByRole("group", { name: "Direction" })).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: "Pôle A" })).toHaveAttribute("href", "/a");
-        expect(screen.getByText("jusqu'au 01/03/2026")).toBeInTheDocument();
-        // Deux niveaux de listes : Pôle A, puis Bruno.
+        expect(screen.getByRole("group", { name: "Management" })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: "Team A" })).toHaveAttribute("href", "/a");
+        expect(screen.getByText("until 03/01/2026")).toBeInTheDocument();
+        // Two list levels: Team A, then Bruno.
         expect(screen.getAllByRole("list")).toHaveLength(2);
     });
 
-    it("affiche une longue liste de feuilles en grille", () => {
+    it("shows a long list of leaves as a grid", () => {
         const { container } = render(
-            <OrgChartLib root={{ id: "r", title: "Bureau", children: ["A", "B", "C", "D"].map((t) => ({ id: t, title: t })) }} />
+            <OrgChartLib root={{ id: "r", title: "Board", children: ["A", "B", "C", "D"].map((t) => ({ id: t, title: t })) }} />
         );
 
         expect(container.querySelector(".org-chart-lib__children--grid")).not.toBeNull();
         expect(screen.getAllByRole("listitem")).toHaveLength(4);
     });
 
-    it("avatar et pastille", () => {
+    it("avatar and badge", () => {
         render(
             <OrgChartLib
                 root={{
                     id: "r", title: "Zoé Martin-Dubois",
                     avatar: { src: "/photo.jpg" },
-                    badge: { label: "EPR", background: "#facc15", color: "#1a1a1a", title: "Groupe : Ensemble pour la République" },
+                    badge: { label: "ENG", background: "#facc15", color: "#1a1a1a", title: "Team: Engineering" },
                 }}
             />
         );
 
-        expect(screen.getByLabelText("Groupe : Ensemble pour la République")).toHaveTextContent("EPR");
+        expect(screen.getByLabelText("Team: Engineering")).toHaveTextContent("ENG");
         expect(document.querySelector("img")).toHaveAttribute("src", expect.stringContaining("photo.jpg"));
     });
 
-    it("variant « group » : intitulé de regroupement et compteur, sans carte", () => {
+    it("“group” variant: group label and counter, without a card", () => {
         const { container } = render(
-            <OrgChartLib root={{ id: "r", title: "Direction", children: [{ id: "g", variant: "group", title: "Adjoints", subtitle: "1", children: [{ id: "b", title: "Bruno" }] }] }} />
+            <OrgChartLib root={{ id: "r", title: "Management", children: [{ id: "g", variant: "group", title: "Assistants", subtitle: "1", children: [{ id: "b", title: "Bruno" }] }] }} />
         );
 
-        expect(container.querySelector(".org-chart-lib__group")).toHaveTextContent("Adjoints1");
-        // Seuls la racine et Bruno sont des cartes.
+        expect(container.querySelector(".org-chart-lib__group")).toHaveTextContent("Assistants1");
+        // Only the root and Bruno are cards.
         expect(container.querySelectorAll(".org-chart-lib__card")).toHaveLength(2);
-        expect(screen.getByRole("button", { name: "Replier « Adjoints »" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Collapse “Assistants”" })).toBeInTheDocument();
     });
 
-    const ARBRE = {
-        id: "r", title: "Direction",
-        children: [{ id: "a", title: "Pôle A", children: [{ id: "a1", title: "Bruno" }] }],
+    const TREE = {
+        id: "r", title: "Management",
+        children: [{ id: "a", title: "Team A", children: [{ id: "a1", title: "Bruno" }] }],
     };
 
-    it("chaque branche se replie et se déplie, ouverte par défaut", () => {
-        render(<OrgChartLib root={ARBRE} />);
+    it("each branch collapses and expands, open by default", () => {
+        render(<OrgChartLib root={TREE} />);
 
-        const bouton = screen.getByRole("button", { name: "Replier « Pôle A »" });
-        expect(bouton).toHaveAttribute("aria-expanded", "true");
+        const button= screen.getByRole("button", { name: "Collapse “Team A”" });
+        expect(button).toHaveAttribute("aria-expanded", "true");
         expect(screen.getByText("Bruno")).toBeInTheDocument();
 
-        fireEvent.click(bouton);
+        fireEvent.click(button);
 
         expect(screen.queryByText("Bruno")).not.toBeInTheDocument();
-        expect(screen.getByRole("button", { name: "Déplier « Pôle A »" })).toHaveAttribute("aria-expanded", "false");
+        expect(screen.getByRole("button", { name: "Expand “Team A”" })).toHaveAttribute("aria-expanded", "false");
     });
 
-    it("« Tout replier » / « Tout déplier »", () => {
-        render(<OrgChartLib root={ARBRE} showExpandControls />);
+    it("“Collapse all” / “Expand all”", () => {
+        render(<OrgChartLib root={TREE} showExpandControls />);
 
-        fireEvent.click(screen.getByRole("button", { name: "Tout replier" }));
-        expect(screen.queryByText("Pôle A")).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole("button", { name: "Collapse all" }));
+        expect(screen.queryByText("Team A")).not.toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole("button", { name: "Tout déplier" }));
+        fireEvent.click(screen.getByRole("button", { name: "Expand all" }));
         expect(screen.getByText("Bruno")).toBeInTheDocument();
     });
 });

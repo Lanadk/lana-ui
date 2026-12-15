@@ -5,23 +5,23 @@ import { CalloutLib } from "@/molecules/callout/callout-lib";
 
 describe("CalloutLib", () => {
     it.each([
-        ["note", "Remarque"],
+        ["note", "Note"],
         ["info", "Info"],
-        ["warning", "Attention"],
-    ] as const)("variante %s : titre par défaut « %s »", (variant, label) => {
-        render(<CalloutLib variant={variant}>Texte</CalloutLib>);
+        ["warning", "Warning"],
+    ] as const)("variant %s: default title \"%s\"", (variant, label) => {
+        render(<CalloutLib variant={variant}>Text</CalloutLib>);
         const note = screen.getByRole("note", { name: label });
         expect(note).toHaveTextContent(label);
-        expect(note).toHaveTextContent("Texte");
+        expect(note).toHaveTextContent("Text");
     });
 
-    it("titre personnalisé", () => {
-        render(<CalloutLib variant="warning" title="Des estimations, pas un pointage">Contenu</CalloutLib>);
-        expect(screen.getByRole("note", { name: "Des estimations, pas un pointage" })).toBeInTheDocument();
+    it("custom title", () => {
+        render(<CalloutLib variant="warning" title="Estimates, not a headcount">Content</CalloutLib>);
+        expect(screen.getByRole("note", { name: "Estimates, not a headcount" })).toBeInTheDocument();
     });
 
-    it("n'interrompt pas les lecteurs d'écran (pas de role alert)", () => {
-        render(<CalloutLib variant="warning">Contenu</CalloutLib>);
+    it("does not interrupt screen readers (no alert role)", () => {
+        render(<CalloutLib variant="warning">Content</CalloutLib>);
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     });
 });

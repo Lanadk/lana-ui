@@ -14,7 +14,7 @@ export default function FilterGroupPage() {
         <div>
             <PageHeaderLib
                 title="Filter Group"
-                subtitle="Label générique au-dessus d'un groupe de contrôles de filtre, avec séparation visuelle claire entre groupes voisins"
+                subtitle="Generic label above a group of filter controls, with a clear visual separation between neighboring groups"
             />
 
             <PageContentLib>

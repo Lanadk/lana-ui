@@ -1,42 +1,42 @@
 import { initialRadarSelection, toggleRadarSelection } from "@/molecules/chart/radar-chart/radar-chart-lib.helpers";
 
 describe("toggleRadarSelection", () => {
-    it("ajoute une série non cochée", () => {
+    it("adds an unchecked series", () => {
         expect(toggleRadarSelection(["A"], "B", 3)).toEqual(["A", "B"]);
     });
 
-    it("retire une série cochée", () => {
+    it("removes a checked series", () => {
         expect(toggleRadarSelection(["A", "B"], "A", 3)).toEqual(["B"]);
     });
 
-    it("garde toujours au moins une série", () => {
+    it("always keeps at least one series", () => {
         expect(toggleRadarSelection(["A"], "A", 3)).toEqual(["A"]);
     });
 
-    it("au-delà du maximum, la plus ancienne sélection cède sa place", () => {
+    it("beyond the maximum, the oldest selection gives way", () => {
         expect(toggleRadarSelection(["A", "B", "C"], "D", 3)).toEqual(["B", "C", "D"]);
     });
 
-    it("avec un maximum de 1, remplace la série affichée", () => {
+    it("with a maximum of 1, replaces the displayed series", () => {
         expect(toggleRadarSelection(["A"], "B", 1)).toEqual(["B"]);
     });
 });
 
 describe("initialRadarSelection", () => {
-    it("garde les ids demandés qui existent", () => {
+    it("keeps the requested ids that exist", () => {
         expect(initialRadarSelection(["A", "B", "C"], ["C", "X"], 3)).toEqual(["C"]);
     });
 
-    it("retombe sur la première série sans id valide", () => {
+    it("falls back to the first series without a valid id", () => {
         expect(initialRadarSelection(["A", "B"], ["X"], 3)).toEqual(["A"]);
         expect(initialRadarSelection(["A", "B"], undefined, 3)).toEqual(["A"]);
     });
 
-    it("tronque au maximum", () => {
+    it("truncates to the maximum", () => {
         expect(initialRadarSelection(["A", "B", "C"], ["A", "B", "C"], 2)).toEqual(["A", "B"]);
     });
 
-    it("vide sans série", () => {
+    it("empty without series", () => {
         expect(initialRadarSelection([], ["A"], 3)).toEqual([]);
     });
 });

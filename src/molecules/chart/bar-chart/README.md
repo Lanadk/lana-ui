@@ -1,12 +1,11 @@
-📚 API du BarChart
+📚 BarChart API
 https://mui.com/x/api/charts/bar-chart/
 
-📚 Documentation des Bar Charts
+📚 Bar charts documentation
 https://mui.com/x/react-charts/bars/
 
-📚 ColorMap sur les axes
+📚 Axis color maps
 https://mui.com/x/react-charts/styling/#color-map
 
-
-📚 Autre ressource utile (MUI styling)
+📚 Other useful resource (MUI styling)
 https://mui.com/x/react-charts/styling/

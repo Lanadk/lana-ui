@@ -14,7 +14,7 @@ export default function ScrollProgressPage() {
         <div>
             <PageHeaderLib
                 title="Scroll Progress"
-                subtitle="Barre verticale qui suit la position de la vue dans la page, un point par section : bord droit de l'accueil"
+                subtitle="Vertical bar following the view's position in the page, one dot per section: right edge of a landing page"
             />
 
             <PageContentLib>

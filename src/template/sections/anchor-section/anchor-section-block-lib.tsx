@@ -7,15 +7,15 @@ type GridCols = 1 | 2 | 3 | 4;
 
 interface AnchorSectionBlockProps {
     className?: string;
-    /** Doit correspondre à l'id dans STATISTICS_SECTIONS → ancre de navigation */
+    /** Must match the id in the page's sections → navigation anchor */
     id: string;
-    /** Titre de la section */
+    /** Section title */
     title: string;
     /** Description courte */
     description?: string;
-    /** Icône Lucide */
+    /** Lucide icon */
     icon: LucideIcon | IconType;
-    /** Nombre de colonnes de la grille de contenu (défaut: 2) */
+    /** Number of columns of the content grid (default: 2) */
     cols?: GridCols;
     /** Composants charts / tables / etc. */
     children: React.ReactNode;
@@ -30,9 +30,9 @@ export const GRID_COLS_CLASS: Record<GridCols, string> = {
 
 /**
  * AnchorSectionBlockLib
- * Bloc de section réutilisable pour toutes les pages /statistiques/*.
- * Fournit : ancre HTML, header (icône + titre + description), grille responsive.
- * Les enfants sont des composants chart/table/card autonomes.
+ * Reusable section block for sectioned pages.
+ * Provides: HTML anchor, header (icon + title + description), responsive grid.
+ * Children are self-contained chart/table/card components.
  */
 export const AnchorSectionBlockLib: React.FC<AnchorSectionBlockProps> = ({ className,
                                                                                   id,
@@ -52,7 +52,7 @@ export const AnchorSectionBlockLib: React.FC<AnchorSectionBlockProps> = ({ class
             <div
                 className="flex items-start gap-3 mb-5 pb-4 border-b border-main"
             >
-                {/* Icône dans un carré accent */}
+                {/* Icon in an accent square */}
                 <div
                     className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
                     style={{ backgroundColor: "var(--lana-surface-3)" }}
@@ -82,7 +82,7 @@ export const AnchorSectionBlockLib: React.FC<AnchorSectionBlockProps> = ({ class
                 </div>
             </div>
 
-            {/* ── Grille de contenu ── */}
+            {/* ── Content grid ── */}
             <div className={`grid ${GRID_COLS_CLASS[cols]} gap-4`}>
                 {children}
             </div>

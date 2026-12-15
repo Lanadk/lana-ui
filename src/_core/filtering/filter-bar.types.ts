@@ -1,5 +1,5 @@
-// Contrat de la FilterBar. Le front en a une copie côté serveur
-// (app/_shared/filtering/filter-bar.types.ts) : lana-ui-compat.test.ts vérifie que les deux restent compatibles.
+// FilterBar contract: the query shape a server can read to filter,
+// sort and paginate the same way as the client-side engine.
 
 export type SortDirection = "asc" | "desc";
 export type ApplyMode = "auto" | "manual";

@@ -32,7 +32,7 @@ export default function ToggleSwitchPage() {
         <div>
             <PageHeaderLib
                 title="Toggle Switch"
-                subtitle="Composant toggle switch style iOS pour activer/désactiver des options"
+                subtitle="iOS-style toggle switch to turn options on/off"
             />
 
             <PageContentLib>

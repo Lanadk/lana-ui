@@ -1,6 +1,6 @@
 /**
- * Textes affichés par les composants de la lib. `LANA_LABELS_FR` est le jeu par
- * défaut ; un projet en fournit un autre (ou une partie) via `LanaUIProvider`.
+ * Texts displayed by the library components. `LANA_LABELS_EN` is the default
+ * set; a project provides another one (or part of one) through `LanaUIProvider`.
  */
 export interface LanaLabels {
     common: {
@@ -48,7 +48,7 @@ export interface LanaLabels {
         expandAll: string;
         collapseAll: string;
         layoutGroup: string;
-        layouts: { arbre: string; pyramide: string };
+        layouts: { tree: string; pyramid: string };
     };
     pageHeader: { readMore: string; readLess: string };
     scrollProgress: { ariaLabel: string };
@@ -82,6 +82,7 @@ export interface LanaLabels {
     };
 }
 
+/** French labels, for a French-speaking project: `<LanaUIProvider base={LANA_LABELS_FR} locale="fr-FR">`. */
 export const LANA_LABELS_FR: LanaLabels = {
     common: {
         noData: "Aucune donnée",
@@ -137,7 +138,7 @@ export const LANA_LABELS_FR: LanaLabels = {
         expandAll: "Tout déplier",
         collapseAll: "Tout replier",
         layoutGroup: "Affichage de l'organigramme",
-        layouts: { arbre: "Arbre", pyramide: "Pyramide" },
+        layouts: { tree: "Arbre", pyramid: "Pyramide" },
     },
     pageHeader: { readMore: "En savoir plus", readLess: "Réduire" },
     scrollProgress: { ariaLabel: "Progression dans la page" },
@@ -171,6 +172,7 @@ export const LANA_LABELS_FR: LanaLabels = {
     },
 };
 
+/** English labels, the default set. */
 export const LANA_LABELS_EN: LanaLabels = {
     common: {
         noData: "No data",
@@ -226,7 +228,7 @@ export const LANA_LABELS_EN: LanaLabels = {
         expandAll: "Expand all",
         collapseAll: "Collapse all",
         layoutGroup: "Org chart layout",
-        layouts: { arbre: "Tree", pyramide: "Pyramid" },
+        layouts: { tree: "Tree", pyramid: "Pyramid" },
     },
     pageHeader: { readMore: "Read more", readLess: "Show less" },
     scrollProgress: { ariaLabel: "Reading progress" },

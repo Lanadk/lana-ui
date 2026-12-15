@@ -9,28 +9,28 @@ export interface StatusBannerAction {
 }
 
 export interface StatusBannerLibProps {
-    /** Ce qui s'applique, en une ligne (ex. « Barème par défaut »). */
+    /** What applies, in one line (e.g. "Default scale"). */
     label: string;
-    /** Ce que ça implique pour l'utilisateur. */
+    /** What it implies for the user. */
     text: string;
-    /** Bord et étiquette à l'accent : un choix de l'utilisateur, plutôt que la valeur par défaut. */
+    /** Accent border and tag: a user's choice, rather than the default value. */
     highlighted?: boolean;
-    /** Bouton à droite (ex. revenir à la valeur par défaut). */
+    /** Button on the right (e.g. go back to the default value). */
     action?: StatusBannerAction;
     className?: string;
 }
 
 /**
  * StatusBannerLib
- * Bandeau qui dit quel réglage s'applique et qu'il se modifie (`role="status"` :
- * un changement est annoncé aux lecteurs d'écran), avec une action facultative.
+ * Banner saying which setting applies and that it can be changed (`role="status"`:
+ * a change is announced to screen readers), with an optional action.
  */
 export function StatusBannerLib({ label, text, highlighted = false, action, className = "" }: StatusBannerLibProps) {
     return (
-        <div className={`status-banner ${highlighted ? "status-banner--choisi" : ""} ${className}`} role="status">
+        <div className={`status-banner ${highlighted ? "status-banner--chosen" : ""} ${className}`} role="status">
             <div className="min-w-0">
-                <p className="status-banner__etiquette">{label}</p>
-                <p className="status-banner__texte">{text}</p>
+                <p className="status-banner__label">{label}</p>
+                <p className="status-banner__text">{text}</p>
             </div>
             {action && <ButtonLib text={action.text} icon={action.icon} variant="secondary" size="small" onClick={action.onClick} />}
         </div>

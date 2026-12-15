@@ -2,12 +2,12 @@ import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
-// @mui/x-charts est en ESM : le dessin est remplacé par le nombre de points de chaque série ;
-// comme le vrai, il refuse une série vide (« Unexpected numItems value: 0 »).
+// @mui/x-charts is ESM: the drawing is replaced by each series' point count;
+// like the real one, it rejects an empty series ("Unexpected numItems value: 0").
 jest.mock("@mui/x-charts/ScatterChart", () => ({
     ScatterChart: ({ series }: { series: { id: string; data: unknown[] }[] }) => {
         if (series.some((s) => s.data.length === 0)) throw new Error("Unexpected numItems value: 0.");
-        return <ul>{series.map((s) => <li key={s.id} data-testid="serie">{`${s.id}:${s.data.length}`}</li>)}</ul>;
+        return <ul>{series.map((s) => <li key={s.id} data-testid="series">{`${s.id}:${s.data.length}`}</li>)}</ul>;
     },
 }));
 jest.mock("@mui/x-charts/ChartsReferenceLine", () => ({ ChartsReferenceLine: () => null }));
@@ -15,47 +15,47 @@ jest.mock("@mui/x-charts/ChartsReferenceLine", () => ({ ChartsReferenceLine: () 
 import { ScatterChartLib } from "@/molecules/chart/point-chart/scatter-chart-lib";
 
 const point = (id: string) => ({ id, x: 1, y: 1 });
-const PAR_REGLE = [
-    { id: "retenue", label: "Retenue", color: "red", data: [point("a"), point("b")] },
-    { id: "aucune", label: "Aucune", color: "green", data: [point("c")] },
+const BY_RULE = [
+    { id: "kept", label: "Kept", color: "red", data: [point("a"), point("b")] },
+    { id: "none", label: "None", color: "green", data: [point("c")] },
 ];
-const PAR_CATEGORIE = [
+const BY_CATEGORY = [
     { id: "cat-alpha", label: "Alpha", color: "blue", data: [point("a"), point("c")] },
     { id: "cat-beta", label: "Beta", color: "gold", data: [point("b")] },
 ];
 
-const series = () => screen.getAllByTestId("serie").map((li) => li.textContent);
+const series = () => screen.getAllByTestId("series").map((li) => li.textContent);
 
 describe("ScatterChartLib", () => {
-    it("clic sur un item de la légende : seule cette série garde ses points ; « Tout afficher » rétablit", () => {
-        render(<ScatterChartLib series={PAR_REGLE} />);
+    it("clicking a legend item: only that series keeps its points; “Show all” restores them", () => {
+        render(<ScatterChartLib series={BY_RULE} />);
 
-        fireEvent.click(screen.getByRole("button", { name: "Aucune" }));
-        expect(series()).toEqual(["aucune:1"]);
+        fireEvent.click(screen.getByRole("button", { name: "None" }));
+        expect(series()).toEqual(["none:1"]);
 
-        fireEvent.click(screen.getByRole("button", { name: "Retenue" }));
-        expect(series()).toEqual(["retenue:2", "aucune:1"]);
+        fireEvent.click(screen.getByRole("button", { name: "Kept" }));
+        expect(series()).toEqual(["kept:2", "none:1"]);
 
-        fireEvent.click(screen.getByRole("button", { name: "Tout afficher" }));
-        expect(series()).toEqual(["retenue:2", "aucune:1"]);
-        expect(screen.queryByRole("button", { name: "Tout afficher" })).toBeNull();
+        fireEvent.click(screen.getByRole("button", { name: "Show all" }));
+        expect(series()).toEqual(["kept:2", "none:1"]);
+        expect(screen.queryByRole("button", { name: "Show all" })).toBeNull();
     });
 
-    it("série sans point : pas dessinée, mais gardée dans la légende", () => {
-        render(<ScatterChartLib series={[...PAR_REGLE, { id: "vide", label: "Vide", data: [] }]} />);
-        expect(series()).toEqual(["retenue:2", "aucune:1"]);
-        expect(screen.getByRole("button", { name: "Vide" })).toBeInTheDocument();
+    it("series without points: not drawn, but kept in the legend", () => {
+        render(<ScatterChartLib series={[...BY_RULE, { id: "empty", label: "Empty", data: [] }]} />);
+        expect(series()).toEqual(["kept:2", "none:1"]);
+        expect(screen.getByRole("button", { name: "Empty" })).toBeInTheDocument();
     });
 
-    it("jeux de couleurs : choix « Catégorie », puis une ou plusieurs catégories", () => {
+    it("colorings: pick “Category”, then one or more categories", () => {
         render(
             <ScatterChartLib
-                series={PAR_REGLE}
-                colorings={[{ id: "regle", label: "Retenue", series: PAR_REGLE }, { id: "categorie", label: "Catégorie", series: PAR_CATEGORIE }]}
+                series={BY_RULE}
+                colorings={[{ id: "rule", label: "Kept", series: BY_RULE }, { id: "category", label: "Category", series: BY_CATEGORY }]}
             />,
         );
 
-        fireEvent.click(screen.getByRole("tab", { name: "Catégorie" }));
+        fireEvent.click(screen.getByRole("tab", { name: "Category" }));
         expect(series()).toEqual(["cat-alpha:2", "cat-beta:1"]);
 
         fireEvent.click(screen.getByRole("button", { name: "Beta" }));

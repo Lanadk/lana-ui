@@ -12,7 +12,7 @@ export default function ErrorStatePage() {
         <div>
             <PageHeaderLib
                 title="ErrorState"
-                subtitle="Erreur de chargement d'une section ou d'une liste, avec un bouton « Réessayer »"
+                subtitle="Loading error of a section or a list, with a Retry button"
             />
 
             <PageContentLib>

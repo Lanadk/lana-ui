@@ -2,20 +2,20 @@ import React from "react";
 
 export type BentoGridLibProps = {
     children: React.ReactNode;
-    /** Colonnes sur grand écran (2 en largeur moyenne, 1 sur mobile). */
+    /** Columns on a large screen (2 at medium width, 1 on mobile). */
     columns?: 2 | 3 | 4;
-    /** Hauteur minimale d'une rangée, en px. */
+    /** Minimum row height, in px. */
     rowMinHeight?: number;
     /**
-     * Remplit la hauteur de son conteneur : les rangées s'étirent à parts égales
-     * (sans descendre sous `rowMinHeight`). Le parent doit donner une hauteur
-     * (ex. flex: 1 dans une colonne flex de hauteur fixe).
+     * Fills its container's height: rows stretch in equal parts
+     * (never below `rowMinHeight`). The parent must provide a height
+     * (e.g. flex: 1 in a fixed-height flex column).
      */
     fill?: boolean;
     /**
-     * Colonnes sur mobile (grille < 520px). 2 : les tuiles d'une colonne passent
-     * en demi-largeur, les plus larges en pleine largeur, rangées plus basses
-     * (moins de place perdue qu'une tuile par ligne).
+     * Columns on mobile (grid < 520px). 2: single-column tiles become
+     * half width, wider ones full width, shorter rows
+     * (less wasted space than one tile per line).
      */
     mobileColumns?: 1 | 2;
     className?: string;
@@ -23,10 +23,10 @@ export type BentoGridLibProps = {
 };
 
 /**
- * Grille « bento » : des tuiles de tailles variées (voir `BentoTileLib`),
- * placées dans l'ordre et tassées (`dense`). Responsive sur la largeur RÉELLE
- * de la grille (container query) : `columns` colonnes, puis 2, puis 1 ; les
- * tuiles plus larges que la grille sont ramenées à sa largeur.
+ * "Bento" grid: tiles of various sizes (see `BentoTileLib`),
+ * placed in order and packed (`dense`). Responsive on the grid's ACTUAL
+ * width (container query): `columns` columns, then 2, then 1; tiles
+ * wider than the grid are clamped to its width.
  */
 export function BentoGridLib({ children, columns = 4, rowMinHeight = 210, fill = false, mobileColumns = 1, className = "", ariaLabel }: BentoGridLibProps) {
     return (
@@ -46,36 +46,36 @@ export function BentoGridLib({ children, columns = 4, rowMinHeight = 210, fill =
 
 export type BentoTileLibProps = {
     children?: React.ReactNode;
-    /** Largeur en colonnes. */
+    /** Width in columns. */
     colSpan?: 1 | 2 | 3 | 4;
-    /** Hauteur en rangées. */
+    /** Height in rows. */
     rowSpan?: 1 | 2;
-    /** Tuile cliquable : lien (soulèvement et flèche au survol). */
+    /** Clickable tile: a link (lift and arrow on hover). */
     href?: string;
     /**
-     * `glass` : verre translucide (le fond se devine derrière) ; `solid` : fond plein,
-     * opaque ; `accent` : pleine couleur (appel à l'action).
+     * `glass`: translucent glass (the background shows through); `solid`: plain,
+     * opaque background; `accent`: full color (call to action).
      */
     variant?: "glass" | "solid" | "accent";
     /**
-     * Couleur de la tuile (une variable CSS du design system, ex. `var(--lana-chart-3)`) :
-     * halo dans le coin, bordure et ombre teintées au survol. Exposée aux enfants
-     * en `--bento-tile-color` (icône, chiffre…).
+     * Tile color (a design-system CSS variable, e.g. `var(--lana-chart-3)`):
+     * halo in the corner, tinted border and shadow on hover. Exposed to children
+     * as `--bento-tile-color` (icon, figure…).
      */
     color?: string;
     /**
-     * Encre assortie à `color`, lisible sur la tuile et sur un fond teinté de
-     * `color` (icône dans sa pastille, chiffre, plaque), exposée en
-     * `--bento-tile-ink`. Utile quand `color` est trop clair pour du texte.
+     * Ink matching `color`, readable on the tile and on a background tinted with
+     * `color` (icon in its chip, figure, plate), exposed as
+     * `--bento-tile-ink`. Useful when `color` is too light for text.
      */
     ink?: string;
-    /** En chargement : tuile vide à la même place, avec un reflet animé. */
+    /** Loading: empty tile in the same place, with an animated shimmer. */
     loading?: boolean;
     className?: string;
     style?: React.CSSProperties;
 };
 
-/** Une tuile de `BentoGridLib`. */
+/** A tile of `BentoGridLib`. */
 export function BentoTileLib({
     children,
     colSpan = 1,

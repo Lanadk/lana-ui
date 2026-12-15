@@ -25,7 +25,7 @@ export default function InputPage() {
         <div>
             <PageHeaderLib
                 title="Input"
-                subtitle="Composant input pour recherche, filtres et saisie"
+                subtitle="Input component for search, filters and data entry"
             />
 
             <PageContentLib>

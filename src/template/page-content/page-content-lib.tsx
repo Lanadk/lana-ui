@@ -5,7 +5,7 @@ import { cn } from "@/_core/utils/cn";
 
 export interface PageContentProps {
     className?: string;
-    /** Sections de composants à afficher */
+    /** Component sections to display */
     children: React.ReactNode;
 }
 

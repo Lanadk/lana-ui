@@ -12,7 +12,7 @@ export default function TimelinePage() {
         <div>
             <PageHeaderLib
                 title="Timeline"
-                subtitle="Frise chronologique en couloirs parallèles, à l'échelle du temps"
+                subtitle="Timeline in parallel lanes, to time scale"
             />
 
             <PageContentLib>

@@ -15,7 +15,7 @@ export default function AnchorSectionLibPage() {
         <div>
             <PageHeaderLib
                 title="Anchor Section — Templates"
-                subtitle="Layouts déclaratifs Config Driven : AnchorLayout"
+                subtitle="Config-driven declarative layouts: AnchorLayout"
             />
 
             <PageContentLib>

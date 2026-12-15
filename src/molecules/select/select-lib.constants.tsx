@@ -6,15 +6,15 @@ export const SELECT_CODE_BASIC = `const [country, setCountry] = useState('');
 
 const countries = [
   { value: 'fr', label: 'France' },
-  { value: 'us', label: 'États-Unis' },
-  { value: 'uk', label: 'Royaume-Uni' },
+  { value: 'us', label: 'United States' },
+  { value: 'uk', label: 'United Kingdom' },
 ];
 
 <SelectLib
   options={countries}
   value={country}
   onChange={setCountry}
-  placeholder="Choisir un pays"
+  placeholder="Choose a country"
 />`;
 
 export const SELECT_CODE_WITH_LABEL = `const [city, setCity] = useState('');
@@ -26,31 +26,31 @@ const cities = [
 ];
 
 <SelectLib
-  label="Ville"
+  label="City"
   options={cities}
   value={city}
   onChange={setCity}
-  placeholder="Sélectionner une ville"
+  placeholder="Select a city"
 />`;
 
 export const SELECT_CODE_FILTER = `const [category, setCategory] = useState('');
 
 const categories = [
-  { value: 'tech', label: 'Technologie' },
+  { value: 'tech', label: 'Technology' },
   { value: 'design', label: 'Design' },
   { value: 'marketing', label: 'Marketing' },
 ];
 
 <SelectLib
-  label="Filtrer par catégorie"
+  label="Filter by category"
   options={categories}
   value={category}
   onChange={setCategory}
-  placeholder="Toutes les catégories"
+  placeholder="All categories"
 />`;
 
 export const SELECT_CODE_DISABLED = `<SelectLib
-  label="Lecture seule"
+  label="Read only"
   options={countries}
   value="fr"
   onChange={() => {}}
@@ -59,10 +59,10 @@ export const SELECT_CODE_DISABLED = `<SelectLib
 
 export const COUNTRIES = [
     { value: 'fr', label: 'France' },
-    { value: 'us', label: 'États-Unis' },
-    { value: 'uk', label: 'Royaume-Uni' },
-    { value: 'de', label: 'Allemagne' },
-    { value: 'es', label: 'Espagne' },
+    { value: 'us', label: 'United States' },
+    { value: 'uk', label: 'United Kingdom' },
+    { value: 'de', label: 'Germany' },
+    { value: 'es', label: 'Spain' },
 ];
 export const CITIES = [
     { value: 'paris', label: 'Paris' },
@@ -71,7 +71,7 @@ export const CITIES = [
     { value: 'toulouse', label: 'Toulouse' },
 ];
 export const CATEGORIES = [
-    { value: 'tech', label: 'Technologie' },
+    { value: 'tech', label: 'Technology' },
     { value: 'design', label: 'Design' },
     { value: 'marketing', label: 'Marketing' },
     { value: 'finance', label: 'Finance' },
@@ -86,7 +86,7 @@ export const getSelectSections = (
     setCategory: (value: string) => void
 ) => [
     {
-        title: "Sans label",
+        title: "Without a label",
         code: SELECT_CODE_BASIC,
         component: (
             <div className="w-1/2">
@@ -94,48 +94,48 @@ export const getSelectSections = (
                     options={COUNTRIES}
                     value={country}
                     onChange={setCountry}
-                    placeholder="Choisir un pays"
+                    placeholder="Choose a country"
                 />
             </div>
         )
     },
     {
-        title: "Avec label",
+        title: "With a label",
         code: SELECT_CODE_WITH_LABEL,
         component: (
             <div className="w-1/2">
                 <SelectLib
-                    label="Ville"
+                    label="City"
                     options={CITIES}
                     value={city}
                     onChange={setCity}
-                    placeholder="Sélectionner une ville"
+                    placeholder="Select a city"
                 />
             </div>
         )
     },
     {
-        title: "Filtre par catégorie",
+        title: "Category filter",
         code: SELECT_CODE_FILTER,
         component: (
             <div className="w-1/2">
                 <SelectLib
-                    label="Filtrer par catégorie"
+                    label="Filter by category"
                     options={CATEGORIES}
                     value={category}
                     onChange={setCategory}
-                    placeholder="Toutes les catégories"
+                    placeholder="All categories"
                 />
             </div>
         )
     },
     {
-        title: "Désactivé",
+        title: "Disabled",
         code: SELECT_CODE_DISABLED,
         component: (
             <div className="w-1/2">
                 <SelectLib
-                    label="Lecture seule"
+                    label="Read only"
                     options={COUNTRIES}
                     value="fr"
                     onChange={() => {}}

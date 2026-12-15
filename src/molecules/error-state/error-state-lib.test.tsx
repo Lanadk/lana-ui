@@ -4,28 +4,28 @@ import "@testing-library/jest-dom";
 import { DEFAULT_ERROR_MESSAGE, ErrorStateLib } from "@/molecules/error-state/error-state-lib";
 
 describe("ErrorStateLib", () => {
-    it("annonce l'erreur (role alert) avec le message par défaut", () => {
+    it("announces the error (role alert) with the default message", () => {
         render(<ErrorStateLib />);
 
         expect(screen.getByRole("alert")).toHaveTextContent(DEFAULT_ERROR_MESSAGE);
     });
 
-    it("affiche le message fourni", () => {
-        render(<ErrorStateLib message="Impossible de charger les articles." />);
+    it("shows the given message", () => {
+        render(<ErrorStateLib message="Could not load the articles." />);
 
-        expect(screen.getByRole("alert")).toHaveTextContent("Impossible de charger les articles.");
+        expect(screen.getByRole("alert")).toHaveTextContent("Could not load the articles.");
     });
 
-    it("propose « Réessayer » quand onRetry est fourni, et le relance au clic", () => {
+    it("offers “Retry” when onRetry is given, and calls it on click", () => {
         const onRetry = jest.fn();
         render(<ErrorStateLib onRetry={onRetry} />);
 
-        fireEvent.click(screen.getByRole("button", { name: "Réessayer" }));
+        fireEvent.click(screen.getByRole("button", { name: "Retry" }));
 
         expect(onRetry).toHaveBeenCalledTimes(1);
     });
 
-    it("sans onRetry, aucun bouton", () => {
+    it("without onRetry, no button", () => {
         render(<ErrorStateLib />);
 
         expect(screen.queryByRole("button")).not.toBeInTheDocument();

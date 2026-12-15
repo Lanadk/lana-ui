@@ -26,7 +26,7 @@ type DonutChartLibProps = {
     showLegend?: boolean;
     innerRadius?: number;
     outerRadius?: number;
-    /** Couleur propre au libellé de chaque part (sinon la palette). */
+    /** Color specific to each slice's label (otherwise the palette). */
     colorByLabel?: ChartColorByLabel;
 };
 

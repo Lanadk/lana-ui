@@ -23,7 +23,7 @@ export interface PieChartLibProps {
     emptyLabel?: string;
     className?: string;
     showLegend?: boolean;
-    /** Couleur propre au libellé de chaque part (sinon la palette). */
+    /** Color specific to each slice's label (otherwise the palette). */
     colorByLabel?: ChartColorByLabel;
 }
 

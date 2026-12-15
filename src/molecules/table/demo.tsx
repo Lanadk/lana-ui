@@ -12,7 +12,7 @@ export default function BadgePage() {
         <div>
             <PageHeaderLib
                 title="Table"
-                subtitle="Composant table pour des données dans un tableau paginé ou non"
+                subtitle="Table component for data in a paginated or plain table"
             />
 
             <PageContentLib>

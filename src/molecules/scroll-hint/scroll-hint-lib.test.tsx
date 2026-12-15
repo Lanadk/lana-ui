@@ -4,31 +4,31 @@ import "@testing-library/jest-dom";
 import { ScrollHintLib } from "@/molecules/scroll-hint/scroll-hint-lib";
 
 describe("ScrollHintLib", () => {
-    const matchMedia = (reduit: boolean) => {
-        window.matchMedia = jest.fn().mockReturnValue({ matches: reduit }) as unknown as typeof window.matchMedia;
+    const matchMedia = (reduced: boolean) => {
+        window.matchMedia = jest.fn().mockReturnValue({ matches: reduced }) as unknown as typeof window.matchMedia;
     };
 
-    it("lien nommé par son libellé vers l'ancre de la cible", () => {
-        render(<ScrollHintLib target="suite" label="Défiler pour l'actu" />);
+    it("link named by its label towards the target anchor", () => {
+        render(<ScrollHintLib target="next" label="Scroll to the news" />);
 
-        expect(screen.getByRole("link", { name: "Défiler pour l'actu" })).toHaveAttribute("href", "#suite");
+        expect(screen.getByRole("link", { name: "Scroll to the news" })).toHaveAttribute("href", "#next");
     });
 
-    it("au clic : défilement doux jusqu'à la cible, instantané si les animations sont refusées", () => {
-        const cible = document.createElement("section");
-        cible.id = "suite";
-        cible.scrollIntoView = jest.fn();
-        document.body.appendChild(cible);
-        render(<ScrollHintLib target="suite" label="Défiler" />);
+    it("on click: smooth scroll to the target, instant if animations are refused", () => {
+        const targetEl = document.createElement("section");
+        targetEl.id = "next";
+        targetEl.scrollIntoView = jest.fn();
+        document.body.appendChild(targetEl);
+        render(<ScrollHintLib target="next" label="Scroll" />);
 
         matchMedia(false);
-        fireEvent.click(screen.getByRole("link", { name: "Défiler" }));
-        expect(cible.scrollIntoView).toHaveBeenLastCalledWith({ behavior: "smooth", block: "start" });
+        fireEvent.click(screen.getByRole("link", { name: "Scroll" }));
+        expect(targetEl.scrollIntoView).toHaveBeenLastCalledWith({ behavior: "smooth", block: "start" });
 
         matchMedia(true);
-        fireEvent.click(screen.getByRole("link", { name: "Défiler" }));
-        expect(cible.scrollIntoView).toHaveBeenLastCalledWith({ behavior: "auto", block: "start" });
+        fireEvent.click(screen.getByRole("link", { name: "Scroll" }));
+        expect(targetEl.scrollIntoView).toHaveBeenLastCalledWith({ behavior: "auto", block: "start" });
 
-        cible.remove();
+        targetEl.remove();
     });
 });

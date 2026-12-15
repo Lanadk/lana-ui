@@ -4,52 +4,52 @@ import { FormulaLib } from "@/molecules/formula/formula-lib";
 
 const CODE_DEFAULT = `<AccordionLib
   items={[
-    { id: "methode", title: "Méthode", content: <p>…</p> },
-    { id: "sources", title: "Sources", hint: "3 jeux de données", content: <p>…</p> },
+    { id: "method", title: "Method", content: <p>…</p> },
+    { id: "sources", title: "Sources", hint: "3 datasets", content: <p>…</p> },
   ]}
 />
 `;
 
-const CODE_FORMULE = `<AccordionLib
+const CODE_FORMULA = `<AccordionLib
   multiple={false}
-  defaultOpenIds={["taux"]}
+  defaultOpenIds={["rate"]}
   items={[
     {
-      id: "taux",
-      title: "Taux de présence",
+      id: "rate",
+      title: "Attendance rate",
       content: <FormulaLib result="τ" numerator="Σ_{d,j} 𝟙[A_{d,j} ∧ P_{d,j}]" denominator="Σ_{d,j} 𝟙[A_{d,j}]" factor="× 100" legend={[…]} framed={false} />,
     },
-    { id: "seance", title: "Présence en séance", content: … },
+    { id: "meeting", title: "Meeting attendance", content: … },
   ]}
 />
 `;
 
-const texte = (t: string) => <p className="text-sm" style={{ color: "var(--lana-foreground)" }}>{t}</p>;
+const text = (t: string) => <p className="text-sm" style={{ color: "var(--lana-foreground)" }}>{t}</p>;
 
 export const getAccordionSections = () => [
     {
-        title: "Par défaut — plusieurs panneaux ouvrables, tous fermés",
+        title: "Default — several panels can be open, all closed",
         code: CODE_DEFAULT,
         component: (
             <AccordionLib
                 items={[
-                    { id: "methode", title: "Méthode", content: texte("Un jour est attendu quand une réunion d'équipe s'est tenue pendant le contrat.") },
-                    { id: "sources", title: "Sources", hint: "3 jeux de données", content: texte("Plannings, comptes rendus, feuilles de présence.") },
+                    { id: "method", title: "Method", content: text("A day is expected when a team meeting was held during the contract.") },
+                    { id: "sources", title: "Sources", hint: "3 datasets", content: text("Schedules, minutes, attendance sheets.") },
                 ]}
             />
         ),
     },
     {
-        title: "Un seul panneau ouvert à la fois, le premier ouvert, avec des formules",
-        code: CODE_FORMULE,
+        title: "One panel open at a time, the first one open, with formulas",
+        code: CODE_FORMULA,
         component: (
             <AccordionLib
                 multiple={false}
-                defaultOpenIds={["taux"]}
+                defaultOpenIds={["rate"]}
                 items={[
                     {
-                        id: "taux",
-                        title: "Taux de présence",
+                        id: "rate",
+                        title: "Attendance rate",
                         content: (
                             <FormulaLib
                                 result="τ"
@@ -57,17 +57,17 @@ export const getAccordionSections = () => [
                                 denominator="Σ_{d,j} 𝟙[A_{d,j}]"
                                 factor="× 100"
                                 legend={[
-                                    { symbol: "A_{d,j}", description: "la personne d est attendue le jour j" },
-                                    { symbol: "P_{d,j}", description: "la personne d est présente le jour j" },
+                                    { symbol: "A_{d,j}", description: "person d is expected on day j" },
+                                    { symbol: "P_{d,j}", description: "person d is present on day j" },
                                 ]}
                                 framed={false}
                             />
                         ),
                     },
                     {
-                        id: "seance",
-                        title: "Présence en séance",
-                        content: <FormulaLib result="τ^{séance}" numerator="Σ_{d,j} 𝟙[S_{j} ∧ M_{d,j} ∧ PS_{d,j}]" denominator="Σ_{d,j} 𝟙[S_{j} ∧ M_{d,j}]" factor="× 100" legend={[]} framed={false} />,
+                        id: "meeting",
+                        title: "Meeting attendance",
+                        content: <FormulaLib result="τ^{meeting}" numerator="Σ_{d,j} 𝟙[S_{j} ∧ M_{d,j} ∧ PS_{d,j}]" denominator="Σ_{d,j} 𝟙[S_{j} ∧ M_{d,j}]" factor="× 100" legend={[]} framed={false} />,
                     },
                 ]}
             />

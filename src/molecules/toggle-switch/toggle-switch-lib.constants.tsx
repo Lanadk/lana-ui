@@ -41,13 +41,13 @@ export const TOGGLE_CODE_WITH_TRIGGER = `const [isNotificationsOn, setIsNotifica
   isActive={isNotificationsOn}
   onToggle={() => {
     setIsNotificationsOn(!isNotificationsOn);
-    alert(isNotificationsOn ? 'Désactivé!' : 'Activé!');
+    alert(isNotificationsOn ? 'Disabled!' : 'Enabled!');
   }}
   label="Notifications"
 />
-<p>État: {isNotificationsOn ? 'Activé ✅' : 'Désactivé ❌'}</p>`;
+<p>State: {isNotificationsOn ? 'Enabled ✅' : 'Disabled ❌'}</p>`;
 
-// Fonction qui retourne les sections à afficher
+// Returns the sections to display
 export const getToggleSwitchSections = (
     isSmall: boolean,
     setIsSmall: (value: boolean) => void,
@@ -81,7 +81,7 @@ export const getToggleSwitchSections = (
         )
     },
     {
-        title: "Sans label",
+        title: "Without a label",
         code: TOGGLE_CODE_WITHOUT_LABEL,
         component: (
             <ToggleSwitchLib
@@ -91,7 +91,7 @@ export const getToggleSwitchSections = (
         )
     },
     {
-        title: "Avec label",
+        title: "With a label",
         code: TOGGLE_CODE_WITH_LABEL,
         component: (
             <ToggleSwitchLib
@@ -102,7 +102,7 @@ export const getToggleSwitchSections = (
         )
     },
     {
-        title: "Avec effet (trigger)",
+        title: "With an effect (trigger)",
         code: TOGGLE_CODE_WITH_TRIGGER,
         component: (
             <div className="space-y-2">
@@ -111,7 +111,7 @@ export const getToggleSwitchSections = (
                     onToggle={() => setIsNotificationsOn(!isNotificationsOn)}
                     label="Notifications"
                 />
-                <p className="text-sm">{`État : ${isNotificationsOn ? 'Activé ✅' : 'Désactivé ❌'}`}</p>
+                <p className="text-sm">{`State: ${isNotificationsOn ? 'Enabled ✅' : 'Disabled ❌'}`}</p>
             </div>
         )
     }

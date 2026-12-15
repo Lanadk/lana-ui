@@ -3,49 +3,49 @@
 import React, { useState } from "react";
 import { RangeStepperLib } from "@/molecules/range-stepper/range-stepper-lib";
 
-const CODE = `const [valeur, setValeur] = useState(20);
+const CODE = `const [value, setValue] = useState(20);
 
 <RangeStepperLib
-  label="Votes solennels"
-  description="Votes exprimés parmi les votes solennels où il pouvait voter."
-  value={valeur}
-  onChange={setValeur}
+  label="Featured items"
+  description="Tasks completed among the tasks assigned to them."
+  value={value}
+  onChange={setValue}
   max={50}
-  valueLabel={valeur === 0 ? "non compté" : \`\${valeur} %\`}
-  muted={valeur === 0}
+  valueLabel={value === 0 ? "not counted" : \`\${value} %\`}
+  muted={value === 0}
 />
 `;
 
-const CODE_PAS = `<RangeStepperLib label="Taille de page" value={valeur} onChange={setValeur} min={5} max={50} step={5} valueLabel={\`\${valeur} lignes\`} />
+const CODE_STEP = `<RangeStepperLib label="Page size" value={value} onChange={setValue} min={5} max={50} step={5} valueLabel={\`\${value} rows\`} />
 `;
 
-function DemoPoids() {
-    const [valeur, setValeur] = useState(20);
+function DemoWeight() {
+    const [value, setValue] = useState(20);
     return (
         <div className="max-w-sm">
             <RangeStepperLib
-                label="Votes solennels"
-                description="Votes exprimés parmi les votes solennels où il pouvait voter."
-                value={valeur}
-                onChange={setValeur}
+                label="Featured items"
+                description="Tasks completed among the tasks assigned to them."
+                value={value}
+                onChange={setValue}
                 max={50}
-                valueLabel={valeur === 0 ? "non compté" : `${valeur} %`}
-                muted={valeur === 0}
+                valueLabel={value === 0 ? "not counted" : `${value} %`}
+                muted={value === 0}
             />
         </div>
     );
 }
 
-function DemoPas() {
-    const [valeur, setValeur] = useState(15);
+function DemoStep() {
+    const [value, setValue] = useState(15);
     return (
         <div className="max-w-sm">
-            <RangeStepperLib label="Taille de page" value={valeur} onChange={setValeur} min={5} max={50} step={5} valueLabel={`${valeur} lignes`} />
+            <RangeStepperLib label="Page size" value={value} onChange={setValue} min={5} max={50} step={5} valueLabel={`${value} rows`} />
         </div>
     );
 }
 
 export const getRangeStepperSections = () => [
-    { title: "Poids en %, 0 affiché en retrait", code: CODE, component: <DemoPoids /> },
-    { title: "Pas de 5, minimum non nul", code: CODE_PAS, component: <DemoPas /> },
+    { title: "Weight in %, 0 shown dimmed", code: CODE, component: <DemoWeight /> },
+    { title: "Step of 5, non-zero minimum", code: CODE_STEP, component: <DemoStep /> },
 ];

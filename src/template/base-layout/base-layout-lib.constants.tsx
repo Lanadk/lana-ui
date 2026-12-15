@@ -2,8 +2,8 @@ import React from "react";
 import { WireBox, WireLabel } from "@/template/debug/wireframe/wire-frame.utils";
 
 /*
- * Wireframe plutôt que rendu réel : BaseLayout prend toute la hauteur de
- * l'écran (`min-h-screen`), il déborderait du cadre de la démo.
+ * Wireframe rather than a real render: BaseLayout takes the full screen
+ * height (`min-h-screen`), it would overflow the demo frame.
  */
 const WireframeBaseLayout = () => (
     <div className="w-full border border-main rounded-lg p-2" style={{ borderStyle: "dashed", backgroundColor: "var(--lana-surface-2)" }}>
@@ -17,22 +17,22 @@ const WireframeBaseLayout = () => (
 );
 
 const CODE_BASE_LAYOUT = `<BaseLayout>
-    <PageHeaderLib title="Équipes" subtitle="Les équipes" />
-    {/* contenu de la page */}
+    <PageHeaderLib title="Teams" subtitle="The teams" />
+    {/* page content */}
 </BaseLayout>`;
 
 const WireframeBleedOnMobile = () => (
     <div className="grid w-full grid-cols-[1fr_2fr] gap-4">
         <div className="flex flex-col gap-2">
-            <WireLabel>Mobile · bord à bord</WireLabel>
+            <WireLabel>Mobile · edge to edge</WireLabel>
             <div className="border border-main rounded flex flex-col" style={{ borderStyle: "dashed", backgroundColor: "var(--lana-surface-2)" }}>
-                <WireBox label="Carte, pleine largeur" height="h-28" />
+                <WireBox label="Card, full width" height="h-28" />
             </div>
         </div>
         <div className="flex flex-col gap-2">
             <WireLabel>Desktop · marges habituelles</WireLabel>
             <div className="border border-main rounded p-4" style={{ borderStyle: "dashed", backgroundColor: "var(--lana-surface-2)" }}>
-                <WireBox label="Carte" height="h-20" />
+                <WireBox label="Card" height="h-20" />
             </div>
         </div>
     </div>
@@ -45,13 +45,13 @@ const CODE_BLEED_ON_MOBILE = `<BaseLayout bleedOnMobile>
 export const getBaseLayoutSections = () => [
     {
         title: "Structure",
-        description: "Conteneur de page : fond, largeur maximale centrée et marges responsives. Utilisé par les pages de vue (listes, détails, statistiques…) et par AnchorLayout.",
+        description: "Page container: background, centered max width and responsive margins. Used by view pages (lists, details, statistics…) and by AnchorLayout.",
         code: CODE_BASE_LAYOUT,
         component: <WireframeBaseLayout />,
     },
     {
-        title: "Bord à bord en mobile (bleedOnMobile)",
-        description: "Sans marges sous `sm`, pour un contenu qui doit occuper tout l'écran du téléphone (ex. une fiche en carte pleine page) ; marges habituelles au-delà.",
+        title: "Edge to edge on mobile (bleedOnMobile)",
+        description: "No margins below `sm`, for content that must take the whole phone screen (e.g. a full-page card); usual margins above.",
         code: CODE_BLEED_ON_MOBILE,
         component: <WireframeBleedOnMobile />,
     },

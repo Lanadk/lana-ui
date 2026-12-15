@@ -6,11 +6,11 @@ import { InfoTipLib } from "./info-tip-lib";
 function renderTip() {
     render(
         <div>
-            <InfoTipLib subject="Trésorerie">La trésorerie gère le budget.</InfoTipLib>
-            <button type="button">Ailleurs</button>
+            <InfoTipLib subject="Treasury">The treasury manages the budget.</InfoTipLib>
+            <button type="button">Elsewhere</button>
         </div>
     );
-    return screen.getByRole("button", { name: "Définition : Trésorerie" });
+    return screen.getByRole("button", { name: "Definition: Treasury" });
 }
 
 describe("InfoTipLib", () => {
@@ -18,7 +18,7 @@ describe("InfoTipLib", () => {
         const button = renderTip();
 
         expect(button).toHaveAttribute("aria-expanded", "false");
-        expect(screen.queryByText("La trésorerie gère le budget.")).not.toBeInTheDocument();
+        expect(screen.queryByText("The treasury manages the budget.")).not.toBeInTheDocument();
     });
 
     it("opens the bubble on click and closes it on a second click", () => {
@@ -26,7 +26,7 @@ describe("InfoTipLib", () => {
 
         fireEvent.click(button);
         const bubble = screen.getByRole("note");
-        expect(bubble).toHaveTextContent("La trésorerie gère le budget.");
+        expect(bubble).toHaveTextContent("The treasury manages the budget.");
         expect(button).toHaveAttribute("aria-expanded", "true");
         expect(button).toHaveAttribute("aria-controls", bubble.id);
 
@@ -51,14 +51,14 @@ describe("InfoTipLib", () => {
         fireEvent.pointerDown(screen.getByRole("note"));
         expect(screen.getByRole("note")).toBeInTheDocument();
 
-        fireEvent.pointerDown(screen.getByRole("button", { name: "Ailleurs" }));
+        fireEvent.pointerDown(screen.getByRole("button", { name: "Elsewhere" }));
         expect(screen.queryByRole("note")).not.toBeInTheDocument();
     });
 
     it("shows an optional label and a generic name without subject", () => {
-        render(<InfoTipLib label="Qu'est-ce que c'est ?">Texte</InfoTipLib>);
+        render(<InfoTipLib label="What is this?">Text</InfoTipLib>);
 
-        expect(screen.getByText("Qu'est-ce que c'est ?")).toBeInTheDocument();
-        expect(screen.getByRole("button", { name: "Plus d'informations" })).toBeInTheDocument();
+        expect(screen.getByText("What is this?")).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "More information" })).toBeInTheDocument();
     });
 });

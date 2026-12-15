@@ -3,20 +3,20 @@ import { cn } from "@/_core/utils/cn";
 
 export type PageStateLibProps = {
     className?: string;
-    /** Code affiché en grand au-dessus du titre (ex. "404"). Optionnel. */
+    /** Code shown large above the title (e.g. "404"). Optional. */
     code?: string;
-    /** Titre de l'état (ex. « Page introuvable »). */
+    /** State title (e.g. "Page not found"). */
     title: string;
-    /** Explication courte, en une ou deux phrases. */
+    /** Short explanation, in one or two sentences. */
     description?: React.ReactNode;
-    /** Actions proposées : liens `<a>` ou boutons (ButtonLib…). */
+    /** Offered actions: `<a>` links or buttons (ButtonLib…). */
     children?: React.ReactNode;
 };
 
 /**
- * État de page plein écran (introuvable, erreur…) : code, titre, texte et
- * actions, centrés. Sans dépendance au routage Next : les liens passés en
- * `children` sont de simples `<a href>`.
+ * Full-screen page state (not found, error…): code, title, text and
+ * actions, centered. No dependency on Next routing: the links passed as
+ * `children` are plain `<a href>`.
  */
 export function PageStateLib({ className, code, title, description, children }: PageStateLibProps) {
     return (

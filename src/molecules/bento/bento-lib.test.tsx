@@ -4,33 +4,33 @@ import "@testing-library/jest-dom";
 import { BentoGridLib, BentoTileLib } from "@/molecules/bento/bento-lib";
 
 describe("BentoGridLib / BentoTileLib", () => {
-    it("tuile : taille en classes, lien si href, simple bloc sinon", () => {
+    it("tile: size as classes, a link with href, a plain block otherwise", () => {
         render(
             <BentoGridLib columns={3}>
-                <BentoTileLib colSpan={2} rowSpan={2} href="/catalogue">Lien</BentoTileLib>
-                <BentoTileLib variant="accent">Bloc</BentoTileLib>
+                <BentoTileLib colSpan={2} rowSpan={2} href="/catalogue">Link</BentoTileLib>
+                <BentoTileLib variant="accent">Block</BentoTileLib>
                 <BentoTileLib variant="solid">Opaque</BentoTileLib>
             </BentoGridLib>
         );
         expect(screen.getByText("Opaque")).toHaveClass("bento-tile--solid");
 
-        const lien = screen.getByRole("link", { name: "Lien" });
-        expect(lien).toHaveAttribute("href", "/catalogue");
-        expect(lien).toHaveClass("bento-tile--c2", "bento-tile--r2", "bento-tile--glass", "bento-tile--link");
-        expect(screen.getByText("Bloc")).toHaveClass("bento-tile--accent", "bento-tile--c1");
+        const linkEl = screen.getByRole("link", { name: "Link" });
+        expect(linkEl).toHaveAttribute("href", "/catalogue");
+        expect(linkEl).toHaveClass("bento-tile--c2", "bento-tile--r2", "bento-tile--glass", "bento-tile--link");
+        expect(screen.getByText("Block")).toHaveClass("bento-tile--accent", "bento-tile--c1");
     });
 
-    it("tuile en chargement : vide, masquée aux lecteurs d'écran, même sans contenu", () => {
-        const { container } = render(<BentoGridLib><BentoTileLib loading href="/x">Caché</BentoTileLib></BentoGridLib>);
+    it("loading tile: empty, hidden from screen readers, even without content", () => {
+        const { container } = render(<BentoGridLib><BentoTileLib loading href="/x">Hidden</BentoTileLib></BentoGridLib>);
 
-        const tuile = container.querySelector(".bento-tile");
-        expect(tuile).toHaveClass("is-loading");
-        expect(tuile).toHaveAttribute("aria-hidden", "true");
-        expect(screen.queryByText("Caché")).not.toBeInTheDocument();
+        const tileEl = container.querySelector(".bento-tile");
+        expect(tileEl).toHaveClass("is-loading");
+        expect(tileEl).toHaveAttribute("aria-hidden", "true");
+        expect(screen.queryByText("Hidden")).not.toBeInTheDocument();
         expect(screen.queryByRole("link")).not.toBeInTheDocument();
     });
 
-    it("fill : la grille remplit la hauteur de son conteneur", () => {
+    it("fill: the grid fills its container's height", () => {
         const { container, rerender } = render(<BentoGridLib><BentoTileLib>A</BentoTileLib></BentoGridLib>);
         expect(container.firstChild).not.toHaveClass("bento-lib--fill");
 
@@ -38,11 +38,11 @@ describe("BentoGridLib / BentoTileLib", () => {
         expect(container.firstChild).toHaveClass("bento-lib--fill");
     });
 
-    it("grille : nombre de colonnes et hauteur de rangée en variables CSS", () => {
+    it("grid: column count and row height as CSS variables", () => {
         const { container } = render(<BentoGridLib columns={2} rowMinHeight={150}><BentoTileLib>A</BentoTileLib></BentoGridLib>);
 
-        const grille = container.querySelector(".bento-lib__grid") as HTMLElement;
-        expect(grille.style.getPropertyValue("--bento-columns")).toBe("2");
-        expect(grille.style.getPropertyValue("--bento-row")).toBe("150px");
+        const gridEl = container.querySelector(".bento-lib__grid") as HTMLElement;
+        expect(gridEl.style.getPropertyValue("--bento-columns")).toBe("2");
+        expect(gridEl.style.getPropertyValue("--bento-row")).toBe("150px");
     });
 });

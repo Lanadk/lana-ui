@@ -37,9 +37,9 @@ export interface BarChartLibProps {
     emptyLabel?: string;
     className?: string;
     /**
-     * Couleur propre à un libellé. Une seule série : chaque barre prend la
-     * couleur de son libellé (et la légende disparaît). Plusieurs séries :
-     * chaque série prend la couleur de son libellé.
+     * Color specific to a label. Single series: each bar takes its
+     * label's color (and the legend disappears). Several series:
+     * each series takes its label's color.
      */
     colorByLabel?: ChartColorByLabel;
     series?: BarChartSeriesConfig[];
@@ -76,13 +76,13 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
         {
             scaleType: "band" as const,
             dataKey: "label",
-            // MUI réserve par défaut une hauteur fixe de 25px pour les
-            // ticks du bas (constants/index.js, DEFAULT_AXIS_SIZE_HEIGHT)
-            // — ne s'adapte PAS à la longueur du texte. Combiné au
-            // conteneur `.chart-lib__body` (hauteur fixe + overflow:
-            // hidden), un libellé qui déborde de ces 25px est
-            // silencieusement coupé plutôt que de pousser le
-            // conteneur. On réserve explicitement plus de place.
+            // By default MUI reserves a fixed 25px height for the
+            // bottom ticks (constants/index.js, DEFAULT_AXIS_SIZE_HEIGHT)
+            // — it does NOT adapt to the text length. Combined with the
+            // `.chart-lib__body` container (fixed height + overflow:
+            // hidden), a label overflowing these 25px is
+            // silently cut instead of pushing the
+            // container. More room is reserved explicitly.
             height: 36,
             tickLabelStyle,
             labelStyle,

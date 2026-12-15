@@ -3,9 +3,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 type TabSectionContextType = {
-    /** Section affichée. */
+    /** Displayed section. */
     activeId: string;
-    /** Ouvre une section ; l'URL garde l'onglet (`#id`) pour un lien direct ou un rechargement. */
+    /** Opens a section; the URL keeps the tab (`#id`) for a direct link or a reload. */
     select: (id: string) => void;
 };
 
@@ -14,36 +14,36 @@ const TabSectionContext = createContext<TabSectionContextType>({
     select: () => {},
 });
 
-const abonnerHash = (onChange: () => void) => {
+const subscribeHash = (onChange: () => void) => {
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
 };
-const lireHash = () => window.location.hash.slice(1);
-// Côté serveur, pas d'URL : premier onglet, puis celui de l'URL à l'hydratation.
-const hashServeur = () => "";
+const readHash = () => window.location.hash.slice(1);
+// Server side, no URL: first tab, then the URL's one on hydration.
+const serverHash = () => "";
 
 /**
- * État des onglets d'un TabLayout : la section ouverte. Sans choix de
- * l'utilisateur, c'est celle du `#id` de l'URL (lien direct, rechargement,
- * bouton Précédent), sinon la première.
+ * Tab state of a TabLayout: the open section. Without a choice by
+ * the user, it is the URL's `#id` one (direct link, reload,
+ * Back button), otherwise the first one.
  */
 export function TabSectionProvider({ ids, children }: { ids: string[]; children: React.ReactNode }) {
-    const hash = useSyncExternalStore(abonnerHash, lireHash, hashServeur);
-    const [choisi, setChoisi] = useState<string | null>(null);
+    const hash = useSyncExternalStore(subscribeHash, readHash, serverHash);
+    const [chosen, setChosen] = useState<string | null>(null);
 
-    // Un changement d'URL qui ne vient pas d'un onglet (Précédent, lien #…) reprend la main.
+    // A URL change that does not come from a tab (Back, # link…) takes over.
     useEffect(() => {
-        const suivreUrl = () => setChoisi(null);
+        const suivreUrl = () => setChosen(null);
         window.addEventListener("hashchange", suivreUrl);
         return () => window.removeEventListener("hashchange", suivreUrl);
     }, []);
 
     const select = useCallback((id: string) => {
-        setChoisi(id);
+        setChosen(id);
         if (window.location.hash !== `#${id}`) window.history.replaceState(null, "", `#${id}`);
     }, []);
 
-    const activeId = choisi ?? (ids.includes(hash) ? hash : ids[0] ?? "");
+    const activeId = chosen ?? (ids.includes(hash) ? hash : ids[0] ?? "");
     const value = useMemo(() => ({ activeId, select }), [activeId, select]);
 
     return <TabSectionContext.Provider value={value}>{children}</TabSectionContext.Provider>;

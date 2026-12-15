@@ -5,66 +5,66 @@ import type {
 } from "@/_core/filtering/filter-bar.types";
 import { applyFilterBarQueryClient } from "@/molecules/filter-bar/filter-bar-lib.client-query";
 
-/** Personnes fictives des démos de la lib : aucune donnée réelle, aucun appel réseau. */
+/** Fictional people for the library demos: no real data, no network call. */
 export type DemoPerson = {
     id: string;
-    prenom: string;
-    nom: string;
-    civilite: "M." | "Mme";
-    ville: string;
+    firstName: string;
+    lastName: string;
+    title: "Mr" | "Ms";
+    city: string;
     profession: string;
-    date_naissance: string;
+    birthDate: string;
     score: number;
 };
 
-const PRENOMS = [
-    ["Alice", "Mme"], ["Mehdi", "M."], ["Claire", "Mme"], ["Sofiane", "M."],
-    ["Lina", "Mme"], ["Thomas", "M."], ["Nina", "Mme"], ["Hugo", "M."],
+const FIRST_NAMES = [
+    ["Alice", "Ms"], ["Mehdi", "Mr"], ["Claire", "Ms"], ["Sofiane", "Mr"],
+    ["Lina", "Ms"], ["Thomas", "Mr"], ["Nina", "Ms"], ["Hugo", "Mr"],
 ] as const;
-const NOMS = ["Durand", "Martin", "Bernard", "Petit", "Robert", "Richard", "Moreau", "Fournier"];
-const VILLES = ["Lyon", "Nantes", "Lille", "Rennes", "Brest", "Nice"];
-export const DEMO_PROFESSIONS = ["Avocat", "Médecin", "Ingénieur", "Professeur", "Journaliste", "Comptable"];
+const LAST_NAMES = ["Durand", "Martin", "Bernard", "Petit", "Robert", "Richard", "Moreau", "Fournier"];
+const CITIES = ["Lyon", "Nantes", "Lille", "Rennes", "Brest", "Nice"];
+export const DEMO_PROFESSIONS = ["Lawyer", "Doctor", "Engineer", "Teacher", "Journalist", "Accountant"];
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 export function makeDemoPeople(count: number): DemoPerson[] {
     return Array.from({ length: count }, (_, i) => {
-        const [prenom, civilite] = PRENOMS[i % PRENOMS.length] ?? ["", "M."];
+        const [firstName, title] = FIRST_NAMES[i % FIRST_NAMES.length] ?? ["", "Mr"];
         return {
             id: String(1000 + i),
-            prenom,
-            nom: NOMS[(i * 3) % NOMS.length] ?? "",
-            civilite,
-            ville: VILLES[(i * 5) % VILLES.length] ?? "",
+            firstName,
+            lastName: LAST_NAMES[(i * 3) % LAST_NAMES.length] ?? "",
+            title,
+            city: CITIES[(i * 5) % CITIES.length] ?? "",
             profession: DEMO_PROFESSIONS[(i * 7) % DEMO_PROFESSIONS.length] ?? "",
-            date_naissance: `${1970 + (i % 30)}-${pad2(1 + (i % 12))}-${pad2(1 + (i % 28))}`,
+            birthDate: `${1970 + (i % 30)}-${pad2(1 + (i % 12))}-${pad2(1 + (i % 28))}`,
             score: (i * 37) % 100,
         };
     });
 }
 
 export const DEMO_PEOPLE_FILTER_FIELDS: FilterField[] = [
-    { field: "nom", label: "Nom", type: "string" },
-    { field: "prenom", label: "Prénom", type: "string" },
-    { field: "civilite", label: "Civilité", type: "enum", enumValues: ["M.", "Mme"] },
-    { field: "ville", label: "Ville", type: "string" },
+    { field: "lastName", label: "Last name", type: "string" },
+    { field: "firstName", label: "First name", type: "string" },
+    { field: "title", label: "Title", type: "enum", enumValues: ["Mr", "Ms"] },
+    { field: "city", label: "City", type: "string" },
     {
         field: "profession",
         label: "Profession",
         type: "select",
         selectOptions: DEMO_PROFESSIONS.map((p) => ({ value: p, label: p })),
     },
-    { field: "date_naissance", label: "Date de naissance", type: "date" },
+    { field: "birthDate", label: "Date of birth", type: "date" },
     { field: "score", label: "Score", type: "number" },
 ];
 
 export const DEMO_PEOPLE_SORT_OPTIONS: SortOption[] = [
-    { id: "nom-asc", label: "Nom A → Z", field: "nom", direction: "asc" },
-    { id: "nom-desc", label: "Nom Z → A", field: "nom", direction: "desc" },
-    { id: "prenom-asc", label: "Prénom A → Z", field: "prenom", direction: "asc" },
-    { id: "prenom-desc", label: "Prénom Z → A", field: "prenom", direction: "desc" },
-    { id: "naissance-asc", label: "Naissance ↑", field: "date_naissance", direction: "asc" },
-    { id: "naissance-desc", label: "Naissance ↓", field: "date_naissance", direction: "desc" },
+    { id: "lastName-asc", label: "Last name A → Z", field: "lastName", direction: "asc" },
+    { id: "lastName-desc", label: "Last name Z → A", field: "lastName", direction: "desc" },
+    { id: "firstName-asc", label: "First name A → Z", field: "firstName", direction: "asc" },
+    { id: "firstName-desc", label: "First name Z → A", field: "firstName", direction: "desc" },
+    { id: "birth-asc", label: "Birth ↑", field: "birthDate", direction: "asc" },
+    { id: "birth-desc", label: "Birth ↓", field: "birthDate", direction: "desc" },
 ];
 
 export type DemoPage<T> = { items: T[]; pageCount: number; total: number };
@@ -72,8 +72,8 @@ export type DemoPage<T> = { items: T[]; pageCount: number; total: number };
 const ALL_DEMO_PEOPLE = makeDemoPeople(240);
 
 /**
- * Simule une recherche paginée côté serveur (latence comprise) sur les personnes
- * fictives, pour montrer FilterBarLib branché sur une API.
+ * Simulates a server-side paginated search (latency included) over the fictional
+ * people, to show FilterBarLib wired to an API.
  */
 export async function searchDemoPeople(
     query: FilterBarQuery,

@@ -3,11 +3,11 @@ import { cn } from "@/_core/utils/cn";
 
 export interface CheckboxLibProps {
     className?: string;
-    /** État de la case */
+    /** Checkbox state */
     isChecked: boolean;
-    /** Callback lors du clic */
+    /** Callback on click */
     onToggle: () => void;
-    /** Label optionnel affiché à droite de la case */
+    /** Optional label shown to the right of the box */
     label?: string;
     /** Disabled state */
     disabled?: boolean;

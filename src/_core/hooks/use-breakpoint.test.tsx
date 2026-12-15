@@ -14,36 +14,36 @@ describe("useBreakpoint", () => {
         [1279, "tablet"],
         [1280, "desktop"],
         [1920, "desktop"],
-    ] as const)("%i px → %s", (width, attendu) => {
+    ] as const)("%i px → %s", (width, expected) => {
         mockMatchMedia(width);
         const { result } = renderHook(() => useBreakpoint());
-        expect(result.current).toBe(attendu);
+        expect(result.current).toBe(expected);
     });
 
-    it("suit le redimensionnement", () => {
-        const fenetre = mockMatchMedia(390);
+    it("follows resizing", () => {
+        const win = mockMatchMedia(390);
         const { result } = renderHook(() => useBreakpoint());
         expect(result.current).toBe("phone");
 
-        act(() => fenetre.resize(820));
+        act(() => win.resize(820));
         expect(result.current).toBe("tablet");
 
-        act(() => fenetre.resize(1440));
+        act(() => win.resize(1440));
         expect(result.current).toBe("desktop");
     });
 
-    it("rend null côté serveur, sans lire window.matchMedia", () => {
+    it("returns null on the server, without reading window.matchMedia", () => {
         const matchMedia = jest.fn();
         window.matchMedia = matchMedia as unknown as typeof window.matchMedia;
-        const Palier = () => <span>{String(useBreakpoint())}</span>;
+        const Probe = () => <span>{String(useBreakpoint())}</span>;
 
-        expect(renderToString(<Palier />)).toBe("<span>null</span>");
+        expect(renderToString(<Probe />)).toBe("<span>null</span>");
         expect(matchMedia).not.toHaveBeenCalled();
     });
 });
 
 describe("useMediaQuery", () => {
-    it("se désabonne au démontage", () => {
+    it("unsubscribes on unmount", () => {
         const remove = jest.fn();
         window.matchMedia = jest.fn().mockReturnValue({
             matches: true,

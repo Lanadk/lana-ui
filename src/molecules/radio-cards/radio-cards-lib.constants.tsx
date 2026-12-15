@@ -4,42 +4,42 @@ import React, { useState } from "react";
 import { RadioCardOption, RadioCardsLib } from "@/molecules/radio-cards/radio-cards-lib";
 
 const OPTIONS: RadioCardOption[] = [
-    { id: "equilibre", label: "Équilibré", description: "Le vote d'abord, puis la commission, puis chaque forme d'initiative.", badge: "par défaut" },
-    { id: "presence", label: "Présence et votes", description: "Être là quand l'équipe décide, en réunion comme en atelier." },
-    { id: "loi", label: "Faire la loi", description: "Écrire et améliorer les textes : propositions, rapports." },
-    { id: "controle", label: "Contrôler le Gouvernement", description: "Questionner et débattre : questions et prises de parole." },
+    { id: "balanced", label: "Balanced", description: "Decisions first, then reviews, then every kind of initiative.", badge: "default" },
+    { id: "presence", label: "Presence", description: "Being there when the team decides, in meetings and workshops alike." },
+    { id: "writing", label: "Writing", description: "Writing and improving documents: proposals, reports." },
+    { id: "review", label: "Review", description: "Questioning and debating: questions and talks." },
 ];
 
-const CODE = `const [choix, setChoix] = useState<string | null>("equilibre");
+const CODE = `const [choice, setChoice] = useState<string | null>("balanced");
 
 <RadioCardsLib
-  legend="Scénarios"
+  legend="Scenarios"
   options={[
-    { id: "equilibre", label: "Équilibré", description: "…", badge: "par défaut" },
-    { id: "presence", label: "Présence et votes", description: "…" },
+    { id: "balanced", label: "Balanced", description: "…", badge: "default" },
+    { id: "presence", label: "Presence", description: "…" },
   ]}
-  value={choix}
-  onSelect={setChoix}
+  value={choice}
+  onSelect={setChoice}
 />
 `;
 
-const CODE_AUCUN = `<RadioCardsLib legend="Scénarios" options={options} value={null} onSelect={choisir} />
+const CODE_NONE = `<RadioCardsLib legend="Scenarios" options={options} value={null} onSelect={choose} />
 `;
 
 function Demo({ initial }: { initial: string | null }) {
-    const [choix, setChoix] = useState<string | null>(initial);
-    return <RadioCardsLib legend="Scénarios" options={OPTIONS} value={choix} onSelect={setChoix} />;
+    const [choice, setChoice] = useState<string | null>(initial);
+    return <RadioCardsLib legend="Scenarios" options={OPTIONS} value={choice} onSelect={setChoice} />;
 }
 
 export const getRadioCardsSections = () => [
     {
-        title: "Une option choisie (deux colonnes sur téléphone)",
+        title: "One option chosen (two columns on phones)",
         code: CODE,
-        component: <Demo initial="equilibre" />,
+        component: <Demo initial="balanced" />,
     },
     {
-        title: "Aucune option choisie (réglage fait à la main)",
-        code: CODE_AUCUN,
+        title: "No option chosen (manual setting)",
+        code: CODE_NONE,
         component: <Demo initial={null} />,
     },
 ];

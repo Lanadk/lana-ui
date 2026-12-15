@@ -1,8 +1,8 @@
 # lana-ui
 
-Bibliothèque de composants React 19 pour Tailwind CSS v4 : atomes, molécules et gabarits de page, thème clair/sombre par variables CSS, libellés traduisibles, graphiques MUI X optionnels.
+React 19 component library for Tailwind CSS v4: atoms, molecules and page templates, light/dark theme through CSS variables, translatable labels, optional MUI X charts.
 
-Catalogue des composants : https://lanadk.github.io/lana-ui/
+Component catalogue: https://lanadk.github.io/lana-ui/
 
 ## Installation
 
@@ -10,11 +10,11 @@ Catalogue des composants : https://lanadk.github.io/lana-ui/
 npx lana-ui init
 ```
 
-La commande :
+The command:
 
-- installe `lana-ui` s'il manque ;
-- demande s'il faut ajouter les graphiques (`@mui/x-charts`, `@mui/material`, `@emotion/react`, `@emotion/styled`) ;
-- ajoute à la feuille CSS Tailwind du projet (celle qui contient `@import "tailwindcss"`) :
+- installs `lana-ui` if it is missing;
+- asks whether to add the charts (`@mui/x-charts`, `@mui/material`, `@emotion/react`, `@emotion/styled`);
+- adds to the project's Tailwind stylesheet (the one containing `@import "tailwindcss"`):
 
 ```css
 @import "tailwindcss";
@@ -22,13 +22,13 @@ La commande :
 @source "../node_modules/lana-ui/dist";
 ```
 
-`@source` permet à Tailwind de générer les classes utilisées par les composants. Options : `--css <fichier>`, `--charts`, `--no-charts`, `--yes`.
+`@source` lets Tailwind generate the classes used by the components. Options: `--css <file>`, `--charts`, `--no-charts`, `--yes`.
 
-Installation manuelle : `npm i lana-ui`, puis les deux lignes CSS ci-dessus.
+Manual installation: `npm i lana-ui`, then the two CSS lines above.
 
-Prérequis : React 19, Tailwind CSS v4.
+Requirements: React 19, Tailwind CSS v4.
 
-## Utilisation
+## Usage
 
 ```tsx
 import { ButtonLib, PageHeaderLib } from "lana-ui";
@@ -36,28 +36,28 @@ import { ButtonLib, PageHeaderLib } from "lana-ui";
 export function Page() {
     return (
         <>
-            <PageHeaderLib title="Tableau de bord" />
-            <ButtonLib>Valider</ButtonLib>
+            <PageHeaderLib title="Dashboard" />
+            <ButtonLib text="Submit" />
         </>
     );
 }
 ```
 
-Les modules sont marqués `"use client"` : ils s'importent aussi depuis un Server Component (Next.js App Router).
+Modules are marked `"use client"`: they can also be imported from a Server Component (Next.js App Router).
 
-### Graphiques
+### Charts
 
-Les graphiques ont leur propre entrée, pour que `lana-ui` seul n'embarque pas MUI :
+Charts have their own entry point, so that `lana-ui` alone does not bundle MUI:
 
 ```tsx
 import { BarChartLib, LazyBarChartLib } from "lana-ui/charts";
 ```
 
-Les variantes `Lazy*` ne téléchargent le code des graphiques qu'à leur premier affichage.
+The `Lazy*` variants only download the chart code when they are first shown.
 
-## Thème
+## Theme
 
-Les couleurs passent par des variables `--lana-*`, définies pour `:root` (clair) et `.dark` (sombre). Pour appliquer votre charte, redéfinissez-les après l'import :
+Colors go through `--lana-*` variables, defined for `:root` (light) and `.dark` (dark). To apply your own palette, redefine them after the import:
 
 ```css
 :root {
@@ -70,27 +70,27 @@ Les couleurs passent par des variables `--lana-*`, définies pour `:root` (clair
 }
 ```
 
-Le thème sombre s'active avec la classe `dark` sur un ancêtre (par exemple `<html class="dark">`, ou `next-themes` avec `attribute="class"`).
+The dark theme is enabled by the `dark` class on an ancestor (for example `<html class="dark">`, or `next-themes` with `attribute="class"`).
 
-Chaque composant accepte `className`, fusionné avec ses classes (les vôtres l'emportent).
+Every component accepts `className`, merged with its own classes (yours win).
 
-## Libellés et locale
+## Labels and locale
 
-Les textes des composants sont en français par défaut, les nombres et dates formatés en `fr-FR`. Pour changer de langue ou remplacer quelques libellés :
+Component texts are in English by default, numbers and dates formatted in `en-US`. To switch language or override a few labels:
 
 ```tsx
-import { LanaUIProvider, LANA_LABELS_EN } from "lana-ui";
+import { LanaUIProvider, LANA_LABELS_FR } from "lana-ui";
 
-<LanaUIProvider base={LANA_LABELS_EN} locale="en-US" labels={{ common: { noData: "Nothing yet" } }}>
+<LanaUIProvider base={LANA_LABELS_FR} locale="fr-FR" labels={{ common: { noData: "Rien pour l'instant" } }}>
     <App />
 </LanaUIProvider>
 ```
 
-Le provider est facultatif. Les props de texte d'un composant restent prioritaires sur les libellés.
+The provider is optional. A component's text props take precedence over the labels.
 
 ## Images (Next.js)
 
-`AvatarLib` affiche une balise `<img>`. Pour passer par `next/image`, fournissez un composant :
+`AvatarLib` renders an `<img>` tag. To go through `next/image`, pass a component:
 
 ```tsx
 import Image from "next/image";
@@ -101,24 +101,24 @@ const NextAvatarImage = (props: AvatarImageProps) => <Image {...props} unoptimiz
 <AvatarLib src="/photo.jpg" alt="" imageComponent={NextAvatarImage} />;
 ```
 
-## Développement
+## Development
 
 ```bash
 npm install
-npm run site             # catalogue local (site/), http://localhost:5173
+npm run site             # local catalogue (site/), http://localhost:5173
 npm test                 # jest
 npm run typecheck
-npm run build            # dist/ (ESM + .d.ts) et contrôle que lana-ui n'importe pas MUI
+npm run build            # dist/ (ESM + .d.ts) and a check that lana-ui does not import MUI
 ```
 
-Les points d'entrée `src/index.ts` et `src/charts.ts` sont générés (`npm run barrels`) : tout module de `src/` hors démos, tests et constantes est exporté ; ceux de `molecules/chart/` vont dans `lana-ui/charts`.
+The entry points `src/index.ts` and `src/charts.ts` are generated (`npm run barrels`): every module of `src/` except demos, tests and constants is exported; those of `molecules/chart/` go to `lana-ui/charts`.
 
-Chaque composant a sa démo `demo.tsx`, ouverte par le catalogue (`?page=<dossier>`). Un nouveau composant s'ajoute aussi à la grille (`site/catalogue/catalog-page.tsx`) et à ses aperçus (`component-previews.tsx`).
+Each component has its `demo.tsx`, opened by the catalogue (`?page=<folder>`). A new component is also added to the grid (`site/catalogue/catalog-page.tsx`) and to its previews (`component-previews.tsx`).
 
-## Publication
+## Publishing
 
-Mettre à jour `version` dans `package.json`, puis pousser un tag `v<version>` : le workflow `release.yml` teste, construit et publie sur npm (secret `NPM_TOKEN`).
+Update `version` in `package.json`, then push a `v<version>` tag: the `release.yml` workflow tests, builds and publishes to npm (`NPM_TOKEN` secret).
 
-## Licence
+## License
 
 MIT

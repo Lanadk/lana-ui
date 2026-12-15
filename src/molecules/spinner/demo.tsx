@@ -12,7 +12,7 @@ export default function SpinnerPage() {
         <div>
             <PageHeaderLib
                 title="Spinner"
-                subtitle="Indicateur de chargement circulaire aux couleurs du thème"
+                subtitle="Circular loading indicator in the theme colors"
             />
 
             <PageContentLib>

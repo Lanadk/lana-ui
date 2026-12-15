@@ -11,8 +11,8 @@ const CODE_PAGE_CONTENT = `<PageContentLib>
 
 export const getPageContentSections = () => [
     {
-        title: "Empilement vertical",
-        description: "Empile ses enfants avec un espacement régulier (space-y-8). Chaque page de cette librairie l'utilise pour aligner ses sections de démo.",
+        title: "Vertical stack",
+        description: "Stacks its children with even spacing (space-y-8). Every page of this library uses it to align its demo sections.",
         code: CODE_PAGE_CONTENT,
         component: (
             <PageContentLib>

@@ -12,7 +12,7 @@ export default function PageContentPage() {
         <div>
             <PageHeaderLib
                 title="Page Content"
-                subtitle="Empile les sections d'une page avec un espacement régulier"
+                subtitle="Stacks a page's sections with even spacing"
             />
 
             <PageContentLib>

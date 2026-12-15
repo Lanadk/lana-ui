@@ -4,59 +4,59 @@ import React from "react";
 import { Home, Mail, Settings } from "lucide-react";
 import { TooltipLib } from "@/molecules/tooltip/tooltip-lib";
 
-export const TOOLTIP_CODE = `<TooltipLib content="Accueil" placement="right">
-    <a href="/" aria-label="Accueil"><Home /></a>
+export const TOOLTIP_CODE = `<TooltipLib content="Home" placement="right">
+    <a href="/" aria-label="Home"><Home /></a>
 </TooltipLib>
 `;
 
-export const TOOLTIP_PLACEMENT_CODE = `<TooltipLib content="Au-dessus">…</TooltipLib>          // placement="top" par défaut
-<TooltipLib content="À droite" placement="right">…</TooltipLib>
-<TooltipLib content="En dessous" placement="bottom">…</TooltipLib>
-<TooltipLib content="À gauche" placement="left">…</TooltipLib>
+export const TOOLTIP_PLACEMENT_CODE = `<TooltipLib content="Above">…</TooltipLib>          // placement="top" by default
+<TooltipLib content="Right" placement="right">…</TooltipLib>
+<TooltipLib content="Below" placement="bottom">…</TooltipLib>
+<TooltipLib content="Left" placement="left">…</TooltipLib>
 `;
 
-export const TOOLTIP_DISABLED_CODE = `// Menu déplié : le libellé est visible, pas besoin de bulle.
+export const TOOLTIP_DISABLED_CODE = `// Expanded menu: the label is visible, no bubble needed.
 <TooltipLib content="Messages" disabled={isOpen} placement="right">…</TooltipLib>
 `;
 
-const bouton = "inline-flex items-center justify-center rounded-lg border border-main bg-surface-2 px-3 py-2 text-sm";
+const buttonClass= "inline-flex items-center justify-center rounded-lg border border-main bg-surface-2 px-3 py-2 text-sm";
 
 export const getTooltipSections = () => [
     {
-        title: "Icône seule : survoler, ou y aller avec Tab (Échap ferme la bulle)",
+        title: "Icon only: hover, or reach it with Tab (Escape closes the bubble)",
         code: TOOLTIP_CODE,
         component: (
             <div className="flex gap-3">
-                <TooltipLib content="Accueil" placement="right">
-                    <a href="#" aria-label="Accueil" className={bouton}><Home size={18} aria-hidden="true" /></a>
+                <TooltipLib content="Home" placement="right">
+                    <a href="#" aria-label="Home" className={buttonClass}><Home size={18} aria-hidden="true" /></a>
                 </TooltipLib>
                 <TooltipLib content="Messages" placement="right">
-                    <a href="#" aria-label="Messages" className={bouton}><Mail size={18} aria-hidden="true" /></a>
+                    <a href="#" aria-label="Messages" className={buttonClass}><Mail size={18} aria-hidden="true" /></a>
                 </TooltipLib>
-                <TooltipLib content="Réglages" placement="right">
-                    <button type="button" aria-label="Réglages" className={bouton}><Settings size={18} aria-hidden="true" /></button>
+                <TooltipLib content="Settings" placement="right">
+                    <button type="button" aria-label="Settings" className={buttonClass}><Settings size={18} aria-hidden="true" /></button>
                 </TooltipLib>
             </div>
         ),
     },
     {
-        title: "Les quatre côtés",
+        title: "The four sides",
         code: TOOLTIP_PLACEMENT_CODE,
         component: (
             <div className="flex flex-wrap gap-3 py-8">
-                <TooltipLib content="Au-dessus"><button type="button" className={bouton}>top</button></TooltipLib>
-                <TooltipLib content="À droite" placement="right"><button type="button" className={bouton}>right</button></TooltipLib>
-                <TooltipLib content="En dessous" placement="bottom"><button type="button" className={bouton}>bottom</button></TooltipLib>
-                <TooltipLib content="À gauche" placement="left"><button type="button" className={bouton}>left</button></TooltipLib>
+                <TooltipLib content="Above"><button type="button" className={buttonClass}>top</button></TooltipLib>
+                <TooltipLib content="Right" placement="right"><button type="button" className={buttonClass}>right</button></TooltipLib>
+                <TooltipLib content="Below" placement="bottom"><button type="button" className={buttonClass}>bottom</button></TooltipLib>
+                <TooltipLib content="Left" placement="left"><button type="button" className={buttonClass}>left</button></TooltipLib>
             </div>
         ),
     },
     {
-        title: "disabled : pas de bulle (ici, comme dans un menu déplié)",
+        title: "disabled: no bubble (here, as in an expanded menu)",
         code: TOOLTIP_DISABLED_CODE,
         component: (
             <TooltipLib content="Messages" disabled placement="right">
-                <a href="#" className={bouton}><Mail size={18} aria-hidden="true" /> <span className="ml-2">Messages</span></a>
+                <a href="#" className={buttonClass}><Mail size={18} aria-hidden="true" /> <span className="ml-2">Messages</span></a>
             </TooltipLib>
         ),
     },

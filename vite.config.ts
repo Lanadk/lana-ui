@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// Site du catalogue (site/), publié sur GitHub Pages.
+// Catalog site (site/), published on GitHub Pages.
 export default defineConfig({
     root: "site",
     base: "./",

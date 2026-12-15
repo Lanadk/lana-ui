@@ -10,13 +10,13 @@ export type ExpandableCardStat = {
     value: number | string;
 };
 
-/** Couleur d'un statut : "success" pour une issue favorable (ex. proposition acceptée). */
+/** Status color: "success" for a favorable outcome (e.g. an accepted proposal). */
 export type ExpandableCardItemTone = "success" | "neutral";
 
 export type ExpandableCardItem = {
     id: string;
     label: string;
-    /** Intitulé du groupe : les éléments consécutifs de même groupe sont réunis sous un titre */
+    /** Group heading: consecutive items of the same group are gathered under a heading */
     group?: string;
     context?: string | null;
     status?: string | null;
@@ -27,21 +27,21 @@ export type ExpandableCardItem = {
 };
 
 export type ExpandableCardLibProps = {
-    /** Titre de la carte */
+    /** Card title */
     title: string;
-    /** Lien externe du titre (ouvert dans un nouvel onglet) */
+    /** External link of the title (opened in a new tab) */
     href?: string;
-    /** Ligne secondaire (ex. type de procédure) */
+    /** Secondary line (e.g. procedure type) */
     subtitle?: string | null;
-    /** Rôles mis en avant (ex. "Rapporteur", "Auteur du texte") */
+    /** Highlighted roles (e.g. "Reviewer", "Author") */
     badges?: string[];
-    /** Compteurs affichés sous le titre */
+    /** Counters shown under the title */
     stats?: ExpandableCardStat[];
-    /** Libellé du bouton de dépliage et de la liste */
+    /** Label of the expand button and of the list */
     itemsLabel: string;
-    /** Message quand le détail chargé est vide */
+    /** Message when the loaded details are empty */
     emptyLabel?: string;
-    /** Charge le détail au premier dépliage */
+    /** Loads the details on first expand */
     loadItems: () => Promise<ExpandableCardItem[]>;
     className?: string;
 };
@@ -62,7 +62,7 @@ export const ExpandableCardLib: React.FC<ExpandableCardLibProps> = ({
     const [expanded, setExpanded] = useState(false);
     const [items, setItems] = useState<ExpandableCardItem[] | null>(null);
     const [failed, setFailed] = useState(false);
-    // Une seule requête en vol / réussie : les clics répétés ne relancent rien.
+    // A single request in flight / succeeded: repeated clicks trigger nothing.
     const requested = useRef(false);
 
     const load = () => {
@@ -148,7 +148,7 @@ export const ExpandableCardLib: React.FC<ExpandableCardLibProps> = ({
     );
 };
 
-/** Regroupe les éléments consécutifs partageant le même `group` (l'ordre reçu est conservé). */
+/** Groups consecutive items sharing the same `group` (the received order is kept). */
 function groupItems(items: ExpandableCardItem[]): { group: string | undefined; items: ExpandableCardItem[] }[] {
     const groups: { group: string | undefined; items: ExpandableCardItem[] }[] = [];
     for (const item of items) {

@@ -1,9 +1,9 @@
 import { useMediaQuery } from "@/_core/hooks/use-media-query";
 
 /**
- * Seuils de Tailwind, en rem comme Tailwind : une media query compare au rem du navigateur,
- * et des px décaleraient le seuil quand l'utilisateur agrandit la police par défaut.
- * Paliers et règles d'usage : app/10.MOBILE.md.
+ * Tailwind breakpoints, in rem like Tailwind: a media query compares against the browser's rem,
+ * and px would shift the breakpoint when the user enlarges the default font.
+ *
  */
 export const MEDIA_QUERIES = {
     sm: "(min-width: 40rem)",
@@ -14,10 +14,10 @@ export const MEDIA_QUERIES = {
 export type Breakpoint = "phone" | "tablet" | "desktop";
 
 /**
- * Palier courant de la fenêtre : téléphone sous `sm`, bureau à partir de `xl`, tablette entre les deux.
- * `null` côté serveur et pendant l'hydratation.
- * Réservé à ce que le CSS ne sait pas faire (options d'un graphique, colonnes d'une liste virtualisée) :
- * un composant de la bibliothèque s'adapte à son conteneur, avec les container queries.
+ * Current window tier: phone below `sm`, desktop from `xl` on, tablet in between.
+ * `null` on the server and during hydration.
+ * Reserved for what CSS cannot do (chart options, columns of a virtualized list):
+ * a library component adapts to its container, with container queries.
  */
 export function useBreakpoint(): Breakpoint | null {
     const atLeastSm = useMediaQuery(MEDIA_QUERIES.sm);

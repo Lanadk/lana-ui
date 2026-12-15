@@ -4,52 +4,52 @@ import React, { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { StatusBannerLib } from "@/molecules/status-banner/status-banner-lib";
 
-const CODE_DEFAUT = `<StatusBannerLib
-  label="Barème par défaut"
-  text="Le réglage par défaut. Choisissez un scénario ou réglez les poids : le résultat suivra."
+const CODE_DEFAULT = `<StatusBannerLib
+  label="Default scale"
+  text="The default setting. Pick a scenario or adjust the weights: the result will follow."
 />
 `;
 
-const CODE_CHOISI = `<StatusBannerLib
-  label="Votre choix : Contrôler le Gouvernement"
-  text="Le résultat affiché suit ce scénario. Modifiable à tout moment."
+const CODE_CHOSEN = `<StatusBannerLib
+  label="Your choice: Review"
+  text="The displayed result follows this scenario. Can be changed at any time."
   highlighted
-  action={{ text: "Barème par défaut", icon: RotateCcw, onClick: revenir }}
+  action={{ text: "Default scale", icon: RotateCcw, onClick: reset }}
 />
 `;
 
 function DemoChoisi() {
-    const [choisi, setChoisi] = useState(true);
-    return choisi ? (
+    const [chosen, setChosen] = useState(true);
+    return chosen ? (
         <StatusBannerLib
-            label="Votre choix : Contrôler le Gouvernement"
-            text="Le résultat affiché suit ce scénario. Modifiable à tout moment."
+            label="Your choice: Review"
+            text="The displayed result follows this scenario. Can be changed at any time."
             highlighted
-            action={{ text: "Barème par défaut", icon: RotateCcw, onClick: () => setChoisi(false) }}
+            action={{ text: "Default scale", icon: RotateCcw, onClick: () => setChosen(false) }}
         />
     ) : (
         <StatusBannerLib
-            label="Barème par défaut"
-            text="Le réglage par défaut. Choisissez un scénario ou réglez les poids : le résultat suivra."
-            action={{ text: "Revoir le choix", onClick: () => setChoisi(true) }}
+            label="Default scale"
+            text="The default setting. Pick a scenario or adjust the weights: the result will follow."
+            action={{ text: "Change the choice", onClick: () => setChosen(true) }}
         />
     );
 }
 
 export const getStatusBannerSections = () => [
     {
-        title: "Valeur par défaut",
-        code: CODE_DEFAUT,
+        title: "Default value",
+        code: CODE_DEFAULT,
         component: (
             <StatusBannerLib
-                label="Barème par défaut"
-                text="Le réglage par défaut. Choisissez un scénario ou réglez les poids : le résultat suivra."
+                label="Default scale"
+                text="The default setting. Pick a scenario or adjust the weights: the result will follow."
             />
         ),
     },
     {
-        title: "Choix de l'utilisateur, avec retour au défaut",
-        code: CODE_CHOISI,
+        title: "User's choice, with a way back to the default",
+        code: CODE_CHOSEN,
         component: <DemoChoisi />,
     },
 ];

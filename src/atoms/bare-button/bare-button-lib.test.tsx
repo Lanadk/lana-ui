@@ -3,19 +3,19 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { BareButtonLib } from "./bare-button-lib";
 
 describe("BareButtonLib", () => {
-    it("rend un bouton qui ne soumet pas de formulaire, avec son contenu", () => {
-        render(<BareButtonLib aria-label="Badge">contenu</BareButtonLib>);
-        const bouton = screen.getByRole("button", { name: "Badge" });
-        expect(bouton).toHaveAttribute("type", "button");
-        expect(bouton).toHaveTextContent("contenu");
+    it("renders a button that does not submit a form, with its content", () => {
+        render(<BareButtonLib aria-label="Badge">content</BareButtonLib>);
+        const button = screen.getByRole("button", { name: "Badge" });
+        expect(button).toHaveAttribute("type", "button");
+        expect(button).toHaveTextContent("content");
     });
 
-    it("transmet les écouteurs et ajoute la classe donnée", () => {
+    it("forwards the listeners and adds the given class", () => {
         const onFocus = jest.fn();
         render(<BareButtonLib className="extra" onFocus={onFocus}>x</BareButtonLib>);
-        const bouton = screen.getByRole("button");
-        fireEvent.focus(bouton);
+        const button = screen.getByRole("button");
+        fireEvent.focus(button);
         expect(onFocus).toHaveBeenCalledTimes(1);
-        expect(bouton).toHaveClass("bare-button-lib", "extra");
+        expect(button).toHaveClass("bare-button-lib", "extra");
     });
 });

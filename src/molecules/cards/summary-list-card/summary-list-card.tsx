@@ -1,7 +1,7 @@
 import React from "react";
 import {BadgeLib, CustomProps, VariantProps} from "@/atoms/badge/badge-lib";
 
-/** Liens optionnels d'une ligne : `href` sur le libellé, `secondaryLink` affiché en dessous. */
+/** Optional links of a row: `href` on the label, `secondaryLink` shown below it. */
 type SummaryListItemLinks = {
     href?: string;
     secondaryLink?: { label: string; href: string };

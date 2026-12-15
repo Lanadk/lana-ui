@@ -4,28 +4,28 @@ import { TablePaginationLib } from "@/molecules/table/components/table-paginatio
 const noop = () => {};
 
 describe("TablePaginationLib", () => {
-    it("n'affiche Première et Dernière que si leurs actions sont fournies", () => {
+    it("shows First and Last only when their actions are given", () => {
         render(<TablePaginationLib page={2} pageCount={5} onPrevAction={noop} onNextAction={noop} />);
-        expect(screen.queryByRole("button", { name: "Première" })).toBeNull();
-        expect(screen.queryByRole("button", { name: "Dernière" })).toBeNull();
+        expect(screen.queryByRole("button", { name: "First" })).toBeNull();
+        expect(screen.queryByRole("button", { name: "Last" })).toBeNull();
     });
 
-    it("appelle Première et Dernière", () => {
-        const premiere = jest.fn();
-        const derniere = jest.fn();
-        render(<TablePaginationLib page={2} pageCount={5} onPrevAction={noop} onNextAction={noop} onFirstAction={premiere} onLastAction={derniere} />);
-        fireEvent.click(screen.getByRole("button", { name: "Première" }));
-        fireEvent.click(screen.getByRole("button", { name: "Dernière" }));
-        expect(premiere).toHaveBeenCalledTimes(1);
-        expect(derniere).toHaveBeenCalledTimes(1);
+    it("calls First and Last", () => {
+        const onFirst = jest.fn();
+        const onLast = jest.fn();
+        render(<TablePaginationLib page={2} pageCount={5} onPrevAction={noop} onNextAction={noop} onFirstAction={onFirst} onLastAction={onLast} />);
+        fireEvent.click(screen.getByRole("button", { name: "First" }));
+        fireEvent.click(screen.getByRole("button", { name: "Last" }));
+        expect(onFirst).toHaveBeenCalledTimes(1);
+        expect(onLast).toHaveBeenCalledTimes(1);
     });
 
-    it("désactive Première sur la première page et Dernière sur la dernière", () => {
+    it("disables First on the first page and Last on the last one", () => {
         const { rerender } = render(<TablePaginationLib page={1} pageCount={5} onPrevAction={noop} onNextAction={noop} onFirstAction={noop} onLastAction={noop} />);
-        expect(screen.getByRole("button", { name: "Première" })).toBeDisabled();
-        expect(screen.getByRole("button", { name: "Dernière" })).toBeEnabled();
+        expect(screen.getByRole("button", { name: "First" })).toBeDisabled();
+        expect(screen.getByRole("button", { name: "Last" })).toBeEnabled();
         rerender(<TablePaginationLib page={5} pageCount={5} onPrevAction={noop} onNextAction={noop} onFirstAction={noop} onLastAction={noop} />);
-        expect(screen.getByRole("button", { name: "Première" })).toBeEnabled();
-        expect(screen.getByRole("button", { name: "Dernière" })).toBeDisabled();
+        expect(screen.getByRole("button", { name: "First" })).toBeEnabled();
+        expect(screen.getByRole("button", { name: "Last" })).toBeDisabled();
     });
 });

@@ -14,13 +14,13 @@ export const CHECKBOX_CODE_LABEL = `const [checked, setChecked] = useState(true)
 <CheckboxLib
   isChecked={checked}
   onToggle={() => setChecked(!checked)}
-  label="Répartition par tranche d'âge"
+  label="Breakdown by age group"
 />`;
 
 export const CHECKBOX_CODE_DISABLED = `<CheckboxLib
   isChecked={false}
   onToggle={() => {}}
-  label="Indisponible pour l'instant"
+  label="Unavailable for now"
   disabled
 />`;
 
@@ -29,9 +29,9 @@ const toggle = (id: string) =>
   setSelected((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
 
 <div className="flex flex-col gap-2">
-  <CheckboxLib isChecked={selected.includes("age")} onToggle={() => toggle("age")} label="Répartition par âge" />
-  <CheckboxLib isChecked={selected.includes("parite")} onToggle={() => toggle("parite")} label="Parité" />
-  <CheckboxLib isChecked={selected.includes("mandat")} onToggle={() => toggle("mandat")} label="Ancienneté du mandat" />
+  <CheckboxLib isChecked={selected.includes("age")} onToggle={() => toggle("age")} label="Breakdown by age" />
+  <CheckboxLib isChecked={selected.includes("parity")} onToggle={() => toggle("parity")} label="Parity" />
+  <CheckboxLib isChecked={selected.includes("tenure")} onToggle={() => toggle("tenure")} label="Length of tenure" />
 </div>`;
 
 export const getCheckboxSections = (
@@ -43,43 +43,43 @@ export const getCheckboxSections = (
     toggle: (id: string) => void
 ) => [
     {
-        title: "Sans label",
+        title: "Without a label",
         code: CHECKBOX_CODE_BASIC,
         component: (
             <CheckboxLib isChecked={checked} onToggle={() => setChecked(!checked)} />
         )
     },
     {
-        title: "Avec label",
+        title: "With a label",
         code: CHECKBOX_CODE_LABEL,
         component: (
             <CheckboxLib
                 isChecked={labelChecked}
                 onToggle={() => setLabelChecked(!labelChecked)}
-                label="Répartition par tranche d'âge"
+                label="Breakdown by age group"
             />
         )
     },
     {
-        title: "Désactivé",
+        title: "Disabled",
         code: CHECKBOX_CODE_DISABLED,
         component: (
             <CheckboxLib
                 isChecked={false}
                 onToggle={() => {}}
-                label="Indisponible pour l'instant"
+                label="Unavailable for now"
                 disabled
             />
         )
     },
     {
-        title: "Liste à sélection multiple",
+        title: "Multiple selection list",
         code: CHECKBOX_CODE_LIST,
         component: (
             <div className="flex flex-col gap-2">
-                <CheckboxLib isChecked={selected.includes("age")} onToggle={() => toggle("age")} label="Répartition par âge" />
-                <CheckboxLib isChecked={selected.includes("parite")} onToggle={() => toggle("parite")} label="Parité" />
-                <CheckboxLib isChecked={selected.includes("mandat")} onToggle={() => toggle("mandat")} label="Ancienneté du mandat" />
+                <CheckboxLib isChecked={selected.includes("age")} onToggle={() => toggle("age")} label="Breakdown by age" />
+                <CheckboxLib isChecked={selected.includes("parity")} onToggle={() => toggle("parity")} label="Parity" />
+                <CheckboxLib isChecked={selected.includes("tenure")} onToggle={() => toggle("tenure")} label="Length of tenure" />
             </div>
         )
     },

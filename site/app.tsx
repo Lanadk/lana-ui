@@ -4,7 +4,7 @@ import { SpinnerLib } from "@/molecules/spinner/spinner-lib";
 import { PageStateLib } from "@/molecules/page-state/page-state-lib";
 import { CATALOG_TYPES, CatalogPage, type CatalogType } from "./catalogue/catalog-page";
 
-// Une page de démo par composant : src/<chemin>/demo.tsx, ouverte avec ?page=<chemin>.
+// One demo page per component: src/<path>/demo.tsx, opened with ?page=<path>.
 const demoModules = import.meta.glob<{ default: React.ComponentType }>("../src/**/demo.tsx");
 const demos = new Map(
     Object.entries(demoModules).map(([file, load]) => [
@@ -43,7 +43,7 @@ export function App() {
 
     return (
         <div className="min-h-screen">
-            {/* z-60 : au-dessus des cartes du catalogue et de leur aperçu au survol (z-50). */}
+            {/* z-60: above the catalog cards and their hover preview (z-50). */}
             <header className="border-b border-main bg-main sticky top-0 z-60">
                 <div className="max-w-7xl mx-auto px-8 py-4">
                     <div className="flex flex-wrap items-center justify-between gap-4">
@@ -63,7 +63,7 @@ export function App() {
                         <Demo />
                     </Suspense>
                 ) : (
-                    <PageStateLib title="Composant introuvable" description={`Aucune démo pour « ${page} ».`} />
+                    <PageStateLib title="Component not found" description={`No demo for “${page}”.`} />
                 )}
             </main>
         </div>

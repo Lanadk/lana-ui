@@ -15,7 +15,7 @@ export default function FilterBarPage() {
         <div>
             <PageHeaderLib
                 title= "Filter Bar"
-                subtitle="Barre de filtre"
+                subtitle="Filter bar"
             />
 
             <PageContentLib>

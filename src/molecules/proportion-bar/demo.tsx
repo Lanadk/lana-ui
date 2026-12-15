@@ -12,7 +12,7 @@ export default function ProportionBarPage() {
         <div>
             <PageHeaderLib
                 title="ProportionBar"
-                subtitle="Répartition d'un total en une seule barre, avec sa légende"
+                subtitle="Breakdown of a total in a single bar, with its legend"
             />
 
             <PageContentLib>

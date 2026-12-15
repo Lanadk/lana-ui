@@ -12,7 +12,7 @@ export default function FilterPanelPage() {
         <div>
             <PageHeaderLib
                 title="FilterPanel"
-                subtitle="Sur téléphone, filtres rangés derrière un bouton « Filtrer (n) » dans un panneau qui monte du bas ; à partir de 640 px, filtres posés dans la page"
+                subtitle="On phones, filters tucked behind a Filter (n) button in a panel sliding up from the bottom; from 640 px, filters laid out in the page"
             />
 
             <PageContentLib>

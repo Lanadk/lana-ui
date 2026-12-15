@@ -1,18 +1,18 @@
 import React from "react";
 import { CalloutLib } from "@/molecules/callout/callout-lib";
 
-const CODE_WARNING = `<CalloutLib variant="warning" title="Des estimations, pas un pointage">
-  <p>Ces taux sont calculés à partir des seules traces publiques…</p>
+const CODE_WARNING = `<CalloutLib variant="warning" title="Estimates, not a headcount">
+  <p>These rates are computed from public records only…</p>
 </CalloutLib>
 `;
 
 const CODE_INFO = `<CalloutLib variant="info">
-  <p>Données mises à jour chaque nuit depuis la source ouverte.</p>
+  <p>Data updated every night from the open source.</p>
 </CalloutLib>
 `;
 
 const CODE_NOTE = `<CalloutLib variant="note">
-  <p>Les Non inscrits sont exclus du classement.</p>
+  <p>Unassigned members are left out of the ranking.</p>
 </CalloutLib>
 `;
 
@@ -20,22 +20,22 @@ const p = (t: string) => <p className="m-0">{t}</p>;
 
 export const getCalloutSections = () => [
     {
-        title: "Attention — prévenir d'une limite ou d'une approximation",
+        title: "Warning — flag a limitation or an approximation",
         code: CODE_WARNING,
         component: (
-            <CalloutLib variant="warning" title="Des estimations, pas un pointage">
-                {p("Ces taux sont calculés à partir des seules traces publiques (votes, prises de parole, listes de présence des commissions).")}
+            <CalloutLib variant="warning" title="Estimates, not a headcount">
+                {p("These rates are computed from public records only (orders, invoices, attendance sheets).")}
             </CalloutLib>
         ),
     },
     {
         title: "Info — information utile",
         code: CODE_INFO,
-        component: <CalloutLib variant="info">{p("Données mises à jour chaque nuit depuis la source ouverte.")}</CalloutLib>,
+        component: <CalloutLib variant="info">{p("Data updated every night from the open source.")}</CalloutLib>,
     },
     {
-        title: "Remarque — précision secondaire",
+        title: "Note — secondary detail",
         code: CODE_NOTE,
-        component: <CalloutLib variant="note">{p("Les Non inscrits sont exclus du classement.")}</CalloutLib>,
+        component: <CalloutLib variant="note">{p("Unassigned members are left out of the ranking.")}</CalloutLib>,
     },
 ];

@@ -1,4 +1,4 @@
-// Copie de app/_shared/export/csv.ts (aussi utilisé côté serveur) : la lib ne dépend pas de l'app. CsvColumn est vérifié par app/(ui)/_shared/lana-ui-compat.test.ts.
+// CSV serialization for table exports.
 
 export type CsvColumn<T> = {
     header: string;
@@ -38,6 +38,6 @@ export function toCsv<T>(
     );
 
     const csv = [headerLine, ...lines].join("\n");
-    // BOM utile pour Excel (UTF-8)
+    // BOM needed by Excel (UTF-8)
     return includeBom ? `\uFEFF${csv}` : csv;
 }

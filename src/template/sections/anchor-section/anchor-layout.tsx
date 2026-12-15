@@ -8,29 +8,29 @@ import {AnchorNavLib} from "@/template/sections/anchor-section/anchor-nav-lib";
 import {BaseLayout} from "@/template/base-layout/base-layout-lib";
 
 interface AnchorLayoutProps {
-    /** Titre affiché dans le PageHeaderLib */
+    /** Title shown in the PageHeaderLib */
     title?: string;
-    /** Sous-titre affiché dans le PageHeaderLib */
+    /** Subtitle shown in the PageHeaderLib */
     subtitle?: string;
     /** Header custom */
     header?: React.ReactNode;
-    /** Sections pour la nav ancre */
+    /** Sections for the anchor nav */
     sections: AnchorSection[];
-    /** Label au-dessus de la nav (défaut : "Sections") */
+    /** Label above the nav (default: "Sections") */
     navLabel?: string;
     children: React.ReactNode;
 }
 
 /**
  * AnchorLayoutLib
- * Template générique : header pleine largeur + nav ancre sticky + contenu.
+ * Generic template: full-width header + sticky anchor nav + content.
  *
- * Usage :
- *   <AnchorLayoutLib title="Statistiques" subtitle="..." sections={STATISTICS_SECTIONS}>
+ * Usage:
+ *   <AnchorLayoutLib title="Statistics" subtitle="..." sections={STATISTICS_SECTIONS}>
  *     {children}
  *   </AnchorLayoutLib>
  *
- *   <AnchorLayoutLib title="Profil" subtitle="..." sections={PROFIL_SECTIONS}>
+ *   <AnchorLayoutLib title="Profile" subtitle="..." sections={PROFILE_SECTIONS}>
  *     {children}
  *   </AnchorLayoutLib>
  */
@@ -52,7 +52,7 @@ export const AnchorLayout: React.FC<AnchorLayoutProps> = ({
                     </div>
                 )}
 
-                {/* ── Two-column : nav ancre sticky + contenu ── */}
+                {/* ── Two columns: sticky anchor nav + content ── */}
                 <div className="flex gap-8 items-start">
                     <aside className="hidden xl:block w-52 shrink-0 sticky top-8 self-start">
                         <AnchorNavLib sections={sections} label={navLabel} />

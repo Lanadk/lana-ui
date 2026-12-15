@@ -3,13 +3,13 @@ import { cn } from "@/_core/utils/cn";
 
 export interface ToggleSwitchLibProps {
     className?: string;
-    /** État du toggle (actif ou non) */
+    /** Toggle state (on or off) */
     isActive: boolean;
-    /** Callback lors du toggle */
+    /** Callback on toggle */
     onToggle: () => void;
-    /** Label optionnel affiché à côté du toggle (à droite) */
+    /** Optional label shown next to the toggle (on the right) */
     label?: string;
-    /** Taille du toggle */
+    /** Toggle size */
     size?: 'small' | 'medium';
 }
 

@@ -36,15 +36,15 @@ type LineChartLibProps = {
     height?: number;
     emptyLabel?: string;
     className?: string;
-    /** Couleur de la courbe, avec une seule série (sinon la palette). */
+    /** Line color, with a single series (otherwise the palette). */
     color?: string;
-    /** Couleur propre au libellé de chaque série, avec plusieurs séries. */
+    /** Color specific to each series' label, with several series. */
     colorByLabel?: ChartColorByLabel;
     series?: LineChartSeriesConfig[];
     /**
-     * Repères verticaux : `at` = un libellé de l'axe des x (ex: « 2024-07 »),
-     * `label` = texte du repère (ex: « Nouvelle version »). Un repère dont
-     * `at` n'est pas sur l'axe est ignoré.
+     * Vertical markers: `at` = a label of the x axis (e.g. "2024-07"),
+     * `label` = the marker text (e.g. "New release"). A marker whose
+     * `at` is not on the axis is ignored.
      */
     markers?: { at: string; label: string }[];
 };
@@ -64,8 +64,8 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
                                                           }) => {
     const labels = useLanaLabels().common;
     const empty = data.length === 0;
-    const libellesAxe = new Set(data.map((d) => d.label));
-    const reperes = markers.filter((m) => libellesAxe.has(m.at));
+    const axisLabels = new Set(data.map((d) => d.label));
+    const visibleMarkers = markers.filter((m) => axisLabels.has(m.at));
     const isMultiSeries = Array.isArray(series) && series.length > 0;
 
     const resolvedSeries = isMultiSeries
@@ -102,16 +102,16 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
                 xAxis={[
                     {
                         scaleType: "point",
-                        // En multi-séries, `dataKey` (pas `data`) — avec un
-                        // `dataset` fourni, MUI a besoin de piocher les
-                        // valeurs d'axe dans ce même dataset ; un tableau
-                        // `data` calculé à part n'est pas relié aux lignes du
-                        // dataset et produit un chart vide (voir BarChartLib,
-                        // qui utilise déjà `dataKey` pour son mode dataset).
+                        // With multiple series, `dataKey` (not `data`) — with a
+                        // given `dataset`, MUI needs to pick the
+                        // axis values from that same dataset; a `data`
+                        // array computed separately is not bound to the
+                        // dataset rows and yields an empty chart (see BarChartLib,
+                        // which already uses `dataKey` for its dataset mode).
                         ...(isMultiSeries ? { dataKey: "label" } : { data: data.map((d) => d.label) }),
-                        // Voir BarChartLib : hauteur de ticks par défaut fixe
-                        // (25px, ne s'adapte pas au texte) + conteneur à
-                        // overflow: hidden = texte coupé sans marge de sécurité.
+                        // See BarChartLib: the default tick height is fixed
+                        // (25px, does not adapt to the text) + container with
+                        // overflow: hidden = text cut without a safety margin.
                         height: 36,
                         tickLabelStyle: {
                             fill: axisTextColor,
@@ -140,7 +140,7 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
                 series={resolvedSeries}
                 sx={cartesianChartSx}
             >
-                {reperes.map((m) => (
+                {visibleMarkers.map((m) => (
                     <ChartsReferenceLine
                         key={`${m.at}-${m.label}`}
                         x={m.at}

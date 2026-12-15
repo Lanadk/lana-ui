@@ -2,24 +2,24 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
-// Graphique remplacé (@mui/x-charts est en ESM) : c'est le chargement à la demande qui est testé ici.
+// Chart mocked (@mui/x-charts is ESM): what is tested here is the on-demand loading.
 jest.mock("@/molecules/chart/bar-chart/bar-chart-lib", () => ({
-    BarChartLib: ({ title }: { title?: string }) => <p>Graphique {title}</p>,
+    BarChartLib: ({ title }: { title?: string }) => <p>Chart {title}</p>,
 }));
 
 import { LazyBarChartLib } from "@/molecules/chart/lazy-charts";
 
 describe("lazy-charts", () => {
-    it("affiche le cadre en chargement, puis le graphique une fois son code chargé", async () => {
-        render(<LazyBarChartLib title="Effectifs" data={[]} />);
+    it("shows the loading frame, then the chart once its code is loaded", async () => {
+        render(<LazyBarChartLib title="Headcount" data={[]} />);
 
-        expect(screen.getByRole("heading", { name: "Effectifs" })).toBeInTheDocument();
-        expect(screen.getByText("Chargement…")).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Headcount" })).toBeInTheDocument();
+        expect(screen.getByText("Loading…")).toBeInTheDocument();
 
-        expect(await screen.findByText("Graphique Effectifs")).toBeInTheDocument();
+        expect(await screen.findByText("Chart Headcount")).toBeInTheDocument();
     });
 
-    it("preload charge le code du graphique sans l'afficher", async () => {
+    it("preload loads the chart code without rendering it", async () => {
         await expect(LazyBarChartLib.preload()).resolves.toBeDefined();
     });
 });

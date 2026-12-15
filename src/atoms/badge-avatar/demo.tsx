@@ -14,7 +14,7 @@ export default function AvatarPage() {
         <div>
             <PageHeaderLib
                 title="Avatar"
-                subtitle="Composant avatar rond avec photo ou initiales en fallback"
+                subtitle="Round avatar with a photo, or initials as a fallback"
             />
 
             <PageContentLib>

@@ -16,7 +16,7 @@ type TableActionsProps = {
 
     onExportAction?: (format: ExportFormat) => void;
 
-    // optionnel: afficher un hint (ex: "Export: tous les résultats filtrés")
+    // optional: show a hint (e.g. "Export: all filtered results")
     hint?: string;
     className?: string;
 };

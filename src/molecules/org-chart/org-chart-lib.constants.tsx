@@ -6,42 +6,42 @@ import { TabsLib, tabPanelProps } from "@/molecules/tabs/tabs-lib";
 
 const ROOT: OrgChartNode = {
     id: "direction",
-    title: "Direction",
-    subtitle: "Présidence",
+    title: "Management",
+    subtitle: "Board",
     children: [
         {
-            id: "pole-a",
-            title: "Pôle A",
-            subtitle: "Responsable : Alice Martin",
+            id: "team-a",
+            title: "Team A",
+            subtitle: "Lead: Alice Martin",
             href: "#",
-            info: { subject: "Responsable de pôle", content: "Encadre le pôle et rend compte à la direction." },
+            info: { subject: "Team lead", content: "Leads the team and reports to management." },
             children: [
-                { id: "a1", title: "Bruno Petit", subtitle: "Adjoint" },
-                { id: "a2", title: "Chloé Roux", subtitle: "Adjointe", note: "jusqu'au 01/03/2026" },
+                { id: "a1", title: "Bruno Petit", subtitle: "Assistant" },
+                { id: "a2", title: "Chloé Roux", subtitle: "Assistant", note: "until 03/01/2026" },
             ],
         },
         {
-            id: "pole-b",
+            id: "team-b",
             variant: "group",
-            title: "Pôle B (intitulé de regroupement)",
+            title: "Team B (group label)",
             subtitle: "6",
-            info: { subject: "Pôle B", content: "Bulle d'information (champ info) : ici, la définition du regroupement." },
+            info: { subject: "Team B", content: "Info bubble (info field): here, the definition of the group." },
             children: ["David", "Emma Lefebvre-Desmarais", "Farid", "Gaëlle", "Hugo", "Inès"].map((p, i) => ({
                 id: `b${i}`,
                 title: p,
-                subtitle: i === 1 ? "Membre chargée d'une fonction à l'intitulé particulièrement long" : "Membre",
+                subtitle: i === 1 ? "Member holding a role with a particularly long title" : "Member",
                 avatar: { src: null },
-                badge: { label: i % 2 ? "ABC" : "DE", background: "var(--lana-surface-3)", color: "var(--lana-foreground)", title: "Équipe" },
+                badge: { label: i % 2 ? "ABC" : "DE", background: "var(--lana-surface-3)", color: "var(--lana-foreground)", title: "Team" },
             })),
         },
     ],
 };
 
 const CODE = `<OrgChartLib root={{
-  id: "direction", title: "Direction", subtitle: "Présidence",
+  id: "direction", title: "Management", subtitle: "Board",
   children: [
-    { id: "pole-a", title: "Pôle A", href: "/…", children: [{ id: "a1", title: "Bruno Petit", subtitle: "Adjoint" }] },
-    { id: "pole-b", variant: "group", title: "Pôle B", info: { subject: "Pôle B", content: "Définition…" }, children: […] },
+    { id: "team-a", title: "Team A", href: "/…", children: [{ id: "a1", title: "Bruno Petit", subtitle: "Assistant" }] },
+    { id: "team-b", variant: "group", title: "Team B", info: { subject: "Team B", content: "Definition…" }, children: […] },
     …
   ],
 }} />
@@ -50,48 +50,48 @@ const CODE = `<OrgChartLib root={{
 const CODE_TOOLBAR = `<OrgChartLib
   root={root}
   showExpandControls
-  toolbar={<TabsLib tabs={…} activeId={…} onChange={…} ariaLabel="Périodes" idPrefix="periodes" />}
-  treeProps={tabPanelProps("periodes", active)}
+  toolbar={<TabsLib tabs={…} activeId={…} onChange={…} ariaLabel="Periods" idPrefix="periods" />}
+  treeProps={tabPanelProps("periods", active)}
 />`;
 
-const PERIODES = [
-    { id: "p1", label: "Période 1" },
-    { id: "p2", label: "Période 2" },
+const PERIODS = [
+    { id: "p1", label: "Period 1" },
+    { id: "p2", label: "Period 2" },
 ];
 
-/** Onglets dans la barre, au-dessus des boutons « Tout déplier / replier ». */
+/** Tabs in the toolbar, above the "Expand / Collapse all" buttons. */
 function OrgChartToolbarDemo() {
     const [active, setActive] = useState("p1");
     return (
         <OrgChartLib
-            root={{ ...ROOT, subtitle: PERIODES.find((p) => p.id === active)?.label }}
+            root={{ ...ROOT, subtitle: PERIODS.find((p) => p.id === active)?.label }}
             showExpandControls
-            toolbar={<TabsLib tabs={PERIODES} activeId={active} onChange={setActive} ariaLabel="Périodes" idPrefix="demo-org-periodes" />}
-            treeProps={tabPanelProps("demo-org-periodes", active)}
+            toolbar={<TabsLib tabs={PERIODS} activeId={active} onChange={setActive} ariaLabel="Periods" idPrefix="demo-org-periods" />}
+            treeProps={tabPanelProps("demo-org-periods", active)}
         />
     );
 }
 
-const CODE_PYRAMIDE = `<OrgChartLib root={root} layout="pyramide" />
+const CODE_PYRAMID = `<OrgChartLib root={root} layout="pyramid" />
 
-// Sélecteur « Arbre / Pyramide » ; contrôlé pour conserver le choix d'un onglet à l'autre :
-const [layout, setLayout] = useState<OrgChartLayout>("arbre");
+// "Tree / Pyramid" selector; controlled to keep the choice from one tab to another:
+const [layout, setLayout] = useState<OrgChartLayout>("tree");
 <OrgChartLib root={root} showExpandControls showLayoutToggle layout={layout} onLayoutChange={setLayout} />`;
 
 export const getOrgChartSections = () => [
     {
-        title: "Arbre hiérarchique (au-delà de 3 feuilles : grille compacte ; variant « group » : intitulé sans carte)",
+        title: "Hierarchical tree (beyond 3 leaves: compact grid; “group” variant: label without a card)",
         code: CODE,
         component: <OrgChartLib root={ROOT} />,
     },
     {
-        title: "Contrôles et barre d'outils (toolbar au-dessus de « Tout déplier / replier » ; toolbar={null} : ligne réservée vide)",
+        title: "Controls and toolbar (toolbar above “Expand / Collapse all”; toolbar={null}: empty reserved row)",
         code: CODE_TOOLBAR,
         component: <OrgChartToolbarDemo />,
     },
     {
-        title: "Affichage pyramidal (niveaux centrés ; feuilles d'un même parent en rangée) et sélecteur « Arbre / Pyramide »",
-        code: CODE_PYRAMIDE,
-        component: <OrgChartLib root={ROOT} layout="pyramide" showExpandControls showLayoutToggle />,
+        title: "Pyramid layout (centered levels; leaves of the same parent in a row) and “Tree / Pyramid” selector",
+        code: CODE_PYRAMID,
+        component: <OrgChartLib root={ROOT} layout="pyramid" showExpandControls showLayoutToggle />,
     },
 ];

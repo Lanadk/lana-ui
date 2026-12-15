@@ -12,7 +12,7 @@ export default function BaseLayoutPage() {
         <div>
             <PageHeaderLib
                 title="Base Layout"
-                subtitle="Conteneur commun des pages : fond, largeur maximale et marges"
+                subtitle="Common page container: background, max width and margins"
             />
 
             <PageContentLib>

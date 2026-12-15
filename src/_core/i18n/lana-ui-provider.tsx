@@ -2,14 +2,14 @@
 
 import React, { createContext, useContext, useMemo } from "react";
 import { DEFAULT_LOCALE } from "@/_core/utils/format";
-import { LANA_LABELS_FR, type LanaLabels } from "@/_core/i18n/lana-labels";
+import { LANA_LABELS_EN, type LanaLabels } from "@/_core/i18n/lana-labels";
 
-/** Surcharge partielle : chaque groupe de libellés remplace celui du jeu de base. */
+/** Partial override: each label group is merged into the one of the base set. */
 export type LanaLabelsOverride = { [K in keyof LanaLabels]?: LanaLabels[K] extends string ? string : Partial<LanaLabels[K]> };
 
 type LanaUIContextValue = { labels: LanaLabels; locale: string };
 
-const LanaUIContext = createContext<LanaUIContextValue>({ labels: LANA_LABELS_FR, locale: DEFAULT_LOCALE });
+const LanaUIContext = createContext<LanaUIContextValue>({ labels: LANA_LABELS_EN, locale: DEFAULT_LOCALE });
 
 export function mergeLabels(base: LanaLabels, override?: LanaLabelsOverride): LanaLabels {
     if (!override) return base;
@@ -23,17 +23,17 @@ export function mergeLabels(base: LanaLabels, override?: LanaLabelsOverride): La
 }
 
 export type LanaUIProviderProps = {
-    /** Jeu de libellés de base (défaut : français). */
+    /** Base label set (default: English, `LANA_LABELS_EN`). */
     base?: LanaLabels;
-    /** Libellés à remplacer dans le jeu de base. */
+    /** Labels to replace in the base set. */
     labels?: LanaLabelsOverride;
-    /** Locale des nombres et des dates (défaut : fr-FR). */
+    /** Locale for numbers and dates (default: en-US). */
     locale?: string;
     children: React.ReactNode;
 };
 
-/** Optionnel : sans provider, les composants sont en français, locale fr-FR. */
-export function LanaUIProvider({ base = LANA_LABELS_FR, labels, locale = DEFAULT_LOCALE, children }: LanaUIProviderProps) {
+/** Optional: without a provider, components are in English, locale en-US. */
+export function LanaUIProvider({ base = LANA_LABELS_EN, labels, locale = DEFAULT_LOCALE, children }: LanaUIProviderProps) {
     const value = useMemo(() => ({ labels: mergeLabels(base, labels), locale }), [base, labels, locale]);
     return <LanaUIContext.Provider value={value}>{children}</LanaUIContext.Provider>;
 }

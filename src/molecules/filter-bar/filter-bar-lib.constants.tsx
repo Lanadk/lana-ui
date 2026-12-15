@@ -14,8 +14,8 @@ import {
 const CODE_BASIC_SORT = `import { FilterBarLib } from "lana-ui";
 
 const SORT_OPTIONS = [
-  { id: "nom-asc", label: "Nom A → Z", field: "nom", direction: "asc" },
-  { id: "nom-desc", label: "Nom Z → A", field: "nom", direction: "desc" },
+  { id: "lastName-asc", label: "Last name A → Z", field: "lastName", direction: "asc" },
+  { id: "lastName-desc", label: "Last name Z → A", field: "lastName", direction: "desc" },
 ];
 
 <FilterBarLib
@@ -26,9 +26,9 @@ const SORT_OPTIONS = [
 const CODE_AND_SORT = `import { FilterBarLib } from "lana-ui";
 
 const FILTER_FIELDS = [
-  { field: "nom", label: "Nom", type: "string" },
-  { field: "civilite", label: "Civilité", type: "enum", enumValues: ["M.", "Mme"] },
-  { field: "date_naissance", label: "Date de naissance", type: "date" },
+  { field: "lastName", label: "Last name", type: "string" },
+  { field: "title", label: "Title", type: "enum", enumValues: ["Mr", "Ms"] },
+  { field: "birthDate", label: "Date of birth", type: "date" },
   { field: "score", label: "Score", type: "number" },
 ];
 
@@ -46,7 +46,7 @@ function Example() {
   const [people, setPeople] = useState([]);
 
   useEffect(() => {
-    // votre API : elle reçoit la FilterBarQuery et renvoie une page de résultats
+    // your API: it receives the FilterBarQuery and returns a page of results
     searchPeople(query, page, pageSize).then((res) => setPeople(res.items));
   }, [query, page]);
 
@@ -100,8 +100,8 @@ export function PeopleWithServerPaginationExample() {
     const [total, setTotal] = useState(0);
     const [loading, setLoading] = useState(false);
 
-    // Remise à la page 1 quand la requête change, pendant le rendu plutôt que dans
-    // un effet : https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
+    // Back to page 1 when the query changes, during render rather than in
+    // an effect: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
     const [prevQuery, setPrevQuery] = useState(query);
     if (query !== prevQuery) {
         setPrevQuery(query);
@@ -141,11 +141,11 @@ export function PeopleWithServerPaginationExample() {
 
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <button type="button" disabled={page <= 1 || loading} onClick={() => setPage((p) => p - 1)}>
-                    Précédent
+                    Previous
                 </button>
 
                 <div style={{ color: "var(--lana-subtitle-accent)" }}>
-                    Page {page} / {pageCount} — {total} résultat(s) {loading ? "· chargement…" : ""}
+                    Page {page} / {pageCount} — {total} result(s) {loading ? "· loading…" : ""}
                 </div>
 
                 <button
@@ -153,23 +153,23 @@ export function PeopleWithServerPaginationExample() {
                     disabled={page >= pageCount || loading}
                     onClick={() => setPage((p) => p + 1)}
                 >
-                    Suivant
+                    Next
                 </button>
             </div>
 
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead>
                 <tr>
-                    <th style={{ textAlign: "left" }}>Prénom</th>
-                    <th style={{ textAlign: "left" }}>Nom</th>
+                    <th style={{ textAlign: "left" }}>First name</th>
+                    <th style={{ textAlign: "left" }}>Last name</th>
                     <th style={{ textAlign: "left" }}>Profession</th>
                 </tr>
                 </thead>
                 <tbody>
                 {items.map((p) => (
                     <tr key={p.id}>
-                        <td>{p.prenom}</td>
-                        <td>{p.nom}</td>
+                        <td>{p.firstName}</td>
+                        <td>{p.lastName}</td>
                         <td>{p.profession}</td>
                     </tr>
                 ))}
@@ -181,17 +181,17 @@ export function PeopleWithServerPaginationExample() {
 
 export const getFilterBarSections = () => [
     {
-        title: "Tri simple — une option active à la fois",
+        title: "Simple sort — one active option at a time",
         code: CODE_BASIC_SORT,
         component: <BasicSort />,
     },
     {
-        title: "Tri + And sort",
+        title: "Sort + And sort",
         code: CODE_AND_SORT,
         component: <AndSort />,
     },
     {
-        title: "Filtrage et pagination côté serveur (API simulée)",
+        title: "Server-side filtering and pagination (simulated API)",
         code: CODE_SERVER,
         component: <PeopleWithServerPaginationExample />,
     },

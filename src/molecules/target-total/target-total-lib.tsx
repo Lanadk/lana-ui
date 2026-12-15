@@ -3,20 +3,20 @@
 import React, { useId } from "react";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
-import { formatNombre } from "@/_core/utils/format";
+import { formatNumber } from "@/_core/utils/format";
 
 export interface TargetTotalLibProps {
-    /** Total actuel du réglage. */
+    /** Current total of the setting. */
     total: number;
-    /** Total à atteindre pour pouvoir valider (défaut : 100). */
+    /** Total to reach to be able to validate (default: 100). */
     target?: number;
-    /** Mise en forme du total (défaut : « 100 % »). */
+    /** Total formatting (default: "100%"). */
     formatTotal?: (n: number) => string;
-    /** Mise en forme de l'écart au total visé (défaut : « 3 points »). */
+    /** Formatting of the gap to the target total (default: "3 points"). */
     formatGap?: (n: number) => string;
-    /** Pourquoi la validation est bloquée, affiché tant que le total n'est pas atteint. */
+    /** Why validation is blocked, shown until the total is reached. */
     hint: string;
-    /** Réglage modifié : affiche Annuler et le bouton de validation. */
+    /** Setting changed: shows Cancel and the validation button. */
     dirty: boolean;
     applyLabel: string;
     onApply: () => void;
@@ -28,10 +28,10 @@ export interface TargetTotalLibProps {
 
 /**
  * TargetTotalLib
- * Total d'un réglage qui doit tomber juste (des poids qui font 100 %) :
- * dit l'écart (« 2 points de trop », « il manque 1 point ») et bloque la
- * validation tant qu'il n'est pas nul. Annuler et Valider n'apparaissent
- * qu'une fois le réglage modifié.
+ * Total of a setting that must be exact (weights adding up to 100%):
+ * states the gap ("2 points too many", "1 point missing") and blocks
+ * validation until it is zero. Cancel and Validate only appear
+ * once the setting is changed.
  */
 export function TargetTotalLib({
     total,
@@ -50,24 +50,24 @@ export function TargetTotalLib({
     const labels = useLanaLabels();
     const locale = useLanaLocale();
     const l = labels.targetTotal;
-    const nombre = (n: number) => formatNombre(n, { max: 1, locale });
-    formatTotal ??= (n) => `${nombre(n)} %`;
-    formatGap ??= (n) => l.points(nombre(n), n);
+    const num = (n: number) => formatNumber(n, { max: 1, locale });
+    formatTotal ??= (n) => `${num(n)} %`;
+    formatGap ??= (n) => l.points(num(n), n);
     cancelLabel ??= labels.common.cancel;
-    const ecart = Math.round((total - target) * 10) / 10;
+    const delta = Math.round((total - target) * 10) / 10;
 
     return (
-        <div className={`target-total ${ecart === 0 ? "" : "target-total--ecart"} ${className}`}>
+        <div className={`target-total ${delta === 0 ? "" : "target-total--off"} ${className}`}>
             <p id={id} aria-live="polite">
-                <span className="target-total__valeur">{l.total(formatTotal(total))}</span>
-                {ecart > 0 && <span>{l.excess(formatGap(ecart))}</span>}
-                {ecart < 0 && <span>{l.missing(formatGap(-ecart))}</span>}
-                {ecart !== 0 && <span className="target-total__texte">{hint}</span>}
+                <span className="target-total__value">{l.total(formatTotal(total))}</span>
+                {delta > 0 && <span>{l.excess(formatGap(delta))}</span>}
+                {delta < 0 && <span>{l.missing(formatGap(-delta))}</span>}
+                {delta !== 0 && <span className="target-total__text">{hint}</span>}
             </p>
             {dirty && (
                 <div className="target-total__actions">
                     <ButtonLib text={cancelLabel} variant="secondary" size="small" onClick={onCancel} />
-                    <ButtonLib text={applyLabel} variant="primary" size="small" disabled={ecart !== 0} ariaDescribedBy={id} onClick={onApply} />
+                    <ButtonLib text={applyLabel} variant="primary" size="small" disabled={delta !== 0} ariaDescribedBy={id} onClick={onApply} />
                 </div>
             )}
         </div>

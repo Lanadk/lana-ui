@@ -12,7 +12,7 @@ export default function AccordionPage() {
         <div>
             <PageHeaderLib
                 title="Accordion"
-                subtitle="Panneaux repliables accessibles : un en-tête cliquable par panneau"
+                subtitle="Accessible collapsible panels: one clickable header per panel"
             />
 
             <PageContentLib>

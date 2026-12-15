@@ -26,7 +26,7 @@ export const CardContainer = ({
         const x = (e.clientX - left - width / 2) / 25;
         const y = (e.clientY - top - height / 2) / 25;
         containerRef.current.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
-        /* CSS vars sur le wrapper — lu par ::after, hors de la scène 3D */
+        /* CSS vars on the wrapper — read by ::after, outside the 3D scene */
         wrapperRef.current.style.setProperty("--mx", `${((e.clientX - left) / width) * 100}%`);
         wrapperRef.current.style.setProperty("--my", `${((e.clientY - top) / height) * 100}%`);
     };
@@ -43,7 +43,7 @@ export const CardContainer = ({
         <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered]}>
             {/* Layout uniquement */}
             <div className={cn("flex items-start justify-center", containerClassName)}>
-                {/* Wrapper holo = taille de la card */}
+                {/* Holo wrapper = size of the card */}
                 <div
                     ref={wrapperRef}
                     className={cn("relative block w-full", containerClassName)}

@@ -10,24 +10,24 @@ import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
 type FilterPanelLibProps = {
-    /** Les filtres : posés dans la page à partir de `sm`, dans le panneau en dessous. */
+    /** The filters: laid out in the page from `sm`, in the panel below it. */
     children: React.ReactNode;
-    /** Nombre de filtres qui s'écartent de leur valeur par défaut, affiché sur le bouton. */
+    /** Number of filters that differ from their default value, shown on the button. */
     activeCount: number;
-    /** Texte du bouton qui ferme le panneau, ex. « Voir les 1 284 résultats ». */
+    /** Text of the button that closes the panel, e.g. "See the 1,284 results". */
     resultLabel?: string;
-    /** Remet les filtres à leur valeur par défaut ; bouton affiché seulement s'il y a des filtres actifs. */
+    /** Resets the filters to their default value; button shown only when filters are active. */
     onReset?: () => void;
     title?: string;
     className?: string;
 };
 
 /**
- * Sur téléphone, un bouton « Filtrer (n) » ouvre les filtres dans un panneau qui monte du bas.
- * À partir de `sm`, le composant s'efface (`display: contents`) : les filtres restent des
- * éléments de la mise en page du parent (grille, flex), comme s'ils y étaient posés directement.
- * Le choix se fait en CSS, avec un seul exemplaire des filtres : pas de saut au chargement,
- * et l'état des filtres survit au passage d'un palier à l'autre.
+ * On phones, a "Filter (n)" button opens the filters in a panel sliding up from the bottom.
+ * From `sm`, the component steps aside (`display: contents`): the filters remain
+ * elements of the parent's layout (grid, flex), as if placed there directly.
+ * The choice is made in CSS, with a single copy of the filters: no jump on load,
+ * and the filters' state survives switching from one breakpoint to another.
  */
 export function FilterPanelLib({
                                    children,
@@ -45,7 +45,7 @@ export function FilterPanelLib({
     const panelId = useId();
     const titleId = useId();
 
-    // Passé en largeur `sm`, il n'y a plus de panneau : il ne doit pas rester ouvert ni bloquer le défilement.
+    // From the `sm` width on, there is no panel anymore: it must not stay open nor lock scrolling.
     if (open && atLeastSm) setOpen(false);
 
     const close = () => {

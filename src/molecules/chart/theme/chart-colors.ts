@@ -1,12 +1,12 @@
 /**
- * Couleur propre à un libellé (catégorie, série, axe) : le consommateur
- * fournit sa propre table de couleurs. `undefined` = palette par défaut.
+ * Color specific to a label (category, series, axis): the consumer
+ * provides its own color table. `undefined` = default palette.
  */
 export type ChartColorByLabel = (label: string) => string | undefined;
 
 /**
- * Couleur de chaque item : sa couleur imposée, sinon celle de son libellé,
- * sinon la palette dans l'ordre des items (comme `colors` passé au chart MUI).
+ * Color of each item: its forced color, otherwise its label's color,
+ * otherwise the palette in item order (like `colors` passed to the MUI chart).
  */
 export function withLabelColors<T extends { label: string; color?: string }>(
     items: T[],

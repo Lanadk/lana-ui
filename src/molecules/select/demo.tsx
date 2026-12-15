@@ -26,7 +26,7 @@ export default function SelectPage() {
         <div>
             <PageHeaderLib
                 title="Select"
-                subtitle="Composant select avec options dynamiques pour filtres et sélection"
+                subtitle="Select component with dynamic options for filters and selection"
             />
 
             <PageContentLib>

@@ -5,9 +5,9 @@ import { useTheme } from "next-themes";
 import { useState, useEffect } from "react";
 import type { Props as ActivityCalendarProps } from "react-activity-calendar";
 
-// Des var() plutôt que des valeurs lues par getComputedStyle : le navigateur les résout
-// dans le thème actif, et les cases changent de couleur en même temps que le reste de la page.
-const CALENDAR_LEVELS = [0, 1, 2, 3, 4].map((niveau) => `var(--lana-activity-calendar-${niveau})`);
+// var() rather than values read with getComputedStyle: the browser resolves them
+// in the active theme, and the cells change color at the same time as the rest of the page.
+const CALENDAR_LEVELS = [0, 1, 2, 3, 4].map((level) => `var(--lana-activity-calendar-${level})`);
 const CALENDAR_THEME: ThemeInput = { light: CALENDAR_LEVELS, dark: CALENDAR_LEVELS };
 const BLOCK_MARGIN = 4;
 const MIN_BLOCK_SIZE = 8;
@@ -23,7 +23,7 @@ function countWeeks(data: ActivityCalendarProps["data"]): number {
 
 export interface ActivityCalendarLibProps extends Omit<ActivityCalendarProps, 'theme' | 'colorScheme'> {
     customTheme?: ThemeInput;
-    /** Étire le calendrier sur toute la largeur du conteneur parent (défaut: false) */
+    /** Stretches the calendar over the full width of the parent container (default: false) */
     fullWidth?: boolean;
 }
 

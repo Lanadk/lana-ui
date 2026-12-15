@@ -12,7 +12,7 @@ export default function InstallPromptPage() {
         <div>
             <PageHeaderLib
                 title="InstallPrompt"
-                subtitle="Suggestion d'installer le site comme une application, sur l'écran d'accueil"
+                subtitle="Suggestion to install the site as an app, on the home screen"
             />
 
             <PageContentLib>

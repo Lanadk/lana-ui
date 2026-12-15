@@ -12,7 +12,7 @@ export default function OrgChartPage() {
         <div>
             <PageHeaderLib
                 title="OrgChart"
-                subtitle="Organigramme : arbre hiérarchique en listes imbriquées"
+                subtitle="Org chart: hierarchical tree as nested lists"
             />
 
             <PageContentLib>

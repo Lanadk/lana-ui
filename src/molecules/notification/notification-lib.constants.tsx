@@ -6,44 +6,44 @@ import { NotificationLib, useNotifications } from "@/molecules/notification/noti
 
 const noop = () => {};
 
-const CODE_SETUP = `// Une fois, dans le layout racine
+const CODE_SETUP = `// Once, in the root layout
 <NotificationProvider>{children}</NotificationProvider>
 
-// Dans un composant
+// In a component
 const { notify } = useNotifications();
-notify({ message: "Impossible de charger les catégories.", variant: "error",
-         action: { label: "Réessayer", onClick: retry } });
+notify({ message: "Could not load the categories.", variant: "error",
+         action: { label: "Retry", onClick: retry } });
 `;
 
 const CODE_VARIANTS = `<NotificationLib notification={{ id: 1, message: "…", variant: "error", duration: 0 }} onDismiss={dismiss} />
 // variant : "error" | "warning" | "success" | "info"
 `;
 
-/** Boutons qui déclenchent de vraies notifications (provider du layout racine). */
+/** Buttons that trigger real notifications (root layout provider). */
 function NotifyDemo() {
     const { notify } = useNotifications();
     return (
         <div className="flex flex-wrap gap-2">
             <ButtonLib
-                text="Erreur avec « Réessayer »"
+                text="Error with Retry"
                 size="small"
                 onClick={() => notify({
-                    message: "Impossible de charger les catégories.",
+                    message: "Could not load the categories.",
                     variant: "error",
-                    action: { label: "Réessayer", onClick: noop },
+                    action: { label: "Retry", onClick: noop },
                 })}
             />
             <ButtonLib
-                text="Avertissement"
+                text="Warning"
                 size="small"
                 variant="secondary"
-                onClick={() => notify({ message: "Les catégories disponibles n'ont pas pu être vérifiées.", variant: "warning" })}
+                onClick={() => notify({ message: "The available categories could not be checked.", variant: "warning" })}
             />
             <ButtonLib
-                text="Succès"
+                text="Success"
                 size="small"
                 variant="tertiary"
-                onClick={() => notify({ message: "Référence enregistrée.", variant: "success" })}
+                onClick={() => notify({ message: "Reference saved.", variant: "success" })}
             />
         </div>
     );
@@ -51,26 +51,26 @@ function NotifyDemo() {
 
 const sample = (id: number, variant: "error" | "warning" | "success" | "info", message: string, withAction = false) => (
     <NotificationLib
-        notification={{ id, variant, message, duration: 0, action: withAction ? { label: "Réessayer", onClick: noop } : undefined }}
+        notification={{ id, variant, message, duration: 0, action: withAction ? { label: "Retry", onClick: noop } : undefined }}
         onDismiss={noop}
     />
 );
 
 export const getNotificationSections = () => [
     {
-        title: "Déclencher une notification (useNotifications)",
+        title: "Trigger a notification (useNotifications)",
         code: CODE_SETUP,
         component: <NotifyDemo />,
     },
     {
-        title: "Variantes : erreur (avec action), avertissement, succès, information",
+        title: "Variants: error (with action), warning, success, info",
         code: CODE_VARIANTS,
         component: (
             <div className="flex max-w-sm flex-col gap-2">
-                {sample(1, "error", "Impossible de charger les catégories.", true)}
-                {sample(2, "warning", "Les catégories disponibles n'ont pas pu être vérifiées.")}
-                {sample(3, "success", "Référence enregistrée.")}
-                {sample(4, "info", "Nouvelles données disponibles.")}
+                {sample(1, "error", "Could not load the categories.", true)}
+                {sample(2, "warning", "The available categories could not be checked.")}
+                {sample(3, "success", "Reference saved.")}
+                {sample(4, "info", "New data available.")}
             </div>
         ),
     },

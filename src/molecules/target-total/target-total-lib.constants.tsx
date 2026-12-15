@@ -6,20 +6,20 @@ import { TargetTotalLib } from "@/molecules/target-total/target-total-lib";
 
 const CODE = `<TargetTotalLib
   total={total}
-  hint="Le barème doit faire 100 % pour être appliqué."
-  dirty={total !== applique}
-  applyLabel="Appliquer ce barème"
-  onApply={appliquer}
-  onCancel={annuler}
+  hint="The weights must add up to 100% to be applied."
+  dirty={total !== applied}
+  applyLabel="Apply these weights"
+  onApply={apply}
+  onCancel={cancel}
 />
 `;
 
-const CODE_JUSTE = `<TargetTotalLib total={100} hint="…" dirty={false} applyLabel="Appliquer" onApply={appliquer} onCancel={annuler} />
+const CODE_EXACT = `<TargetTotalLib total={100} hint="…" dirty={false} applyLabel="Apply" onApply={apply} onCancel={cancel} />
 `;
 
-function DemoEcart() {
+function DemoGap() {
     const [total, setTotal] = useState(103);
-    const [applique, setApplique] = useState(100);
+    const [applied, setApplied] = useState(100);
     return (
         <div className="flex flex-col gap-2">
             <div className="flex gap-2">
@@ -28,23 +28,23 @@ function DemoEcart() {
             </div>
             <TargetTotalLib
                 total={total}
-                hint="Le barème doit faire 100 % pour être appliqué."
-                dirty={total !== applique}
-                applyLabel="Appliquer ce barème"
-                onApply={() => setApplique(total)}
-                onCancel={() => setTotal(applique)}
+                hint="The weights must add up to 100% to be applied."
+                dirty={total !== applied}
+                applyLabel="Apply these weights"
+                onApply={() => setApplied(total)}
+                onCancel={() => setTotal(applied)}
             />
         </div>
     );
 }
 
 export const getTargetTotalSections = () => [
-    { title: "Écart au total : validation bloquée (− / + pour essayer)", code: CODE, component: <DemoEcart /> },
+    { title: "Gap to the total: validation blocked (− / + to try)", code: CODE, component: <DemoGap /> },
     {
-        title: "Total juste, rien de modifié",
-        code: CODE_JUSTE,
+        title: "Exact total, nothing changed",
+        code: CODE_EXACT,
         component: (
-            <TargetTotalLib total={100} hint="Le barème doit faire 100 % pour être appliqué." dirty={false} applyLabel="Appliquer" onApply={() => {}} onCancel={() => {}} />
+            <TargetTotalLib total={100} hint="The weights must add up to 100% to be applied." dirty={false} applyLabel="Apply" onApply={() => {}} onCancel={() => {}} />
         ),
     },
 ];

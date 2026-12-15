@@ -35,9 +35,9 @@ type DashedLineChartLibProps = {
     height?: number;
     emptyLabel?: string;
     className?: string;
-    /** Couleur de la courbe, avec une seule série (sinon la palette). */
+    /** Line color, with a single series (otherwise the palette). */
     color?: string;
-    /** Couleur propre au libellé de chaque série, avec plusieurs séries. */
+    /** Color specific to each series' label, with several series. */
     colorByLabel?: ChartColorByLabel;
     series?: DashedLineSeriesConfig[];
 };
@@ -92,12 +92,12 @@ export const DashedLineChartLib: React.FC<DashedLineChartLibProps> = ({
                 xAxis={[
                     {
                         scaleType: "point",
-                        // Voir LineChartLib : en multi-séries, `dataKey` (pas
-                        // `data`) pour rester relié au `dataset` fourni.
+                        // See LineChartLib: with multiple series, `dataKey` (not
+                        // `data`) to stay bound to the given `dataset`.
                         ...(isMultiSeries ? { dataKey: "label" } : { data: data.map((d) => d.label) }),
-                        // Voir BarChartLib : hauteur de ticks par défaut fixe
-                        // (25px, ne s'adapte pas au texte) + conteneur à
-                        // overflow: hidden = texte coupé sans marge de sécurité.
+                        // See BarChartLib: the default tick height is fixed
+                        // (25px, does not adapt to the text) + container with
+                        // overflow: hidden = text cut without a safety margin.
                         height: 36,
                         tickLabelStyle: {
                             fill: axisTextColor,

@@ -14,13 +14,13 @@ interface ChartContainerLibProps {
     height?: number;
     children: React.ReactNode;
     /**
-     * Légende rendue APRÈS `.chart-lib__body`, hors de sa hauteur fixe — voir
-     * `ChartLegendLib`. `.chart-lib__body` reste dimensionné pour le dessin
-     * (donut/pie/axes) uniquement ; une légende avec beaucoup d'items pousse
-     * la hauteur de la carte plutôt que de déborder dessus.
+     * Legend rendered AFTER `.chart-lib__body`, outside its fixed height — see
+     * `ChartLegendLib`. `.chart-lib__body` stays sized for the drawing
+     * (donut/pie/axes) only; a legend with many items pushes
+     * the card height instead of overflowing it.
      */
     legend?: React.ReactNode;
-    /** Réglages du graphique (ex. choix des couleurs), sous le titre. */
+    /** Chart settings (e.g. color choice), under the title. */
     toolbar?: React.ReactNode;
     className?: string;
 }

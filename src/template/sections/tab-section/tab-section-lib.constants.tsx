@@ -1,5 +1,5 @@
 import React from "react";
-import { BarChart3, Users, Vote } from "lucide-react";
+import { Activity, BarChart3, Users } from "lucide-react";
 import { WireBox, WireLabel } from "@/template/debug/wireframe/wire-frame.utils";
 import { AnchorSection } from "@/template/sections/anchor-section/anchor.types";
 import { TabSectionProvider } from "@/template/sections/tab-section/tab-section-provider";
@@ -7,19 +7,19 @@ import { TabBarLib } from "@/template/sections/tab-section/tab-bar-lib";
 import { TabPanelLib } from "@/template/sections/tab-section/tab-panel-lib";
 
 const DEMO_SECTIONS: AnchorSection[] = [
-    { id: "demo-tab-demographie", label: "Démographie", icon: Users },
-    { id: "demo-tab-votes", label: "Votes", icon: Vote },
-    { id: "demo-tab-activite", label: "Activité", icon: BarChart3 },
+    { id: "demo-tab-audience", label: "Audience", icon: Users },
+    { id: "demo-tab-activity", label: "Activity", icon: Activity },
+    { id: "demo-tab-activity", label: "Activity", icon: BarChart3 },
 ];
 
-// Rendu réel : la barre d'onglets et un panneau par section.
+// Real render: the tab bar and one panel per section.
 const TabsDemo = () => (
     <div className="w-full">
         <TabSectionProvider ids={DEMO_SECTIONS.map((s) => s.id)}>
-            <TabBarLib sections={DEMO_SECTIONS} label="Sections de la démo" />
+            <TabBarLib sections={DEMO_SECTIONS} label="Demo sections" />
             {DEMO_SECTIONS.map((s) => (
                 <TabPanelLib key={s.id} id={s.id}>
-                    <WireBox label={`Section « ${s.label} »`} height="h-24" />
+                    <WireBox label={`Section “${s.label}”`} height="h-24" />
                 </TabPanelLib>
             ))}
         </TabSectionProvider>
@@ -29,7 +29,7 @@ const TabsDemo = () => (
 const WireframeTabLayout = () => (
     <div className="w-full border border-main rounded-lg overflow-hidden" style={{ borderStyle: "dashed" }}>
         <div className="px-4 py-3 border-b border-main" style={{ borderStyle: "dashed", backgroundColor: "var(--lana-surface-2)" }}>
-            <WireLabel>header (custom) ou PageHeaderLib — toujours visible</WireLabel>
+            <WireLabel>header (custom) or PageHeaderLib — always visible</WireLabel>
         </div>
         <div className="px-4 pt-3 flex gap-4 border-b border-main" style={{ borderStyle: "dashed" }}>
             {["Section 1", "Section 2", "Section 3"].map((s, i) => (
@@ -46,7 +46,7 @@ const WireframeTabLayout = () => (
             ))}
         </div>
         <div className="p-4 flex flex-col gap-2">
-            <WireLabel>TabPanelLib de l&apos;onglet ouvert, pleine largeur (les autres sont masqués)</WireLabel>
+            <WireLabel>TabPanelLib of the open tab, full width (the others are hidden)</WireLabel>
             <div className="grid grid-cols-4 gap-2">
                 <WireBox label="Block" height="h-10" />
                 <WireBox label="Block" height="h-10" />
@@ -58,7 +58,7 @@ const WireframeTabLayout = () => (
 );
 
 const CODE_TAB_LAYOUT = `
-<TabLayout header={<ProfileHeader identity={identity} />} sections={SECTIONS} tabsLabel="Fiche du profil">
+<TabLayout header={<ProfileHeader identity={identity} />} sections={SECTIONS} tabsLabel="Profile page">
     {SECTIONS.map((section) => (
         <TabPanelLib key={section.id} id={section.id}>
             <SectionBlockLoader section={section} params={params} />
@@ -76,20 +76,20 @@ const CODE_TAB_BAR = `
 
 export const getTabSectionLibSections = () => [
     {
-        title: "TabLayout — Structure globale",
+        title: "TabLayout — Overall structure",
         description:
-            "Header pleine largeur toujours visible, barre d'onglets, puis une section à la fois sur toute la largeur. " +
-            "Pour une page trop longue en défilement (à comparer à AnchorLayout). Mêmes sections (PageSection) que les " +
-            "autres templates. Utile pour une fiche détaillée.",
+            "Full-width header always visible, tab bar, then one section at a time across the full width. " +
+            "For a page too long to scroll through (compare with AnchorLayout). Same sections as the " +
+            "other templates. Useful for a detail page.",
         code: CODE_TAB_LAYOUT,
         component: <WireframeTabLayout />,
     },
     {
-        title: "TabBarLib + TabPanelLib — Onglets",
+        title: "TabBarLib + TabPanelLib — Tabs",
         description:
-            "Rendu réel. Motif ARIA « tabs » : flèches (en boucle), Début, Fin. Les sections restent montées, masquées : " +
-            "une section lazy se charge à la première ouverture de son onglet, puis n'est plus rechargée. L'onglet ouvert est gardé dans l'URL (#section) et un " +
-            "lien direct l'ouvre. Doit être dans un TabSectionProvider (fourni par TabLayout).",
+            "Real render. ARIA \"tabs\" pattern: arrows (looping), Home, End. Sections stay mounted, hidden: " +
+            "a lazy section loads the first time its tab opens, then is not reloaded. The open tab is kept in the URL (#section) and a " +
+            "direct link opens it. Must be inside a TabSectionProvider (provided by TabLayout).",
         code: CODE_TAB_BAR,
         component: <TabsDemo />,
     },

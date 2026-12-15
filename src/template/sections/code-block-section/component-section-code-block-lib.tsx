@@ -5,11 +5,11 @@ import { CodeBlockLib } from "@/molecules/code-block/code-block-lib";
 
 export interface ComponentSectionCodeBlockProps {
     className?: string;
-    /** Titre de la section */
+    /** Section title */
     title: string;
-    /** Code à afficher */
+    /** Code to display */
     code: string;
-    /** Preview du composant */
+    /** Component preview */
     children: React.ReactNode;
     /** Description */
     description?: string;

@@ -3,13 +3,13 @@ import { cn } from "@/_core/utils/cn";
 
 export interface InputLibProps {
     className?: string;
-  /** Label optionnel affiché au-dessus de l'input */
+  /** Optional label shown above the input */
   label?: string;
   /** Placeholder de l'input */
   placeholder?: string;
   /** Valeur de l'input */
   value: string;
-  /** Callback lors du changement de valeur */
+  /** Callback when the value changes */
   onChange: (value: string) => void;
   /** Disabled state */
   disabled?: boolean;

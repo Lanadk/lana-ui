@@ -12,7 +12,7 @@ export default function ComingSoonPage() {
         <div>
             <PageHeaderLib
                 title="Coming soon"
-                subtitle="Aperçu flouté d'un contenu à venir, sous une mention « Disponible bientôt »"
+                subtitle="Blurred preview of upcoming content, under a Coming soon label"
             />
 
             <PageContentLib>

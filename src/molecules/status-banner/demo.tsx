@@ -12,7 +12,7 @@ export default function StatusBannerPage() {
         <div>
             <PageHeaderLib
                 title="StatusBanner"
-                subtitle="Bandeau qui dit quel réglage s'applique et qu'il se modifie"
+                subtitle="Banner saying which setting applies and that it can be changed"
             />
 
             <PageContentLib>

@@ -12,7 +12,7 @@ export default function PageStatePage() {
         <div>
             <PageHeaderLib
                 title="Page State"
-                subtitle="État de page centré : 404, erreur, aucun résultat"
+                subtitle="Centered page state: 404, error, no results"
             />
 
             <PageContentLib>

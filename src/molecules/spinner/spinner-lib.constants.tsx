@@ -13,17 +13,17 @@ export const SPINNER_CODE_SIZES = `<div className="flex items-center gap-6">
 
 export const SPINNER_CODE_USE_CASE = `<div className="flex items-center justify-center gap-3 py-12">
   <SpinnerLib size={24} />
-  <SpanLib>Chargement des données…</SpanLib>
+  <SpanLib>Loading data…</SpanLib>
 </div>`;
 
 export const getSpinnerSections = () => [
     {
-        title: "Par défaut (32 px)",
+        title: "Default (32 px)",
         code: SPINNER_CODE_DEFAULT,
         component: <SpinnerLib />,
     },
     {
-        title: "Tailles",
+        title: "Sizes",
         code: SPINNER_CODE_SIZES,
         component: (
             <div className="flex items-center gap-6">
@@ -34,12 +34,12 @@ export const getSpinnerSections = () => [
         ),
     },
     {
-        title: "Cas d'usage : section en cours de chargement",
+        title: "Use case: a section being loaded",
         code: SPINNER_CODE_USE_CASE,
         component: (
             <div className="flex items-center justify-center gap-3 py-12">
                 <SpinnerLib size={24} />
-                <SpanLib>Chargement des données…</SpanLib>
+                <SpanLib>Loading data…</SpanLib>
             </div>
         ),
     },

@@ -6,97 +6,97 @@ const DEMO_ITEMS: ExpandableCardItem[] = [
     {
         id: "am-12",
         label: "n° I-12",
-        group: "Projet de loi n° 324 · 1ère lecture AN",
+        group: "Plan no. 324 · round 1",
         context: "Article 3",
-        status: "Adopté",
+        status: "Accepted",
         tone: "success",
         date: "15/10/2024",
-        summary: "Cette proposition vise à relever le plafond prévu à l'article 3.",
+        summary: "This proposal raises the cap set in section 3.",
         href: "https://example.com/",
     },
     {
         id: "am-40",
         label: "n° I-40",
-        group: "Projet de loi n° 512 · Nouvelle lecture AN",
-        context: "Après l'article 5",
-        status: "Rejeté",
+        group: "Project #512 · Second review",
+        context: "After section 5",
+        status: "Rejected",
         date: "16/10/2024",
-        summary: "Proposition sur le financement des équipes.",
+        summary: "Proposal on team funding.",
     },
 ];
 
 const delay = <T,>(value: T, ms = 600) => new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));
 
 export const EXPANDABLE_CARD_CODE_DEFAULT = `<ExpandableCardLib
-  title="Projet de loi de finances pour 2025"
+  title="2025 annual budget plan"
   href="https://example.com/projets/42"
-  subtitle="Projet de loi de finances de l'année"
-  badges={["Rapporteur pour avis · 1ère lecture AN"]}
+  subtitle="Yearly budget plan"
+  badges={["Reviewer · round 1"]}
   stats={[
-    { label: "déposés", value: 65 },
-    { label: "adoptés", value: 15 },
-    { label: "co-signés", value: 2375 },
+    { label: "submitted", value: 65 },
+    { label: "accepted", value: 15 },
+    { label: "co-signed", value: 2375 },
   ]}
-  itemsLabel="Propositions déposées"
-  // Les éléments consécutifs de même \`group\` sont réunis sous un titre (ici : un par texte)
+  itemsLabel="Submitted proposals"
+  // Consecutive items with the same \`group\` are gathered under a heading (here: one per plan)
   loadItems={() => gateway.getItems()}
 />`;
 
 export const EXPANDABLE_CARD_CODE_EMPTY = `<ExpandableCardLib
-  title="Proposition de loi visant à …"
-  stats={[{ label: "co-signés", value: 12 }]}
-  itemsLabel="Propositions déposées"
-  emptyLabel="Aucune proposition déposée sur ce projet."
+  title="Proposal to …"
+  stats={[{ label: "co-signed", value: 12 }]}
+  itemsLabel="Submitted proposals"
+  emptyLabel="No proposal submitted on this plan."
   loadItems={async () => []}
 />`;
 
 export const EXPANDABLE_CARD_CODE_ERROR = `<ExpandableCardLib
-  title="Dossier indisponible"
-  itemsLabel="Propositions déposées"
-  loadItems={() => Promise.reject(new Error("réseau"))}
+  title="Project unavailable"
+  itemsLabel="Submitted proposals"
+  loadItems={() => Promise.reject(new Error("network"))}
 />`;
 
 export const getExpandableCardSections = () => [
     {
-        title: "Par défaut (détail chargé au dépliage, groupé par texte)",
+        title: "Default (details loaded on expand, grouped by plan)",
         code: EXPANDABLE_CARD_CODE_DEFAULT,
         component: (
             <ExpandableCardLib
-                title="Projet de loi de finances pour 2025"
+                title="2025 annual budget plan"
                 href="https://example.com/"
-                subtitle="Projet de loi de finances de l'année"
-                badges={["Rapporteur pour avis · 1ère lecture AN"]}
+                subtitle="Yearly budget plan"
+                badges={["Reviewer · round 1"]}
                 stats={[
-                    { label: "déposés", value: 65 },
-                    { label: "adoptés", value: 15 },
-                    { label: "co-signés", value: 2375 },
+                    { label: "submitted", value: 65 },
+                    { label: "accepted", value: 15 },
+                    { label: "co-signed", value: 2375 },
                 ]}
-                itemsLabel="Propositions déposées"
+                itemsLabel="Submitted proposals"
                 loadItems={() => delay(DEMO_ITEMS)}
             />
         ),
     },
     {
-        title: "Détail vide",
+        title: "Empty details",
         code: EXPANDABLE_CARD_CODE_EMPTY,
         component: (
             <ExpandableCardLib
-                title="Proposition de loi visant à …"
-                stats={[{ label: "co-signés", value: 12 }]}
-                itemsLabel="Propositions déposées"
-                emptyLabel="Aucune proposition déposée sur ce projet."
+                title="Proposal to …"
+                stats={[{ label: "co-signed", value: 12 }]}
+                itemsLabel="Submitted proposals"
+                emptyLabel="No proposal submitted on this plan."
                 loadItems={() => delay<ExpandableCardItem[]>([])}
             />
         ),
     },
     {
-        title: "Erreur de chargement",
+        title: "Loading error",
         code: EXPANDABLE_CARD_CODE_ERROR,
         component: (
             <ExpandableCardLib
-                title="Dossier indisponible"
-                itemsLabel="Propositions déposées"
-                loadItems={() => delay(null).then(() => Promise.reject(new Error("réseau")))}
+                title="Project unavailable"
+                itemsLabel="Submitted proposals"
+                loadItems={() => delay(null).then(() => Promise.reject(new Error("network")))}
             />
         ),
     },

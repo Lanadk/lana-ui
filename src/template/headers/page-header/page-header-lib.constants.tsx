@@ -3,49 +3,49 @@
 import { PageHeaderLib } from "@/template/headers/page-header/page-header-lib";
 
 export const PAGE_HEADER_CODE_BASIC = `<PageHeader
-  title="Titre de la page"
-  subtitle="Description ou sous-titre de la page"
+  title="Page title"
+  subtitle="Page description or subtitle"
 />`;
 
-export const PAGE_HEADER_CODE_USE_CASE = `// Dans la page Button
+export const PAGE_HEADER_CODE_USE_CASE = `// In the Button page
 <PageHeader
   title="Button"
-  subtitle="Composant bouton avec différentes variantes et options"
+  subtitle="Button component with several variants and options"
 />
 
-// Dans la page Input
+// In the Input page
 <PageHeader
   title="Input"
-  subtitle="Composant input pour recherche, filtres et saisie"
+  subtitle="Input component for search, filters and data entry"
 />
 
-// Dans la page Avatar
+// In the Avatar page
 <PageHeader
   title="Avatar"
-  subtitle="Composant avatar rond avec photo ou initiales en fallback"
+  subtitle="Round avatar component with a photo or initials as fallback"
 />`;
 
-const COLLAPSIBLE_SUBTITLE = "Les commandes de la boutique : statut de chaque commande et détail de chaque article. Par défaut, seules les commandes importantes sont affichées : commandes express, retours et commandes groupées.";
+const COLLAPSIBLE_SUBTITLE = "The shop's orders: status of each order and detail of each item. By default, only important orders are shown: express orders, returns and bulk orders.";
 
 export const PAGE_HEADER_CODE_COLLAPSIBLE = `<PageHeaderLib
   collapsible
   title="Messages"
-  subtitle="Les commandes de la boutique : …"
+  subtitle="The shop's orders: …"
 />`;
 
 export const getPageHeaderSections = () => [
     {
-        title: "Usage basique",
+        title: "Basic usage",
         code: PAGE_HEADER_CODE_BASIC,
         component: (
             <PageHeaderLib
-                title="Titre de la page"
-                subtitle="Description ou sous-titre de la page"
+                title="Page title"
+                subtitle="Page description or subtitle"
             />
         )
     },
     {
-        title: "Sous-titre repliable sur téléphone (pages listes, réduire la fenêtre sous 640 px)",
+        title: "Collapsible subtitle on phones (list pages, shrink the window below 640 px)",
         code: PAGE_HEADER_CODE_COLLAPSIBLE,
         component: (
             <PageHeaderLib
@@ -56,21 +56,21 @@ export const getPageHeaderSections = () => [
         )
     },
     {
-        title: "Exemples réels (pages de composants)",
+        title: "Real examples (component pages)",
         code: PAGE_HEADER_CODE_USE_CASE,
         component: (
             <div className="space-y-8">
                 <PageHeaderLib
                     title="Button"
-                    subtitle="Composant bouton avec différentes variantes et options"
+                    subtitle="Button component with several variants and options"
                 />
                 <PageHeaderLib
                     title="Input"
-                    subtitle="Composant input pour recherche, filtres et saisie"
+                    subtitle="Input component for search, filters and data entry"
                 />
                 <PageHeaderLib
                     title="Avatar"
-                    subtitle="Composant avatar rond avec photo ou initiales en fallback"
+                    subtitle="Round avatar component with a photo or initials as fallback"
                 />
             </div>
         )

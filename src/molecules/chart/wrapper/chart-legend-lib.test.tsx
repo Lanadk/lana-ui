@@ -7,12 +7,12 @@ const ITEMS = [
 ];
 
 describe("ChartLegendLib", () => {
-    it("légende simple sans onToggle : pas de bouton", () => {
+    it("plain legend without onToggle: no button", () => {
         render(<ChartLegendLib items={ITEMS} />);
         expect(screen.queryAllByRole("button")).toHaveLength(0);
     });
 
-    it("légende cliquable : bascule d'un item, items non choisis atténués, « Tout afficher »", () => {
+    it("clickable legend: toggles an item, unpicked items dimmed, “Show all”", () => {
         const onToggle = jest.fn();
         const onReset = jest.fn();
         render(<ChartLegendLib items={ITEMS} selected={["Alpha"]} onToggle={onToggle} onReset={onReset} />);
@@ -24,17 +24,17 @@ describe("ChartLegendLib", () => {
 
         fireEvent.click(beta);
         expect(onToggle).toHaveBeenCalledWith("Beta");
-        fireEvent.click(screen.getByRole("button", { name: "Tout afficher" }));
+        fireEvent.click(screen.getByRole("button", { name: "Show all" }));
         expect(onReset).toHaveBeenCalled();
     });
 
-    it("sans sélection : rien d'atténué, pas de « Tout afficher »", () => {
+    it("no selection: nothing dimmed, no “Show all”", () => {
         render(<ChartLegendLib items={ITEMS} selected={[]} onToggle={jest.fn()} onReset={jest.fn()} />);
-        expect(screen.queryByRole("button", { name: "Tout afficher" })).toBeNull();
+        expect(screen.queryByRole("button", { name: "Show all" })).toBeNull();
         expect(screen.getByRole("button", { name: "Beta" }).className).not.toContain("--off");
     });
 
-    it("toggleLegendSelection ajoute puis retire", () => {
+    it("toggleLegendSelection adds then removes", () => {
         expect(toggleLegendSelection(["Alpha"], "Beta")).toEqual(["Alpha", "Beta"]);
         expect(toggleLegendSelection(["Alpha", "Beta"], "Alpha")).toEqual(["Beta"]);
     });

@@ -12,7 +12,7 @@ export default function TabsPage() {
         <div>
             <PageHeaderLib
                 title="Tabs"
-                subtitle="Onglets accessibles pour découper une page en vues"
+                subtitle="Accessible tabs to split a page into views"
             />
 
             <PageContentLib>

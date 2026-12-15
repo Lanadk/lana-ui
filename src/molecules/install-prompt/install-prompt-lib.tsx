@@ -6,28 +6,28 @@ import { ArrowDown, X } from "lucide-react";
 import { ButtonLib } from "@/atoms/button/button-lib";
 
 export interface InstallPromptLibProps {
-    /** Icône de l'application (image carrée). */
+    /** App icon (square image). */
     icon: React.ReactNode;
     title: string;
-    /** Ce que l'installation apporte, en une phrase. */
+    /** What installing brings, in one sentence. */
     description: React.ReactNode;
-    /** Étapes à suivre quand l'utilisateur installe lui-même (iPhone) : liste numérotée. */
+    /** Steps to follow when the user installs it themselves (iPhone): numbered list. */
     steps?: React.ReactNode[];
-    /** Bouton d'installation, quand le navigateur sait installer en un geste (Android). */
+    /** Install button, when the browser can install in one tap (Android). */
     action?: { label: string; onClick: () => void };
-    /** Flèche animée sous le bandeau, vers une commande du navigateur située en bas de l'écran (Partager sur iPhone). */
+    /** Animated arrow under the banner, towards a browser command at the bottom of the screen (Share on iPhone). */
     pointsDown?: boolean;
     onDismiss: () => void;
-    /** Nom accessible du bouton de fermeture. */
+    /** Accessible name of the close button. */
     dismissLabel?: string;
     className?: string;
 }
 
 /**
- * Suggestion d'installer le site comme une application. Non positionnée :
- * l'appelant la place (en bas de l'écran, dans une démo…).
- * `role="region"` nommée par son titre, pas `alert` : elle ne doit pas
- * interrompre un lecteur d'écran à son apparition.
+ * Suggestion to install the site as an app. Not positioned:
+ * the caller places it (at the bottom of the screen, in a demo…).
+ * `role="region"` named by its title, not `alert`: it must not
+ * interrupt a screen reader when it appears.
  */
 export const InstallPromptLib: React.FC<InstallPromptLibProps> = ({
     icon,

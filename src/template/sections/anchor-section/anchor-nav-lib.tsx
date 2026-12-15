@@ -8,14 +8,14 @@ import {AnchorSection} from "@/template/sections/anchor-section/anchor.types";
 interface AnchorNavLibProps {
     className?: string;
     sections: AnchorSection[];
-    /** Label affiché au-dessus de la liste (défaut : "Sections") */
+    /** Label shown above the list (default: "Sections") */
     label?: string;
 }
 
 /**
  * AnchorNavLib
- * Nav latérale sticky générique avec IntersectionObserver.
- * Utilisable sur n'importe quelle page via AnchorLayoutLib.
+ * Generic sticky side nav with IntersectionObserver.
+ * Usable on any page through AnchorLayoutLib.
  */
 export const AnchorNavLib: React.FC<AnchorNavLibProps> = ({ className,
                                                               sections,
@@ -36,11 +36,11 @@ export const AnchorNavLib: React.FC<AnchorNavLibProps> = ({ className,
             { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
         );
 
-        // Les sections peuvent arriver APRÈS le montage de la nav (ex: les
-        // sections qui ne s'affichent qu'une fois leurs données
-        // chargée, un spinner avant) ou être remplacées par un re-rendu : on
-        // (ré)attache l'observateur à chaque changement du DOM plutôt qu'une
-        // seule fois, sinon la nav ne suit jamais le défilement.
+        // Sections can arrive AFTER the nav mounts (e.g.
+        // sections shown only once their data is
+        // loaded, a spinner before) or be replaced by a re-render: the
+        // observer is (re)attached on every DOM change rather than
+        // once, otherwise the nav never follows scrolling.
         const attach = () => {
             for (const { id } of sections) {
                 const el = document.getElementById(id);

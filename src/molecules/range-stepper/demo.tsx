@@ -12,7 +12,7 @@ export default function RangeStepperPage() {
         <div>
             <PageHeaderLib
                 title="RangeStepper"
-                subtitle="Curseur avec boutons − / + pour viser une valeur précise, au doigt comme à la souris"
+                subtitle="Slider with − / + buttons to hit a precise value, by finger or mouse"
             />
 
             <PageContentLib>

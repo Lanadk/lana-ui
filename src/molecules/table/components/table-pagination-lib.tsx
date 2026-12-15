@@ -13,9 +13,9 @@ type Props = {
 
     onPrevAction: () => void;
     onNextAction: () => void;
-    /** Affiche « Première » quand fourni. */
+    /** Shows "First" when given. */
     onFirstAction?: () => void;
-    /** Affiche « Dernière » quand fourni. */
+    /** Shows "Last" when given. */
     onLastAction?: () => void;
     className?: string;
 };
@@ -32,8 +32,8 @@ export function TablePaginationLib({
                                        className = "",
                                    }: Props) {
     const l = useLanaLabels().table;
-    const auDebut = page <= 1 || !!loading;
-    const aLaFin = page >= pageCount || !!loading;
+    const atStart = page <= 1 || !!loading;
+    const atEnd = page >= pageCount || !!loading;
     return (
         <div className={`table-pagination ${className}`}>
             {onFirstAction && (
@@ -43,7 +43,7 @@ export function TablePaginationLib({
                     variant="secondary"
                     onClick={onFirstAction}
                     type="button"
-                    disabled={auDebut}
+                    disabled={atStart}
                 />
             )}
             <ButtonLib
@@ -52,7 +52,7 @@ export function TablePaginationLib({
                 variant="secondary"
                 onClick={onPrevAction}
                 type="button"
-                disabled={auDebut}
+                disabled={atStart}
             />
 
             <SpanLib className="table-pagination__info">
@@ -67,7 +67,7 @@ export function TablePaginationLib({
                 variant="secondary"
                 onClick={onNextAction}
                 type="button"
-                disabled={aLaFin}
+                disabled={atEnd}
             />
 
             {onLastAction && (
@@ -77,7 +77,7 @@ export function TablePaginationLib({
                     variant="secondary"
                     onClick={onLastAction}
                     type="button"
-                    disabled={aLaFin}
+                    disabled={atEnd}
                 />
             )}
         </div>

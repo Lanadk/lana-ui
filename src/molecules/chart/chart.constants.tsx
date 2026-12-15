@@ -9,226 +9,226 @@ import { RadarChartLib } from "@/molecules/chart/radar-chart/radar-chart-lib";
 import { ChartLoadingFrame, LazyBarChartLib } from "@/molecules/chart/lazy-charts";
 import type { ChartColorByLabel } from "@/molecules/chart/theme/chart-colors";
 
-/** Couleur fixe par catégorie : une région garde sa couleur d'un graphique à l'autre, quel que soit l'ordre des données. */
+/** Fixed color per category: a region keeps its color from one chart to another, whatever the data order. */
 const REGION_COLORS: Record<string, string> = {
-    Nord: "var(--lana-chart-1)",
-    Sud: "var(--lana-chart-2)",
-    Est: "var(--lana-chart-3)",
-    Ouest: "var(--lana-chart-4)",
-    Centre: "var(--lana-chart-5)",
-    Outre: "var(--lana-chart-6)",
+    North: "var(--lana-chart-1)",
+    South: "var(--lana-chart-2)",
+    East: "var(--lana-chart-3)",
+    West: "var(--lana-chart-4)",
+    Center: "var(--lana-chart-5)",
+    Overseas: "var(--lana-chart-6)",
 };
 
 const regionColor: ChartColorByLabel = (label) => REGION_COLORS[label];
 
-const CODE_REGION_COLOR = `// Couleur fixe par libellé ; un libellé inconnu prend la palette (--chart-1…8).
+const CODE_REGION_COLOR = `// Fixed color per label; an unknown label falls back to the palette (--chart-1…8).
 const REGION_COLORS: Record<string, string> = {
-  Nord: "var(--lana-chart-1)",
-  Sud: "var(--lana-chart-2)",
-  Est: "var(--lana-chart-3)",
-  Ouest: "var(--lana-chart-4)",
+  North: "var(--lana-chart-1)",
+  South: "var(--lana-chart-2)",
+  East: "var(--lana-chart-3)",
+  West: "var(--lana-chart-4)",
 };
 const regionColor: ChartColorByLabel = (label) => REGION_COLORS[label];`;
 
-const CODE_LAZY_CHART = `// Même API que BarChartLib ; le code de @mui/x-charts n'est téléchargé qu'au premier affichage.
-// Un cadre de même hauteur occupe la place pendant ce temps. Existe pour chaque graphique (LazyLineChartLib…).
+const CODE_LAZY_CHART = `// Same API as BarChartLib; the @mui/x-charts code is only downloaded on first render.
+// A frame of the same height holds the space meanwhile. Exists for every chart (LazyLineChartLib…).
 import { LazyBarChartLib } from "lana-ui/charts";
 
-LazyBarChartLib.preload(); // facultatif : lance le téléchargement plus tôt
+LazyBarChartLib.preload(); // optional: starts the download earlier
 
-<LazyBarChartLib title="Ventes par mois" data={monthlySales} />`;
+<LazyBarChartLib title="Sales per month" data={monthlySales} />`;
 
-const CODE_CHART_LOADING_FRAME = `// Graphique en attente de ses données, sans charger @mui/x-charts.
-<ChartLoadingFrame title="Ventes par mois" subtitle="En attente des données" />`;
+const CODE_CHART_LOADING_FRAME = `// Chart waiting for its data, without loading @mui/x-charts.
+<ChartLoadingFrame title="Sales per month" subtitle="Waiting for data" />`;
 
 const CODE_BAR_CHART_DEFAULT = `const monthlySales = [
   { label: "Jan", value: 12 },
-  { label: "Fév", value: 18 },
-  { label: "Mars", value: 21 },
-  { label: "Avr", value: 17 },
+  { label: "Feb", value: 18 },
+  { label: "Mar", value: 21 },
+  { label: "Apr", value: 17 },
 ];
 
 <BarChartLib
-  title="Ventes mensuelles"
-  subtitle="Série simple, palette par défaut"
+  title="Monthly sales"
+  subtitle="Single series, default palette"
   data={monthlySales}
 />`;
 
 const CODE_BAR_CHART_COLOR_BY_LABEL = `${CODE_REGION_COLOR}
 
 const salesByRegion = [
-  { label: "Nord", value: 72 },
-  { label: "Sud", value: 88 },
-  { label: "Est", value: 96 },
-  { label: "Ouest", value: 41 },
+  { label: "North", value: 72 },
+  { label: "South", value: 88 },
+  { label: "East", value: 96 },
+  { label: "West", value: 41 },
 ];
 
-// Série simple + colorByLabel : une couleur par barre, sans légende.
+// Single series + colorByLabel: one color per bar, no legend.
 <BarChartLib
-  title="Ventes par région"
-  subtitle="Une couleur par catégorie"
+  title="Sales by region"
+  subtitle="One color per category"
   colorByLabel={regionColor}
   data={salesByRegion}
 />`;
 
 const CODE_BAR_CHART_MULTI_DEFAULT = `const monthlyComparison = [
   { label: "Jan", online: 12, store: 18 },
-  { label: "Fév", online: 15, store: 16 },
-  { label: "Mars", online: 19, store: 14 },
+  { label: "Feb", online: 15, store: 16 },
+  { label: "Mar", online: 19, store: 14 },
 ];
 
 <BarChartLib
   title="Comparaison mensuelle"
-  subtitle="Multi-séries, palette par défaut"
+  subtitle="Multi-series, default palette"
   data={monthlyComparison}
   series={[
-    { dataKey: "online", label: "En ligne" },
+    { dataKey: "online", label: "Online" },
     { dataKey: "store", label: "En magasin" },
   ]}
 />`;
 
 const CODE_BAR_CHART_MULTI_COLOR_BY_LABEL = `const monthlyByRegion = [
-  { label: "Jan", nord: 12, sud: 18, est: 9 },
-  { label: "Fév", nord: 15, sud: 16, est: 11 },
-  { label: "Mars", nord: 19, sud: 14, est: 13 },
+  { label: "Jan", north:12, south:18, east:9 },
+  { label: "Feb", north:15, south:16, east:11 },
+  { label: "Mar", north:19, south:14, east:13 },
 ];
 
-// Multi-séries : colorByLabel reçoit le libellé de chaque série.
+// Multi-series: colorByLabel receives each series' label.
 <BarChartLib
-  title="Ventes mensuelles par région"
-  subtitle="Une couleur par série"
+  title="Monthly sales by region"
+  subtitle="One color per series"
   colorByLabel={regionColor}
   data={monthlyByRegion}
   series={[
-    { dataKey: "nord", label: "Nord" },
-    { dataKey: "sud", label: "Sud" },
-    { dataKey: "est", label: "Est" },
+    { dataKey: "north", label: "North" },
+    { dataKey: "south", label: "South" },
+    { dataKey: "east", label: "East" },
   ]}
 />`;
 
 const CODE_PIE_CHART_DEFAULT = `const channelData = [
-  { label: "En ligne", value: 421 },
+  { label: "Online", value: 421 },
   { label: "En magasin", value: 156 },
-  { label: "Par téléphone", value: 23 },
+  { label: "By phone", value: 23 },
 ];
 
 <PieChartLib
-  title="Canaux de vente"
-  subtitle="Palette par défaut"
+  title="Sales channels"
+  subtitle="Default palette"
   data={channelData}
 />`;
 
 const CODE_PIE_CHART_COLOR_BY_LABEL = `<PieChartLib
-  title="Répartition"
-  subtitle="Ventes par région"
+  title="Breakdown"
+  subtitle="Sales by region"
   colorByLabel={regionColor}
   data={salesByRegion}
 />`;
 
 const CODE_DONUT_CHART_DEFAULT = `const statusData = [
-  { id: "done", label: "Terminées", value: 421 },
-  { id: "pending", label: "En attente", value: 156 },
+  { id: "done", label: "Completed", value: 421 },
+  { id: "pending", label: "Pending", value: 156 },
 ];
 
 <DonutChartLib
-  title="Commandes"
+  title="Orders"
   data={statusData}
 />`;
 
 const CODE_DONUT_CHART_COLOR_BY_LABEL = `const storesByRegion = [
-  { id: "nord", label: "Nord", value: 122 },
-  { id: "sud", label: "Sud", value: 91 },
-  { id: "est", label: "Est", value: 71 },
-  // Une couleur explicite l'emporte sur colorByLabel.
-  { id: "ouest", label: "Ouest", value: 69, color: "var(--lana-chart-8)" },
+  { id: "north", label: "North", value: 122 },
+  { id: "south", label: "South", value: 91 },
+  { id: "east", label: "East", value: 71 },
+  // An explicit color takes precedence over colorByLabel.
+  { id: "west", label: "West", value: 69, color: "var(--lana-chart-8)" },
 ];
 
 <DonutChartLib
-  title="Magasins par région"
-  subtitle="Couleur explicite prioritaire"
+  title="Stores by region"
+  subtitle="Explicit color takes precedence"
   colorByLabel={regionColor}
   data={storesByRegion}
 />`;
 
 const CODE_LINE_CHART_DEFAULT = `const trendData = [
   { label: "Jan", value: 12 },
-  { label: "Fév", value: 18 },
-  { label: "Mars", value: 21 },
-  { label: "Avr", value: 17 },
+  { label: "Feb", value: 18 },
+  { label: "Mar", value: 21 },
+  { label: "Apr", value: 17 },
 ];
 
 <LineChartLib
-  title="Évolution"
-  subtitle="Série simple, palette par défaut"
+  title="Trend"
+  subtitle="Single series, default palette"
   data={trendData}
 />`;
 
 const CODE_LINE_CHART_COLOR = `<LineChartLib
-  title="Évolution de la région Est"
-  subtitle="Série simple, couleur imposée"
+  title="East region trend"
+  subtitle="Single series, forced color"
   color="var(--lana-chart-3)"
   data={trendData}
 />`;
 
 const CODE_LINE_CHART_MULTI_DEFAULT = `const lineComparison = [
   { label: "Jan", online: 12, store: 18 },
-  { label: "Fév", online: 15, store: 16 },
-  { label: "Mars", online: 19, store: 14 },
-  { label: "Avr", online: 17, store: 13 },
+  { label: "Feb", online: 15, store: 16 },
+  { label: "Mar", online: 19, store: 14 },
+  { label: "Apr", online: 17, store: 13 },
 ];
 
 <LineChartLib
-  title="Évolution comparée"
-  subtitle="Multi-séries, palette par défaut"
+  title="Compared trend"
+  subtitle="Multi-series, default palette"
   data={lineComparison}
   series={[
-    { dataKey: "online", label: "En ligne" },
+    { dataKey: "online", label: "Online" },
     { dataKey: "store", label: "En magasin" },
   ]}
 />`;
 
 const CODE_LINE_CHART_MULTI_COLOR_BY_LABEL = `const lineRegions = [
-  { label: "Jan", nord: 12, sud: 18, est: 9 },
-  { label: "Fév", nord: 15, sud: 16, est: 11 },
-  { label: "Mars", nord: 19, sud: 14, est: 13 },
-  { label: "Avr", nord: 17, sud: 12, est: 15 },
+  { label: "Jan", north:12, south:18, east:9 },
+  { label: "Feb", north:15, south:16, east:11 },
+  { label: "Mar", north:19, south:14, east:13 },
+  { label: "Apr", north:17, south:12, east:15 },
 ];
 
 <LineChartLib
-  title="Évolution des régions"
-  subtitle="Multi-séries, une couleur par catégorie"
+  title="Regions trend"
+  subtitle="Multi-series, one color per category"
   colorByLabel={regionColor}
   data={lineRegions}
   series={[
-    { dataKey: "nord", label: "Nord" },
-    { dataKey: "sud", label: "Sud" },
-    { dataKey: "est", label: "Est" },
+    { dataKey: "north", label: "North" },
+    { dataKey: "south", label: "South" },
+    { dataKey: "east", label: "East" },
   ]}
 />`;
 
 const CODE_DASHED_LINE_CHART_DEFAULT = `<DashedLineChartLib
-  title="Ventes mensuelles estimées"
-  subtitle="Palette par défaut"
+  title="Estimated monthly sales"
+  subtitle="Default palette"
   data={trendData}
 />`;
 
 const CODE_DASHED_LINE_CHART_COLOR = `<DashedLineChartLib
-  title="Ventes estimées de la région Sud"
-  subtitle="Couleur imposée"
+  title="Estimated sales of the South region"
+  subtitle="Forced color"
   color="var(--lana-chart-2)"
   data={trendData}
 />`;
 
 const CODE_DASHED_LINE_CHART_MULTI_DEFAULT = `const dashedComparison = [
   { label: "Jan", projectionA: 12, projectionB: 18 },
-  { label: "Fév", projectionA: 15, projectionB: 16 },
-  { label: "Mars", projectionA: 19, projectionB: 14 },
-  { label: "Avr", projectionA: 17, projectionB: 13 },
+  { label: "Feb", projectionA: 15, projectionB: 16 },
+  { label: "Mar", projectionA: 19, projectionB: 14 },
+  { label: "Apr", projectionA: 17, projectionB: 13 },
 ];
 
 <DashedLineChartLib
-  title="Projection comparée"
-  subtitle="Multi-séries, palette par défaut"
+  title="Compared projection"
+  subtitle="Multi-series, default palette"
   data={dashedComparison}
   series={[
     { dataKey: "projectionA", label: "Projection A" },
@@ -237,39 +237,39 @@ const CODE_DASHED_LINE_CHART_MULTI_DEFAULT = `const dashedComparison = [
 />`;
 
 const CODE_DASHED_LINE_CHART_MULTI_COLOR_BY_LABEL = `<DashedLineChartLib
-  title="Projection des régions"
-  subtitle="Multi-séries, une couleur par catégorie"
+  title="Regions projection"
+  subtitle="Multi-series, one color per category"
   colorByLabel={regionColor}
   data={lineRegions}
   series={[
-    { dataKey: "nord", label: "Nord" },
-    { dataKey: "sud", label: "Sud" },
-    { dataKey: "est", label: "Est" },
+    { dataKey: "north", label: "North" },
+    { dataKey: "south", label: "South" },
+    { dataKey: "east", label: "East" },
   ]}
 />`;
 
 const CODE_STACKED_CHART = `const satisfactionByRegion = [
-  { label: "Nord", satisfied: 12, neutral: 30, unsatisfied: 4 },
-  { label: "Sud", satisfied: 40, neutral: 8, unsatisfied: 2 },
-  { label: "Est", satisfied: 9, neutral: 27, unsatisfied: 6 },
+  { label: "North", satisfied: 12, neutral: 30, unsatisfied: 4 },
+  { label: "South", satisfied: 40, neutral: 8, unsatisfied: 2 },
+  { label: "East", satisfied: 9, neutral: 27, unsatisfied: 6 },
 ];
 
-// Un segment par série, empilés ; sans color, la palette s'applique dans l'ordre.
+// One segment per series, stacked; without color, the palette applies in order.
 <StackedBarChartLib
-  title="Satisfaction par région"
-  subtitle="Satisfaits / Neutres / Insatisfaits"
+  title="Satisfaction by region"
+  subtitle="Satisfied / Neutral / Dissatisfied"
   data={satisfactionByRegion}
   series={[
-    { dataKey: "satisfied", label: "Satisfaits", color: "var(--lana-ui-success)" },
-    { dataKey: "neutral", label: "Neutres", color: "var(--lana-ui-warning)" },
-    { dataKey: "unsatisfied", label: "Insatisfaits", color: "var(--lana-ui-danger)" },
+    { dataKey: "satisfied", label: "Satisfied", color: "var(--lana-ui-success)" },
+    { dataKey: "neutral", label: "Neutral", color: "var(--lana-ui-warning)" },
+    { dataKey: "unsatisfied", label: "Unsatisfied", color: "var(--lana-ui-danger)" },
   ]}
 />`;
 
 const CODE_SCATTER_CHART_DEFAULT = `const genericScatterSeries = [
   {
-    id: "serie-a",
-    label: "Série A",
+    id: "series-a",
+    label: "Series A",
     data: [
       { id: "a-1", x: 12, y: 45 },
       { id: "a-2", x: 18, y: 38 },
@@ -277,8 +277,8 @@ const CODE_SCATTER_CHART_DEFAULT = `const genericScatterSeries = [
     ],
   },
   {
-    id: "serie-b",
-    label: "Série B",
+    id: "series-b",
+    label: "Series B",
     data: [
       { id: "b-1", x: 10, y: 52 },
       { id: "b-2", x: 22, y: 48 },
@@ -289,70 +289,70 @@ const CODE_SCATTER_CHART_DEFAULT = `const genericScatterSeries = [
 
 <ScatterChartLib
   title="Nuage de points"
-  subtitle="Palette par défaut"
-  xLabel="Axe X"
-  yLabel="Axe Y"
+  subtitle="Default palette"
+  xLabel="X axis"
+  yLabel="Y axis"
   series={genericScatterSeries}
 />`;
 
-const CODE_SCATTER_CHART_SEUILS = `// Une rangée par catégorie : y = rang + petit décalage ; graduations nommées.
+const CODE_SCATTER_CHART_THRESHOLDS = `// One row per category: y = rank + small offset; named ticks.
 <ScatterChartLib
-  title="Objectif atteint par trimestre"
+  title="Target reached per quarter"
   xMin={40}
   xMax={100}
   xSuffix="%"
-  yTicks={[{ value: 0, label: "T1" }, { value: 1, label: "T2" }]}
+  yTicks={[{ value: 0, label: "Q1" }, { value: 1, label: "Q2" }]}
   markerSize={4}
   referenceLines={[{ x: 50, label: "½" }, { x: 200 / 3, label: "2/3" }]}
   series={[
-    { id: "sous", label: "Sous le seuil", color: "var(--lana-ui-danger)",
-      data: [{ id: "s-1", x: 48, y: 0.1, label: "Magasin A · 48 %" }] },
+    { id: "below", label: "Below threshold", color: "var(--lana-ui-danger)",
+      data: [{ id: "s-1", x: 48, y: 0.1, label: "StoreA · 48 %" }] },
     // ...
   ]}
 />`;
 
-const CODE_SCATTER_CHART_DEUX_AXES = `// Seuils sur les deux axes : repère vertical { x }, horizontal { y }.
+const CODE_SCATTER_CHART_TWO_AXES = `// Thresholds on both axes: vertical marker { x }, horizontal { y }.
 <ScatterChartLib
-  title="Objectif annuel et objectif mensuel"
+  title="Yearly target and monthly target"
   xMin={0} xMax={100} xSuffix="%"
   yMin={0} yMax={100} ySuffix="%"
   referenceLines={[{ x: 200 / 3, label: "2/3" }, { y: 200 / 3, label: "2/3" }]}
-  series={parSeuil}
-  // Sélecteur « Couleur » : mêmes points, autres séries.
+  series={byThreshold}
+  // "Color" selector: same points, other series.
   colorings={[
-    { id: "seuil", label: "Seuil", series: parSeuil },
-    { id: "region", label: "Région", series: parRegion },
+    { id: "threshold", label: "Threshold", series: byThreshold },
+    { id: "region", label: "Region", series: byRegion },
   ]}
 />`;
 
-const deuxAxesScatterSeries = [
+const twoAxesScatterSeries = [
     {
-        id: "sans",
-        label: "Au-dessus des 2/3 sur les deux axes",
+        id: "above",
+        label: "Above 2/3 on both axes",
         color: "var(--lana-ui-success)",
-        data: [{ id: "d-1", x: 95, y: 78, label: "Magasin A" }, { id: "d-2", x: 88, y: 70, label: "Magasin B" }],
+        data: [{ id: "d-1", x: 95, y: 78, label: "StoreA" }, { id: "d-2", x: 88, y: 70, label: "StoreB" }],
     },
     {
-        id: "simule",
-        label: "Sous les 2/3 en ordonnée seulement",
+        id: "below",
+        label: "Below 2/3 on the y axis only",
         color: "var(--lana-ui-danger)",
         data: [
-            { id: "d-3", x: 92, y: 31, label: "Magasin C" },
-            { id: "d-4", x: 80, y: 18, label: "Magasin D" },
-            { id: "d-5", x: 70, y: 45, label: "Magasin E" },
+            { id: "d-3", x: 92, y: 31, label: "StoreC" },
+            { id: "d-4", x: 80, y: 18, label: "StoreD" },
+            { id: "d-5", x: 70, y: 45, label: "StoreE" },
         ],
     },
 ];
 
-const deuxAxesParRegion = [
-    { id: "nord", label: "Nord", color: "var(--lana-chart-1)", data: [{ id: "d-1", x: 95, y: 78, label: "Magasin A" }, { id: "d-3", x: 92, y: 31, label: "Magasin C" }] },
-    { id: "sud", label: "Sud", color: "var(--lana-chart-2)", data: [{ id: "d-2", x: 88, y: 70, label: "Magasin B" }, { id: "d-4", x: 80, y: 18, label: "Magasin D" }, { id: "d-5", x: 70, y: 45, label: "Magasin E" }] },
+const twoAxesByRegion = [
+    { id: "north", label: "North", color: "var(--lana-chart-1)", data: [{ id: "d-1", x: 95, y: 78, label: "StoreA" }, { id: "d-3", x: 92, y: 31, label: "StoreC" }] },
+    { id: "south", label: "South", color: "var(--lana-chart-2)", data: [{ id: "d-2", x: 88, y: 70, label: "StoreB" }, { id: "d-4", x: 80, y: 18, label: "StoreD" }, { id: "d-5", x: 70, y: 45, label: "StoreE" }] },
 ];
 
 const CODE_SCATTER_CHART_COLOR_BY_LABEL = `const storeSeries = [
   {
-    id: "nord",
-    label: "Nord",
+    id: "north",
+    label: "North",
     data: [
       { id: "n-1", x: 128, y: 91 },
       { id: "n-2", x: 154, y: 83 },
@@ -360,8 +360,8 @@ const CODE_SCATTER_CHART_COLOR_BY_LABEL = `const storeSeries = [
     ],
   },
   {
-    id: "sud",
-    label: "Sud",
+    id: "south",
+    label: "South",
     data: [
       { id: "s-1", x: 77, y: 95 },
       { id: "s-2", x: 66, y: 93 },
@@ -372,179 +372,179 @@ const CODE_SCATTER_CHART_COLOR_BY_LABEL = `const storeSeries = [
 ];
 
 <ScatterChartLib
-  title="Performance des magasins"
-  subtitle="Commandes vs satisfaction"
+  title="Store performance"
+  subtitle="Orders vs satisfaction"
   colorByLabel={regionColor}
-  xLabel="Commandes"
+  xLabel="Orders"
   yLabel="Satisfaction (%)"
   series={storeSeries}
 />`;
 
 const CODE_RADAR_CHART_DEFAULT = `<RadarChartLib
-  title="Profil de compétences"
-  subtitle="Un axe par dimension, 0 au centre, 100 au bord"
-  axes={["Vitesse", "Précision", "Endurance", "Technique", "Esprit d'équipe"]}
+  title="Skills profile"
+  subtitle="One axis per dimension, 0 at the center, 100 at the edge"
+  axes={["Speed", "Accuracy", "Stamina", "Technique", "Teamwork"]}
   series={[
-    { id: "a", label: "Profil A", data: [82, 40, 65, 20, 55] },
-    { id: "b", label: "Profil B", data: [60, 85, 30, 70, 45] },
+    { id: "a", label: "Profile A", data: [82, 40, 65, 20, 55] },
+    { id: "b", label: "Profile B", data: [60, 85, 30, 70, 45] },
   ]}
 />`;
 
-const CODE_RADAR_CHART_COLOR_BY_LABEL = `// N catégories = N axes ; une série par catégorie, sélectionnable par puces.
+const CODE_RADAR_CHART_COLOR_BY_LABEL = `// N categories = N axes; one series per category, selectable with chips.
 <RadarChartLib
-  title="Similarité entre régions"
+  title="Similarity between regions"
   colorByLabel={regionColor}
   valueSuffix="%"
   selectable
-  defaultSelected={["Est"]}
+  defaultSelected={["East"]}
   maxSelected={3}
-  coloredAxes // libellés d'axes dans la couleur de chaque catégorie
-  axes={["Nord", "Sud", "Est", "Ouest", "Centre", "Outre"]}
+  coloredAxes // axis labels in each category's color
+  axes={["North", "South", "East", "West", "Center", "Overseas"]}
   series={[
-    { id: "Est", label: "Est", data: [78, 88, 100, 55, 40, 30] },
-    // ...une série par région
+    { id: "East", label: "East", data: [78, 88, 100, 55, 40, 30] },
+    // ...one series per region
   ]}
 />`;
 
-const radarAxesRegions = ["Nord", "Sud", "Est", "Ouest", "Centre", "Outre"];
+const radarAxesRegions = ["North", "South", "East", "West", "Center", "Overseas"];
 const radarSeriesRegions = [
-    { id: "Nord", label: "Nord", data: [100, 85, 78, 30, 22, 25] },
-    { id: "Sud", label: "Sud", data: [85, 100, 88, 42, 30, 24] },
-    { id: "Est", label: "Est", data: [78, 88, 100, 55, 40, 30] },
-    { id: "Ouest", label: "Ouest", data: [30, 42, 55, 100, 82, 48] },
-    { id: "Centre", label: "Centre", data: [22, 30, 40, 82, 100, 62] },
-    { id: "Outre", label: "Outre", data: [25, 24, 30, 48, 62, 100] },
+    { id: "North", label: "North", data: [100, 85, 78, 30, 22, 25] },
+    { id: "South", label: "South", data: [85, 100, 88, 42, 30, 24] },
+    { id: "East", label: "East", data: [78, 88, 100, 55, 40, 30] },
+    { id: "West", label: "West", data: [30, 42, 55, 100, 82, 48] },
+    { id: "Center", label: "Center", data: [22, 30, 40, 82, 100, 62] },
+    { id: "Overseas", label: "Overseas", data: [25, 24, 30, 48, 62, 100] },
 ];
 
 const salesByRegion = [
-    { label: "Nord", value: 72 },
-    { label: "Sud", value: 88 },
-    { label: "Est", value: 96 },
-    { label: "Ouest", value: 41 },
-    { label: "Centre", value: 41 },
-    { label: "Outre", value: 41 },
+    { label: "North", value: 72 },
+    { label: "South", value: 88 },
+    { label: "East", value: 96 },
+    { label: "West", value: 41 },
+    { label: "Center", value: 41 },
+    { label: "Overseas", value: 41 },
 ];
 
 const monthlySales = [
     { label: "Jan", value: 12 },
-    { label: "Fév", value: 18 },
-    { label: "Mars", value: 21 },
-    { label: "Avr", value: 17 },
+    { label: "Feb", value: 18 },
+    { label: "Mar", value: 21 },
+    { label: "Apr", value: 17 },
 ];
 
 const monthlyComparison = [
     { label: "Jan", online: 12, store: 18 },
-    { label: "Fév", online: 15, store: 16 },
-    { label: "Mars", online: 19, store: 14 },
+    { label: "Feb", online: 15, store: 16 },
+    { label: "Mar", online: 19, store: 14 },
 ];
 
 const monthlyByRegion = [
-    { label: "Jan", nord: 12, sud: 18, est: 9 },
-    { label: "Fév", nord: 15, sud: 16, est: 11 },
-    { label: "Mars", nord: 19, sud: 14, est: 13 },
+    { label: "Jan", north:12, south:18, east:9 },
+    { label: "Feb", north:15, south:16, east:11 },
+    { label: "Mar", north:19, south:14, east:13 },
 ];
 
 const regionSeries = [
-    { dataKey: "nord", label: "Nord" },
-    { dataKey: "sud", label: "Sud" },
-    { dataKey: "est", label: "Est" },
+    { dataKey: "north", label: "North" },
+    { dataKey: "south", label: "South" },
+    { dataKey: "east", label: "East" },
 ];
 
 const channelData = [
-    { label: "En ligne", value: 421 },
+    { label: "Online", value: 421 },
     { label: "En magasin", value: 156 },
-    { label: "Par téléphone", value: 23 },
+    { label: "By phone", value: 23 },
 ];
 
 const statusData = [
-    { id: "done", label: "Terminées", value: 421 },
-    { id: "pending", label: "En attente", value: 156 },
+    { id: "done", label: "Completed", value: 421 },
+    { id: "pending", label: "Pending", value: 156 },
 ];
 
 const storesByRegion = [
-    { id: "nord", label: "Nord", value: 122 },
-    { id: "sud", label: "Sud", value: 91 },
-    { id: "est", label: "Est", value: 71 },
-    { id: "ouest", label: "Ouest", value: 69, color: "var(--lana-chart-8)" },
+    { id: "north", label: "North", value: 122 },
+    { id: "south", label: "South", value: 91 },
+    { id: "east", label: "East", value: 71 },
+    { id: "west", label: "West", value: 69, color: "var(--lana-chart-8)" },
 ];
 
 const trendData = [
     { label: "Jan", value: 12 },
-    { label: "Fév", value: 18 },
-    { label: "Mars", value: 21 },
-    { label: "Avr", value: 17 },
+    { label: "Feb", value: 18 },
+    { label: "Mar", value: 21 },
+    { label: "Apr", value: 17 },
 ];
 
 const lineComparison = [
     { label: "Jan", online: 12, store: 18 },
-    { label: "Fév", online: 15, store: 16 },
-    { label: "Mars", online: 19, store: 14 },
-    { label: "Avr", online: 17, store: 13 },
+    { label: "Feb", online: 15, store: 16 },
+    { label: "Mar", online: 19, store: 14 },
+    { label: "Apr", online: 17, store: 13 },
 ];
 
 const lineRegions = [
-    { label: "Jan", nord: 12, sud: 18, est: 9 },
-    { label: "Fév", nord: 15, sud: 16, est: 11 },
-    { label: "Mars", nord: 19, sud: 14, est: 13 },
-    { label: "Avr", nord: 17, sud: 12, est: 15 },
+    { label: "Jan", north:12, south:18, east:9 },
+    { label: "Feb", north:15, south:16, east:11 },
+    { label: "Mar", north:19, south:14, east:13 },
+    { label: "Apr", north:17, south:12, east:15 },
 ];
 
 const dashedComparison = [
     { label: "Jan", projectionA: 12, projectionB: 18 },
-    { label: "Fév", projectionA: 15, projectionB: 16 },
-    { label: "Mars", projectionA: 19, projectionB: 14 },
-    { label: "Avr", projectionA: 17, projectionB: 13 },
+    { label: "Feb", projectionA: 15, projectionB: 16 },
+    { label: "Mar", projectionA: 19, projectionB: 14 },
+    { label: "Apr", projectionA: 17, projectionB: 13 },
 ];
 
 const satisfactionByRegion = [
-    { label: "Nord", satisfied: 12, neutral: 30, unsatisfied: 4 },
-    { label: "Sud", satisfied: 40, neutral: 8, unsatisfied: 2 },
-    { label: "Est", satisfied: 9, neutral: 27, unsatisfied: 6 },
+    { label: "North", satisfied: 12, neutral: 30, unsatisfied: 4 },
+    { label: "South", satisfied: 40, neutral: 8, unsatisfied: 2 },
+    { label: "East", satisfied: 9, neutral: 27, unsatisfied: 6 },
 ];
 
 const satisfactionSeries = [
-    { dataKey: "satisfied", label: "Satisfaits", color: "var(--lana-ui-success)" },
-    { dataKey: "neutral", label: "Neutres", color: "var(--lana-ui-warning)" },
-    { dataKey: "unsatisfied", label: "Insatisfaits", color: "var(--lana-ui-danger)" },
+    { dataKey: "satisfied", label: "Satisfied", color: "var(--lana-ui-success)" },
+    { dataKey: "neutral", label: "Neutral", color: "var(--lana-ui-warning)" },
+    { dataKey: "unsatisfied", label: "Unsatisfied", color: "var(--lana-ui-danger)" },
 ];
 
-/** Nuage « en bandes » : une rangée par catégorie (y entier + petit décalage), couleur d'état, info-bulle nommée. */
-const seuilsScatterSeries = [
+/** "Banded" scatter: one row per category (integer y + small offset), status color, named tooltip. */
+const thresholdScatterSeries = [
     {
-        id: "sous",
-        label: "Sous le seuil",
+        id: "below",
+        label: "Below threshold",
         color: "var(--lana-ui-danger)",
         data: [
-            { id: "s-1", x: 48, y: 0.1, label: "Magasin A · 48 %" },
-            { id: "s-2", x: 61, y: 0.9, label: "Magasin B · 61 %" },
+            { id: "s-1", x: 48, y: 0.1, label: "StoreA · 48 %" },
+            { id: "s-2", x: 61, y: 0.9, label: "StoreB · 61 %" },
         ],
     },
     {
-        id: "juste",
-        label: "Juste au-dessus",
+        id: "just",
+        label: "Just above",
         color: "var(--lana-ui-warning)",
         data: [
-            { id: "j-1", x: 67, y: -0.2, label: "Magasin C · 67 %" },
-            { id: "j-2", x: 70, y: 1.15, label: "Magasin D · 70 %" },
+            { id: "j-1", x: 67, y: -0.2, label: "StoreC · 67 %" },
+            { id: "j-2", x: 70, y: 1.15, label: "StoreD · 70 %" },
         ],
     },
     {
         id: "large",
-        label: "Marge confortable",
+        label: "Comfortable margin",
         color: "var(--lana-ui-success)",
         data: [
-            { id: "l-1", x: 82, y: 0.2, label: "Magasin E · 82 %" },
-            { id: "l-2", x: 95, y: -0.1, label: "Magasin F · 95 %" },
-            { id: "l-3", x: 88, y: 1, label: "Magasin G · 88 %" },
-            { id: "l-4", x: 100, y: 0.85, label: "Magasin H · 100 %" },
+            { id: "l-1", x: 82, y: 0.2, label: "StoreE · 82 %" },
+            { id: "l-2", x: 95, y: -0.1, label: "StoreF · 95 %" },
+            { id: "l-3", x: 88, y: 1, label: "StoreG · 88 %" },
+            { id: "l-4", x: 100, y: 0.85, label: "StoreH · 100 %" },
         ],
     },
 ];
 
 const genericScatterSeries = [
     {
-        id: "serie-a",
-        label: "Série A",
+        id: "series-a",
+        label: "Series A",
         data: [
             { id: "a-1", x: 12, y: 45 },
             { id: "a-2", x: 18, y: 38 },
@@ -552,8 +552,8 @@ const genericScatterSeries = [
         ],
     },
     {
-        id: "serie-b",
-        label: "Série B",
+        id: "series-b",
+        label: "Series B",
         data: [
             { id: "b-1", x: 10, y: 52 },
             { id: "b-2", x: 22, y: 48 },
@@ -564,8 +564,8 @@ const genericScatterSeries = [
 
 const storeSeries = [
     {
-        id: "nord",
-        label: "Nord",
+        id: "north",
+        label: "North",
         data: [
             { id: "n-1", x: 128, y: 91 },
             { id: "n-2", x: 154, y: 83 },
@@ -573,8 +573,8 @@ const storeSeries = [
         ],
     },
     {
-        id: "sud",
-        label: "Sud",
+        id: "south",
+        label: "South",
         data: [
             { id: "s-1", x: 77, y: 95 },
             { id: "s-2", x: 66, y: 93 },
@@ -584,8 +584,8 @@ const storeSeries = [
         ],
     },
     {
-        id: "est",
-        label: "Est",
+        id: "east",
+        label: "East",
         data: [
             { id: "e-1", x: 42, y: 88 },
             { id: "e-2", x: 185, y: 64 },
@@ -600,8 +600,8 @@ export const getChartSection = () => [
         code: CODE_BAR_CHART_DEFAULT,
         component: (
             <BarChartLib
-                title="Ventes mensuelles"
-                subtitle="Série simple, palette par défaut"
+                title="Monthly sales"
+                subtitle="Single series, default palette"
                 data={monthlySales}
             />
         ),
@@ -611,8 +611,8 @@ export const getChartSection = () => [
         code: CODE_BAR_CHART_COLOR_BY_LABEL,
         component: (
             <BarChartLib
-                title="Ventes par région"
-                subtitle="Une couleur par catégorie"
+                title="Sales by region"
+                subtitle="One color per category"
                 colorByLabel={regionColor}
                 data={salesByRegion}
             />
@@ -624,10 +624,10 @@ export const getChartSection = () => [
         component: (
             <BarChartLib
                 title="Comparaison mensuelle"
-                subtitle="Multi-séries, palette par défaut"
+                subtitle="Multi-series, default palette"
                 data={monthlyComparison}
                 series={[
-                    { dataKey: "online", label: "En ligne" },
+                    { dataKey: "online", label: "Online" },
                     { dataKey: "store", label: "En magasin" },
                 ]}
             />
@@ -638,8 +638,8 @@ export const getChartSection = () => [
         code: CODE_BAR_CHART_MULTI_COLOR_BY_LABEL,
         component: (
             <BarChartLib
-                title="Ventes mensuelles par région"
-                subtitle="Une couleur par série"
+                title="Monthly sales by region"
+                subtitle="One color per series"
                 colorByLabel={regionColor}
                 data={monthlyByRegion}
                 series={regionSeries}
@@ -651,8 +651,8 @@ export const getChartSection = () => [
         code: CODE_PIE_CHART_DEFAULT,
         component: (
             <PieChartLib
-                title="Canaux de vente"
-                subtitle="Palette par défaut"
+                title="Sales channels"
+                subtitle="Default palette"
                 data={channelData}
             />
         ),
@@ -662,8 +662,8 @@ export const getChartSection = () => [
         code: CODE_PIE_CHART_COLOR_BY_LABEL,
         component: (
             <PieChartLib
-                title="Répartition"
-                subtitle="Ventes par région"
+                title="Breakdown"
+                subtitle="Sales by region"
                 colorByLabel={regionColor}
                 data={salesByRegion}
             />
@@ -674,18 +674,18 @@ export const getChartSection = () => [
         code: CODE_DONUT_CHART_DEFAULT,
         component: (
             <DonutChartLib
-                title="Commandes"
+                title="Orders"
                 data={statusData}
             />
         ),
     },
     {
-        title: "Donut chart · colorByLabel · couleur explicite",
+        title: "Donut chart · colorByLabel · explicit color",
         code: CODE_DONUT_CHART_COLOR_BY_LABEL,
         component: (
             <DonutChartLib
-                title="Magasins par région"
-                subtitle="Couleur explicite prioritaire"
+                title="Stores by region"
+                subtitle="Explicit color takes precedence"
                 colorByLabel={regionColor}
                 data={storesByRegion}
             />
@@ -696,8 +696,8 @@ export const getChartSection = () => [
         code: CODE_LINE_CHART_DEFAULT,
         component: (
             <LineChartLib
-                title="Évolution"
-                subtitle="Série simple, palette par défaut"
+                title="Trend"
+                subtitle="Single series, default palette"
                 data={trendData}
             />
         ),
@@ -707,8 +707,8 @@ export const getChartSection = () => [
         code: CODE_LINE_CHART_COLOR,
         component: (
             <LineChartLib
-                title="Évolution de la région Est"
-                subtitle="Série simple, couleur imposée"
+                title="East region trend"
+                subtitle="Single series, forced color"
                 color="var(--lana-chart-3)"
                 data={trendData}
             />
@@ -719,11 +719,11 @@ export const getChartSection = () => [
         code: CODE_LINE_CHART_MULTI_DEFAULT,
         component: (
             <LineChartLib
-                title="Évolution comparée"
-                subtitle="Multi-séries, palette par défaut"
+                title="Compared trend"
+                subtitle="Multi-series, default palette"
                 data={lineComparison}
                 series={[
-                    { dataKey: "online", label: "En ligne" },
+                    { dataKey: "online", label: "Online" },
                     { dataKey: "store", label: "En magasin" },
                 ]}
             />
@@ -734,8 +734,8 @@ export const getChartSection = () => [
         code: CODE_LINE_CHART_MULTI_COLOR_BY_LABEL,
         component: (
             <LineChartLib
-                title="Évolution des régions"
-                subtitle="Multi-séries, une couleur par catégorie"
+                title="Regions trend"
+                subtitle="Multi-series, one color per category"
                 colorByLabel={regionColor}
                 data={lineRegions}
                 series={regionSeries}
@@ -747,8 +747,8 @@ export const getChartSection = () => [
         code: CODE_STACKED_CHART,
         component: (
             <StackedBarChartLib
-                title="Satisfaction par région"
-                subtitle="Satisfaits / Neutres / Insatisfaits"
+                title="Satisfaction by region"
+                subtitle="Satisfied / Neutral / Dissatisfied"
                 data={satisfactionByRegion}
                 series={satisfactionSeries}
             />
@@ -759,8 +759,8 @@ export const getChartSection = () => [
         code: CODE_DASHED_LINE_CHART_DEFAULT,
         component: (
             <DashedLineChartLib
-                title="Ventes mensuelles estimées"
-                subtitle="Palette par défaut"
+                title="Estimated monthly sales"
+                subtitle="Default palette"
                 data={trendData}
             />
         ),
@@ -770,8 +770,8 @@ export const getChartSection = () => [
         code: CODE_DASHED_LINE_CHART_COLOR,
         component: (
             <DashedLineChartLib
-                title="Ventes estimées de la région Sud"
-                subtitle="Couleur imposée"
+                title="Estimated sales of the South region"
+                subtitle="Forced color"
                 color="var(--lana-chart-2)"
                 data={trendData}
             />
@@ -782,8 +782,8 @@ export const getChartSection = () => [
         code: CODE_DASHED_LINE_CHART_MULTI_DEFAULT,
         component: (
             <DashedLineChartLib
-                title="Projection comparée"
-                subtitle="Multi-séries, palette par défaut"
+                title="Compared projection"
+                subtitle="Multi-series, default palette"
                 data={dashedComparison}
                 series={[
                     { dataKey: "projectionA", label: "Projection A" },
@@ -797,8 +797,8 @@ export const getChartSection = () => [
         code: CODE_DASHED_LINE_CHART_MULTI_COLOR_BY_LABEL,
         component: (
             <DashedLineChartLib
-                title="Projection des régions"
-                subtitle="Multi-séries, une couleur par catégorie"
+                title="Regions projection"
+                subtitle="Multi-series, one color per category"
                 colorByLabel={regionColor}
                 data={lineRegions}
                 series={regionSeries}
@@ -811,9 +811,9 @@ export const getChartSection = () => [
         component: (
             <ScatterChartLib
                 title="Nuage de points"
-                subtitle="Palette par défaut"
-                xLabel="Axe X"
-                yLabel="Axe Y"
+                subtitle="Default palette"
+                xLabel="X axis"
+                yLabel="Y axis"
                 series={genericScatterSeries}
             />
         ),
@@ -823,42 +823,42 @@ export const getChartSection = () => [
         code: CODE_SCATTER_CHART_COLOR_BY_LABEL,
         component: (
             <ScatterChartLib
-                title="Performance des magasins"
-                subtitle="Commandes vs satisfaction"
+                title="Store performance"
+                subtitle="Orders vs satisfaction"
                 colorByLabel={regionColor}
-                xLabel="Commandes"
+                xLabel="Orders"
                 yLabel="Satisfaction (%)"
                 series={storeSeries}
             />
         ),
     },
     {
-        title: "Scatter chart · rangées et seuils",
-        code: CODE_SCATTER_CHART_SEUILS,
+        title: "Scatter chart · rows and thresholds",
+        code: CODE_SCATTER_CHART_THRESHOLDS,
         component: (
             <ScatterChartLib
-                title="Objectif atteint par trimestre"
-                subtitle="Un point par magasin ; seuils en pointillés"
-                xLabel="Objectif atteint"
+                title="Target reached per quarter"
+                subtitle="One point per store; dashed thresholds"
+                xLabel="Target reached"
                 xMin={40}
                 xMax={100}
                 xSuffix="%"
-                yTicks={[{ value: 0, label: "T1" }, { value: 1, label: "T2" }]}
+                yTicks={[{ value: 0, label: "Q1" }, { value: 1, label: "Q2" }]}
                 markerSize={4}
                 referenceLines={[{ x: 50, label: "½" }, { x: 200 / 3, label: "2/3" }]}
-                series={seuilsScatterSeries}
+                series={thresholdScatterSeries}
             />
         ),
     },
     {
-        title: "Scatter chart · seuils sur les deux axes, choix des couleurs",
-        code: CODE_SCATTER_CHART_DEUX_AXES,
+        title: "Scatter chart · thresholds on both axes, color choice",
+        code: CODE_SCATTER_CHART_TWO_AXES,
         component: (
             <ScatterChartLib
-                title="Objectif annuel et objectif mensuel"
-                subtitle="Repères verticaux et horizontaux, unité sur les deux axes"
-                xLabel="Objectif annuel"
-                yLabel="Objectif mensuel"
+                title="Yearly target and monthly target"
+                subtitle="Vertical and horizontal markers, unit on both axes"
+                xLabel="Yearly target"
+                yLabel="Monthly target"
                 xMin={0}
                 xMax={100}
                 xSuffix="%"
@@ -866,10 +866,10 @@ export const getChartSection = () => [
                 yMax={100}
                 ySuffix="%"
                 referenceLines={[{ x: 200 / 3, label: "2/3" }, { y: 200 / 3, label: "2/3" }]}
-                series={deuxAxesScatterSeries}
+                series={twoAxesScatterSeries}
                 colorings={[
-                    { id: "seuil", label: "Seuil", series: deuxAxesScatterSeries },
-                    { id: "region", label: "Région", series: deuxAxesParRegion },
+                    { id: "threshold", label: "Threshold", series: twoAxesScatterSeries },
+                    { id: "region", label: "Region", series: twoAxesByRegion },
                 ]}
             />
         ),
@@ -879,27 +879,27 @@ export const getChartSection = () => [
         code: CODE_RADAR_CHART_DEFAULT,
         component: (
             <RadarChartLib
-                title="Profil de compétences"
-                subtitle="Un axe par dimension, 0 au centre, 100 au bord"
-                axes={["Vitesse", "Précision", "Endurance", "Technique", "Esprit d'équipe"]}
+                title="Skills profile"
+                subtitle="One axis per dimension, 0 at the center, 100 at the edge"
+                axes={["Speed", "Accuracy", "Stamina", "Technique", "Teamwork"]}
                 series={[
-                    { id: "a", label: "Profil A", data: [82, 40, 65, 20, 55] },
-                    { id: "b", label: "Profil B", data: [60, 85, 30, 70, 45] },
+                    { id: "a", label: "Profile A", data: [82, 40, 65, 20, 55] },
+                    { id: "b", label: "Profile B", data: [60, 85, 30, 70, 45] },
                 ]}
             />
         ),
     },
     {
-        title: "Radar chart · colorByLabel · sélectionnable",
+        title: "Radar chart · colorByLabel · selectable",
         code: CODE_RADAR_CHART_COLOR_BY_LABEL,
         component: (
             <RadarChartLib
-                title="Similarité entre régions"
-                subtitle="Cliquez sur une région pour l'afficher (3 au plus)"
+                title="Similarity between regions"
+                subtitle="Click a region to show it (3 at most)"
                 colorByLabel={regionColor}
                 valueSuffix="%"
                 selectable
-                defaultSelected={["Est"]}
+                defaultSelected={["East"]}
                 maxSelected={3}
                 coloredAxes
                 axes={radarAxesRegions}
@@ -908,15 +908,15 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Chargement à la demande · LazyBarChartLib",
+        title: "On-demand loading · LazyBarChartLib",
         code: CODE_LAZY_CHART,
         component: (
-            <LazyBarChartLib title="Ventes par mois" subtitle="Code du graphique chargé à son premier affichage" data={monthlySales} />
+            <LazyBarChartLib title="Sales per month" subtitle="Chart code loaded on first render" data={monthlySales} />
         ),
     },
     {
-        title: "Cadre de chargement · ChartLoadingFrame",
+        title: "Loading frame · ChartLoadingFrame",
         code: CODE_CHART_LOADING_FRAME,
-        component: <ChartLoadingFrame title="Ventes par mois" subtitle="En attente des données" />,
+        component: <ChartLoadingFrame title="Sales per month" subtitle="Waiting for data" />,
     },
 ];

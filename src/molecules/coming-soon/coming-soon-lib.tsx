@@ -4,19 +4,19 @@ import React from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 type ComingSoonLibProps = {
-    /** Mention affichée par-dessus le contenu flouté (défaut : « Disponible bientôt »). */
+    /** Label shown over the blurred content (default: "Coming soon"). */
     label?: string;
-    /** Intensité du flou, en px (défaut : 6). Ex. 2 = léger, on devine le contenu. */
+    /** Blur strength, in px (default: 6). E.g. 2 = light, the content can be guessed. */
     blur?: number;
-    /** Aperçu du futur contenu : flouté, ni lisible ni cliquable. */
+    /** Preview of the upcoming content: blurred, neither readable nor clickable. */
     children: React.ReactNode;
     className?: string;
 };
 
 /**
- * Contenu à venir : son aperçu est flouté sous une mention « Disponible
- * bientôt ». L'aperçu est sorti de l'arbre d'accessibilité et de la navigation
- * clavier (`inert`) : seule la mention est lue.
+ * Upcoming content: its preview is blurred under a "Coming
+ * soon" label. The preview is removed from the accessibility tree and from keyboard
+ * navigation (`inert`): only the label is read.
  */
 export const ComingSoonLib: React.FC<ComingSoonLibProps> = ({ label, blur, children, className = "" }) => {
     const defaultLabel = useLanaLabels().comingSoon;
@@ -25,10 +25,10 @@ export const ComingSoonLib: React.FC<ComingSoonLibProps> = ({ label, blur, child
         className={`coming-soon ${className}`}
         style={blur != null ? ({ "--coming-soon-blur": `${blur}px` } as React.CSSProperties) : undefined}
     >
-        <div className="coming-soon__apercu" aria-hidden="true" inert>
+        <div className="coming-soon__preview" aria-hidden="true" inert>
             {children}
         </div>
-        <div className="coming-soon__voile">
+        <div className="coming-soon__veil">
             <span className="coming-soon__mention" role="status">{label ?? defaultLabel}</span>
         </div>
     </div>

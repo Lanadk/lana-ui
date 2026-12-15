@@ -12,7 +12,7 @@ export default function CalloutPage() {
         <div>
             <PageHeaderLib
                 title="Callout"
-                subtitle="Encadré « Remarque / Info / Attention » pour prévenir le lecteur dans une page"
+                subtitle="Note / Info / Warning box to warn the reader within a page"
             />
 
             <PageContentLib>

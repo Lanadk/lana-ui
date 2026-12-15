@@ -5,20 +5,20 @@ import { InputLib } from "@/molecules/input/input-lib";
 export const INPUT_CODE_SEARCH = `const [search, setSearch] = useState('');
 
 <InputLib
-  placeholder="Rechercher..."
+  placeholder="Search..."
   value={search}
   onChange={setSearch}
 />`;
 
 export const INPUT_CODE_WITH_LABEL = `<InputLib
-  label="Nom"
-  placeholder="Entrez un nom"
+  label="Name"
+  placeholder="Enter a name"
   value={name}
   onChange={setName}
 />`;
 
 export const INPUT_CODE_DISABLED = `<InputLib
-  label="Lecture seule"
+  label="Read only"
   value="Read only value"
   onChange={() => {}}
   disabled
@@ -32,34 +32,34 @@ export const getInputSections = (
     disabledValue: string
 ) => [
     {
-        title: "Recherche",
+        title: "Search",
         code: INPUT_CODE_SEARCH,
         component: (
             <InputLib
-                placeholder="Rechercher..."
+                placeholder="Search..."
                 value={searchValue}
                 onChange={setSearchValue}
             />
         )
     },
     {
-        title: "Avec label",
+        title: "With a label",
         code: INPUT_CODE_WITH_LABEL,
         component: (
             <InputLib
-                label="Nom"
-                placeholder="Entrez un nom"
+                label="Name"
+                placeholder="Enter a name"
                 value={nameValue}
                 onChange={setNameValue}
             />
         )
     },
     {
-        title: "Désactivé",
+        title: "Disabled",
         code: INPUT_CODE_DISABLED,
         component: (
             <InputLib
-                label="Lecture seule"
+                label="Read only"
                 value={disabledValue}
                 onChange={() => {}}
                 disabled

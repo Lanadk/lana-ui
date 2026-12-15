@@ -3,20 +3,20 @@ import { TimelineLane, TimelineLib } from "@/molecules/timeline/timeline-lib";
 
 const LANES: TimelineLane[] = [
     {
-        id: "mandats",
-        label: "Mandats",
+        id: "roles",
+        label: "Roles",
         color: "var(--lana-chart-1)",
-        periods: [{ id: "m1", label: "Mandat en cours", detail: "2e mandat", start: "2022-05-14", end: null }],
+        periods: [{ id: "m1", label: "Current role", detail: "2nd term", start: "2022-05-14", end: null }],
     },
     {
-        id: "equipes",
-        label: "Équipes",
+        id: "teams",
+        label: "Teams",
         color: "var(--lana-chart-2)",
         periods: [
-            { id: "e1", label: "Équipe A", start: "2022-05-17", end: "2024-01-08" },
-            { id: "e2", label: "Équipe B", start: "2024-01-09", end: "2024-09-04" },
-            { id: "e3", label: "Équipe C", start: "2024-09-05", end: "2024-12-12" },
-            { id: "e4", label: "Équipe D", start: "2024-12-13", end: null, href: "#" },
+            { id: "e1", label: "Team A", start: "2022-05-17", end: "2024-01-08" },
+            { id: "e2", label: "Team B", start: "2024-01-09", end: "2024-09-04" },
+            { id: "e3", label: "Team C", start: "2024-09-05", end: "2024-12-12" },
+            { id: "e4", label: "Team D", start: "2024-12-13", end: null, href: "#" },
         ],
     },
     {
@@ -33,8 +33,8 @@ const LANES: TimelineLane[] = [
 const CODE = `<TimelineLib
   start="2022-05-01" end="2026-11-22"
   lanes={[
-    { id: "equipes", label: "Équipes", color: "var(--lana-chart-2)",
-      periods: [{ id: "e1", label: "Équipe A", start: "2022-05-17", end: "2024-01-08" }, …] },
+    { id: "teams", label: "Teams", color: "var(--lana-chart-2)",
+      periods: [{ id: "e1", label: "Team A", start: "2022-05-17", end: "2024-01-08" }, …] },
     …
   ]}
   events={[{ date: "2024-06-09", label: "Interruption" }]}
@@ -43,7 +43,7 @@ const CODE = `<TimelineLib
 
 export const getTimelineSections = () => [
     {
-        title: "Couloirs parallèles, périodes à l'échelle, événements",
+        title: "Parallel lanes, periods to scale, events",
         code: CODE,
         component: (
             <TimelineLib
@@ -51,7 +51,7 @@ export const getTimelineSections = () => [
                 end="2026-11-22"
                 lanes={LANES}
                 events={[{ date: "2024-06-09", label: "Interruption" }]}
-                ariaLabel="Exemple de frise"
+                ariaLabel="Example timeline"
             />
         ),
     },

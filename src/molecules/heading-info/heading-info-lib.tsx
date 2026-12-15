@@ -4,32 +4,32 @@ import { IconLibType } from "@/types/icons.types";
 
 export interface HeadingInfoLibProps {
     title: string;
-    /** Contenu de la bulle « i », à droite du titre. */
+    /** Content of the "i" bubble, to the right of the title. */
     info: React.ReactNode;
-    /** Nom accessible du bouton de la bulle (ex. « Pourquoi choisir son barème ? »). */
+    /** Accessible name of the bubble button (e.g. "Why choose your own scale?"). */
     infoLabel: string;
-    /** Icône devant le titre. */
+    /** Icon before the title. */
     icon?: IconLibType;
-    /** Id du titre, pour qu'une section s'étiquette avec lui (`aria-labelledby`). */
+    /** Title id, so a section can be labelled by it (`aria-labelledby`). */
     id?: string;
-    /** Niveau du titre (défaut : 3). */
+    /** Heading level (default: 3). */
     level?: 2 | 3 | 4;
     className?: string;
 }
 
 /**
  * HeadingInfoLib
- * Titre de bloc en petites capitales, avec une bulle d'information alignée à
- * droite pour expliquer le bloc sans l'alourdir.
+ * Small-caps block heading, with an info bubble aligned to the
+ * right to explain the block without cluttering it.
  */
 export function HeadingInfoLib({ title, info, infoLabel, icon: Icon, id, level = 3, className = "" }: HeadingInfoLibProps) {
-    const Titre = `h${level}` as const;
+    const HeadingTag = `h${level}` as const;
     return (
         <header className={`heading-info ${className}`}>
-            <Titre id={id} className="heading-info__titre">
+            <HeadingTag id={id} className="heading-info__title">
                 {Icon && <Icon aria-hidden="true" size={16} />}
                 {title}
-            </Titre>
+            </HeadingTag>
             <InfoTipLib ariaLabel={infoLabel} align="end">
                 {info}
             </InfoTipLib>

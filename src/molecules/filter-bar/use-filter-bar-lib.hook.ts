@@ -68,7 +68,7 @@ export function useFilterBar(props: FilterBarProps) {
     );
     const [visibleFields, setVisibleFields] = useState<string[]>(initialState.visibleFields);
 
-    // seulement utile pour le mode manual (mais on garde le state toujours, sans l'updater en effect)
+    // only useful in manual mode (the state is always kept, without updating it in an effect)
     const [appliedQuery, setAppliedQuery] = useState<FilterBarQuery>(defaultQuery);
 
     const handleSortClick = useCallback((id: string) => {
@@ -117,16 +117,16 @@ export function useFilterBar(props: FilterBarProps) {
         onDraftChangeRef.current?.(draftQuery);
 
         if (applyMode === "auto") {
-            // en auto, la query effective = draft
+            // in auto mode, the effective query = draft
             onQueryChangeRef.current(draftQuery);
         }
     }, [draftQuery, applyMode]);
 
-    // query utilisée par le consumer (utile pour afficher un badge “pending”)
+    // query used by the consumer (useful to show a “pending” badge)
     const effectiveQuery = applyMode === "auto" ? draftQuery : appliedQuery;
 
     const apply = useCallback(() => {
-        // en auto, apply ne sert à rien (mais on le laisse sans side effect)
+        // in auto mode, apply is useless (left without side effects)
         if (applyMode === "manual") {
             setAppliedQuery(draftQuery);
             onQueryChangeRef.current(draftQuery);
@@ -138,10 +138,10 @@ export function useFilterBar(props: FilterBarProps) {
         setActiveFieldFilters({});
         setVisibleFields([]);
 
-        // reset applied query pour le mode manual
+        // reset the applied query for manual mode
         setAppliedQuery(defaultQuery);
 
-        // en auto on push aussi la query par défaut
+        // in auto mode, the default query is pushed too
         if (applyMode === "auto") {
             onQueryChangeRef.current(defaultQuery);
         } else {

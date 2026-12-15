@@ -12,7 +12,7 @@ export default function NotificationPage() {
         <div>
             <PageHeaderLib
                 title="Notification"
-                subtitle="Notification temporaire en bas d'écran : échec en arrière-plan, confirmation"
+                subtitle="Temporary notification at the bottom of the screen: background failure, confirmation"
             />
 
             <PageContentLib>

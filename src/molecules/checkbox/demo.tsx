@@ -22,7 +22,7 @@ export default function CheckboxPage() {
         <div>
             <PageHeaderLib
                 title="Checkbox"
-                subtitle="Case à cocher pour sélection unitaire ou multiple"
+                subtitle="Checkbox for single or multiple selection"
             />
 
             <PageContentLib>

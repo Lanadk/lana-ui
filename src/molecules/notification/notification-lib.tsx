@@ -8,9 +8,9 @@ export type NotificationVariant = "error" | "warning" | "success" | "info";
 export type NotificationInput = {
     message: string;
     variant?: NotificationVariant;
-    /** Action proposée (ex. « Réessayer ») ; la notification se ferme après le clic. */
+    /** Offered action (e.g. "Retry"); the notification closes after the click. */
     action?: { label: string; onClick: () => void };
-    /** Durée d'affichage en ms (0 : reste jusqu'à fermeture). Par défaut 6 s, 10 s avec une action. */
+    /** Display duration in ms (0: stays until closed). Default 6 s, 10 s with an action. */
     duration?: number;
 };
 
@@ -27,19 +27,19 @@ const NotificationContext = createContext<NotificationContextValue>({
     dismiss: () => {},
 });
 
-/** Notifier depuis n'importe quel composant sous `NotificationProvider`. Sans provider : sans effet. */
+/** Notify from any component under `NotificationProvider`. Without a provider: no effect. */
 export const useNotifications = () => useContext(NotificationContext);
 
 export const DEFAULT_NOTIFICATION_DURATION_MS = 6_000;
 export const ACTION_NOTIFICATION_DURATION_MS = 10_000;
 
 /**
- * Notification temporaire (« toast ») : un échec en arrière-plan, une
- * confirmation. Pour un contenu qui ne s'affiche pas, préférer ErrorStateLib,
- * à l'endroit du contenu.
+ * Temporary notification ("toast"): a background failure, a
+ * confirmation. For content that fails to show, prefer ErrorStateLib,
+ * in place of the content.
  *
- * Accessibilité : zone `aria-live` (assertive pour une erreur, polie sinon) ;
- * la fermeture automatique est suspendue au survol et au focus clavier.
+ * Accessibility: `aria-live` region (assertive for an error, polite otherwise);
+ * auto-dismiss is paused on hover and keyboard focus.
  */
 export function NotificationLib({
     notification,
@@ -92,7 +92,7 @@ export function NotificationLib({
     );
 }
 
-/** Pile des notifications affichées, en bas à droite de l'écran. */
+/** Stack of displayed notifications, at the bottom right of the screen. */
 export function NotificationStackLib({
     notifications,
     onDismiss,
@@ -109,7 +109,7 @@ export function NotificationStackLib({
     );
 }
 
-/** À poser une fois, haut dans l'arbre (layout racine). */
+/** To place once, high in the tree (root layout). */
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const nextId = useRef(1);
@@ -128,7 +128,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
             action: input.action,
             duration,
         };
-        // Pas de doublon : un même message déjà affiché n'est pas empilé une seconde fois.
+        // No duplicates: a message already shown is not stacked a second time.
         setNotifications((list) => (list.some((n) => n.message === notification.message) ? list : [...list, notification]));
         return id;
     }, []);

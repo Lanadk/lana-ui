@@ -10,15 +10,15 @@ export interface SelectOption {
 }
 
 export interface SelectLibProps {
-  /** Label optionnel affiché au-dessus du select */
+  /** Optional label shown above the select */
   label?: string;
-  /** Liste des options */
+  /** Options list */
   options: SelectOption[];
-  /** Valeur sélectionnée */
+  /** Selected value */
   value: string;
-  /** Callback lors du changement de valeur */
+  /** Callback when the value changes */
   onChange: (value: string) => void;
-  /** Placeholder (première option désactivée) */
+  /** Placeholder (first, disabled option) */
   placeholder?: string;
   /** Disabled state */
   disabled?: boolean;

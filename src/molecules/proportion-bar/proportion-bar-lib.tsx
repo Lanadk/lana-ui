@@ -8,21 +8,21 @@ export type ProportionSegment = {
     id: string;
     label: string;
     value: number;
-    /** Couleur du segment (ex. `var(--lana-chart-1)`). */
+    /** Segment color (e.g. `var(--lana-chart-1)`). */
     color: string;
 };
 
 export type ProportionBarLibProps = {
     segments: ProportionSegment[];
-    /** Phrase qui résume ce que la barre répartit (lue par les lecteurs d'écran). */
+    /** Sentence summing up what the bar breaks down (read by screen readers). */
     ariaLabel: string;
     className?: string;
 };
 
 /**
- * Répartition d'un total en une seule barre : chaque segment a la largeur de sa
- * part, et la légende donne libellé, valeur et pourcentage. Plus lisible qu'un
- * tableau pour quelques catégories (jusqu'à sept ou huit).
+ * Breakdown of a total in a single bar: each segment is as wide as its
+ * share, and the legend gives label, value and percentage. More readable than a
+ * table for a few categories (up to seven or eight).
  */
 export function ProportionBarLib({ segments, ariaLabel, className }: ProportionBarLibProps) {
     const locale = useLanaLocale();

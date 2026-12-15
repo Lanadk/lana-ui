@@ -9,42 +9,42 @@ import { AnchorNavLib } from "@/template/sections/anchor-section/anchor-nav-lib"
 
 interface TabPanelLibProps {
     className?: string;
-    /** Id de l'onglet (celui passé à TabLayout / TabBarLib). */
+    /** Tab id (the one passed to TabLayout / TabBarLib). */
     id: string;
     /**
-     * Sections de l'onglet (ses sous-thèmes). Dès une, une nav latérale les
-     * liste (AnchorNavLib : suit le défilement, un clic y mène), pour que tous
-     * les onglets gardent la même mise en page. Sans sections : toute la largeur.
+     * The tab's sections (its subtopics). From one on, a side nav
+     * lists them (AnchorNavLib: follows scrolling, a click leads there), so that all
+     * tabs keep the same layout. Without sections: full width.
      */
     sections?: AnchorSection[];
-    /** Titre de la nav des sections (défaut : "Sections"). */
+    /** Title of the sections nav (default: "Sections"). */
     navLabel?: string;
     children: React.ReactNode;
 }
 
 /**
- * Panneau d'un onglet de TabLayout : visible seulement quand l'onglet est
- * ouvert. Les autres restent montés, masqués (`hidden`) : une section `lazy`
- * se charge à la première ouverture de son onglet, puis n'est plus rechargée.
+ * Panel of a TabLayout tab: visible only when the tab is
+ * open. The others stay mounted, hidden (`hidden`): a `lazy` section
+ * loads the first time its tab opens, then is not reloaded.
  */
 export function TabPanelLib({ className, id, sections = [], navLabel, children }: TabPanelLibProps) {
     const { activeId } = useTabSection();
-    // Les sections de l'onglet sont espacées par le conteneur (gap), pas par leurs marges.
-    const contenu = <div className="tab-panel__sections">{children}</div>;
+    // The tab's sections are spaced by the container (gap), not by their margins.
+    const body = <div className="tab-panel__sections">{children}</div>;
     return (
         <div role="tabpanel" id={tabPanelId(id)} aria-labelledby={tabId(id)} hidden={activeId !== id} className={className}>
             {sections.length > 0 ? (
                 <AnchorSectionProvider initialId={sections[0]?.id}>
                     <div className="flex gap-8 items-start">
-                        {/* --sticky-offset : hauteur d'un en-tête collé au-dessus, s'il y en a un. */}
+                        {/* --sticky-offset: height of a sticky header above, if any. */}
                         <aside className="hidden xl:block w-52 shrink-0 sticky top-[var(--sticky-offset,2rem)] self-start">
                             <AnchorNavLib sections={sections} label={navLabel} />
                         </aside>
-                        <div className="flex-1 min-w-0">{contenu}</div>
+                        <div className="flex-1 min-w-0">{body}</div>
                     </div>
                 </AnchorSectionProvider>
             ) : (
-                contenu
+                body
             )}
         </div>
     );

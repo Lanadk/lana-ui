@@ -12,7 +12,7 @@ export default function BareButtonPage() {
         <div>
             <PageHeaderLib
                 title="BareButton"
-                subtitle="Bouton sans habillage autour d'un contenu quelconque, atteignable au clavier"
+                subtitle="Unstyled button around any content, reachable by keyboard"
             />
 
             <PageContentLib>

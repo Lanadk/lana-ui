@@ -6,14 +6,14 @@ import { cn } from "@/_core/utils/cn";
 export type TabLibItem = {
     id: string;
     label: string;
-    /** Petite pastille après le libellé (ex. un nombre de mesures) */
+    /** Small badge after the label (e.g. a number of measures) */
     badge?: string | number;
 };
 
 /**
- * `underline` : onglets soulignés (par défaut).
- * `segmented` : sélecteur en pastilles, onglet actif rempli ; à utiliser pour
- * distinguer un niveau d'onglets d'un autre niveau souligné sur la même page.
+ * `underline`: underlined tabs (default).
+ * `segmented`: pill selector, active tab filled; use it to
+ * tell one level of tabs from another, underlined level on the same page.
  */
 export type TabsLibVariant = "underline" | "segmented";
 
@@ -22,16 +22,16 @@ interface TabsLibProps {
     tabs: TabLibItem[];
     activeId: string;
     onChange: (id: string) => void;
-    /** Nom de la liste d'onglets pour les lecteurs d'écran */
+    /** Name of the tab list for screen readers */
     ariaLabel: string;
-    /** Préfixe des id (onglet ↔ panneau), unique dans la page */
+    /** Id prefix (tab ↔ panel), unique in the page */
     idPrefix: string;
     variant?: TabsLibVariant;
-    /** Occupe toute la largeur, chaque onglet en part égale (ex. deux moitiés). */
+    /** Takes the full width, each tab an equal share (e.g. two halves). */
     fullWidth?: boolean;
 }
 
-/** Attributs du panneau associé à un onglet (à poser sur le conteneur du contenu). */
+/** Attributes of the panel tied to a tab (to set on the content container). */
 export function tabPanelProps(idPrefix: string, id: string) {
     return {
         role: "tabpanel" as const,
@@ -42,9 +42,9 @@ export function tabPanelProps(idPrefix: string, id: string) {
 }
 
 /**
- * Liste d'onglets accessible (motif ARIA « tabs ») : un seul onglet dans
- * l'ordre de tabulation, flèches gauche/droite, Début/Fin pour changer
- * d'onglet. Le contenu est rendu par l'appelant, avec `tabPanelProps`.
+ * Accessible tab list (ARIA "tabs" pattern): a single tab in
+ * the tab order, left/right arrows, Home/End to switch
+ * tabs. The content is rendered by the caller, with `tabPanelProps`.
  */
 export function TabsLib({ className, tabs, activeId, onChange, ariaLabel, idPrefix, variant = "underline", fullWidth = false }: TabsLibProps) {
     const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -83,11 +83,11 @@ export function TabsLib({ className, tabs, activeId, onChange, ariaLabel, idPref
                         onClick={() => onChange(tab.id)}
                         onKeyDown={(e) => onKeyDown(e, i)}
                     >
-                        {/* Copie invisible du libellé en gras superposée : l'onglet a la largeur de son état actif,
-                            les onglets voisins ne bougent pas d'un pixel quand il devient actif. */}
+                        {/* Invisible bold copy of the label, overlaid: the tab has the width of its active state,
+                            neighboring tabs do not move a pixel when it becomes active. */}
                         <span className="tabs-lib__label">
                             <span>{tab.label}</span>
-                            <span className="tabs-lib__label-gras" aria-hidden="true">{tab.label}</span>
+                            <span className="tabs-lib__label-bold" aria-hidden="true">{tab.label}</span>
                         </span>
                         {tab.badge !== undefined && <span className="tabs-lib__badge">{tab.badge}</span>}
                     </button>

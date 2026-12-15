@@ -6,27 +6,27 @@ import { ChevronDown } from "lucide-react";
 export interface AccordionLibItem {
     id: string;
     title: string;
-    /** Texte discret à droite du titre (ex: un résumé, un nombre). */
+    /** Discreet text right of the title (e.g. a summary, a number). */
     hint?: string;
     content: React.ReactNode;
 }
 
 interface AccordionLibProps {
     items: AccordionLibItem[];
-    /** Plusieurs panneaux ouverts à la fois (défaut) ; `false` = en ouvrir un referme les autres. */
+    /** Several panels open at once (default); `false` = opening one closes the others. */
     multiple?: boolean;
-    /** Panneaux ouverts au premier rendu (défaut : tous fermés). */
+    /** Panels open on first render (default: all closed). */
     defaultOpenIds?: string[];
     className?: string;
 }
 
 /**
  * AccordionLib
- * Liste de panneaux repliables (motif ARIA « accordion ») : chaque en-tête
- * est un bouton (`aria-expanded`, `aria-controls`), son panneau une région
- * étiquetée par lui, retirée du rendu quand elle est fermée. Clavier : Tab
- * entre les en-têtes, Entrée / Espace pour ouvrir ou fermer, flèches haut /
- * bas, Début / Fin pour passer d'un en-tête à l'autre.
+ * List of collapsible panels (ARIA "accordion" pattern): each header
+ * is a button (`aria-expanded`, `aria-controls`), its panel a region
+ * labelled by it, removed from the render when closed. Keyboard: Tab
+ * between headers, Enter / Space to open or close, up / down
+ * arrows, Home / End to move from one header to another.
  */
 export function AccordionLib({ items, multiple = true, defaultOpenIds = [], className = "" }: AccordionLibProps) {
     const prefix = useId();

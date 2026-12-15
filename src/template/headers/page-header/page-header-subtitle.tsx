@@ -5,11 +5,11 @@ import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 type Props = {
     children: React.ReactNode;
-    /** Contenu révélé avec le sous-titre déplié, sur téléphone seulement (la page l'affiche ailleurs à partir de `sm`). */
+    /** Content revealed with the expanded subtitle, on phones only (the page shows it elsewhere from `sm` on). */
     more?: React.ReactNode;
 };
 
-/** Sous-titre coupé à deux lignes sur téléphone, avec « En savoir plus » ; entier à partir de `sm`. */
+/** Subtitle clamped to two lines on phones, with "Read more"; whole from `sm` on. */
 export function PageHeaderCollapsibleSubtitle({ children, more }: Props) {
     const [expanded, setExpanded] = useState(false);
     const id = useId();

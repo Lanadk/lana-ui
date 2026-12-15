@@ -5,20 +5,20 @@ export type DeviceFrameKind = "phone" | "tablet";
 
 export type DeviceFrameLibProps = {
     children: React.ReactNode;
-    /** `phone` : smartphone en portrait (type iPhone) ; `tablet` : tablette en paysage (type iPad). */
+    /** `phone`: portrait smartphone (iPhone-like); `tablet`: landscape tablet (iPad-like). */
     device?: DeviceFrameKind;
-    /** Heure affichée dans la barre d'état. */
+    /** Time shown in the status bar. */
     time?: string;
     className?: string;
     style?: React.CSSProperties;
 };
 
 /**
- * Cadre d'appareil autour d'un contenu : smartphone (contour, boutons latéraux,
- * Dynamic Island) ou tablette en paysage (bord fin, caméra frontale). Barre
- * d'état et barre d'accueil dans les deux cas ; `children` remplit l'écran.
- * Purement visuel : le cadre et la barre d'état sont masqués aux lecteurs
- * d'écran, le contenu garde son accessibilité propre. Largeur réglable par
+ * Device frame around some content: smartphone (outline, side buttons,
+ * Dynamic Island) or landscape tablet (thin bezel, front camera). Status bar
+ * and home bar in both cases; `children` fills the screen.
+ * Purely visual: the frame and status bar are hidden from screen
+ * readers, the content keeps its own accessibility. Width adjustable with
  * `--device-width`.
  */
 export function DeviceFrameLib({ children, device = "phone", time = "9:41", className = "", style }: DeviceFrameLibProps) {

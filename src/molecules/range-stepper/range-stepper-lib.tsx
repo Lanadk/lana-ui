@@ -5,36 +5,36 @@ import { Minus, Plus } from "lucide-react";
 import { ButtonLib } from "@/atoms/button/button-lib";
 
 export interface RangeStepperLibProps {
-    /** Nom du réglage, étiquette du curseur. */
+    /** Setting name, the slider's label. */
     label: string;
-    /** Ce que le réglage mesure, sous le nom. */
+    /** What the setting measures, under the name. */
     description?: string;
     value: number;
-    /** Appelé avec la nouvelle valeur, bornée entre `min` et `max`. */
+    /** Called with the new value, clamped between `min` and `max`. */
     onChange: (value: number) => void;
     min?: number;
     max: number;
-    /** Pas du curseur et des boutons − / + (défaut : 1). */
+    /** Step of the slider and the − / + buttons (default: 1). */
     step?: number;
-    /** Valeur affichée à droite du nom (ex. « 20 % »). */
+    /** Value shown to the right of the name (e.g. "20%"). */
     valueLabel: string;
-    /** Valeur affichée en retrait (ex. « non compté » pour 0). */
+    /** Value shown dimmed (e.g. "not counted" for 0). */
     muted?: boolean;
-    /** Valeur lue par les lecteurs d'écran (défaut : `valueLabel`). */
+    /** Value read by screen readers (default: `valueLabel`). */
     valueText?: string;
-    /** Nom accessible du bouton − (défaut : « <label> : diminuer »). */
+    /** Accessible name of the − button (default: "<label>: decrease"). */
     decrementLabel?: string;
-    /** Nom accessible du bouton + (défaut : « <label> : augmenter »). */
+    /** Accessible name of the + button (default: "<label>: increase"). */
     incrementLabel?: string;
     className?: string;
 }
 
 /**
  * RangeStepperLib
- * Réglage d'une valeur au curseur, avec des boutons − / + pour viser un pas
- * précis (au doigt, un curseur seul tombe rarement sur la valeur voulue).
- * Une valeur décimale est ramenée sur le pas entier le plus proche dans le
- * sens du bouton.
+ * Setting a value with a slider, with − / + buttons to hit a precise
+ * step (by finger, a slider alone rarely lands on the wanted value).
+ * A decimal value is brought back to the nearest whole step in the
+ * button's direction.
  */
 export function RangeStepperLib({
     label,
@@ -52,47 +52,47 @@ export function RangeStepperLib({
     className = "",
 }: RangeStepperLibProps) {
     const id = useId();
-    const borne = (v: number) => Math.min(max, Math.max(min, v));
-    const affichee = borne(value);
-    const remplissage = max > min ? ((affichee - min) / (max - min)) * 100 : 0;
+    const clampValue = (v: number) => Math.min(max, Math.max(min, v));
+    const shownValue = clampValue(value);
+    const fill = max > min ? ((shownValue - min) / (max - min)) * 100 : 0;
 
     return (
         <div className={`range-stepper ${className}`}>
-            <div className="range-stepper__tete">
-                <label htmlFor={id} className="range-stepper__nom">{label}</label>
-                <span className={`range-stepper__valeur ${muted ? "range-stepper__valeur--retrait" : ""}`}>{valueLabel}</span>
+            <div className="range-stepper__head">
+                <label htmlFor={id} className="range-stepper__name">{label}</label>
+                <span className={`range-stepper__value ${muted ? "range-stepper__value--muted" : ""}`}>{valueLabel}</span>
             </div>
-            {description && <p className="range-stepper__texte">{description}</p>}
-            <div className="range-stepper__reglage">
+            {description && <p className="range-stepper__text">{description}</p>}
+            <div className="range-stepper__controls">
                 <ButtonLib
                     icon={Minus}
                     variant="secondary"
                     size="small"
-                    className="range-stepper__pas"
-                    ariaLabel={decrementLabel ?? `${label} : diminuer`}
+                    className="range-stepper__step"
+                    ariaLabel={decrementLabel ?? `${label}: decrease`}
                     disabled={value <= min}
-                    onClick={() => onChange(borne(Math.ceil(value / step) * step - step))}
+                    onClick={() => onChange(clampValue(Math.ceil(value / step) * step - step))}
                 />
                 <input
                     id={id}
                     type="range"
-                    className="range-stepper__curseur"
+                    className="range-stepper__slider"
                     min={min}
                     max={max}
                     step={step}
-                    value={affichee}
+                    value={shownValue}
                     aria-valuetext={valueText ?? valueLabel}
-                    onChange={(e) => onChange(borne(Number(e.target.value)))}
-                    style={{ "--curseur-part": `${remplissage}%` } as React.CSSProperties}
+                    onChange={(e) => onChange(clampValue(Number(e.target.value)))}
+                    style={{ "--range-fill": `${fill}%` } as React.CSSProperties}
                 />
                 <ButtonLib
                     icon={Plus}
                     variant="secondary"
                     size="small"
-                    className="range-stepper__pas"
-                    ariaLabel={incrementLabel ?? `${label} : augmenter`}
+                    className="range-stepper__step"
+                    ariaLabel={incrementLabel ?? `${label}: increase`}
                     disabled={value >= max}
-                    onClick={() => onChange(borne(Math.floor(value / step) * step + step))}
+                    onClick={() => onChange(clampValue(Math.floor(value / step) * step + step))}
                 />
             </div>
         </div>

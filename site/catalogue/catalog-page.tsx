@@ -8,93 +8,93 @@ type ComponentTheme = { theme: string; items: ComponentEntry[] };
 export const CATALOG_TYPES = ["Atoms", "Molecules", "Templates"] as const;
 export type CatalogType = (typeof CATALOG_TYPES)[number];
 
-// Rangé par niveau (atoms / molecules / templates), puis par thème. Les noms
-// sont ceux des composants, sans le suffixe `Lib`.
+// Sorted by level (atoms / molecules / templates), then by theme. The names
+// are the component names, without the `Lib` suffix.
 const components: Record<CatalogType, ComponentTheme[]> = {
     Atoms: [
         {
             theme: 'Actions',
             items: [
-                { name: 'Button', description: 'Bouton et ses variantes', path: '/atoms/button' },
-                { name: 'BareButton', description: "Bouton sans habillage autour d'un contenu", path: '/atoms/bare-button' },
+                { name: 'Button', description: 'Button and its variants', path: '/atoms/button' },
+                { name: 'BareButton', description: 'Unstyled button around any content', path: '/atoms/bare-button' },
             ],
         },
         {
-            theme: 'Texte et étiquettes',
+            theme: 'Text and labels',
             items: [
-                { name: 'Span', description: 'Texte inline avec icône', path: '/atoms/span' },
-                { name: 'Badge', description: 'Label, tag ou statut', path: '/atoms/badge' },
-                { name: 'Avatar', description: 'Photo ronde ou initiales', path: '/atoms/badge-avatar' },
+                { name: 'Span', description: 'Inline text with an icon', path: '/atoms/span' },
+                { name: 'Badge', description: 'Label, tag or status', path: '/atoms/badge' },
+                { name: 'Avatar', description: 'Round photo or initials', path: '/atoms/badge-avatar' },
             ],
         },
     ],
     Molecules: [
         {
-            theme: 'Formulaires et filtres',
+            theme: 'Forms and filters',
             items: [
-                { name: 'Input', description: 'Champ de saisie et de recherche', path: '/molecules/input' },
-                { name: 'Select', description: 'Liste déroulante', path: '/molecules/select' },
-                { name: 'Checkbox', description: 'Case à cocher', path: '/molecules/checkbox' },
-                { name: 'ToggleSwitch', description: 'Interrupteur on / off', path: '/molecules/toggle-switch' },
-                { name: 'FilterGroup', description: 'Groupe de contrôles de filtre', path: '/molecules/filter-group' },
-                { name: 'FilterPanel', description: 'Filtres en panneau « Filtrer (n) » sur téléphone', path: '/molecules/filter-panel' },
-                { name: 'FilterBar', description: 'Barre de filtres complète', path: '/molecules/filter-bar' },
-                { name: 'RadioCards', description: 'Choix unique présenté en cartes', path: '/molecules/radio-cards' },
-                { name: 'RangeStepper', description: 'Curseur avec boutons − / + pour un pas précis', path: '/molecules/range-stepper' },
-                { name: 'TargetTotal', description: 'Total à atteindre, validation bloquée sinon', path: '/molecules/target-total' },
+                { name: 'Input', description: 'Text and search field', path: '/molecules/input' },
+                { name: 'Select', description: 'Dropdown list', path: '/molecules/select' },
+                { name: 'Checkbox', description: 'Checkbox', path: '/molecules/checkbox' },
+                { name: 'ToggleSwitch', description: 'On / off switch', path: '/molecules/toggle-switch' },
+                { name: 'FilterGroup', description: 'Group of filter controls', path: '/molecules/filter-group' },
+                { name: 'FilterPanel', description: 'Filters in a "Filter (n)" panel on phones', path: '/molecules/filter-panel' },
+                { name: 'FilterBar', description: 'Full filter bar', path: '/molecules/filter-bar' },
+                { name: 'RadioCards', description: 'Single choice shown as cards', path: '/molecules/radio-cards' },
+                { name: 'RangeStepper', description: 'Slider with − / + buttons for precise steps', path: '/molecules/range-stepper' },
+                { name: 'TargetTotal', description: 'Target total, submission blocked otherwise', path: '/molecules/target-total' },
             ],
         },
         {
-            theme: 'Données',
+            theme: 'Data',
             items: [
-                { name: 'Table', description: 'Tableau paginé ou non', path: '/molecules/table' },
-                { name: 'Charts', description: 'Barres, lignes, camemberts, nuages de points', path: '/molecules/chart' },
-                { name: 'Formula', description: "Formule de calcul d'un indicateur et sa légende", path: '/molecules/formula' },
-                { name: 'ActivityCalendar', description: "Calendrier d'activité", path: '/molecules/activity-calendar' },
-                { name: 'DifficultyGauge', description: 'Jauge de 1 à 5', path: '/molecules/difficulty-gauge' },
-                { name: 'Timeline', description: 'Frise chronologique en couloirs', path: '/molecules/timeline' },
-                { name: 'OrgChart', description: 'Organigramme (arbre hiérarchique)', path: '/molecules/org-chart' },
-                { name: 'ProportionBar', description: "Répartition d'un total en une barre", path: '/molecules/proportion-bar' },
+                { name: 'Table', description: 'Table, paginated or not', path: '/molecules/table' },
+                { name: 'Charts', description: 'Bars, lines, pies, scatter plots', path: '/molecules/chart' },
+                { name: 'Formula', description: "An indicator's formula and its legend", path: '/molecules/formula' },
+                { name: 'ActivityCalendar', description: 'Activity calendar', path: '/molecules/activity-calendar' },
+                { name: 'DifficultyGauge', description: '1 to 5 gauge', path: '/molecules/difficulty-gauge' },
+                { name: 'Timeline', description: 'Timeline in lanes', path: '/molecules/timeline' },
+                { name: 'OrgChart', description: 'Org chart (hierarchy tree)', path: '/molecules/org-chart' },
+                { name: 'ProportionBar', description: 'Breakdown of a total in one bar', path: '/molecules/proportion-bar' },
             ],
         },
         {
-            theme: 'Cartes',
+            theme: 'Cards',
             items: [
-                { name: 'KpiCards', description: 'Cartes KPI, barre et liste résumée', path: '/molecules/cards' },
-                { name: 'ExpandableCard', description: 'Carte dépliable', path: '/molecules/expandable-card' },
-                { name: 'Bento', description: 'Grille de tuiles de tailles variées', path: '/molecules/bento' },
-                { name: 'ScrollHint', description: 'Invitation animée à faire défiler', path: '/molecules/scroll-hint' },
-                { name: 'ScrollProgress', description: 'Barre de progression dans la page, un point par section', path: '/molecules/scroll-progress' },
-                { name: 'DeviceFrame', description: "Cadre de tablette ou de téléphone autour d'un contenu", path: '/molecules/device-frame' },
+                { name: 'KpiCards', description: 'KPI cards, bar and summary list', path: '/molecules/cards' },
+                { name: 'ExpandableCard', description: 'Expandable card', path: '/molecules/expandable-card' },
+                { name: 'Bento', description: 'Grid of tiles of various sizes', path: '/molecules/bento' },
+                { name: 'ScrollHint', description: 'Animated invitation to scroll', path: '/molecules/scroll-hint' },
+                { name: 'ScrollProgress', description: 'Page progress bar, one dot per section', path: '/molecules/scroll-progress' },
+                { name: 'DeviceFrame', description: 'Tablet or phone frame around content', path: '/molecules/device-frame' },
             ],
         },
         {
-            theme: 'États de page',
+            theme: 'Page states',
             items: [
-                { name: 'PageState', description: '404, erreur, aucun résultat', path: '/molecules/page-state' },
-                { name: 'ErrorState', description: 'Erreur de chargement et « Réessayer »', path: '/molecules/error-state' },
-                { name: 'Callout', description: 'Encadré Remarque / Info / Attention', path: '/molecules/callout' },
-                { name: 'ComingSoon', description: 'Aperçu flouté « Disponible bientôt »', path: '/molecules/coming-soon' },
-                { name: 'InfoTip', description: "Icône « i » et bulle d'information", path: '/molecules/info-tip' },
-                { name: 'HeadingInfo', description: "Titre de bloc et sa bulle d'information", path: '/molecules/heading-info' },
-                { name: 'StatusBanner', description: 'Bandeau du réglage appliqué, avec action', path: '/molecules/status-banner' },
-                { name: 'Tooltip', description: "Bulle d'aide au survol et au focus clavier", path: '/molecules/tooltip' },
+                { name: 'PageState', description: '404, error, no results', path: '/molecules/page-state' },
+                { name: 'ErrorState', description: 'Loading error and "Retry"', path: '/molecules/error-state' },
+                { name: 'Callout', description: 'Note / Info / Warning box', path: '/molecules/callout' },
+                { name: 'ComingSoon', description: 'Blurred "Coming soon" preview', path: '/molecules/coming-soon' },
+                { name: 'InfoTip', description: '"i" icon and information bubble', path: '/molecules/info-tip' },
+                { name: 'HeadingInfo', description: 'Block title and its information bubble', path: '/molecules/heading-info' },
+                { name: 'StatusBanner', description: 'Banner of the applied setting, with an action', path: '/molecules/status-banner' },
+                { name: 'Tooltip', description: 'Help bubble on hover and keyboard focus', path: '/molecules/tooltip' },
                 { name: 'Notification', description: 'Notification temporaire (toast)', path: '/molecules/notification' },
-                { name: 'InstallPrompt', description: "Suggestion d'installer l'application", path: '/molecules/install-prompt' },
-                { name: 'Spinner', description: 'Indicateur de chargement', path: '/molecules/spinner' },
+                { name: 'InstallPrompt', description: 'Suggests installing the app', path: '/molecules/install-prompt' },
+                { name: 'Spinner', description: 'Loading indicator', path: '/molecules/spinner' },
             ],
         },
         {
-            theme: 'Outils',
+            theme: 'Tools',
             items: [
-                { name: 'ThemeSwitcher', description: 'Choix du thème du site', path: '/molecules/theme-switcher' },
-                { name: 'CodeBlock', description: 'Aperçu + code des démos', path: '/molecules/code-block' },
+                { name: 'ThemeSwitcher', description: 'Site theme picker', path: '/molecules/theme-switcher' },
+                { name: 'CodeBlock', description: 'Preview + code of the demos', path: '/molecules/code-block' },
             ],
         },
         {
             theme: 'Navigation',
             items: [
-                { name: 'Tabs', description: 'Onglets accessibles', path: '/molecules/tabs' },
+                { name: 'Tabs', description: 'Accessible tabs', path: '/molecules/tabs' },
                 { name: 'Accordion', description: 'Panneaux repliables accessibles', path: '/molecules/accordion' },
             ],
         },
@@ -103,21 +103,21 @@ const components: Record<CatalogType, ComponentTheme[]> = {
         {
             theme: 'Mise en page',
             items: [
-                { name: 'BaseLayout', description: 'Conteneur commun des pages', path: '/template/base-layout' },
-                { name: 'PageContent', description: 'Empilement des sections', path: '/template/page-content' },
+                { name: 'BaseLayout', description: 'Common page container', path: '/template/base-layout' },
+                { name: 'PageContent', description: 'Section stacking', path: '/template/page-content' },
             ],
         },
         {
-            theme: 'En-têtes',
+            theme: 'Headers',
             items: [
-                { name: 'PageHeader', description: 'Titre et sous-titre de page', path: '/template/headers/page-header' },
+                { name: 'PageHeader', description: 'Page title and subtitle', path: '/template/headers/page-header' },
             ],
         },
         {
             theme: 'Sections',
             items: [
-                { name: 'AnchorSection', description: 'Navigation par ancres et ses layouts', path: '/template/sections/anchor-section' },
-                { name: 'TabSection', description: 'Une section par onglet et son layout', path: '/template/sections/tab-section' },
+                { name: 'AnchorSection', description: 'Anchor navigation and its layouts', path: '/template/sections/anchor-section' },
+                { name: 'TabSection', description: 'One section per tab and its layout', path: '/template/sections/tab-section' },
             ],
         },
     ],
@@ -128,7 +128,7 @@ export function CatalogPage({ type }: { type: CatalogType }) {
         <>
             <PageHeaderLib
                 title={type}
-                subtitle="Survolez un composant pour un aperçu, cliquez pour voir tous ses variants"
+                subtitle="Hover a component for a preview, click to see all its variants"
             />
 
             <div className="flex flex-col gap-10">

@@ -4,7 +4,7 @@ import { cloneElement } from 'react';
 import {ActivityCalendarLib} from "@/molecules/activity-calendar/activity-calendar-lib";
 
 export const sampleData = [
-    { date: '2024-01-01', count: 0, level: 0 }, // Début année
+    { date: '2024-01-01', count: 0, level: 0 }, // Start of year
     { date: '2024-01-15', count: 5, level: 2 },
     { date: '2024-02-10', count: 8, level: 2 },
     { date: '2024-03-05', count: 12, level: 3 },
@@ -16,7 +16,7 @@ export const sampleData = [
     { date: '2024-09-14', count: 7, level: 2 },
     { date: '2024-10-25', count: 14, level: 3 },
     { date: '2024-11-29', count: 11, level: 3 },
-    { date: '2024-12-31', count: 0, level: 0 }, // Fin année
+    { date: '2024-12-31', count: 0, level: 0 }, // End of year
 ];
 
 export const ACTIVITY_CALENDAR_CODE_BASIC = `import { ActivityCalendarLib } from "lana-ui";
@@ -36,7 +36,7 @@ export const ACTIVITY_CALENDAR_CODE_WITH_TOOLTIP = `import { ActivityCalendarLib
     data={data}
     tooltips={{
         activity: {
-            text: (activity) => \`\${activity.count} votes le \${activity.date}\`,
+            text: (activity) => \`\${activity.count} contributions on \${activity.date}\`,
             placement: 'top',
             offset: 4,
             hoverRestMs: 150,
@@ -53,23 +53,23 @@ import { cloneElement } from 'react';
     renderBlock={(block, activity) =>
         cloneElement(block, {
             onClick: () => {
-                alert(\`Date: \${activity.date}\\nVotes: \${activity.count}\`);
+                alert(\`Date: \${activity.date}\\nActions: \${activity.count}\`);
             },
         })
     }
 />`;
 
-export const ACTIVITY_CALENDAR_CODE_USE_CASE = `// Cas d'usage : activité d'une personne
+export const ACTIVITY_CALENDAR_CODE_USE_CASE = `// Use case: a person's activity
 const memberActivityData = [
   { date: '2024-01-01', count: 0, level: 0 },
-  { date: '2024-01-15', count: 5, level: 2 }, // 5 votes
-  { date: '2024-02-20', count: 12, level: 3 }, // 12 votes
-  { date: '2024-03-10', count: 20, level: 4 }, // 20 votes
+  { date: '2024-01-15', count: 5, level: 2 }, // 5 actions
+  { date: '2024-02-20', count: 12, level: 3 }, // 12 actions
+  { date: '2024-03-10', count: 20, level: 4 }, // 20 actions
   { date: '2024-12-31', count: 0, level: 0 },
 ];
 
 <div>
-  <h3>Activité - Jeanne Exemple</h3>
+  <h3>Activity - Jane Example</h3>
   <ActivityCalendarLib 
     data={memberActivityData}
     tooltips={{
@@ -84,7 +84,7 @@ const memberActivityData = [
 
 export const getActivityCalendarSections = () => [
     {
-        title: "Usage basique",
+        title: "Basic usage",
         code: ACTIVITY_CALENDAR_CODE_BASIC,
         component: (
             <ActivityCalendarLib
@@ -93,7 +93,7 @@ export const getActivityCalendarSections = () => [
         )
     },
     {
-        title: "Avec tooltip",
+        title: "With a tooltip",
         code: ACTIVITY_CALENDAR_CODE_WITH_TOOLTIP,
         component: (
             <ActivityCalendarLib
@@ -115,7 +115,7 @@ export const getActivityCalendarSections = () => [
         )
     },
     {
-        title: "Avec event handler (click)",
+        title: "With an event handler (click)",
         code: ACTIVITY_CALENDAR_CODE_WITH_CLICK,
         component: (
             <ActivityCalendarLib
@@ -123,7 +123,7 @@ export const getActivityCalendarSections = () => [
                 renderBlock={(block, activity) =>
                     cloneElement(block, {
                         onClick: () => {
-                            alert(`Date: ${activity.date}\nVotes: ${activity.count}`);
+                            alert(`Date: ${activity.date}\nActions: ${activity.count}`);
                         },
                     })
                 }
@@ -131,11 +131,11 @@ export const getActivityCalendarSections = () => [
         )
     },
     {
-        title: "Cas d'usage (activité d'une personne)",
+        title: "Use case (a person's activity)",
         code: ACTIVITY_CALENDAR_CODE_USE_CASE,
         component: (
             <div className="space-y-4">
-                <h4 className="font-semibold">Activité - Jeanne Exemple</h4>
+                <h4 className="font-semibold">Activity - Jane Example</h4>
                 <ActivityCalendarLib
                     data={sampleData}
                     tooltips={{
@@ -147,7 +147,7 @@ export const getActivityCalendarSections = () => [
                     }}
                 />
                 <p className="text-sm opacity-70">
-                    Visualisation des contributions au fil de l&apos;année
+                    Contributions over the year
                 </p>
             </div>
         )

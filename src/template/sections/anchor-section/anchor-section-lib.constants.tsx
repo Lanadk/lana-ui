@@ -1,17 +1,17 @@
 import React from "react";
-import { BarChart3, Users, Vote } from "lucide-react";
+import { Activity, BarChart3, Users } from "lucide-react";
 import {WireBox, WireLabel} from "@/template/debug/wireframe/wire-frame.utils";
 import { AnchorNavLib } from "@/template/sections/anchor-section/anchor-nav-lib";
 import { AnchorSectionProvider } from "@/template/sections/anchor-section/anchor-section-provider";
 import { AnchorSection } from "@/template/sections/anchor-section/anchor.types";
 
 const DEMO_NAV_SECTIONS: AnchorSection[] = [
-    { id: "demo-demographie", label: "Démographie", icon: Users },
-    { id: "demo-votes", label: "Votes", icon: Vote },
-    { id: "demo-activite", label: "Activité", icon: BarChart3 },
+    { id: "demo-audience", label: "Audience", icon: Users },
+    { id: "demo-activity", label: "Activity", icon: Activity },
+    { id: "demo-activity", label: "Activity", icon: BarChart3 },
 ];
 
-// Rendu réel de la nav : la première section est active (pas de cible à faire défiler ici).
+// Real nav render: the first section is active (no target to scroll to here).
 const AnchorNavDemo = () => (
     <div className="w-52">
         <AnchorSectionProvider initialId={DEMO_NAV_SECTIONS[0]?.id}>
@@ -23,14 +23,14 @@ const AnchorNavDemo = () => (
 const WireframeAnchorLayoutFixHeader = () => (
     <div className="w-full border border-main rounded-lg overflow-hidden" style={{ borderStyle: "dashed" }}>
         <div className="px-4 py-3 border-b border-main" style={{ borderStyle: "dashed", backgroundColor: "var(--lana-surface-2)" }}>
-            <WireLabel>header (custom) ou PageHeaderLib</WireLabel>
+            <WireLabel>header (custom) or PageHeaderLib</WireLabel>
         </div>
         <div className="flex gap-0">
             <div className="w-44 shrink-0 border-r border-main p-3" style={{ borderStyle: "dashed", backgroundColor: "var(--lana-surface-2)" }}>
                 <WireLabel>AnchorNavLib</WireLabel>
             </div>
             <div className="flex-1 p-4 flex flex-col gap-3">
-                <WireBox label="fixedBar (ex. barre de recherche / filtres)" height="h-10" />
+                <WireBox label="fixedBar (e.g. search bar / filters)" height="h-10" />
                 <WireBox label="children" height="h-20" />
             </div>
         </div>
@@ -139,8 +139,8 @@ import { STATISTICS_SECTIONS } from "./sections.config";
 export default function StatisticsLayout({ children }: { children: React.ReactNode }) {
     return (
         <AnchorLayout
-            title="Statistiques"
-            subtitle="Découvrez les données clés..."
+            title="Statistics"
+            subtitle="Explore the key data..."
             sections={STATISTICS_SECTIONS}
         >
             {children}
@@ -150,13 +150,13 @@ export default function StatisticsLayout({ children }: { children: React.ReactNo
 
 const CODE_ANCHOR_SECTION_BLOCK = `
 <AnchorSectionBlock
-    id="demographie"
-    title="Profil démographique"
-    description="Âge, genre, représentation régionale."
+    id="demographics"
+    title="Audience profile"
+    description="Age, gender, regional breakdown."
     icon={Users}
     cols={4}
 >
-    {/* blocks ici */}
+    {/* blocks here */}
 </AnchorSectionBlock>`;
 
 const CODE_ANCHOR_NAV = `
@@ -176,26 +176,26 @@ const CODE_ANCHOR_LAYOUT_FIX_HEADER = `
 //Section export
 export const getAnchorSectionLibSections = () => [
     {
-        title: "AnchorLayoutLib — Structure globale",
-        description: "Layout générique avec header pleine largeur, navigation ancre sticky à gauche et zone de contenu principale.",
+        title: "AnchorLayoutLib — Overall structure",
+        description: "Generic layout with a full-width header, sticky anchor navigation on the left and a main content area.",
         code: CODE_ANCHOR_LAYOUT,
         component: <WireframeAnchorLayout />,
     },
     {
-        title: "AnchorSectionBlockLib — Bloc de section",
-        description: "Wrapper de section avec ancre HTML, header icône + titre + description, et grille responsive à N colonnes.",
+        title: "AnchorSectionBlockLib — Section block",
+        description: "Section wrapper with HTML anchor, icon + title + description header, and an N-column responsive grid.",
         code: CODE_ANCHOR_SECTION_BLOCK,
         component: <WireframeAnchorSectionBlock />,
     },
     {
-        title: "AnchorNavLib — Navigation par ancres",
-        description: "Rendu réel. Sur une page, la section visible devient active au défilement et un clic fait défiler jusqu'à la section. Doit être dans un AnchorSectionProvider (fourni par les layouts).",
+        title: "AnchorNavLib — Anchor navigation",
+        description: "Real render. On a page, the visible section becomes active while scrolling and a click scrolls to the section. Must be inside an AnchorSectionProvider (provided by the layouts).",
         code: CODE_ANCHOR_NAV,
         component: <AnchorNavDemo />,
     },
     {
-        title: "AnchorLayoutFixHeader — Variante avec header custom et barre fixe",
-        description: "Comme AnchorLayout, avec un header personnalisable et une barre (fixedBar) au-dessus du contenu. Utile pour une page à en-tête riche.",
+        title: "AnchorLayoutFixHeader — Variant with a custom header and a fixed bar",
+        description: "Like AnchorLayout, with a customizable header and a bar (fixedBar) above the content. Useful for a page with a rich header.",
         code: CODE_ANCHOR_LAYOUT_FIX_HEADER,
         component: <WireframeAnchorLayoutFixHeader />,
     },

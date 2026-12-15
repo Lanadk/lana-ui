@@ -1,8 +1,8 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 /**
- * Suit une media query en direct. `null` côté serveur et pendant l'hydratation,
- * puis la vraie valeur : le premier rendu client est identique au HTML du serveur.
+ * Follows a media query live. `null` on the server and during hydration,
+ * then the real value: the first client render matches the server HTML.
  */
 export function useMediaQuery(query: string): boolean | null {
     const subscribe = useCallback((onChange: () => void) => {

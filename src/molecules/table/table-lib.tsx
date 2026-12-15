@@ -10,7 +10,7 @@ export type ColumnDef<T> = {
     header: React.ReactNode;
     cell: (row: T) => React.ReactNode;
     align?: "left" | "center" | "right";
-    /** Largeur fixe ; les colonnes sans largeur se partagent la place restante à parts égales. */
+    /** Fixed width; columns without a width share the remaining space equally. */
     width?: string | number;
 };
 
@@ -21,25 +21,25 @@ type TableLibProps<T> = {
 
     loading?: boolean;
     emptyLabel?: string;
-    /** Lignes alternées en fond contrasté (zébrage), pour les tableaux longs. */
+    /** Alternate rows on a contrasted background (striping), for long tables. */
     striped?: boolean;
-    /** Clé (`getRowKeyAction`) de la ligne mise en évidence (ex. l'entité d'où l'on vient), marquée `aria-current`. */
+    /** Key (`getRowKeyAction`) of the highlighted row (e.g. the entity the user came from), marked `aria-current`. */
     highlightedRowKey?: string | null;
     className?: string;
 };
 
-/** Largeur plancher d'une colonne sans `width` : en dessous, le tableau défile au lieu d'écraser son contenu. */
-export const LARGEUR_MIN_COLONNE_LIBRE = 120;
+/** Floor width of a column without `width`: below it, the table scrolls instead of squashing its content. */
+export const MIN_FLEX_COLUMN_WIDTH = 120;
 
 /**
- * Largeur minimale du tableau : les colonnes de largeur fixe (nombre ou `px`) plus le plancher
- * de chaque colonne libre. Une largeur dans une autre unité compte comme une colonne libre.
+ * Minimum table width: the fixed-width columns (number or `px`) plus the floor
+ * of each free column. A width in another unit counts as a free column.
  */
-export function largeurMinTable(columns: ReadonlyArray<Pick<ColumnDef<unknown>, "width">>): number {
+export function tableMinWidth(columns: ReadonlyArray<Pick<ColumnDef<unknown>, "width">>): number {
     return columns.reduce((total, c) => {
         if (typeof c.width === "number") return total + c.width;
         if (typeof c.width === "string" && /^\d+(\.\d+)?px$/.test(c.width.trim())) return total + parseFloat(c.width);
-        return total + LARGEUR_MIN_COLONNE_LIBRE;
+        return total + MIN_FLEX_COLUMN_WIDTH;
     }, 0);
 }
 
@@ -57,7 +57,7 @@ export function TableLib<T>({
     return (
         <div className={cn("table-lib", striped && "table-lib--striped", className)}>
             <div className="table-lib__wrap">
-                <table className="table-lib__table" style={{ minWidth: largeurMinTable(columns) }}>
+                <table className="table-lib__table" style={{ minWidth: tableMinWidth(columns) }}>
                     <colgroup>
                         {columns.map((c) => <col key={c.id} style={{ width: c.width }} />)}
                     </colgroup>

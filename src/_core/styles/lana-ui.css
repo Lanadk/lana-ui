@@ -1,19 +1,19 @@
-/* lana-ui — styles de la bibliothèque.
-   Les composants ne lisent que des variables --lana-* : chaque projet les relie à
-   ses propres couleurs en les redéfinissant hors couche (@layer). Sans thème, les
-   valeurs par défaut ci-dessous s'appliquent (clair, et sombre sous .dark). */
+/* lana-ui — library styles.
+   Components only read --lana-* variables: each project maps them to
+   its own colors by redefining them outside any layer (@layer). Without a theme, the
+   defaults below apply (light, and dark under .dark). */
 
 @custom-variant dark (&:is(.dark *));
 
-/* Échelle des tailles de texte : utilitaires Tailwind (`text-caption`…) ou
-   `font-size: var(--text-caption)` dans une classe. `static` : les variables
-   existent même quand aucun utilitaire ne les emploie. */
+/* Text size scale: Tailwind utilities (`text-caption`…) or
+   `font-size: var(--text-caption)` in a class. `static`: the variables
+   exist even when no utility uses them. */
 @theme static {
-    --text-caption: 12px;   /* plancher sur téléphone : légendes, axes, métadonnées, en-têtes de tableau */
-    --text-small: 13px;     /* cellules de tableau, texte secondaire */
-    --text-body: 14px;      /* texte courant des composants */
-    --text-lead: 16px;      /* intro, texte mis en avant */
-    --text-kpi: 20px;       /* valeur d'un KPI */
+    --text-caption: 12px;   /* floor on phones: legends, axes, metadata, table headers */
+    --text-small: 13px;     /* table cells, secondary text */
+    --text-body: 14px;      /* components' body text */
+    --text-lead: 16px;      /* intro, highlighted text */
+    --text-kpi: 20px;       /* KPI value */
 }
 
 @utility bg-surface-1 {
@@ -135,14 +135,14 @@
 
 @keyframes tooltip-lib-in { from { opacity: 0; } }
 
-@keyframes scroll-hint-molette {
+@keyframes scroll-hint-wheel {
         0% { opacity: 0; transform: translate(-50%, 0); }
         25% { opacity: 1; }
         80% { opacity: 0; transform: translate(-50%, 12px); }
         100% { opacity: 0; transform: translate(-50%, 12px); }
     }
 
-@keyframes scroll-hint-rebond {
+@keyframes scroll-hint-bounce {
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(5px); }
     }
@@ -171,11 +171,11 @@
         color: var(--lana-accent);
     }
 
-    /* Barre d'onglets de TabLayout (TabBarLib) : mêmes couleurs que la nav
-       latérale d'AnchorLayout. Sur petit écran, elle défile horizontalement
-       (doigt, trackpad, Maj + molette) sans barre de défilement visible. Rien ne
-       dépasse en hauteur : le soulignement de l'onglet actif est une ombre
-       intérieure, pas une bordure décalée sur celle de la barre. */
+    /* TabLayout tab bar (TabBarLib): same colors as AnchorLayout's side
+       nav. On small screens, it scrolls horizontally
+       (finger, trackpad, Shift + wheel) without a visible scrollbar. Nothing
+       overflows vertically: the active tab's underline is an inset
+       shadow, not a border shifted onto the bar's. */
     .section-tabs {
         display: flex;
         gap: 4px;
@@ -209,29 +209,29 @@
         box-shadow: inset 0 -2px 0 var(--lana-accent);
     }
 
-    /* ComingSoonLib : aperçu flouté d'un contenu à venir, mention au centre. */
+    /* ComingSoonLib: blurred preview of upcoming content, label in the middle. */
     .coming-soon {
         position: relative;
         border-radius: 8px;
         overflow: hidden;
     }
 
-    .coming-soon__apercu {
-        filter: blur(var(--coming-soon-blur, 6px)); /* réglable : prop `blur` */
+    .coming-soon__preview {
+        filter: blur(var(--coming-soon-blur, 6px)); /* adjustable: `blur` prop */
         opacity: .7;
         pointer-events: none;
         user-select: none;
     }
 
-    .coming-soon__voile {
+    .coming-soon__veil {
         position: absolute;
         inset: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 16px;
-        /* Teinte du fond sur lequel le contenu est posé : fond de page par défaut,
-           fond de carte quand il est dans une carte (--coming-soon-tint). */
+        /* Tint of the background the content sits on: page background by default,
+           card background when inside a card (--coming-soon-tint). */
         background: color-mix(in srgb, var(--coming-soon-tint, var(--lana-background)) 25%, transparent);
     }
 
@@ -247,14 +247,14 @@
         color: var(--lana-foreground);
     }
 
-    /* HeadingInfoLib : titre de bloc en petites capitales et bulle « i ». */
+    /* HeadingInfoLib: block title in small caps and "i" bubble. */
     .heading-info {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
     }
-    .heading-info__titre {
+    .heading-info__title {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -264,8 +264,8 @@
         letter-spacing: .04em;
     }
 
-    /* StatusBannerLib : quel réglage s'applique. Bord coloré (accent) pour un
-       choix de l'utilisateur. */
+    /* StatusBannerLib: which setting applies. Colored edge (accent) for a
+       user choice. */
     .status-banner {
         display: flex;
         flex-wrap: wrap;
@@ -278,14 +278,14 @@
         border-radius: 8px;
         background: var(--lana-surface-3);
     }
-    .status-banner--choisi { border-left-color: var(--lana-accent); }
-    .status-banner__etiquette { font-size: 14px; font-weight: 700; }
-    .status-banner--choisi .status-banner__etiquette { color: var(--lana-accent); }
-    .status-banner__texte { font-size: 13px; line-height: 1.4; color: var(--lana-subtitle-accent); }
+    .status-banner--chosen { border-left-color: var(--lana-accent); }
+    .status-banner__label { font-size: 14px; font-weight: 700; }
+    .status-banner--chosen .status-banner__label { color: var(--lana-accent); }
+    .status-banner__text { font-size: 13px; line-height: 1.4; color: var(--lana-subtitle-accent); }
 
-    /* RadioCardsLib : grille de cartes, sur deux colonnes de petites cartes sur téléphone. */
+    /* RadioCardsLib: card grid, two columns of small cards on phones. */
     .radio-cards { min-width: 0; }
-    .radio-cards__legende {
+    .radio-cards__legend {
         margin-bottom: 8px;
         font-size: 12px;
         font-weight: 700;
@@ -293,18 +293,18 @@
         letter-spacing: .04em;
         color: var(--lana-subtitle-accent);
     }
-    .radio-cards__liste {
+    .radio-cards__list {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
         gap: 8px;
     }
     @media (max-width: 639px) {
-        .radio-cards__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-        .radio-cards__carte { gap: 2px; padding: 8px; }
-        .radio-cards__nom { font-size: 13px; line-height: 1.25; }
-        .radio-cards__texte { font-size: 11px; line-height: 1.3; }
+        .radio-cards__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+        .radio-cards__card { gap: 2px; padding: 8px; }
+        .radio-cards__name { font-size: 13px; line-height: 1.25; }
+        .radio-cards__text { font-size: 11px; line-height: 1.3; }
         }
-    .radio-cards__carte {
+    .radio-cards__card {
         position: relative;
         display: flex;
         flex-direction: column;
@@ -316,19 +316,19 @@
         cursor: pointer;
         transition: border-color .15s, background-color .15s;
     }
-    .radio-cards__carte:hover { border-color: var(--lana-accent); }
-    .radio-cards__carte:has(:checked) {
+    .radio-cards__card:hover { border-color: var(--lana-accent); }
+    .radio-cards__card:has(:checked) {
         border-color: var(--lana-accent);
         box-shadow: inset 0 0 0 1px var(--lana-accent);
         background: color-mix(in srgb, var(--lana-accent) 8%, var(--lana-surface-2));
     }
-    .radio-cards__carte:has(:focus-visible) { outline: 2px solid var(--lana-accent); outline-offset: 2px; }
+    .radio-cards__card:has(:focus-visible) { outline: 2px solid var(--lana-accent); outline-offset: 2px; }
     .radio-cards__radio {
         position: absolute;
         opacity: 0;
         pointer-events: none;
     }
-    .radio-cards__nom {
+    .radio-cards__name {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -344,32 +344,32 @@
         font-weight: 600;
         color: var(--lana-subtitle-accent);
     }
-    .radio-cards__texte { font-size: 12px; line-height: 1.4; color: var(--lana-subtitle-accent); }
+    .radio-cards__text { font-size: 12px; line-height: 1.4; color: var(--lana-subtitle-accent); }
     @media (prefers-reduced-motion: reduce) {
-        .radio-cards__carte { transition: none; }
+        .radio-cards__card { transition: none; }
         }
 
-    /* RangeStepperLib : curseur à piste remplie jusqu'au pouce
-       (--curseur-part), pouce de 24 px pour le doigt, boutons − / + ronds. */
+    /* RangeStepperLib: slider whose track is filled up to the thumb
+       (--range-fill), 24 px thumb for fingers, round − / + buttons. */
     .range-stepper { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .range-stepper__tete {
+    .range-stepper__head {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 8px;
     }
-    .range-stepper__nom { font-size: 13px; font-weight: 600; }
-    .range-stepper__valeur {
+    .range-stepper__name { font-size: 13px; font-weight: 600; }
+    .range-stepper__value {
         font-size: 13px;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
         color: var(--lana-accent);
     }
-    .range-stepper__valeur--retrait { font-weight: 400; color: var(--lana-subtitle-accent); }
-    .range-stepper__texte { font-size: 12px; line-height: 1.35; color: var(--lana-subtitle-accent); }
-    .range-stepper__reglage { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-    .btn-lib.range-stepper__pas {
+    .range-stepper__value--muted { font-weight: 400; color: var(--lana-subtitle-accent); }
+    .range-stepper__text { font-size: 12px; line-height: 1.35; color: var(--lana-subtitle-accent); }
+    .range-stepper__controls { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .btn-lib.range-stepper__step {
         flex-shrink: 0;
         justify-content: center;
         width: 32px;
@@ -377,7 +377,7 @@
         padding: 0;
         border-radius: 999px;
     }
-    .range-stepper__curseur {
+    .range-stepper__slider {
         flex: 1;
         min-width: 0;
         height: 28px;
@@ -385,15 +385,15 @@
         appearance: none;
         cursor: pointer;
     }
-    .range-stepper__curseur:focus-visible { outline: 2px solid var(--lana-accent); outline-offset: 2px; border-radius: 4px; }
-    .range-stepper__curseur::-webkit-slider-runnable-track {
+    .range-stepper__slider:focus-visible { outline: 2px solid var(--lana-accent); outline-offset: 2px; border-radius: 4px; }
+    .range-stepper__slider::-webkit-slider-runnable-track {
         height: 6px;
         border-radius: 999px;
-        background: linear-gradient(to right, var(--lana-accent) var(--curseur-part, 0%), var(--lana-surface-3) var(--curseur-part, 0%));
+        background: linear-gradient(to right, var(--lana-accent) var(--range-fill, 0%), var(--lana-surface-3) var(--range-fill, 0%));
     }
-    .range-stepper__curseur::-moz-range-track { height: 6px; border-radius: 999px; background: var(--lana-surface-3); }
-    .range-stepper__curseur::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--lana-accent); }
-    .range-stepper__curseur::-webkit-slider-thumb {
+    .range-stepper__slider::-moz-range-track { height: 6px; border-radius: 999px; background: var(--lana-surface-3); }
+    .range-stepper__slider::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--lana-accent); }
+    .range-stepper__slider::-webkit-slider-thumb {
         width: 24px;
         height: 24px;
         margin-top: -9px;
@@ -402,7 +402,7 @@
         background: var(--lana-surface-2);
         appearance: none;
     }
-    .range-stepper__curseur::-moz-range-thumb {
+    .range-stepper__slider::-moz-range-thumb {
         width: 20px;
         height: 20px;
         border: 2px solid var(--lana-accent);
@@ -410,7 +410,7 @@
         background: var(--lana-surface-2);
     }
 
-    /* TargetTotalLib : total d'un réglage, en alerte tant qu'il n'est pas juste. */
+    /* TargetTotalLib: total of a setting, in alert until it is right. */
     .target-total {
         display: flex;
         flex-wrap: wrap;
@@ -422,17 +422,17 @@
         background: var(--lana-surface-1);
         font-size: 13px;
     }
-    .target-total__valeur { font-weight: 700; }
-    .target-total--ecart {
+    .target-total__value { font-weight: 700; }
+    .target-total--off {
         border-left: 3px solid var(--lana-ui-warning);
         color: var(--lana-ui-warning);
         font-weight: 600;
     }
-    .target-total__texte { display: block; margin-top: 2px; font-size: 12px; }
+    .target-total__text { display: block; margin-top: 2px; font-size: 12px; }
     .target-total__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* Sections (sous-thèmes) d'un onglet de TabLayout : écart porté par le
-       conteneur, indépendant des marges des sections. */
+    /* Sections (subtopics) of a TabLayout tab: gap carried by the
+       container, independent of the sections' margins. */
     .tab-panel__sections {
         display: flex;
         flex-direction: column;
@@ -501,7 +501,7 @@
         }
 
     /* -------------------------------------------------------
-       PageStateLib (404, erreur… : état de page centré)
+       PageStateLib (404, error…: centered page state)
        ------------------------------------------------------- */
     .page-state-lib {
         display: flex;
@@ -540,9 +540,9 @@
         margin-top: 12px;
     }
     /*
-     * Ligne de base dessinée par une ombre intérieure (pas une bordure) et onglets
-     * sans marge négative : rien ne dépasse du conteneur, donc pas de défilement
-     * vertical parasite d'un pixel (overflow-x: auto active aussi l'axe vertical).
+     * Baseline drawn by an inset shadow (not a border) and tabs
+     * without negative margin: nothing overflows the container, so no stray
+     * one-pixel vertical scroll (overflow-x: auto also enables the vertical axis).
      */
     .tabs-lib {
         display: flex;
@@ -559,8 +559,8 @@
         padding: 10px 14px;
         border-bottom: 2px solid transparent;
         font-size: 14px;
-        /* Interligne explicite : une rangée d'onglets mesure exactement 42 px
-           (10 + 20 + 10 + 2), hauteur réservée par .org-chart-lib__toolbar. */
+        /* Explicit line height: a row of tabs is exactly 42 px
+           (10 + 20 + 10 + 2), the height reserved by .org-chart-lib__toolbar. */
         line-height: 20px;
         white-space: nowrap;
         color: var(--lana-subtitle-accent);
@@ -569,10 +569,10 @@
 
     .tabs-lib__tab:hover { color: var(--lana-foreground); }
 
-    /* Libellé et sa copie en gras dans la même cellule : largeur = celle du gras. */
+    /* Label and its bold copy in the same cell: width = the bold one's. */
     .tabs-lib__label { display: inline-grid; }
     .tabs-lib__label > * { grid-area: 1 / 1; }
-    .tabs-lib__label-gras { font-weight: 600; visibility: hidden; }
+    .tabs-lib__label-bold { font-weight: 600; visibility: hidden; }
 
     .tabs-lib__tab:focus-visible {
         outline: 2px solid var(--lana-accent);
@@ -590,13 +590,13 @@
         padding: 1px 7px;
         border-radius: 999px;
         font-size: 12px;
-        line-height: 18px; /* 18 + 2 = l'interligne de l'onglet : la pastille ne l'agrandit pas */
+        line-height: 18px; /* 18 + 2 = the tab's line height: the pill does not enlarge it */
         font-weight: 500;
         background-color: var(--lana-surface-3);
         color: var(--lana-subtitle-accent);
     }
 
-    /* Variante « segmented » : sélecteur en pastilles, onglet actif rempli. */
+    /* "segmented" variant: pill selector, active tab filled. */
     .tabs-lib--segmented {
         display: inline-flex;
         align-self: flex-start;
@@ -628,7 +628,7 @@
         font-weight: 600;
     }
 
-    /* Pleine largeur : chaque onglet en part égale, libellé centré. */
+    /* Full width: each tab gets an equal share, centered label. */
     .tabs-lib--full {
         display: flex;
         align-self: stretch;
@@ -646,7 +646,7 @@
         }
 
     /* -------------------------------------------------------
-       TimelineLib — frise chronologique en couloirs
+       TimelineLib — timeline in lanes
        ------------------------------------------------------- */
     .timeline-lib {
         --timeline-label-width: 11rem;
@@ -655,7 +655,7 @@
 
     .timeline-lib__scroll { overflow-x: auto; }
 
-    /* Largeur minimale : sur petit écran, la frise défile dans son cadre au lieu de s'écraser. */
+    /* Minimum width: on small screens, the timeline scrolls inside its frame instead of shrinking. */
     .timeline-lib__canvas { min-width: 720px; }
 
     .timeline-lib__axis {
@@ -682,7 +682,7 @@
         border-bottom: 1px solid var(--lana-border-main);
     }
 
-    /* Reste visible quand la frise défile horizontalement (petit écran). */
+    /* Stays visible when the timeline scrolls horizontally (small screen). */
     .timeline-lib__lane-label {
         position: sticky;
         left: 0;
@@ -729,7 +729,7 @@
         text-decoration: none;
     }
 
-    /* Période liée à une fiche : soulignée sans survol. */
+    /* Period linked to a page: underlined without hover. */
     .timeline-lib__period > a {
         text-decoration: underline;
         text-decoration-thickness: 1px;
@@ -750,8 +750,8 @@
         text-overflow: ellipsis;
     }
 
-    /* Repères d'événements numérotés, au-dessus de l'axe ; deux repères trop proches
-       s'empilent sur deux rangées (--timeline-marker-row). */
+    /* Numbered event markers, above the axis; two markers too close
+       stack on two rows (--timeline-marker-row). */
     .timeline-lib__markers {
         position: relative;
         height: calc(var(--timeline-marker-rows, 1) * 24px);
@@ -774,8 +774,8 @@
         line-height: 1;
     }
 
-    /* z-index 3 : au-dessus des lignes d'événement (z-index 2), qui passent alors
-       derrière une bulle voisine plutôt que de la barrer. */
+    /* z-index 3: above the event lines (z-index 2), which then go
+       behind a neighboring bubble rather than crossing it. */
     .timeline-lib__markers > .timeline-lib__marker {
         position: absolute;
         z-index: 3;
@@ -784,7 +784,7 @@
         cursor: default;
     }
 
-    /* Au-dessus des périodes (z-index 2) mais sous l'intitulé collant des couloirs (z-index 3). */
+    /* Above the periods (z-index 2) but below the lanes' sticky heading (z-index 3). */
     .timeline-lib__events {
         position: absolute;
         top: 0;
@@ -795,8 +795,8 @@
         pointer-events: none;
     }
 
-    /* Traverse l'axe (1.5rem) et monte jusqu'au bas de la bulle de son repère,
-       quelle que soit sa rangée (même calcul que le `bottom` du repère). */
+    /* Crosses the axis (1.5rem) and goes up to the bottom of its marker's bubble,
+       whatever its row (same computation as the marker's `bottom`). */
     .timeline-lib__event-line {
         position: absolute;
         top: calc(-1.5rem - var(--timeline-marker-row, 0) * 24px - 2px);
@@ -829,7 +829,7 @@
     }
 
     /* -------------------------------------------------------
-       ProportionBarLib — répartition en une barre
+       ProportionBarLib — breakdown in one bar
        ------------------------------------------------------- */
     .proportion-bar-lib { margin: 0; }
 
@@ -856,8 +856,8 @@
         list-style: none;
     }
 
-    /* Chiffres en tête, libellé dessous : toutes les entrées ont la même structure,
-       qu'un libellé tienne sur une ligne ou deux. */
+    /* Figures first, label below: all entries share the same structure,
+       whether a label fits on one line or two. */
     .proportion-bar-lib__item {
         display: flex;
         flex-direction: column;
@@ -899,7 +899,7 @@
     }
 
     /* -------------------------------------------------------
-       InfoTipLib — icône « i » et bulle d'information
+       InfoTipLib — "i" icon and information bubble
        ------------------------------------------------------- */
     .info-tip-lib {
         position: relative;
@@ -967,9 +967,9 @@
         margin-bottom: 12px;
     }
 
-    /* Ligne au-dessus des boutons (ex. onglets) : hauteur d'une rangée d'onglets
-       soulignés (42 px, cf. .tabs-lib__tab) même vide, pour que les boutons en
-       dessous ne bougent pas d'un pixel. Défile si trop longue. */
+    /* Row above the buttons (e.g. tabs): height of a row of underlined
+       tabs (42 px, see .tabs-lib__tab) even when empty, so that the buttons
+       below do not move a pixel. Scrolls when too long. */
     .org-chart-lib__toolbar {
         width: 100%;
         min-width: 0;
@@ -1006,7 +1006,7 @@
         outline-offset: 2px;
     }
 
-    /* Largeur fixe : les cartes d'une même colonne s'alignent, pastilles comprises. */
+    /* Fixed width: cards in the same column line up, pills included. */
     .org-chart-lib__card {
         display: flex;
         align-items: center;
@@ -1027,7 +1027,7 @@
         min-width: 0;
     }
 
-    /* Pastille ancrée en haut à droite : même place sur toutes les cartes. */
+    /* Pill anchored top right: same place on every card. */
     .org-chart-lib__badge {
         align-self: flex-start;
         flex-shrink: 0;
@@ -1040,7 +1040,7 @@
         white-space: nowrap;
     }
 
-    /* Intitulé de regroupement : un titre de section, pas une carte. */
+    /* Grouping heading: a section title, not a card. */
     .org-chart-lib__row--group { align-items: center; }
     .org-chart-lib__row--group .org-chart-lib__toggle { margin-top: 0; }
 
@@ -1079,7 +1079,7 @@
         color: var(--lana-foreground);
     }
 
-    /* Un nom qui mène à une fiche se voit sans survol : couleur d'accent et souligné. */
+    /* A name leading to a page shows without hover: accent color and underline. */
     a.org-chart-lib__title {
         color: var(--lana-accent);
         text-decoration: underline;
@@ -1101,7 +1101,7 @@
         color: var(--lana-subtitle-accent);
     }
 
-    /* Intitulés de fonction très longs : deux lignes au plus (texte complet en info-bulle). */
+    /* Very long role titles: two lines at most (full text in the tooltip). */
     .org-chart-lib__subtitle {
         display: -webkit-box;
         overflow: hidden;
@@ -1111,7 +1111,7 @@
 
     .org-chart-lib__note { font-style: italic; }
 
-    /* Sous-titre suivi de l'icône « i » de la définition. */
+    /* Subtitle followed by the definition's "i" icon. */
     .org-chart-lib__subtitle-row {
         display: flex;
         align-items: flex-start;
@@ -1121,7 +1121,7 @@
 
     .org-chart-lib__subtitle-row .info-tip-lib { margin-top: -2px; }
 
-    /* Arbre : chaque niveau est indenté et relié à son parent (ligne verticale + branche). */
+    /* Tree: each level is indented and tied to its parent (vertical line + branch). */
     .org-chart-lib__children {
         margin: 0 0 0 14px;
         padding: 10px 0 0 18px;
@@ -1146,7 +1146,7 @@
     .org-chart-lib__children--grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-        /* Toutes les lignes de la grille ont la hauteur de la plus haute carte. */
+        /* All grid rows have the height of the tallest card. */
         grid-auto-rows: 1fr;
         gap: 8px;
     }
@@ -1155,11 +1155,11 @@
     .org-chart-lib__children--grid > .org-chart-lib__item::before { display: none; }
     .org-chart-lib__children--grid .org-chart-lib__card { width: 100%; height: 100%; }
 
-    /* Le bouton de repli décale la carte : la branche part du milieu du bouton. */
+    /* The collapse button shifts the card: the branch starts from the middle of the button. */
     .org-chart-lib__item:has(> .org-chart-lib__row > .org-chart-lib__toggle)::before { top: 22px; }
     .org-chart-lib__item:has(> .org-chart-lib__row--group)::before { top: 12px; }
 
-    /* Sélecteur d'affichage « Arbre / Pyramide », sur la ligne des boutons. */
+    /* "Tree / Pyramid" layout selector, on the buttons row. */
     .org-chart-lib__buttons { flex-wrap: wrap; align-items: center; }
 
     .org-chart-lib__layout {
@@ -1192,7 +1192,7 @@
         font-weight: 600;
     }
 
-    /* Pyramide : chaque niveau centré sous le précédent, reliés par l'axe central. */
+    /* Pyramid: each level centered under the previous one, tied by the central axis. */
     .org-chart-lib__pyr-node {
         display: flex;
         flex-direction: column;
@@ -1208,18 +1208,18 @@
         max-width: 100%;
     }
 
-    .org-chart-lib--pyramide .org-chart-lib__toggle { margin-top: 0; }
+    .org-chart-lib--pyramid .org-chart-lib__toggle { margin-top: 0; }
 
-    /* Format unique en pyramide : même largeur et même hauteur minimale pour toutes
-       les cartes, quelle que soit la longueur du nom ou de la fonction. */
-    .org-chart-lib--pyramide .org-chart-lib__card {
+    /* Single format in pyramid: same width and minimum height for all
+       cards, whatever the length of the name or role. */
+    .org-chart-lib--pyramid .org-chart-lib__card {
         width: 16rem;
         max-width: 100%;
         min-height: 4.5rem;
     }
 
-    /* Noms très longs : deux lignes au plus, pour ne pas étirer la carte. */
-    .org-chart-lib--pyramide .org-chart-lib__title {
+    /* Very long names: two lines at most, so as not to stretch the card. */
+    .org-chart-lib--pyramid .org-chart-lib__title {
         display: -webkit-box;
         overflow: hidden;
         -webkit-box-orient: vertical;
@@ -1239,7 +1239,7 @@
         padding: 0;
         list-style: none;
     }
-    /* Grille à colonnes fixes : chaque carte d'une rangée a la même taille (la plus haute donne la hauteur). */
+    /* Fixed-column grid: every card in a row has the same size (the tallest sets the height). */
     .org-chart-lib__pyr-children--row {
         display: grid;
         grid-template-columns: repeat(auto-fit, min(100%, 16rem));
@@ -1253,7 +1253,7 @@
     .org-chart-lib__pyr-children--row > .org-chart-lib__pyr-item { display: flex; justify-content: center; }
     .org-chart-lib__pyr-children--row .org-chart-lib__card { height: 100%; }
 
-    /* Sous-arbres empilés : l'axe central continue de l'un à l'autre. */
+    /* Stacked subtrees: the central axis runs from one to the next. */
     .org-chart-lib__pyr-children--stack {
         display: flex;
         flex-direction: column;
@@ -1335,7 +1335,7 @@
         }
 
     /* -------------------------------------------------------
-       InstallPromptLib : suggestion d'installer l'application
+       InstallPromptLib: suggests installing the app
        ------------------------------------------------------- */
     .install-prompt-lib {
         display: flex;
@@ -1377,7 +1377,7 @@
     .install-prompt-lib__title { margin: 0; font-size: 17px; font-weight: 700; }
     .install-prompt-lib__description { margin: 0; font-size: var(--text-body); color: var(--lana-subtitle-accent); }
 
-    /* Cible tactile de 44px : le bandeau vise d'abord le téléphone. */
+    /* 44px touch target: the banner targets phones first. */
     .install-prompt-lib__close {
         display: inline-flex;
         align-items: center;
@@ -1417,7 +1417,7 @@
         font-weight: 700;
     }
 
-    /* Icône de l'interface du navigateur citée dans une étape (Partager, Ajouter…). */
+    /* Browser UI icon quoted in a step (Share, Add…). */
     .install-prompt-lib__ui-icon {
         display: inline-block;
         width: 18px;
@@ -1452,7 +1452,7 @@
     }
 
     /* -------------------------------------------------------
-       Catalogue de la component-library : aperçu au survol
+       Component catalog: preview on hover
        ------------------------------------------------------- */
     .lib-catalog-card {
         position: relative;
@@ -1467,8 +1467,8 @@
         border-color: var(--lana-accent);
     }
 
-    /* Voile derrière l'aperçu. Comme l'aperçu, il laisse passer la souris :
-       la carte survolée reste « survolée » et l'aperçu ouvert. */
+    /* Backdrop behind the preview. Like the preview, it lets the mouse through:
+       the hovered card stays "hovered" and the preview open. */
     .lib-catalog-backdrop {
         position: fixed;
         inset: 0;
@@ -1479,7 +1479,7 @@
         animation: lib-catalog-backdrop-in 200ms ease-out both;
     }
 
-    /* Aperçu centré dans l'écran ; largeur calculée par CatalogCard. */
+    /* Preview centered on screen; width computed by CatalogCard. */
     .lib-catalog-preview {
         position: fixed;
         top: 50%;
@@ -1508,11 +1508,11 @@
         color: var(--lana-subtitle-accent);
     }
 
-    /* SpanLib impose sa taille et sa couleur : l'en-tête garde les siennes. */
+    /* SpanLib sets its own size and color: the header keeps its own. */
     .lib-catalog-preview__header .span-lib { font-size: inherit; color: inherit; }
     .lib-catalog-preview__header .lib-catalog-preview__name { color: var(--lana-accent); }
 
-    /* Largeur de rendu et réduction calculées par CatalogCard (PreviewStage). */
+    /* Render width and scale computed by CatalogCard (PreviewStage). */
     .lib-catalog-preview__viewport {
         position: relative;
         overflow: hidden;
@@ -1524,10 +1524,10 @@
         transform-origin: top left;
     }
 
-    /* PageStateLib occupe 60vh sur une vraie page : inutile dans un aperçu. */
+    /* PageStateLib takes 60vh on a real page: pointless in a preview. */
     .lib-catalog-preview__stage .page-state-lib { min-height: 0; }
 
-    /* Fondu en bas quand le composant dépasse la fenêtre d'aperçu. */
+    /* Bottom fade when the component overflows the preview window. */
     .lib-catalog-preview__viewport--fade::after {
         content: "";
         position: absolute;
@@ -1567,7 +1567,7 @@
         background-color: var(--lana-btn-tertiary-bg);
         color: var(--lana-btn-tertiary-text);
     }
-    /* BareButtonLib : bouton sans habillage, seul l'anneau de focus clavier se voit. */
+    /* BareButtonLib: unstyled button, only the keyboard focus ring shows. */
     .bare-button-lib {
         @apply inline-flex rounded-lg p-0 m-0 border-0 bg-transparent;
         color: inherit;
@@ -1703,14 +1703,14 @@
     }
 
     /* -------------------------------------------------------
-       TooltipLib — bulle d'aide (rendue dans body, position fixe)
-       left / top (posés par le composant) = point d'ancrage au bord
-       du déclencheur ; translate décale la bulle du bon côté.
+       TooltipLib — help bubble (rendered in body, fixed position)
+       left / top (set by the component) = anchor point at the trigger's
+       edge; translate shifts the bubble to the right side.
        ------------------------------------------------------- */
     .tooltip-lib {
         position: fixed;
-        z-index: 60; /* au-dessus de la sidebar (z-50) */
-        max-width: min(280px, calc(100vw - 16px)); /* jamais plus large que l'écran (mobile) */
+        z-index: 60; /* above the sidebar (z-50) */
+        max-width: min(280px, calc(100vw - 16px)); /* never wider than the screen (mobile) */
         padding: 6px 10px;
         border: 1px solid var(--lana-border-main);
         border-radius: 6px;
@@ -1877,9 +1877,9 @@
     }
 
     /* -------------------------------------------------------
-     Filter group (label générique au-dessus d'un groupe de contrôles —
-     boutons de choix, select... — utilisé hors FilterBarLib, ex: les
-     EntityResolver de Statistiques)
+     Filter group (generic label above a group of controls —
+     choice buttons, select... — used outside FilterBarLib, e.g.
+     entity pickers)
      ------------------------------------------------------- */
     .filter-group-lib {
         display: flex;
@@ -1951,7 +1951,7 @@
         transition: background-color 0.1s;
     }
 
-    /* Important: évite overflow/glitch grid avec inputs/select */
+    /* Important: avoids grid overflow/glitches with inputs/select */
     .fb-field-row > * {
         min-width: 0;
     }
@@ -1990,7 +1990,7 @@
         height: 100%;
     }
 
-    /* On enlève le “style input” classique car c'est une cellule de table */
+    /* Remove the usual "input style" since this is a table cell */
     .fb-field-row__operator .select-lib {
         width: 100%;
         height: 100%;
@@ -2048,7 +2048,7 @@
 
     /* -------------------------------------------------------
        Focus strategy (KEY FIX)
-       On met le focus sur la cellule (pas sur l’input)
+       Focus goes on the cell (not on the input)
        ------------------------------------------------------- */
     .fb-field-row__operator:focus-within,
     .fb-field-row__value:focus-within {
@@ -2057,7 +2057,7 @@
         outline-offset: -2px;
     }
 
-    /* On désactive le focus interne pour éviter double outline */
+    /* Inner focus disabled to avoid a double outline */
     .fb-field-row__operator .select-lib:focus,
     .fb-field-row__value .input-lib:focus,
     .fb-field-row__value .select-lib:focus,
@@ -2080,7 +2080,7 @@
         font-size: 13px;
     }
 
-    /* La cellule value gère déjà focus-within, mais on garde ça safe */
+    /* The value cell already handles focus-within, but keep this to be safe */
     .fb-field-row__value:focus-within .fb-date-input {
         background-color: transparent !important;
     }
@@ -2161,8 +2161,8 @@
     }
 
     /* -------------------------------------------------------
-       FilterPanelLib : panneau de filtres sur téléphone,
-       transparent (display: contents) à partir de sm.
+       FilterPanelLib: filter panel on phones,
+       transparent (display: contents) from sm on.
        ------------------------------------------------------- */
     .filter-panel-lib__trigger {
         justify-content: center;
@@ -2245,7 +2245,7 @@
         min-height: 44px;
     }
 
-    /* « En savoir plus » du sous-titre repliable de PageHeaderLib (téléphone) */
+    /* "Read more" of PageHeaderLib's collapsible subtitle (phone) */
     .page-header-lib__more {
         padding: 10px 0;
         font-size: var(--text-body);
@@ -2281,8 +2281,8 @@
         overflow-x: auto;
     }
 
-    /* Mise en page fixe : les colonnes sans largeur se partagent la place à parts égales,
-       au lieu que la plus longue absorbe tout l'espace libre. */
+    /* Fixed layout: columns without a width share the space equally,
+       instead of the longest one taking all the free space. */
     .table-lib__table {
         width: 100%;
         border-collapse: collapse;
@@ -2311,12 +2311,12 @@
         border-bottom: none;
     }
 
-    /* Zébrage : une ligne sur deux en fond contrasté, pour suivre une ligne à l'œil */
+    /* Striping: every other row on a contrasted background, to follow a row by eye */
     .table-lib--striped .table-lib__tbody .table-lib__tr:nth-child(even) {
         background: var(--lana-table-row-alt);
     }
 
-    /* Ligne mise en évidence (highlightedRowKey) : passe devant le zébrage */
+    /* Highlighted row (highlightedRowKey): takes precedence over striping */
     .table-lib .table-lib__tbody .table-lib__tr--highlight {
         background: color-mix(in srgb, var(--lana-accent) 16%, transparent);
         box-shadow: inset 3px 0 0 var(--lana-accent);
@@ -2345,10 +2345,10 @@
         }
 
     /* -------------------------------------------------------
-       ExpandableCardLib (carte dépliable, détail chargé à la demande)
+       ExpandableCardLib (expandable card, details loaded on demand)
        ------------------------------------------------------- */
     .expandable-card-lib {
-        /* Couleur de succès du thème. */
+        /* Theme success color. */
         --expandable-card-success: var(--lana-ui-success);
         display: flex;
         flex-direction: column;
@@ -2378,7 +2378,7 @@
         text-decoration: underline;
     }
 
-    /* Liens vers l'AN dans les listes (activité d'un jour, derniers votes) */
+    /* External links in lists */
     .summary-list-card__link {
         overflow-wrap: anywhere;
     }
@@ -2637,13 +2637,13 @@
     .chart-legend-lib__label {
         font-size: 12px;
         color: var(--lana-foreground);
-        /* Labels longs (ex: catégories socio-professionnelles) : on les
-           laisse passer à la ligne plutôt que de les tronquer — l'objectif
-           de cette légende est justement de garder toute l'info lisible. */
+        /* Long labels (e.g. occupational categories): let them
+           wrap rather than truncate them — the point
+           of this legend is precisely to keep all the info readable. */
         overflow-wrap: break-word;
     }
 
-    /* Légende cliquable : chaque item filtre les séries affichées */
+    /* Clickable legend: each item filters the displayed series */
     .chart-legend-lib__item--toggle {
         padding: 2px 6px;
         margin: -2px -6px;
@@ -2679,7 +2679,7 @@
         cursor: pointer;
     }
 
-    /* Radar (RadarChartLib) : puces de sélection des séries, qui servent aussi de légende */
+    /* Radar (RadarChartLib): series selection chips, which also act as the legend */
     .radar-chart-lib__selector {
         display: flex;
         flex-direction: column;
@@ -2708,7 +2708,7 @@
         border: 1px solid var(--lana-border-main);
         font-size: 12px;
         font-weight: 600;
-        /* Le nom du groupe dans sa couleur, comme sur les axes du radar */
+        /* The series name in its color, as on the radar axes */
         color: var(--radar-chip-color, var(--lana-foreground));
         background: transparent;
         opacity: 0.6;
@@ -2790,7 +2790,7 @@
         background-color: var(--lana-accent);
     }
 
-    /* ThemeSwitcherLib : sélecteur segmenté, aux couleurs des liens de la barre latérale. */
+    /* ThemeSwitcherLib: segmented selector, in the sidebar links' colors. */
     .theme-switch {
         position: relative;
         display: inline-flex;
@@ -2886,7 +2886,7 @@
             grid-row: 3;
         }
 
-        /* Focus cells en mobile (où operator/value deviennent des rows) */
+        /* Focus cells on mobile (where operator/value become rows) */
         .fb-field-row__operator:focus-within,
         .fb-field-row__value:focus-within {
             outline-offset: -2px;
@@ -2920,7 +2920,7 @@
         }
 
     /* -------------------------------------------------------
-       ScrollHintLib — invitation animée à faire défiler
+       ScrollHintLib — animated invitation to scroll
        ------------------------------------------------------- */
     .scroll-hint-lib {
         display: inline-flex;
@@ -2939,7 +2939,7 @@
     .scroll-hint-lib:hover { color: var(--lana-foreground); }
     .scroll-hint-lib:focus-visible { outline: 2px solid var(--lana-accent); outline-offset: 2px; }
 
-    .scroll-hint-lib__souris {
+    .scroll-hint-lib__mouse {
         position: relative;
         width: 22px;
         height: 34px;
@@ -2947,7 +2947,7 @@
         border-radius: 12px;
     }
 
-    .scroll-hint-lib__molette {
+    .scroll-hint-lib__wheel {
         position: absolute;
         left: 50%;
         top: 6px;
@@ -2956,20 +2956,20 @@
         border-radius: 2px;
         background: currentColor;
         transform: translateX(-50%);
-        animation: scroll-hint-molette 1.8s cubic-bezier(.6, 0, .4, 1) infinite;
+        animation: scroll-hint-wheel 1.8s cubic-bezier(.6, 0, .4, 1) infinite;
     }
 
-    .scroll-hint-lib__chevron { animation: scroll-hint-rebond 1.8s ease-in-out infinite; }
+    .scroll-hint-lib__chevron { animation: scroll-hint-bounce 1.8s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-        .scroll-hint-lib__molette, .scroll-hint-lib__chevron { animation: none; }
+        .scroll-hint-lib__wheel, .scroll-hint-lib__chevron { animation: none; }
         .scroll-hint-lib { transition: none; }
         }
 
     /* -------------------------------------------------------
-       ScrollProgressLib — barre verticale de progression dans la page
-       --scroll-progress (0 → 1) est posé par le composant au défilement ;
-       --step-position (0 → 1) place chaque point sur la barre.
+       ScrollProgressLib — vertical page progress bar
+       --scroll-progress (0 → 1) is set by the component on scroll;
+       --step-position (0 → 1) places each dot on the bar.
        ------------------------------------------------------- */
     .scroll-progress-lib {
         --scroll-progress: 0;
@@ -2982,7 +2982,7 @@
         height: var(--scroll-progress-height);
     }
 
-    /* Bord droit de l'écran, centrée verticalement. */
+    /* Right edge of the screen, vertically centered. */
     .scroll-progress-lib--fixed {
         position: fixed;
         z-index: 20;
@@ -3020,7 +3020,7 @@
         translate: -50% -50%;
     }
 
-    /* Zone cliquable plus grande que le point dessiné (::before). */
+    /* Clickable area larger than the drawn dot (::before). */
     .scroll-progress-lib__dot {
         position: relative;
         display: grid;
@@ -3051,8 +3051,8 @@
     .scroll-progress-lib__dot:hover::before { border-color: var(--lana-accent); }
     .scroll-progress-lib__dot:focus-visible { outline: 2px solid var(--lana-accent); outline-offset: 1px; }
 
-    /* Libellé à gauche du point : au survol, au focus, et celui de la section
-       courante pendant le défilement (.is-scrolling, posé par le composant). */
+    /* Label left of the dot: on hover, on focus, and the current section's
+       while scrolling (.is-scrolling, set by the component). */
     .scroll-progress-lib__label {
         position: absolute;
         right: calc(100% + 4px);
@@ -3103,9 +3103,9 @@
         }
 
     /* -------------------------------------------------------
-       BentoGridLib / BentoTileLib — grille de tuiles de tailles variées
-       Responsive sur la largeur de la grille (container query « bento ») :
-       --bento-columns colonnes, puis 2 (< 900px), puis 1 (< 520px).
+       BentoGridLib / BentoTileLib — grid of tiles of various sizes
+       Responsive to the grid width (container query "bento"):
+       --bento-columns columns, then 2 (< 900px), then 1 (< 520px).
        ------------------------------------------------------- */
     .bento-lib { container: bento / inline-size; }
 
@@ -3119,7 +3119,7 @@
         gap: 14px;
     }
 
-    /* fill : la grille prend la hauteur de son conteneur, rangées étirées à parts égales. */
+    /* fill: the grid takes its container's height, rows stretched equally. */
     .bento-lib--fill { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
     .bento-lib--fill > .bento-lib__grid { flex: 1 1 auto; grid-auto-rows: minmax(var(--bento-row), 1fr); }
 
@@ -3141,7 +3141,7 @@
     .bento-tile--c4 { grid-column: span 4; }
     .bento-tile--r2 { grid-row: span 2; }
 
-    /* Verre : translucide et flouté, le fond se devine derrière. */
+    /* Glass: translucent and blurred, the background shows through. */
     .bento-tile--glass {
         border: 1px solid color-mix(in srgb, var(--lana-border-main) 70%, transparent);
         background: color-mix(in srgb, var(--lana-surface-2) 82%, transparent);
@@ -3155,7 +3155,7 @@
         background: var(--lana-surface-2);
     }
 
-    /* Pleine couleur : appel à l'action. */
+    /* Solid color: call to action. */
     .bento-tile--accent {
         border: 1px solid transparent;
         background: linear-gradient(150deg, var(--lana-btn-primary-bg), var(--lana-btn-primary-hover));
@@ -3170,8 +3170,8 @@
 
     .bento-tile--link:focus-visible { outline: 2px solid var(--lana-accent); outline-offset: 3px; }
 
-    /* Tuile colorée (prop `color`) : halo dans le coin, qui grandit au survol ;
-       bordure et ombre à la couleur de la tuile. */
+    /* Colored tile (`color` prop): glow in the corner, growing on hover;
+       border and shadow in the tile's color. */
     .bento-tile--tinted::before {
         content: "";
         position: absolute;
@@ -3185,7 +3185,7 @@
         transition: transform .35s cubic-bezier(.2, .7, .2, 1);
     }
 
-    /* Contenu au-dessus du halo ; :where = spécificité nulle, un enfant positionné garde sa position. */
+    /* Content above the glow; :where = zero specificity, a positioned child keeps its position. */
     :where(.bento-tile--tinted) > * { position: relative; }
     .bento-tile--tinted:hover::before { transform: scale(1.2); }
     .bento-tile--tinted.bento-tile--link:hover {
@@ -3193,7 +3193,7 @@
         box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--bento-tile-color) 70%, transparent);
     }
 
-    /* Chargement : reflet qui balaie la tuile. */
+    /* Loading: shimmer sweeping the tile. */
     .bento-tile.is-loading::after {
         content: "";
         position: absolute;
@@ -3214,8 +3214,8 @@
         .bento-tile--c2, .bento-tile--c3, .bento-tile--c4 { grid-column: span 1; }
         .bento-tile--r2 { grid-row: span 1; }
 
-        /* mobileColumns={2} : demi-largeur pour les petites tuiles, pleine largeur pour
-           les larges ; rangées basses, à la hauteur du contenu. */
+        /* mobileColumns={2}: half width for small tiles, full width for
+           wide ones; short rows, at the content's height. */
         .bento-lib--mobile-2 > .bento-lib__grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             grid-auto-rows: minmax(min(var(--bento-row), 120px), auto);
@@ -3232,13 +3232,13 @@
         }
 
     /* -------------------------------------------------------
-       DeviceFrameLib — cadre de téléphone (type iPhone, portrait)
-       ou de tablette (type iPad, paysage)
-       --device-width : largeur ; les autres mesures en découlent
+       DeviceFrameLib — phone frame (iPhone-like, portrait)
+       or tablet frame (iPad-like, landscape)
+       --device-width: width; the other measures derive from it
        ------------------------------------------------------- */
     .device-frame {
         --device-width: 300px;
-        /* Mesures du téléphone, surchargées par .device-frame--tablet */
+        /* Phone measures, overridden by .device-frame--tablet */
         --device-ratio: 9 / 19.5;
         --device-bezel-size: calc(var(--device-width) * .035);
         --device-radius: calc(var(--device-width) * .16);
@@ -3261,7 +3261,7 @@
             0 18px 30px -18px rgb(0 0 0 / .4);
     }
 
-    /* Tablette en paysage : bord fin et régulier, coins plus doux, caméra au milieu du bord gauche. */
+    /* Landscape tablet: thin even bezel, softer corners, camera in the middle of the left edge. */
     .device-frame--tablet {
         --device-width: 560px;
         --device-ratio: 4 / 3;

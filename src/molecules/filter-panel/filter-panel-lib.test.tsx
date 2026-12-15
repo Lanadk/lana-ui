@@ -7,47 +7,47 @@ import { mockMatchMedia } from "@/_core/hooks/match-media.mock";
 function renderPanel(props: Partial<React.ComponentProps<typeof FilterPanelLib>> = {}) {
     return render(
         <FilterPanelLib activeCount={0} {...props}>
-            <label>Portée <select aria-label="Portée"><option>Tous</option></select></label>
+            <label>Scope <select aria-label="Scope"><option>All</option></select></label>
         </FilterPanelLib>
     );
 }
 
-const trigger = () => screen.getByRole("button", { name: /Filtrer/ });
+const trigger = () => screen.getByRole("button", { name: /Filter/ });
 
 describe("FilterPanelLib", () => {
     afterEach(() => {
         document.documentElement.style.overflow = "";
     });
 
-    describe("bouton « Filtrer »", () => {
-        it("n'affiche pas de compteur sans filtre actif", () => {
+    describe("“Filter” button", () => {
+        it("shows no counter without an active filter", () => {
             mockMatchMedia(390);
             renderPanel();
-            expect(trigger()).toHaveTextContent(/^Filtrer$/);
+            expect(trigger()).toHaveTextContent(/^Filter$/);
         });
 
-        it("affiche le nombre de filtres actifs", () => {
+        it("shows the number of active filters", () => {
             mockMatchMedia(390);
             renderPanel({ activeCount: 2 });
-            expect(trigger()).toHaveTextContent("Filtrer (2)");
+            expect(trigger()).toHaveTextContent("Filter (2)");
         });
     });
 
-    describe("ouverture et fermeture", () => {
-        it("ouvre un dialogue, met le focus sur le premier champ et bloque le défilement", async () => {
+    describe("opening and closing", () => {
+        it("opens a dialog, focuses the first field and locks scrolling", async () => {
             mockMatchMedia(390);
             renderPanel();
             expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
             await userEvent.click(trigger());
 
-            expect(screen.getByRole("dialog", { name: "Filtres" })).toBeInTheDocument();
+            expect(screen.getByRole("dialog", { name: "Filters" })).toBeInTheDocument();
             expect(trigger()).toHaveAttribute("aria-expanded", "true");
-            expect(screen.getByRole("button", { name: "Fermer" })).toHaveFocus();
+            expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
             expect(document.documentElement.style.overflow).toBe("hidden");
         });
 
-        it("se ferme avec Échap et rend le focus au bouton", async () => {
+        it("closes with Escape and returns focus to the button", async () => {
             mockMatchMedia(390);
             renderPanel();
             await userEvent.click(trigger());
@@ -59,7 +59,7 @@ describe("FilterPanelLib", () => {
             expect(document.documentElement.style.overflow).toBe("");
         });
 
-        it("se ferme en touchant à côté", async () => {
+        it("closes when tapping outside", async () => {
             mockMatchMedia(390);
             const { container } = renderPanel();
             await userEvent.click(trigger());
@@ -72,17 +72,17 @@ describe("FilterPanelLib", () => {
             expect(trigger()).toHaveFocus();
         });
 
-        it("se ferme avec le bouton de résultats", async () => {
+        it("closes with the results button", async () => {
             mockMatchMedia(390);
-            renderPanel({ resultLabel: "Voir 12 résultat(s)" });
+            renderPanel({ resultLabel: "See 12 result(s)" });
             await userEvent.click(trigger());
 
-            await userEvent.click(screen.getByRole("button", { name: "Voir 12 résultat(s)" }));
+            await userEvent.click(screen.getByRole("button", { name: "See 12 result(s)" }));
 
             expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
         });
 
-        it("se ferme quand l'écran passe en largeur tablette", async () => {
+        it("closes when the screen reaches tablet width", async () => {
             const screenWidth = mockMatchMedia(390);
             renderPanel();
             await userEvent.click(trigger());
@@ -94,12 +94,12 @@ describe("FilterPanelLib", () => {
         });
     });
 
-    it("garde le focus dans le panneau avec Tab", async () => {
+    it("keeps focus inside the panel with Tab", async () => {
         mockMatchMedia(390);
         renderPanel();
         await userEvent.click(trigger());
-        const close = screen.getByRole("button", { name: "Fermer" });
-        const lastButton = screen.getByRole("button", { name: "Voir les résultats" });
+        const close = screen.getByRole("button", { name: "Close" });
+        const lastButton = screen.getByRole("button", { name: "See results" });
 
         await userEvent.tab({ shift: true });
         expect(lastButton).toHaveFocus();
@@ -108,21 +108,21 @@ describe("FilterPanelLib", () => {
         expect(close).toHaveFocus();
     });
 
-    describe("Réinitialiser", () => {
-        it("est absent sans filtre actif", async () => {
+    describe("Reset", () => {
+        it("is absent without an active filter", async () => {
             mockMatchMedia(390);
             renderPanel({ onReset: jest.fn() });
             await userEvent.click(trigger());
-            expect(screen.queryByRole("button", { name: "Réinitialiser" })).not.toBeInTheDocument();
+            expect(screen.queryByRole("button", { name: "Reset" })).not.toBeInTheDocument();
         });
 
-        it("appelle onReset quand des filtres sont actifs", async () => {
+        it("calls onReset when filters are active", async () => {
             mockMatchMedia(390);
             const onReset = jest.fn();
             renderPanel({ activeCount: 1, onReset });
             await userEvent.click(trigger());
 
-            await userEvent.click(screen.getByRole("button", { name: "Réinitialiser" }));
+            await userEvent.click(screen.getByRole("button", { name: "Reset" }));
 
             expect(onReset).toHaveBeenCalledTimes(1);
         });

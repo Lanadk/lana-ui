@@ -2,42 +2,42 @@ import React from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { HeadingInfoLib } from "@/molecules/heading-info/heading-info-lib";
 
-const CODE_ICONE = `<HeadingInfoLib
-  title="Votre barème"
+const CODE_ICON = `<HeadingInfoLib
+  title="Your scale"
   icon={SlidersHorizontal}
-  infoLabel="Pourquoi choisir son barème ?"
-  info="Imposer un barème unique serait un choix politique présenté comme une mesure neutre."
+  infoLabel="Why choose your own scale?"
+  info="Imposing a single scale would be a value judgment presented as a neutral measure."
 />
 `;
 
 const CODE_SIMPLE = `<HeadingInfoLib
-  title="Présence en commission"
-  infoLabel="Comment est-elle mesurée ?"
-  info="Réunions où la personne est notée présente, parmi celles où elle est convoquée."
+  title="Meeting attendance"
+  infoLabel="How is it measured?"
+  info="Meetings where the person is marked present, among those they are invited to."
 />
 `;
 
 export const getHeadingInfoSections = () => [
     {
-        title: "Avec icône",
-        code: CODE_ICONE,
+        title: "With icon",
+        code: CODE_ICON,
         component: (
             <HeadingInfoLib
-                title="Votre barème"
+                title="Your scale"
                 icon={SlidersHorizontal}
-                infoLabel="Pourquoi choisir son barème ?"
-                info="Imposer un barème unique serait un choix politique présenté comme une mesure neutre."
+                infoLabel="Why choose your own scale?"
+                info="Imposing a single scale would be a value judgment presented as a neutral measure."
             />
         ),
     },
     {
-        title: "Sans icône",
+        title: "Without icon",
         code: CODE_SIMPLE,
         component: (
             <HeadingInfoLib
-                title="Présence en commission"
-                infoLabel="Comment est-elle mesurée ?"
-                info="Réunions où la personne est notée présente, parmi celles où elle est convoquée."
+                title="Meeting attendance"
+                infoLabel="How is it measured?"
+                info="Meetings where the person is marked present, among those they are invited to."
             />
         ),
     },

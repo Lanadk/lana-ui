@@ -3,12 +3,12 @@ import { createPortal } from "react-dom";
 import { SpanLib } from "@/atoms/span/span-lib";
 
 export type ComponentPreview = {
-    /** Rendu réel du composant, monté seulement pendant le survol. */
+    /** Real render of the component, mounted only while hovered. */
     render: () => React.ReactNode;
     /**
-     * Largeur (px) à laquelle le composant est rendu. L'aperçu prend cette
-     * largeur (au moins MIN_PANEL_WIDTH) et ne réduit le composant que si
-     * l'écran est trop étroit.
+     * Width (px) at which the component is rendered. The preview takes this
+     * width (at least MIN_PANEL_WIDTH) and only scales the component down if
+     * the screen is too narrow.
      */
     width?: number;
 };
@@ -20,16 +20,16 @@ type CatalogCardProps = {
     preview?: ComponentPreview;
 };
 
-// Délai avant d'afficher l'aperçu : balayer la grille à la souris ne doit pas
-// ouvrir une fenêtre par carte traversée.
+// Delay before showing the preview: sweeping the grid with the mouse must not
+// open a window for every card crossed.
 const OPEN_DELAY_MS = 250;
 const DEFAULT_RENDER_WIDTH = 800;
 const MIN_PANEL_WIDTH = 560;
-// Marges autour de l'aperçu, et hauteur de son en-tête.
+// Margins around the preview, and height of its header.
 const SCREEN_MARGIN = 48;
 const HEADER_HEIGHT = 46;
 
-/** Rend le composant à sa largeur, réduit seulement s'il ne tient pas dans l'écran. */
+/** Renders the component at its width, scaled down only if it does not fit on screen. */
 function PreviewPanel({ name, preview }: { name: string; preview: ComponentPreview }) {
     const stageRef = useRef<HTMLDivElement>(null);
     const [contentHeight, setContentHeight] = useState<number | null>(null);
@@ -39,8 +39,8 @@ function PreviewPanel({ name, preview }: { name: string; preview: ComponentPrevi
     const maxViewportHeight = window.innerHeight * 0.85 - HEADER_HEIGHT;
     const scale = Math.min(1, availableWidth / renderWidth);
 
-    // La hauteur suit celle du composant (graphiques et tableaux se
-    // dimensionnent après le montage, d'où le ResizeObserver).
+    // The height follows the component's (charts and tables size
+    // themselves after mount, hence the ResizeObserver).
     useLayoutEffect(() => {
         const el = stageRef.current;
         if (!el) return;
@@ -59,14 +59,14 @@ function PreviewPanel({ name, preview }: { name: string; preview: ComponentPrevi
             <div className="lib-catalog-backdrop" aria-hidden="true" />
             <div className="lib-catalog-preview" style={{ width: renderWidth * scale }} aria-hidden="true">
                 <div className="lib-catalog-preview__header">
-                    <SpanLib>Aperçu</SpanLib>
+                    <SpanLib>Preview</SpanLib>
                     <SpanLib className="lib-catalog-preview__name">{name}</SpanLib>
                 </div>
                 <div
                     className={`lib-catalog-preview__viewport ${overflows ? "lib-catalog-preview__viewport--fade" : ""}`}
                     style={{ height: Math.ceil(Math.min(scaledHeight, maxViewportHeight)) }}
                 >
-                    {/* inert : l'aperçu ne capte ni le focus ni les clics. */}
+                    {/* inert: the preview takes neither focus nor clicks. */}
                     <div
                         ref={stageRef}
                         className="lib-catalog-preview__stage"
@@ -82,9 +82,9 @@ function PreviewPanel({ name, preview }: { name: string; preview: ComponentPrevi
 }
 
 /**
- * Carte du catalogue. Au survol (ou au focus clavier),
- * affiche au centre de l'écran un grand aperçu du composant réel, non interactif,
- * sur un voile flouté. L'aperçu se ferme dès que la souris quitte la carte.
+ * Catalog card. On hover (or keyboard focus),
+ * shows a large, non-interactive preview of the real component in the middle of the screen,
+ * over a blurred backdrop. The preview closes as soon as the mouse leaves the card.
  */
 export function CatalogCard({ name, description, path, preview }: CatalogCardProps) {
     const [isOpen, setIsOpen] = useState(false);
@@ -117,8 +117,8 @@ export function CatalogCard({ name, description, path, preview }: CatalogCardPro
                 </p>
             </a>
 
-            {/* Portail vers <body> : l'aperçu se centre sur l'écran sans dépendre
-                des parents (un parent avec `transform` décalerait un `position: fixed`). */}
+            {/* Portal to <body>: the preview centers on the screen regardless of
+                its parents (a parent with `transform` would offset a `position: fixed`). */}
             {isOpen && preview && createPortal(<PreviewPanel name={name} preview={preview} />, document.body)}
         </div>
     );

@@ -16,7 +16,7 @@ export default function SpanPage() {
         <div>
             <PageHeaderLib
                 title="Span"
-                subtitle="Composant span inline avec support de texte, children et icônes"
+                subtitle="Inline span with text, children and icon support"
             />
 
             <PageContentLib>

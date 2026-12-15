@@ -13,7 +13,7 @@ export default function FilterBarPage() {
         <div>
             <PageHeaderLib
                 title= "Chart"
-                subtitle="Tous les composants de  visualisation des données"
+                subtitle="All data visualization components"
             />
 
             <PageContentLib>

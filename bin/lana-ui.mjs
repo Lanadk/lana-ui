@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// lana-ui init : branche lana-ui dans un projet Tailwind CSS v4.
-//   npx lana-ui init [--css <fichier>] [--charts | --no-charts] [--yes]
+// lana-ui init: wires lana-ui into a Tailwind CSS v4 project.
+//   npx lana-ui init [--css <file>] [--charts | --no-charts] [--yes]
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline/promises";
@@ -29,10 +29,10 @@ const option = (name) => {
 function usage() {
     console.log(`Usage : npx lana-ui init [options]
 
-  --css <fichier>   feuille CSS d'entrée (celle qui contient @import "tailwindcss")
-  --charts          installe les graphiques (MUI X Charts) sans demander
-  --no-charts       n'installe pas les graphiques
-  --yes             accepte les choix par défaut (sans graphiques)`);
+  --css <file>      entry stylesheet (the one containing @import "tailwindcss")
+  --charts          installs the charts (MUI X Charts) without asking
+  --no-charts       does not install the charts
+  --yes             accepts the defaults (no charts)`);
 }
 
 function findTailwindEntry(dir, depth = 0) {
@@ -96,9 +96,9 @@ async function askCharts() {
     if (flag("--charts")) return true;
     if (flag("--no-charts") || flag("--yes") || !process.stdin.isTTY) return false;
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-    const answer = await rl.question("Inclure les graphiques (MUI X Charts, via lana-ui/charts) ? (o/N) ");
+    const answer = await rl.question("Include the charts (MUI X Charts, via lana-ui/charts)? (y/N) ");
     rl.close();
-    return /^(o|oui|y|yes)$/i.test(answer.trim());
+    return /^(y|yes)$/i.test(answer.trim());
 }
 
 function install(pm, packages, cwd) {
@@ -106,7 +106,7 @@ function install(pm, packages, cwd) {
     console.log(`\n> ${pm} ${verb} ${packages.join(" ")}`);
     const result = spawnSync(pm, [verb, ...packages], { cwd, stdio: "inherit", shell: process.platform === "win32" });
     if (result.status !== 0) {
-        console.error(`\nÉchec de l'installation. Lancez à la main : ${pm} ${verb} ${packages.join(" ")}`);
+        console.error(`\nInstallation failed. Run it manually: ${pm} ${verb} ${packages.join(" ")}`);
         process.exit(result.status ?? 1);
     }
 }
@@ -114,7 +114,7 @@ function install(pm, packages, cwd) {
 async function init() {
     const cwd = process.cwd();
     if (!fs.existsSync(path.join(cwd, "package.json"))) {
-        console.error("Aucun package.json ici : lancez la commande à la racine du projet.");
+        console.error("No package.json here: run the command at the project root.");
         process.exit(1);
     }
 
@@ -127,17 +127,17 @@ async function init() {
 
     const cssFile = resolveCssEntry(cwd);
     if (!cssFile) {
-        console.warn(`\nFeuille CSS Tailwind introuvable. Ajoutez après @import "tailwindcss" :
+        console.warn(`\nTailwind stylesheet not found. Add after @import "tailwindcss":
   @import "lana-ui/styles.css";
-  @source "<chemin vers>/node_modules/lana-ui/dist";
-(ou relancez avec --css <fichier>)`);
+  @source "<path to>/node_modules/lana-ui/dist";
+(or run again with --css <file>)`);
     } else if (patchCss(cssFile, cwd)) {
-        console.log(`\n${path.relative(cwd, cssFile)} : styles et @source lana-ui ajoutés.`);
+        console.log(`\n${path.relative(cwd, cssFile)}: lana-ui styles and @source added.`);
     } else {
-        console.log(`\n${path.relative(cwd, cssFile)} : déjà configuré.`);
+        console.log(`\n${path.relative(cwd, cssFile)}: already configured.`);
     }
 
-    console.log(`\nlana-ui est prêt.
+    console.log(`\nlana-ui is ready.
   import { ButtonLib } from "lana-ui";${withCharts ? `\n  import { BarChartLib } from "lana-ui/charts";` : ""}`);
 }
 

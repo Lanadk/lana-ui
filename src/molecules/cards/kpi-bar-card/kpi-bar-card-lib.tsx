@@ -9,16 +9,16 @@ type KpiBarCardLibProps = {
     title?: string;
     items: KpiBarCardItem[];
     /**
-     * Base de calcul des barres.
-     * Par défaut : 100
+     * Base value of the bars.
+     * Default: 100
      */
     maxValue?: number;
     /**
-     * Texte affiché en bas de carte
+     * Text shown at the bottom of the card
      */
     footer?: string;
     /**
-     * Si true, on affiche un séparateur avant le footer
+     * If true, a separator is shown before the footer
      */
     showFooterDivider?: boolean;
     className?: string;
@@ -47,8 +47,8 @@ export const KpiBarCardLib: React.FC<KpiBarCardLibProps> = ({
                     const percentage = Math.max(0, Math.min((item.value / safeMax) * 100, 100));
 
                     return (
-                        // Libellé prioritaire, barre limitée à 35 % de la ligne (≈ 140 px sur une carte large),
-                        // valeur à sa largeur : la ligne tient dans la carte même sur un petit écran (320 px).
+                        // The label comes first, the bar is capped at 35% of the row (≈ 140 px on a wide card),
+                        // the value takes its own width: the row fits in the card even on a small screen (320 px).
                         <div key={`${item.label}-${index}`} className="grid grid-cols-[minmax(0,1fr)_minmax(2.5rem,35%)_auto] items-center gap-3 sm:gap-4">
                             <span className="text-sm font-medium break-words">
                                 {item.label}

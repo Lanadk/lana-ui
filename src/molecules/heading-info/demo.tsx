@@ -12,7 +12,7 @@ export default function HeadingInfoPage() {
         <div>
             <PageHeaderLib
                 title="HeadingInfo"
-                subtitle="Titre de bloc en petites capitales, avec une bulle d'information à droite"
+                subtitle="Small-caps block heading, with an info bubble on the right"
             />
 
             <PageContentLib>

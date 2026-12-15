@@ -14,7 +14,7 @@ export default function ScrollHintPage() {
         <div>
             <PageHeaderLib
                 title="Scroll Hint"
-                subtitle="Invitation animée à faire défiler, avec défilement doux jusqu'à une cible : bas du premier écran de l'accueil"
+                subtitle="Animated invitation to scroll, with smooth scrolling to a target: bottom of a landing page's first screen"
             />
 
             <PageContentLib>

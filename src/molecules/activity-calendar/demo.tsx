@@ -14,7 +14,7 @@ export default function ActivityCalendarPage() {
         <div>
             <PageHeaderLib
                 title="Activity Calendar"
-                subtitle="Calendrier d'activité type GitHub pour visualiser les contributions"
+                subtitle="GitHub-style activity calendar to visualize contributions"
             />
 
             <PageContentLib>

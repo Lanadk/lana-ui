@@ -51,7 +51,7 @@ export const getBadgeSections = () => [
         )
     },
     {
-        title: "Cas d'usage",
+        title: "Use case",
         code: BADGE_CODE_USE_CASE,
         component: (
             <div className="space-y-4">

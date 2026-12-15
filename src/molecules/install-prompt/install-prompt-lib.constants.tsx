@@ -5,12 +5,12 @@ import { DeviceFrameLib } from "@/molecules/device-frame/device-frame-lib";
 
 const CODE_IPHONE = `<InstallPromptLib
   icon={<AppWindow size={52} aria-hidden />}
-  title="Installer Mon application"
-  description="Ouvrez-le depuis votre écran d'accueil, en plein écran, comme une application."
+  title="Install My app"
+  description="Open it from your home screen, full screen, like an app."
   steps={[
-    <>Touchez <Share className="install-prompt-lib__ui-icon" /><strong>Partager</strong></>,
-    <>Choisissez <SquarePlus className="install-prompt-lib__ui-icon" /><strong>Sur l'écran d'accueil</strong></>,
-    <>Touchez <strong>Ajouter</strong>, en haut à droite</>,
+    <>Tap <Share className="install-prompt-lib__ui-icon" /><strong>Share</strong></>,
+    <>Choose <SquarePlus className="install-prompt-lib__ui-icon" /><strong>Add to Home Screen</strong></>,
+    <>Tap <strong>Add</strong>, top right</>,
   ]}
   pointsDown
   onDismiss={dismiss}
@@ -19,25 +19,25 @@ const CODE_IPHONE = `<InstallPromptLib
 
 const CODE_ANDROID = `<InstallPromptLib
   icon={<AppWindow size={52} aria-hidden />}
-  title="Installer Mon application"
-  description="Ouvrez-le depuis votre écran d'accueil, en plein écran, comme une application."
-  action={{ label: "Installer l'application", onClick: install }}
+  title="Install My app"
+  description="Open it from your home screen, full screen, like an app."
+  action={{ label: "Install the app", onClick: install }}
   onDismiss={dismiss}
 />
 `;
 
 const icon = <AppWindow size={52} aria-hidden />;
-const description = "Ouvrez-le depuis votre écran d'accueil, en plein écran, comme une application.";
+const description = "Open it from your home screen, full screen, like an app.";
 const noop = () => {};
 const uiIcon = "install-prompt-lib__ui-icon";
 
 const IPHONE_STEPS: React.ReactNode[] = [
-    <>Touchez <Share className={uiIcon} aria-hidden="true" /><strong>Partager</strong> (dans le menu <strong>⋯</strong> s&apos;il n&apos;est pas visible)</>,
-    <>Choisissez <SquarePlus className={uiIcon} aria-hidden="true" /><strong>Sur l&apos;écran d&apos;accueil</strong></>,
-    <>Touchez <strong>Ajouter</strong>, en haut à droite</>,
+    <>Tap <Share className={uiIcon} aria-hidden="true" /><strong>Share</strong> (in the <strong>⋯</strong> menu if it is not visible)</>,
+    <>Choose <SquarePlus className={uiIcon} aria-hidden="true" /><strong>Add to Home Screen</strong></>,
+    <>Tap <strong>Add</strong>, top right</>,
 ];
 
-/** Le bandeau tel qu'il apparaît sur le site : en bas de l'écran, au-dessus de la page. */
+/** The banner as it appears on the site: at the bottom of the screen, above the page. */
 const OnPhone = ({ children }: { children: React.ReactNode }) => (
     <DeviceFrameLib device="phone" style={{ "--device-width": "340px" } as React.CSSProperties}>
         <div className="relative flex h-full min-h-[600px] flex-col gap-3 p-4">
@@ -52,24 +52,24 @@ const OnPhone = ({ children }: { children: React.ReactNode }) => (
 
 export const getInstallPromptSections = () => [
     {
-        title: "Mode iPhone — étapes numérotées, flèche vers la barre de Safari",
+        title: "iPhone mode — numbered steps, arrow towards the Safari bar",
         code: CODE_IPHONE,
         component: (
             <OnPhone>
-                <InstallPromptLib icon={icon} title="Installer Mon application" description={description} steps={IPHONE_STEPS} pointsDown onDismiss={noop} />
+                <InstallPromptLib icon={icon} title="Install My app" description={description} steps={IPHONE_STEPS} pointsDown onDismiss={noop} />
             </OnPhone>
         ),
     },
     {
-        title: "Mode Android — le navigateur installe en un geste",
+        title: "Android mode — the browser installs in one tap",
         code: CODE_ANDROID,
         component: (
             <OnPhone>
                 <InstallPromptLib
                     icon={icon}
-                    title="Installer Mon application"
+                    title="Install My app"
                     description={description}
-                    action={{ label: "Installer l'application", onClick: noop }}
+                    action={{ label: "Install the app", onClick: noop }}
                     onDismiss={noop}
                 />
             </OnPhone>

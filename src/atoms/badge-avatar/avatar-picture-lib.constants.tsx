@@ -15,7 +15,7 @@ export const AVATAR_CODE_SIZES = `<div className="flex gap-6 items-center">
     />
     <AvatarLib
         src="/nico.svg"
-        name="Chloé Durand"
+        name="Chloe Durand"
         size="large"
     />
 </div>`;
@@ -31,13 +31,13 @@ export const AVATAR_CODE_PICTURE = `<div className="flex gap-8">
 
 export const AVATAR_CODE_WITH_IMAGE = `<AvatarLib
   src="https://hostname.domain/monimage"
-  name="Jeanne Exemple"
+  name="Jane Example"
   size="medium"
 />`;
 
 export const AVATAR_CODE_WITHOUT_IMAGE = `<div className="flex gap-4">
   <AvatarLib name="Farid Simon" size="medium" />
-  <AvatarLib name="Gaëlle Laurent" size="medium" />
+  <AvatarLib name="Gaelle Laurent" size="medium" />
   <AvatarLib name="Emma Moreau" size="medium" />
 </div>`;
 
@@ -55,7 +55,7 @@ export const AVATAR_CODE_USE_CASE = `<div className="space-y-3">
       <p className="text-sm opacity-70">Design • Lyon</p>
     </div>
   </div>
-  {/* Répéter pour les autres personnes */}
+  {/* Repeat for the other people */}
 </div>`;
 
 export const getAvatarSections = () => [
@@ -76,14 +76,14 @@ export const getAvatarSections = () => [
                 />
                 <AvatarLib
                     src="/nico.svg"
-                    name="Chloé Durand"
+                    name="Chloe Durand"
                     size="large"
                 />
             </div>
         )
     },
     {
-        title: "Picture (format profil)",
+        title: "Picture (profile format)",
         code: AVATAR_CODE_PICTURE,
         component: (
             <div className="flex gap-8 items-start">
@@ -96,18 +96,18 @@ export const getAvatarSections = () => [
         )
     },
     {
-        title: "Avec image",
+        title: "With an image",
         code: AVATAR_CODE_WITH_IMAGE,
         component: (
             <AvatarLib
                 src="/nico.svg"
-                name="Jeanne Exemple"
+                name="Jane Example"
                 size="medium"
             />
         )
     },
     {
-        title: "Sans image (initiales)",
+        title: "No image (initials)",
         code: AVATAR_CODE_WITHOUT_IMAGE,
         component: (
             <div className="flex gap-4">
@@ -116,7 +116,7 @@ export const getAvatarSections = () => [
                     size="medium"
                 />
                 <AvatarLib
-                    name="Gaëlle Laurent"
+                    name="Gaelle Laurent"
                     size="medium"
                 />
                 <AvatarLib
@@ -127,7 +127,7 @@ export const getAvatarSections = () => [
         )
     },
     {
-        title: "Image cassée (fallback auto)",
+        title: "Broken image (automatic fallback)",
         code: AVATAR_CODE_BROKEN_IMAGE,
         component: (
             <AvatarLib
@@ -137,7 +137,7 @@ export const getAvatarSections = () => [
         )
     },
     {
-        title: "Cas d'usage (liste de personnes)",
+        title: "Use case (list of people)",
         code: AVATAR_CODE_USE_CASE,
         component: (
             <div className="space-y-3">
@@ -155,12 +155,12 @@ export const getAvatarSections = () => [
                 <div className="flex items-center gap-3">
                     <AvatarLib
                         src="/nico.svg"
-                        name="Inès Garcia"
+                        name="Ines Garcia"
                         size="medium"
                     />
                     <div>
-                        <p className="font-semibold">Inès Garcia</p>
-                        <p className="text-sm opacity-70">Produit • Lille</p>
+                        <p className="font-semibold">Ines Garcia</p>
+                        <p className="text-sm opacity-70">Product • Lille</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-3">

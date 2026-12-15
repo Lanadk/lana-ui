@@ -2,117 +2,117 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
-import { Gauge, Vote, BookOpen } from "lucide-react";
+import { Gauge, Activity, BookOpen } from "lucide-react";
 import { TabSectionProvider } from "@/template/sections/tab-section/tab-section-provider";
 import { TabBarLib } from "@/template/sections/tab-section/tab-bar-lib";
 import { TabPanelLib } from "@/template/sections/tab-section/tab-panel-lib";
 
 const SECTIONS = [
-    { id: "presence", label: "Présence", icon: Gauge },
-    { id: "votes", label: "Votes", icon: Vote },
-    { id: "mandats", label: "Mandats", icon: BookOpen },
+    { id: "presence", label: "Overview", icon: Gauge },
+    { id: "activity", label: "Activity", icon: Activity },
+    { id: "history", label: "History", icon: BookOpen },
 ];
 
-beforeEach(() => window.history.replaceState(null, "", "/profils/P1"));
+beforeEach(() => window.history.replaceState(null, "", "/profiles/P1"));
 
-/** Même assemblage que TabLayout (sans BaseLayout) : barre d'onglets, un panneau par section. */
+/** Same assembly as TabLayout (without BaseLayout): tab bar, one panel per section. */
 function Page() {
     return (
         <TabSectionProvider ids={SECTIONS.map((s) => s.id)}>
-            <TabBarLib sections={SECTIONS} label="Fiche du profil" />
+            <TabBarLib sections={SECTIONS} label="Profile page" />
             {SECTIONS.map((s) => (
                 <TabPanelLib key={s.id} id={s.id}>
-                    <p>Contenu {s.label}</p>
+                    <p>{s.label} content</p>
                 </TabPanelLib>
             ))}
         </TabSectionProvider>
     );
 }
 
-const visible = (texte: string) => expect(screen.getByText(texte)).toBeVisible();
-const cache = (texte: string) => expect(screen.getByText(texte)).not.toBeVisible();
+const visible = (text: string) => expect(screen.getByText(text)).toBeVisible();
+const hidden = (text: string) => expect(screen.getByText(text)).not.toBeVisible();
 
 describe("TabBarLib / TabPanelLib", () => {
-    it("un onglet par section ; seule la première est affichée", () => {
+    it("one tab per section; only the first one is shown", () => {
         render(<Page />);
 
-        expect(screen.getByRole("tablist", { name: "Fiche du profil" })).toBeInTheDocument();
-        expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Présence", "Votes", "Mandats"]);
-        expect(screen.getByRole("tab", { name: "Présence" })).toHaveAttribute("aria-selected", "true");
-        visible("Contenu Présence");
-        cache("Contenu Votes");
+        expect(screen.getByRole("tablist", { name: "Profile page" })).toBeInTheDocument();
+        expect(screen.getAllByRole("tab").map((t) => t.textContent)).toEqual(["Overview", "Activity", "History"]);
+        expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+        visible("Overview content");
+        hidden("Activity content");
         expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", "tab-presence");
     });
 
-    it("un clic ouvre la section et garde l'onglet dans l'URL", async () => {
+    it("a click opens the section and keeps the tab in the URL", async () => {
         const user = userEvent.setup();
         render(<Page />);
 
-        await user.click(screen.getByRole("tab", { name: "Votes" }));
+        await user.click(screen.getByRole("tab", { name: "Activity" }));
 
-        visible("Contenu Votes");
-        cache("Contenu Présence");
-        expect(window.location.hash).toBe("#votes");
+        visible("Activity content");
+        hidden("Overview content");
+        expect(window.location.hash).toBe("#activity");
     });
 
-    it("clavier : flèches (en boucle), Début et Fin ; un seul onglet dans l'ordre de tabulation", async () => {
+    it("keyboard: arrows (looping), Home and End; a single tab in the tab order", async () => {
         const user = userEvent.setup();
         render(<Page />);
 
         await user.tab();
-        expect(screen.getByRole("tab", { name: "Présence" })).toHaveFocus();
-        expect(screen.getByRole("tab", { name: "Votes" })).toHaveAttribute("tabindex", "-1");
+        expect(screen.getByRole("tab", { name: "Overview" })).toHaveFocus();
+        expect(screen.getByRole("tab", { name: "Activity" })).toHaveAttribute("tabindex", "-1");
 
         await user.keyboard("{ArrowRight}");
-        expect(screen.getByRole("tab", { name: "Votes" })).toHaveFocus();
-        visible("Contenu Votes");
+        expect(screen.getByRole("tab", { name: "Activity" })).toHaveFocus();
+        visible("Activity content");
 
         await user.keyboard("{End}{ArrowRight}");
-        expect(screen.getByRole("tab", { name: "Présence" })).toHaveAttribute("aria-selected", "true");
+        expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
         await user.keyboard("{ArrowLeft}");
-        expect(screen.getByRole("tab", { name: "Mandats" })).toHaveFocus();
+        expect(screen.getByRole("tab", { name: "History" })).toHaveFocus();
         await user.keyboard("{Home}");
-        expect(screen.getByRole("tab", { name: "Présence" })).toHaveFocus();
+        expect(screen.getByRole("tab", { name: "Overview" })).toHaveFocus();
     });
 
-    it("sections d'un onglet : une nav latérale dès une section, aucune sans sections", () => {
+    it("a tab's sections: a side nav as soon as there is one section, none without sections", () => {
         (global as unknown as { IntersectionObserver: unknown }).IntersectionObserver = class {
             observe() {}
             unobserve() {}
             disconnect() {}
         };
         render(
-            <TabSectionProvider ids={["presence", "mandats"]}>
-                <TabPanelLib id="presence" navLabel="Présence" sections={[
-                    { id: "presence-synthese", label: "Synthèse", icon: Gauge },
-                    { id: "presence-mois", label: "Mois par mois", icon: Gauge },
+            <TabSectionProvider ids={["presence", "history"]}>
+                <TabPanelLib id="presence" navLabel="Overview" sections={[
+                    { id: "presence-summary", label: "Summary", icon: Gauge },
+                    { id: "presence-monthly", label: "Month by month", icon: Gauge },
                 ]}>
-                    <p>Sous-thèmes</p>
+                    <p>Subtopics</p>
                 </TabPanelLib>
-                <TabPanelLib id="mandats" navLabel="Mandats" sections={[{ id: "mandats-liste", label: "Historique", icon: BookOpen }]}>
-                    <p>Une section</p>
+                <TabPanelLib id="history" navLabel="History" sections={[{ id: "history-list", label: "Timeline", icon: BookOpen }]}>
+                    <p>One section</p>
                 </TabPanelLib>
-                <TabPanelLib id="autre" navLabel="Autre">
-                    <p>Sans sections</p>
+                <TabPanelLib id="other" navLabel="Other">
+                    <p>No sections</p>
                 </TabPanelLib>
             </TabSectionProvider>
         );
 
-        expect(screen.getByRole("navigation", { name: "Navigation — Présence" })).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: "Mois par mois" })).toHaveAttribute("href", "#presence-mois");
-        expect(screen.getByRole("navigation", { name: "Navigation — Mandats", hidden: true })).toBeInTheDocument();
-        expect(screen.queryByRole("navigation", { name: "Navigation — Autre", hidden: true })).not.toBeInTheDocument();
+        expect(screen.getByRole("navigation", { name: "Navigation — Overview" })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: "Month by month" })).toHaveAttribute("href", "#presence-monthly");
+        expect(screen.getByRole("navigation", { name: "Navigation — History", hidden: true })).toBeInTheDocument();
+        expect(screen.queryByRole("navigation", { name: "Navigation — Other", hidden: true })).not.toBeInTheDocument();
     });
 
-    it("lien direct : #section ouvre cet onglet ; un #inconnu laisse le premier", () => {
-        window.history.replaceState(null, "", "/profils/P1#mandats");
+    it("direct link: #section opens that tab; an unknown # keeps the first one", () => {
+        window.history.replaceState(null, "", "/profiles/P1#history");
         const { unmount } = render(<Page />);
-        visible("Contenu Mandats");
-        cache("Contenu Présence");
+        visible("History content");
+        hidden("Overview content");
         unmount();
 
-        window.history.replaceState(null, "", "/profils/P1#autre");
+        window.history.replaceState(null, "", "/profiles/P1#other");
         render(<Page />);
-        visible("Contenu Présence");
+        visible("Overview content");
     });
 });

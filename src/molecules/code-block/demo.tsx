@@ -12,7 +12,7 @@ export default function CodeBlockPage() {
         <div>
             <PageHeaderLib
                 title="Code Block"
-                subtitle="Aperçu d'un composant avec son code, utilisé par les pages de cette librairie"
+                subtitle="Component preview with its code, used by the pages of this library"
             />
 
             <PageContentLib>

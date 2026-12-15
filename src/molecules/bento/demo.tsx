@@ -14,7 +14,7 @@ export default function BentoPage() {
         <div>
             <PageHeaderLib
                 title="Bento"
-                subtitle="Grille de tuiles de tailles variées, en verre ou pleine couleur : l'actu de l'accueil"
+                subtitle="Grid of tiles of various sizes, glass or full color: a home page news feed"
             />
 
             <PageContentLib>

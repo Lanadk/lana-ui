@@ -4,17 +4,17 @@ import { IconType } from 'react-icons';
 import { PageHeaderCollapsibleSubtitle } from './page-header-subtitle';
 
 export interface PageHeaderProps {
-    /** Titre de la page */
+    /** Page title */
     title: string;
-    /** Sous-titre/description */
+    /** Subtitle / description */
     subtitle: string;
-    /** (optionnel) Icône affichée à gauche du titre (même style que AnchorSectionBlockLib) */
+    /** (optional) Icon shown to the left of the title (same style as AnchorSectionBlockLib) */
     icon?: LucideIcon | IconType;
-    /** (optionnel) Classe CSS supplémentaire pour personnaliser le style du header */
+    /** (optional) Extra CSS class to customize the header style */
     className?: string;
-    /** (optionnel) Sur téléphone, sous-titre coupé à deux lignes avec « En savoir plus » (pages listes : la liste d'abord) */
+    /** (optional) On phones, subtitle clamped to two lines with "Read more" (list pages: the list first) */
     collapsible?: boolean;
-    /** (optionnel, avec `collapsible`) Contenu révélé avec le sous-titre déplié, sur téléphone seulement */
+    /** (optional, with `collapsible`) Content revealed with the expanded subtitle, on phones only */
     collapsibleMore?: React.ReactNode;
 }
 

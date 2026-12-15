@@ -3,46 +3,46 @@
 import React from "react";
 import { InfoTipLib } from "@/molecules/info-tip/info-tip-lib";
 
-const CODE_ICONE = `<p>
-  Trésorerie <InfoTipLib subject="Trésorerie">La trésorerie gère le budget de l'association.</InfoTipLib>
+const CODE_ICON = `<p>
+  Treasury <InfoTipLib subject="Treasury">The treasury manages the association's budget.</InfoTipLib>
 </p>`;
 
-const CODE_LABEL = `<InfoTipLib label="Définition : ministre délégué" subject="Ministre délégué">
-  Membre du Gouvernement chargé d'une partie des attributions d'un ministre.
+const CODE_LABEL = `<InfoTipLib label="Definition: assistant treasurer" subject="Assistant treasurer">
+  Board member in charge of part of the treasurer's duties.
 </InfoTipLib>`;
 
-const CODE_RICHE = `<InfoTipLib subject="Trésorerie" align="end">
-  <span className="block">La trésorerie gère le budget de l'association.</span>
-  <span className="mt-1 block text-xs text-subtitle-accent">Source : Règlement, art. 15</span>
+const CODE_RICH = `<InfoTipLib subject="Treasury" align="end">
+  <span className="block">The treasury manages the association's budget.</span>
+  <span className="mt-1 block text-xs text-subtitle-accent">Source: Bylaws, art. 15</span>
 </InfoTipLib>`;
 
 export const getInfoTipSections = () => [
     {
-        title: "Icône seule, à côté d'un intitulé (clic ou Entrée : ouvre ; Échap ou clic ailleurs : ferme)",
-        code: CODE_ICONE,
+        title: "Icon alone, next to a label (click or Enter: opens; Escape or click elsewhere: closes)",
+        code: CODE_ICON,
         component: (
             <p className="text-sm">
-                Trésorerie <InfoTipLib subject="Trésorerie">La trésorerie gère le budget et les services administratifs de l&apos;association.</InfoTipLib>
+                Treasury <InfoTipLib subject="Treasury">The treasury manages the association&apos;s budget and administrative services.</InfoTipLib>
             </p>
         ),
     },
     {
-        title: "Avec un texte avant l'icône (label)",
+        title: "With a text before the icon (label)",
         code: CODE_LABEL,
         component: (
-            <InfoTipLib label="Définition : ministre délégué" subject="Ministre délégué">
-                Membre du Gouvernement chargé d&apos;une partie des attributions d&apos;un ministre.
+            <InfoTipLib label="Definition: assistant treasurer" subject="Assistant treasurer">
+                Board member in charge of part of the treasurer&apos;s duties.
             </InfoTipLib>
         ),
     },
     {
-        title: "Contenu libre (définition + source) et bulle ancrée à droite (align=\"end\")",
-        code: CODE_RICHE,
+        title: "Free content (definition + source) and bubble anchored to the right (align=\"end\")",
+        code: CODE_RICH,
         component: (
             <div className="flex justify-end">
-                <InfoTipLib subject="Trésorerie" align="end">
-                    <span className="block">La trésorerie gère le budget et les services administratifs de l&apos;association.</span>
-                    <span className="mt-1 block text-xs text-subtitle-accent">Source : statuts de l&apos;association, art. 15</span>
+                <InfoTipLib subject="Treasury" align="end">
+                    <span className="block">The treasury manages the association&apos;s budget and administrative services.</span>
+                    <span className="mt-1 block text-xs text-subtitle-accent">Source: association bylaws, art. 15</span>
                 </InfoTipLib>
             </div>
         ),

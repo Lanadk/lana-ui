@@ -12,7 +12,7 @@ export default function DifficultyGaugePage() {
         <div>
             <PageHeaderLib
                 title="Difficulty Gauge"
-                subtitle="Jauge de difficulté (1 à 5)"
+                subtitle="Difficulty gauge (1 to 5)"
             />
 
             <PageContentLib>

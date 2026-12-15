@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { cn } from "@/_core/utils/cn";
-import { initiales } from '@/_core/utils/format';
+import { getInitials } from '@/_core/utils/format';
 
 export type AvatarImageProps = {
     src: string;
@@ -19,7 +19,7 @@ export interface AvatarLibProps {
     name: string;
     size?: 'small' | 'medium' | 'large' | 'picture';
     alt?: string;
-    /** Composant d'image à utiliser à la place de `<img>` (ex. le composant d'image optimisée du framework). */
+    /** Image component to use instead of `<img>` (e.g. the framework's optimized image component). */
     imageComponent?: React.ComponentType<AvatarImageProps>;
 }
 
@@ -42,7 +42,7 @@ export const AvatarLib: React.FC<AvatarLibProps> = ({ className,
                                                         imageComponent: Image = DefaultImage,
                                                     }) => {
     const [imageError, setImageError] = React.useState(false);
-    const initials = initiales(name);
+    const initials = getInitials(name);
 
     return (
         <div className={cn(`avatar-lib avatar-lib--${size}`, className)}>

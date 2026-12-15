@@ -72,14 +72,14 @@ describe('SpanLib', () => {
     });
 
     it('uses ariaLabel as the accessible name of an icon-only button', () => {
-        render(<SpanLib onClick={jest.fn()} ariaLabel="Supprimer le filtre">×</SpanLib>);
+        render(<SpanLib onClick={jest.fn()} ariaLabel="Remove the filter">×</SpanLib>);
 
-        expect(screen.getByRole('button', { name: 'Supprimer le filtre' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Remove the filter' })).toBeInTheDocument();
     });
 
     it('is plain text without onClick (no button)', () => {
-        render(<SpanLib>Texte</SpanLib>);
-        const span = screen.getByText('Texte');
+        render(<SpanLib>Text</SpanLib>);
+        const span = screen.getByText('Text');
 
         expect(span.tagName).toBe('SPAN');
         expect(screen.queryByRole('button')).not.toBeInTheDocument();

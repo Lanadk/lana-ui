@@ -16,7 +16,7 @@ export default function ButtonPage() {
         <div>
             <PageHeaderLib
                 title="Button"
-                subtitle="Composant bouton avec différentes variantes et options"
+                subtitle="Button component with its variants and options"
             />
 
             <PageContentLib>
@@ -33,22 +33,22 @@ export default function ButtonPage() {
         </div>
     );
 
-    /*  Sans DATA DRIVEN :
+    /*  Without DATA DRIVEN:
 
         <div>
             <PageHeaderLib
                 title="Button"
-                subtitle="Composant bouton avec différentes variantes et options"
+                subtitle="Button component with its variants and options"
             />
 
-            <div className="space-y-8"> --> Template pour le Page Content
+            <div className="space-y-8"> --> Template for the Page Content
 
-                Ceci est une section key=1
+                This is a section key=1
                 <div>
-                    <h3>Variants</h3> Ceci est un title pour la section 1
+                    <h3>Variants</h3> This is a title for section 1
                     <div className="mt-4">
-                        <CodeBlock code={BUTTON_CODE_VARIANTS}> ceci est un composantSectionCodeBlock pour la section 1 avec comme input : code = BUTTON_CODE_VARIANTS
-                            <div className="flex gap-4 flex-wrap"> ceci est le composant à injecter dans le code block
+                        <CodeBlock code={BUTTON_CODE_VARIANTS}> this is a composantSectionCodeBlock for section 1 with input: code = BUTTON_CODE_VARIANTS
+                            <div className="flex gap-4 flex-wrap"> this is the component injected into the code block
                                 <ButtonLib text="Primary" variant="primary" />
                                 <ButtonLib text="Secondary" variant="secondary" />
                                 <ButtonLib text="Tertiary" variant="tertiary" />
@@ -56,7 +56,7 @@ export default function ButtonPage() {
                         </CodeBlock>
                     </div>
                 </div>
-                fin de la section
+                end of the section
 
                 <div>
                     <h3>Sizes</h3>

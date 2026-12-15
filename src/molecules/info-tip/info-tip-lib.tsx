@@ -5,23 +5,23 @@ import { Info } from "lucide-react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 export type InfoTipLibProps = {
-    /** Contenu de la bulle (définition, explication…). */
+    /** Bubble content (definition, explanation…). */
     children: React.ReactNode;
-    /** Texte affiché avant l'icône ; absent : l'icône seule. */
+    /** Text shown before the icon; absent: the icon alone. */
     label?: React.ReactNode;
-    /** Nom accessible du bouton ; par défaut « Plus d'informations », ou « Définition : … » si `subject` est donné. */
+    /** Accessible name of the button; by default "More information", or "Definition: …" when `subject` is given. */
     ariaLabel?: string;
-    /** Ce que la bulle explique (ex. « Trésorerie »), pour le nom accessible du bouton. */
+    /** What the bubble explains (e.g. "Treasury"), for the button's accessible name. */
     subject?: string;
-    /** Côté d'ancrage de la bulle : `start` (déborde à droite) ou `end` (déborde à gauche). */
+    /** Anchor side of the bubble: `start` (overflows to the right) or `end` (overflows to the left). */
     align?: "start" | "end";
     className?: string;
 };
 
 /**
- * Icône « i » qui ouvre une bulle d'information au clic (ou Entrée / Espace).
- * La bulle se ferme au second clic, avec Échap (le focus revient au bouton) ou
- * en cliquant ailleurs. Le contenu est libre : texte, lien, liste…
+ * "i" icon that opens an info bubble on click (or Enter / Space).
+ * The bubble closes on a second click, with Escape (focus returns to the button) or
+ * by clicking elsewhere. The content is free: text, link, list…
  */
 export function InfoTipLib({ children, label, ariaLabel, subject, align = "start", className }: InfoTipLibProps) {
     const [open, setOpen] = useState(false);

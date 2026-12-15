@@ -1,11 +1,11 @@
-import { LARGEUR_MIN_COLONNE_LIBRE, largeurMinTable } from "@/molecules/table/table-lib";
+import { MIN_FLEX_COLUMN_WIDTH, tableMinWidth } from "@/molecules/table/table-lib";
 
-describe("largeurMinTable", () => {
-    it("additionne les largeurs fixes et le plancher de chaque colonne libre", () => {
-        expect(largeurMinTable([{ width: 64 }, {}, { width: "80px" }, {}])).toBe(64 + 80 + 2 * LARGEUR_MIN_COLONNE_LIBRE);
+describe("tableMinWidth", () => {
+    it("adds the fixed widths and the floor of each free column", () => {
+        expect(tableMinWidth([{ width: 64 }, {}, { width: "80px" }, {}])).toBe(64 + 80 + 2 * MIN_FLEX_COLUMN_WIDTH);
     });
 
-    it("compte une largeur dans une autre unité comme une colonne libre", () => {
-        expect(largeurMinTable([{ width: "20%" }, { width: "10rem" }])).toBe(2 * LARGEUR_MIN_COLONNE_LIBRE);
+    it("counts a width in another unit as a free column", () => {
+        expect(tableMinWidth([{ width: "20%" }, { width: "10rem" }])).toBe(2 * MIN_FLEX_COLUMN_WIDTH);
     });
 });

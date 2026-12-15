@@ -13,12 +13,12 @@ import type { RadarChartLib as RadarChart } from "@/molecules/chart/radar-chart/
 
 type ChartFrameProps = { title?: string; subtitle?: string; height?: number };
 
-/** Hauteurs par défaut des graphiques, pour réserver leur place avant que leur code soit chargé. */
+/** Default chart heights, to reserve their space before their code is loaded. */
 export const CHART_DEFAULT_HEIGHT = 320;
 export const SCATTER_DEFAULT_HEIGHT = 360;
 export const RADAR_DEFAULT_HEIGHT = 420;
 
-/** Cadre d'un graphique en chargement, sans le code de @mui/x-charts. */
+/** Frame of a loading chart, without the @mui/x-charts code. */
 export function ChartLoadingFrame({ title, subtitle, height = CHART_DEFAULT_HEIGHT }: ChartFrameProps) {
     return <ChartContainerLib title={title} subtitle={subtitle} height={height} loading>{null}</ChartContainerLib>;
 }
@@ -26,8 +26,8 @@ export function ChartLoadingFrame({ title, subtitle, height = CHART_DEFAULT_HEIG
 type LazyChart<P> = React.FC<P> & { preload: () => Promise<unknown> };
 
 /**
- * Graphique dont le code (@mui/x-charts, d3…) n'est téléchargé qu'à son premier affichage,
- * ou plus tôt avec `preload()`. Même API que le composant chargé.
+ * Chart whose code (@mui/x-charts, d3…) is only downloaded on its first render,
+ * or earlier with `preload()`. Same API as the loaded component.
  */
 function lazyChart<P extends ChartFrameProps>(load: () => Promise<React.ComponentType<P>>, defaultHeight: number): LazyChart<P> {
     const Chart = lazy(async () => ({ default: await load() }));

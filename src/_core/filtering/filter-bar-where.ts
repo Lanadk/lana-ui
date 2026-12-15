@@ -5,8 +5,8 @@ export function isPlainObject(v: unknown): v is Record<string, unknown> {
 }
 
 /**
- * Conditions d'un `where` de FilterBarQuery, `{ AND: [...] }` ou une seule
- * condition `{ champ: { opérateur: valeur } }`. Une condition mal formée est ignorée.
+ * Conditions of a FilterBarQuery `where`, `{ AND: [...] }` or a single
+ * condition `{ field: { operator: value } }`. A malformed condition is ignored.
  */
 export function whereConditions(where: unknown): WhereCondition[] {
     if (!isPlainObject(where)) return [];

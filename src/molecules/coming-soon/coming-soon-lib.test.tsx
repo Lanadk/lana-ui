@@ -5,26 +5,26 @@ import "@testing-library/jest-dom";
 import { ComingSoonLib } from "@/molecules/coming-soon/coming-soon-lib";
 
 describe("ComingSoonLib", () => {
-    it("mention « Disponible bientôt » par défaut ; l'aperçu est flouté, hors lecture et hors clavier", () => {
-        render(<ComingSoonLib><button>Action cachée</button></ComingSoonLib>);
+    it("“Coming soon” label by default; the preview is blurred, hidden from screen readers and keyboard", () => {
+        render(<ComingSoonLib><button>Hidden action</button></ComingSoonLib>);
 
-        expect(screen.getByRole("status")).toHaveTextContent("Disponible bientôt");
-        const apercu = screen.getByText("Action cachée").closest(".coming-soon__apercu")!;
-        expect(apercu).toHaveAttribute("aria-hidden", "true");
-        expect(apercu).toHaveAttribute("inert");
-        expect(screen.queryByRole("button", { name: "Action cachée" })).not.toBeInTheDocument();
+        expect(screen.getByRole("status")).toHaveTextContent("Coming soon");
+        const preview= screen.getByText("Hidden action").closest(".coming-soon__preview")!;
+        expect(preview).toHaveAttribute("aria-hidden", "true");
+        expect(preview).toHaveAttribute("inert");
+        expect(screen.queryByRole("button", { name: "Hidden action" })).not.toBeInTheDocument();
     });
 
-    it("mention personnalisée", () => {
-        render(<ComingSoonLib label="Calcul en préparation"><p>aperçu</p></ComingSoonLib>);
-        expect(screen.getByRole("status")).toHaveTextContent("Calcul en préparation");
+    it("custom label", () => {
+        render(<ComingSoonLib label="Computation in progress"><p>preview</p></ComingSoonLib>);
+        expect(screen.getByRole("status")).toHaveTextContent("Computation in progress");
     });
 
-    it("intensité du flou réglable (`blur`), valeur du CSS par défaut sinon", () => {
-        const { container, rerender } = render(<ComingSoonLib blur={2}><p>aperçu</p></ComingSoonLib>);
+    it("adjustable blur strength (`blur`), CSS default value otherwise", () => {
+        const { container, rerender } = render(<ComingSoonLib blur={2}><p>preview</p></ComingSoonLib>);
         expect((container.firstElementChild as HTMLElement).style.getPropertyValue("--coming-soon-blur")).toBe("2px");
 
-        rerender(<ComingSoonLib><p>aperçu</p></ComingSoonLib>);
+        rerender(<ComingSoonLib><p>preview</p></ComingSoonLib>);
         expect((container.firstElementChild as HTMLElement).style.getPropertyValue("--coming-soon-blur")).toBe("");
     });
 });

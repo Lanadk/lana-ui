@@ -6,50 +6,50 @@ import {SummaryListCardLib} from "@/molecules/cards/summary-list-card/summary-li
 
 const KPI_CODE_SIMPLE_USAGE = `<KpiCardLib
     kpiValue="88"
-    kpiLabel="membres"
+    kpiLabel="members"
 />`
 
 const KPI_CODE_SMALL_USAGE = `<KpiCardLib
     size="sm"
-    kpiValue="Conception graphique, rédaction et développement web"
-    kpiLabel="catégorie"
+    kpiValue="Graphic design, copywriting and web development"
+    kpiLabel="category"
 />`
 
 const KPI_BAR_CARD_SIMPLE_USAGE = `<KpiBarCardLib
-    title='Répartition'
+    title='Breakdown'
     items={[
-        { label: 'En ligne', value: 50},
+        { label: 'Online', value: 50},
         { label: 'En magasin', value: 50},
     ]}
     maxValue={100}
 />`
 
 const KPI_BAR_CARD_FOOTER_USAGE = `<KpiBarCardLib
-    title='Répartition'
+    title='Breakdown'
     items={[
-        { label: 'En ligne', value: 50},
+        { label: 'Online', value: 50},
         { label: 'En magasin', value: 50},
     ]}
     maxValue={100}
-    footer='Donnée du 09/10/2022'
+    footer='Data as of 10/09/2022'
     showFooterDivider={true}
 />`
 
 const SUMMARY_LIST_CARD_SIMPLE_USAGE = `<SummaryListCardLib
-    title="Commandes"
+    title="Orders"
     items={[
-        { label: "En ligne", value: 25 },
+        { label: "Online", value: 25 },
         { label: "En magasin", value: 25 },
     ]}
 />`
 
 const SUMMARY_LIST_CARD_BADGE_USAGE = `<SummaryListCardLib
-    title="Dernières tâches"
+    title="Latest tasks"
     items={[
-        { label: "Préparer la livraison", badge: { text: "Fait", variant: "primary" } },
-        { label: "Relancer le fournisseur", badge: { text: "Bloqué", variant: "secondary" } },
-        { label: "Mettre à jour le catalogue", badge: { text: "En pause", variant: "tertiary" } },
-        { label: "Texte avec lien", href: "https://example.com", badge: { text: "Fait", variant: "primary" } },
+        { label: "Prepare the delivery", badge: { text: "Done", variant: "primary" } },
+        { label: "Follow up with the supplier", badge: { text: "Blocked", variant: "secondary" } },
+        { label: "Update the catalog", badge: { text: "On hold", variant: "tertiary" } },
+        { label: "Text with a link", href: "https://example.com", badge: { text: "Done", variant: "primary" } },
     ]}
 />`
 
@@ -61,19 +61,19 @@ export const getCardsSections = () => [
         component: (
             <KpiCardLib
                 kpiValue="88"
-                kpiLabel="membres"
+                kpiLabel="members"
             />
         )
     },
     {
-        title: 'KPI Card small usage (valeur texte long)',
+        title: 'KPI Card small usage (long text value)',
         code: KPI_CODE_SMALL_USAGE,
         component: (
             <div className="w-40">
                 <KpiCardLib
                     size="sm"
-                    kpiValue="Conception graphique, rédaction et développement web"
-                    kpiLabel="catégorie"
+                    kpiValue="Graphic design, copywriting and web development"
+                    kpiLabel="category"
                 />
             </div>
         )
@@ -83,9 +83,9 @@ export const getCardsSections = () => [
         code: KPI_BAR_CARD_SIMPLE_USAGE,
         component: (
             <KpiBarCardLib
-                title='Répartition'
+                title='Breakdown'
                 items={[
-                    {label: 'En ligne', value: 50},
+                    {label: 'Online', value: 50},
                     {label: 'En magasin', value: 50},
                 ]}
                 maxValue={100}
@@ -97,13 +97,13 @@ export const getCardsSections = () => [
         code: KPI_BAR_CARD_FOOTER_USAGE,
         component: (
             <KpiBarCardLib
-                title='Répartition'
+                title='Breakdown'
                 items={[
-                    {label: 'En ligne', value: 50},
+                    {label: 'Online', value: 50},
                     {label: 'En magasin', value: 50},
                 ]}
                 maxValue={100}
-                footer='Donnée du 09/10/2022'
+                footer='Data as of 10/09/2022'
                 showFooterDivider={true}
             />
         )
@@ -113,9 +113,9 @@ export const getCardsSections = () => [
         code: SUMMARY_LIST_CARD_SIMPLE_USAGE,
         component: (
             <SummaryListCardLib
-                title='Commandes'
+                title='Orders'
                 items={[
-                    {label: 'En ligne', value: 25},
+                    {label: 'Online', value: 25},
                     {label: 'En magasin', value: 25},
                 ]}
             />
@@ -126,12 +126,12 @@ export const getCardsSections = () => [
         code: SUMMARY_LIST_CARD_BADGE_USAGE,
         component: (
             <SummaryListCardLib
-                title='Dernières tâches'
+                title='Latest tasks'
                 items={[
-                    {label: 'Préparer la livraison', badge: {text: 'Fait', variant: 'primary'}},
-                    {label: 'Relancer le fournisseur', badge: {text: 'Bloqué', variant: 'secondary'}},
-                    {label: 'Mettre à jour le catalogue', badge: {text: 'En pause', variant: 'tertiary'}},
-                    {label: 'Texte avec lien', href: 'https://example.com', badge: {text: 'Fait', variant: 'primary'}},
+                    {label: 'Prepare the delivery', badge: {text: 'Done', variant: 'primary'}},
+                    {label: 'Follow up with the supplier', badge: {text: 'Blocked', variant: 'secondary'}},
+                    {label: 'Update the catalog', badge: {text: 'On hold', variant: 'tertiary'}},
+                    {label: 'Text with a link', href: 'https://example.com', badge: {text: 'Done', variant: 'primary'}},
                 ]}
             />
         )

@@ -12,7 +12,7 @@ export default function TargetTotalPage() {
         <div>
             <PageHeaderLib
                 title="TargetTotal"
-                subtitle="Total d'un réglage qui doit tomber juste : écart affiché, validation bloquée sinon"
+                subtitle="Total of a setting that must be exact: gap shown, validation blocked otherwise"
             />
 
             <PageContentLib>

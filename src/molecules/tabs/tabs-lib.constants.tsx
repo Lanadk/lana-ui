@@ -5,8 +5,8 @@ import { TabsLib, tabPanelProps, TabsLibVariant } from "@/molecules/tabs/tabs-li
 import { SpanLib } from "@/atoms/span/span-lib";
 
 const DEMO_TABS = [
-    { id: "direct", label: "En direct" },
-    { id: "requetes", label: "Requêtes", badge: 24 },
+    { id: "direct", label: "Live" },
+    { id: "requests", label: "Requests", badge: 24 },
     { id: "pages", label: "Pages", badge: 5 },
 ];
 
@@ -16,9 +16,9 @@ function TabsDemo({ withBadges, variant = "underline", fullWidth = false }: { wi
     const prefix = `demo-${variant}-${withBadges ? "badges" : "simple"}${fullWidth ? "-full" : ""}`;
     return (
         <div className="flex flex-col gap-3">
-            <TabsLib tabs={tabs} activeId={active} onChange={setActive} ariaLabel="Démo d'onglets" idPrefix={prefix} variant={variant} fullWidth={fullWidth} />
+            <TabsLib tabs={tabs} activeId={active} onChange={setActive} ariaLabel="Tabs demo" idPrefix={prefix} variant={variant} fullWidth={fullWidth} />
             <div {...tabPanelProps(prefix, active)} className="rounded border border-main p-4">
-                <SpanLib>Contenu de l&apos;onglet « {tabs.find((t) => t.id === active)?.label} »</SpanLib>
+                <SpanLib>Content of the “{tabs.find((t) => t.id === active)?.label}” tab</SpanLib>
             </div>
         </div>
     );
@@ -27,30 +27,30 @@ function TabsDemo({ withBadges, variant = "underline", fullWidth = false }: { wi
 const CODE_SIMPLE = `const [active, setActive] = useState("direct");
 
 <TabsLib
-  tabs={[{ id: "direct", label: "En direct" }, { id: "requetes", label: "Requêtes" }]}
+  tabs={[{ id: "direct", label: "Live" }, { id: "requests", label: "Requests" }]}
   activeId={active}
   onChange={setActive}
-  ariaLabel="Vues de la page"
+  ariaLabel="Page views"
   idPrefix="perf"
 />
 <div {...tabPanelProps("perf", active)}>…</div>`;
 
 const CODE_BADGES = `<TabsLib
-  tabs={[{ id: "requetes", label: "Requêtes", badge: 24 }, { id: "pages", label: "Pages", badge: 5 }]}
+  tabs={[{ id: "requests", label: "Requests", badge: 24 }, { id: "pages", label: "Pages", badge: 5 }]}
   …
 />`;
 
 const CODE_SEGMENTED = `<TabsLib
-  tabs={[{ id: "equipe", label: "Équipe" }, { id: "direction", label: "Direction" }]}
+  tabs={[{ id: "team", label: "Team" }, { id: "management", label: "Management" }]}
   activeId={active}
   onChange={setActive}
-  ariaLabel="Institution présentée"
+  ariaLabel="Shown organization"
   idPrefix="institutions"
   variant="segmented"
 />`;
 
 const CODE_FULL_WIDTH = `<TabsLib
-  tabs={[{ id: "equipe", label: "Équipe" }, { id: "direction", label: "Direction" }]}
+  tabs={[{ id: "team", label: "Team" }, { id: "management", label: "Management" }]}
   …
   variant="segmented"
   fullWidth
@@ -58,26 +58,26 @@ const CODE_FULL_WIDTH = `<TabsLib
 
 export const getTabsSections = () => [
     {
-        title: "Onglets simples",
-        description: "Clic ou clavier : flèches gauche / droite, Début / Fin. Un seul onglet dans l'ordre de tabulation (motif ARIA « tabs »).",
+        title: "Simple tabs",
+        description: "Click or keyboard: left / right arrows, Home / End. A single tab in the tab order (ARIA “tabs” pattern).",
         code: CODE_SIMPLE,
         component: <TabsDemo withBadges={false} />,
     },
     {
-        title: "Avec pastilles",
-        description: "Une pastille après le libellé, par exemple un nombre d'éléments.",
+        title: "With counters",
+        description: "A badge after the label, for instance a number of items.",
         code: CODE_BADGES,
         component: <TabsDemo withBadges />,
     },
     {
-        title: "Variante « segmented »",
-        description: "Sélecteur en pastilles, onglet actif rempli. Pour distinguer un niveau d'onglets d'un autre niveau souligné sur la même page (ex. équipe / direction sur une même page). Même comportement clavier.",
+        title: "“segmented” variant",
+        description: "Pill selector, active tab filled. To tell one level of tabs from another, underlined level on the same page (e.g. team / management on one page). Same keyboard behavior.",
         code: CODE_SEGMENTED,
         component: <TabsDemo withBadges={false} variant="segmented" />,
     },
     {
-        title: "Pleine largeur",
-        description: "`fullWidth` : la liste occupe toute la largeur, chaque onglet en part égale (deux onglets = deux moitiés). Combinable avec les deux variantes.",
+        title: "Full width",
+        description: "`fullWidth`: the list takes the full width, each tab an equal share (two tabs = two halves). Works with both variants.",
         code: CODE_FULL_WIDTH,
         component: <TabsDemo withBadges={false} variant="segmented" fullWidth />,
     },

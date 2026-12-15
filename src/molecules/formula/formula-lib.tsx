@@ -1,30 +1,30 @@
 "use client";
 
 import React from "react";
-import { LANA_LABELS_FR, type LanaLabels } from "@/_core/i18n/lana-labels";
+import { LANA_LABELS_EN, type LanaLabels } from "@/_core/i18n/lana-labels";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 export interface FormulaLegendItem {
-    /** Symbole tel qu'il apparaît dans la formule (même mini-syntaxe : `J_{d}`). */
+    /** Symbol as it appears in the formula (same mini-syntax: `J_{d}`). */
     symbol: string;
     description: string;
 }
 
 export interface FormulaLibProps {
-    /** Nom de l'indicateur, au-dessus de la formule (ex: « Taux de présence »). */
+    /** Indicator name, above the formula (e.g. "Attendance rate"). */
     label?: string;
     /** Membre de gauche (ex: `τ`). */
     result: string;
-    /** Numérateur — ou l'expression entière s'il n'y a pas de dénominateur. */
+    /** Numerator — or the whole expression when there is no denominator. */
     numerator: string;
     denominator?: string;
-    /** Facteur après la fraction (ex: `× 100`). */
+    /** Factor after the fraction (e.g. `× 100`). */
     factor?: string;
-    /** Chaque symbole de la formule et ce qu'il représente. */
+    /** Each symbol of the formula and what it stands for. */
     legend: FormulaLegendItem[];
-    /** Précision sous la légende (cas particuliers, exclusions). */
+    /** Note under the legend (special cases, exclusions). */
     note?: string;
-    /** Encadré propre (bordure + fond, défaut). `false` dans un conteneur qui en a déjà un (panneau d'accordéon). */
+    /** Own frame (border + background, default). `false` inside a container that already has one (accordion panel). */
     framed?: boolean;
     className?: string;
 }
@@ -32,10 +32,10 @@ export interface FormulaLibProps {
 type FormulaToken = { kind: "text"; value: string } | { kind: "sub" | "sup"; children: FormulaToken[] };
 
 /**
- * Découpe une expression de la mini-syntaxe : `_{…}` indice, `^{…}` exposant,
- * le reste tel quel (Unicode : Σ, ∧, ∈, 𝟙, ÷…). Les accolades sont comptées
- * par profondeur, donc un indice peut en contenir un autre (`Σ_{s ∈ S_{m}}`) ;
- * une accolade sans `_` / `^` devant (`{pour, contre}`) reste du texte.
+ * Splits an expression of the mini-syntax: `_{…}` subscript, `^{…}` superscript,
+ * the rest as is (Unicode: Σ, ∧, ∈, 𝟙, ÷…). Braces are counted
+ * by depth, so a subscript can contain another one (`Σ_{s ∈ S_{m}}`);
+ * a brace without `_` / `^` before it (`{yes, no}`) stays text.
  */
 export function tokenizeFormula(expression: string): FormulaToken[] {
     const tokens: FormulaToken[] = [];
@@ -44,7 +44,7 @@ export function tokenizeFormula(expression: string): FormulaToken[] {
     while (i < expression.length) {
         const c = expression[i];
         if ((c === "_" || c === "^") && expression[i + 1] === "{") {
-            // Cherche l'accolade fermante de même profondeur.
+            // Looks for the closing brace at the same depth.
             let depth = 0;
             let end = i + 1;
             for (; end < expression.length; end++) {
@@ -70,18 +70,18 @@ function renderTokens(tokens: FormulaToken[], keyPrefix = ""): React.ReactNode[]
     return tokens.map((t, i) => {
         if (t.kind === "text") return t.value;
         const Tag = t.kind;
-        // em relatif : un indice d'indice rapetisse encore, sans tomber sous ~50 %.
+        // relative em: a subscript of a subscript shrinks further, without going below ~50%.
         return <Tag key={`${keyPrefix}${i}`} className="text-[0.75em]">{renderTokens(t.children, `${keyPrefix}${i}-`)}</Tag>;
     });
 }
 
-/** Rendu React d'une expression de la mini-syntaxe (indices / exposants imbriqués). */
+/** React rendering of a mini-syntax expression (nested subscripts / superscripts). */
 export function parseFormula(expression: string): React.ReactNode[] {
     return renderTokens(tokenizeFormula(expression));
 }
 
-/** Texte brut d'une expression (lecteurs d'écran, `aria-label`). */
-export function formulaToText(expression: string, labels: LanaLabels["formula"] = LANA_LABELS_FR.formula): string {
+/** Plain text of an expression (screen readers, `aria-label`). */
+export function formulaToText(expression: string, labels: LanaLabels["formula"] = LANA_LABELS_EN.formula): string {
     const toText = (tokens: FormulaToken[]): string =>
         tokens.map((t) => (t.kind === "text" ? t.value : ` ${t.kind === "sub" ? labels.subscript : labels.superscript} ${toText(t.children)}`)).join("");
     return toText(tokenizeFormula(expression));
@@ -89,9 +89,9 @@ export function formulaToText(expression: string, labels: LanaLabels["formula"] 
 
 /**
  * FormulaLib
- * Formule mathématique d'un indicateur (fraction optionnelle, indices,
- * exposants) suivie de la légende de chacun de ses symboles — pour expliquer
- * le calcul EXACT d'une statistique plutôt qu'une phrase approximative.
+ * Mathematical formula of an indicator (optional fraction, subscripts,
+ * superscripts) followed by a legend for each of its symbols — to explain
+ * the EXACT computation of a statistic rather than an approximate sentence.
  */
 export const FormulaLib: React.FC<FormulaLibProps> = ({ label, result, numerator, denominator, factor, legend, note, framed = true, className = "" }) => {
     const l = useLanaLabels().formula;

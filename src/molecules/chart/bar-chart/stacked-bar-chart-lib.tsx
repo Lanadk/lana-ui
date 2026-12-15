@@ -9,13 +9,13 @@ import {
 } from "@/molecules/chart/theme/chart.config";
 import {defaultChartColors} from "@/molecules/chart/theme/chart-default-theme";
 
-/** Une barre : son libellé et une valeur par segment (clé = `dataKey` d'une série). */
+/** One bar: its label and one value per segment (key = a series' `dataKey`). */
 export type StackedBarDatum = {
     label: string;
     [key: string]: string | number | null | undefined;
 };
 
-/** Un segment empilé : sa clé dans les lignes, son libellé, sa couleur (sinon la palette). */
+/** A stacked segment: its key in the rows, its label, its color (otherwise the palette). */
 export type StackedBarSeriesConfig = {
     dataKey: string;
     label: string;
@@ -63,9 +63,9 @@ export const StackedBarChartLib: React.FC<StackedBarChartLibProps> = ({
                     {
                         scaleType: "band",
                         dataKey: "label",
-                        // Voir BarChartLib : hauteur de ticks par défaut fixe
-                        // (25px, ne s'adapte pas au texte) + conteneur à
-                        // overflow: hidden = texte coupé sans marge de sécurité.
+                        // See BarChartLib: the default tick height is fixed
+                        // (25px, does not adapt to the text) + container with
+                        // overflow: hidden = text cut without a safety margin.
                         height: 36,
                         tickLabelStyle: {
                             fill: axisTextColor,

@@ -12,7 +12,7 @@ export default function ExpandableCardPage() {
         <div>
             <PageHeaderLib
                 title="ExpandableCard"
-                subtitle="Carte dépliable d'un dossier législatif : résumé, rôles, compteurs et détail chargé à la demande"
+                subtitle="Expandable card: summary, roles, counters and details loaded on demand"
             />
 
             <PageContentLib>

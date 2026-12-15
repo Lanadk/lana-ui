@@ -8,7 +8,7 @@ export default function KpiCardPage() {
         <div>
             <PageHeaderLib
                 title="KPI Cards"
-                subtitle="Cartes KPI, KPI avec barre et liste résumée"
+                subtitle="KPI cards, KPI with bars and summary list"
             />
 
             <PageContentLib>

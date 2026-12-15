@@ -3,36 +3,36 @@
 import { SpanLib } from "@/atoms/span/span-lib";
 import { Heart, ChevronRight, X } from "lucide-react";
 
-export const SPAN_TEXT = `<SpanLib>Simple texte inline</SpanLib>`;
-export const SPAN_EMOJI = `<SpanLib>🎉 Avec emoji</SpanLib>`;
+export const SPAN_TEXT = `<SpanLib>Plain inline text</SpanLib>`;
+export const SPAN_EMOJI = `<SpanLib>🎉 With an emoji</SpanLib>`;
 export const SPAN_LUCIDE_ICON = `<SpanLib>
   <Heart size={16}/> J'aime
 </SpanLib>`;
-export const SPAN_ICON_CLICKABLE = `<SpanLib onClick={() => alert('Cliqué!')}>
-  Voir plus <ChevronRight size={16}/>
+export const SPAN_ICON_CLICKABLE = `<SpanLib onClick={() => alert('Clicked!')}>
+  See more <ChevronRight size={16}/>
 </SpanLib>`;
 export const SPAN_CLICKABLE = `<SpanLib onClick={() => setClickCount(clickCount + 1)}>
   Clique-moi
 </SpanLib>`;
-export const SPAN_ICON_ONLY = `// Cliquable, SpanLib rend un <button> : ariaLabel lui donne un nom
-// quand son contenu n'en donne pas (icône seule, « × »…).
-<SpanLib onClick={() => setClickCount(0)} ariaLabel="Remettre le compteur à zéro">
+export const SPAN_ICON_ONLY = `// Clickable, SpanLib renders a <button>: ariaLabel gives it a name
+// when its content does not (icon only, "×"…).
+<SpanLib onClick={() => setClickCount(0)} ariaLabel="Reset the counter">
   <X size={16}/>
 </SpanLib>`;
 
 export const getSpanSections = (clickCount: number, setClickCount: (count: number) => void) => [
     {
-        title: "Texte simple",
+        title: "Plain text",
         code: SPAN_TEXT,
-        component: <SpanLib>Simple texte inline</SpanLib>
+        component: <SpanLib>Plain inline text</SpanLib>
     },
     {
-        title: "Avec emoji",
+        title: "With an emoji",
         code: SPAN_EMOJI,
-        component: <SpanLib>🎉 Avec emoji</SpanLib>
+        component: <SpanLib>🎉 With an emoji</SpanLib>
     },
     {
-        title: "Avec icône Lucide",
+        title: "With a Lucide icon",
         code: SPAN_LUCIDE_ICON,
         component: (
             <SpanLib>
@@ -41,31 +41,31 @@ export const getSpanSections = (clickCount: number, setClickCount: (count: numbe
         )
     },
     {
-        title: "Icône + Texte cliquable",
+        title: "Clickable icon + text",
         code: SPAN_ICON_CLICKABLE,
         component: (
-            <SpanLib onClick={() => alert('Cliqué!')}>
-                Voir plus <ChevronRight size={16}/>
+            <SpanLib onClick={() => alert('Clicked!')}>
+                See more <ChevronRight size={16}/>
             </SpanLib>
         )
     },
     {
-        title: "Avec compteur dynamique",
+        title: "With a dynamic counter",
         code: SPAN_CLICKABLE,
         component: (
             <div className="space-y-2">
                 <SpanLib onClick={() => setClickCount(clickCount + 1)}>
                     Clique-moi 👆
                 </SpanLib>
-                <p className="text-sm">{`Cliqué ${clickCount} fois`}</p>
+                <p className="text-sm">{`Clicked ${clickCount} times`}</p>
             </div>
         )
     },
     {
-        title: "Icône seule cliquable (ariaLabel)",
+        title: "Clickable icon only (ariaLabel)",
         code: SPAN_ICON_ONLY,
         component: (
-            <SpanLib onClick={() => setClickCount(0)} ariaLabel="Remettre le compteur à zéro">
+            <SpanLib onClick={() => setClickCount(0)} ariaLabel="Reset the counter">
                 <X size={16}/>
             </SpanLib>
         )

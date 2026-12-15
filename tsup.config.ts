@@ -13,8 +13,8 @@ export default defineConfig({
     sourcemap: true,
     target: "es2022",
     onSuccess: async () => {
-        // Composants interactifs (hooks, contexte) : utilisables tels quels dans un Server Component.
-        // Ajouté après coup : le bundler retire les directives de tête de module.
+        // Interactive components (hooks, context): usable as is in a Server Component.
+        // Added afterwards: the bundler strips module-level directives.
         for (const file of readdirSync("dist").filter((f) => f.endsWith(".js"))) {
             const path = `dist/${file}`;
             const code = readFileSync(path, "utf8");

@@ -12,7 +12,7 @@ export default function RadioCardsPage() {
         <div>
             <PageHeaderLib
                 title="RadioCards"
-                subtitle="Choix unique en cartes : grille sur grand écran, deux colonnes sur téléphone"
+                subtitle="Single choice as cards: grid on large screens, two columns on phones"
             />
 
             <PageContentLib>

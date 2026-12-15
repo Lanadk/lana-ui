@@ -8,19 +8,19 @@ import { AnchorNavLib } from "@/template/sections/anchor-section/anchor-nav-lib"
 import { BaseLayout } from "@/template/base-layout/base-layout-lib";
 
 interface AnchorLayoutFixHeaderProps {
-    /** Titre affiché dans le PageHeaderLib */
+    /** Title shown in the PageHeaderLib */
     title?: string;
-    /** Sous-titre affiché dans le PageHeaderLib */
+    /** Subtitle shown in the PageHeaderLib */
     subtitle?: string;
-    /** Sur téléphone, sous-titre coupé à deux lignes avec « En savoir plus » (voir PageHeaderLib) */
+    /** On phones, subtitle clamped to two lines with "Read more" (see PageHeaderLib) */
     collapsibleSubtitle?: boolean;
     /** Header custom */
     header?: React.ReactNode;
-    /** Barre sticky insérée dans le flux du contenu (sous le header, au-dessus des children) */
+    /** Sticky bar inserted in the content flow (under the header, above the children) */
     fixedBar?: React.ReactNode;
-    /** Sections pour la nav ancre (aside masqué si vide) */
+    /** Sections for the anchor nav (aside hidden when empty) */
     sections: AnchorSection[];
-    /** Label au-dessus de la nav (défaut : "Sections") */
+    /** Label above the nav (default: "Sections") */
     navLabel?: string;
     children: React.ReactNode;
 }
@@ -45,7 +45,7 @@ export const AnchorLayoutFixHeader: React.FC<AnchorLayoutFixHeaderProps> = ({
                     </div>
                 )}
 
-                {/* ── Two-column : nav ancre sticky (si sections) + contenu ── */}
+                {/* ── Two-column: sticky anchor nav (if sections) + content ── */}
                 <div className="flex gap-8 items-start">
                     {sections.length > 0 && (
                         <aside className="hidden xl:block w-52 shrink-0 sticky top-8 self-start">

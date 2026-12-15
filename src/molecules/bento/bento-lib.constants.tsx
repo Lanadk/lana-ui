@@ -4,13 +4,13 @@ import React from "react";
 import { BentoGridLib, BentoTileLib } from "@/molecules/bento/bento-lib";
 
 export const BENTO_CODE = `<BentoGridLib columns={4}>
-    <BentoTileLib colSpan={2} rowSpan={2} href="/catalogue">Grande tuile</BentoTileLib>
-    <BentoTileLib colSpan={2}>Tuile large</BentoTileLib>
+    <BentoTileLib colSpan={2} rowSpan={2} href="/catalogue">Large tile</BentoTileLib>
+    <BentoTileLib colSpan={2}>Wide tile</BentoTileLib>
     <BentoTileLib variant="solid">Opaque</BentoTileLib>
     <BentoTileLib loading />
-    <BentoTileLib colSpan={2}>Tuile large</BentoTileLib>
-    <BentoTileLib>Petite</BentoTileLib>
-    <BentoTileLib href="/catalogue" variant="accent">Appel à l'action</BentoTileLib>
+    <BentoTileLib colSpan={2}>Wide tile</BentoTileLib>
+    <BentoTileLib>Small</BentoTileLib>
+    <BentoTileLib href="/catalogue" variant="accent">Call to action</BentoTileLib>
 </BentoGridLib>
 `;
 
@@ -22,10 +22,10 @@ export const BENTO_3_CODE = `<BentoGridLib columns={3} rowMinHeight={140}>
 </BentoGridLib>
 `;
 
-const Contenu = ({ titre, texte }: { titre: string; texte: string }) => (
+const Content = ({ title, text }: { title: string; text: string }) => (
     <>
-        <span className="text-xs font-bold uppercase tracking-wider text-subtitle-accent">{titre}</span>
-        <span className="text-3xl font-extrabold">{texte}</span>
+        <span className="text-xs font-bold uppercase tracking-wider text-subtitle-accent">{title}</span>
+        <span className="text-3xl font-extrabold">{text}</span>
     </>
 );
 
@@ -35,9 +35,9 @@ export const BENTO_FILL_CODE = `<div style={{ height: 420, display: "flex", flex
 `;
 
 export const BENTO_MOBILE_CODE = `<BentoGridLib columns={4} mobileColumns={2}>
-    <BentoTileLib colSpan={2}>Pleine largeur sur mobile</BentoTileLib>
-    <BentoTileLib>Demi</BentoTileLib>
-    <BentoTileLib>Demi</BentoTileLib>
+    <BentoTileLib colSpan={2}>Full width on mobile</BentoTileLib>
+    <BentoTileLib>Half</BentoTileLib>
+    <BentoTileLib>Half</BentoTileLib>
 </BentoGridLib>
 `;
 
@@ -49,64 +49,64 @@ export const BENTO_COLOR_CODE = `<BentoGridLib columns={3} rowMinHeight={140}>
     <BentoTileLib href="/statistics" variant="solid"
         color="var(--lana-chart-3)" ink="var(--lana-chart-3)">…</BentoTileLib>
 </BentoGridLib>
-// Dans la tuile : var(--bento-tile-color) pour l'accent et les fonds teintés
-// (color-mix), var(--bento-tile-ink) pour le texte et les icônes.
+// In the tile: var(--bento-tile-color) for the accent and tinted backgrounds
+// (color-mix), var(--bento-tile-ink) for text and icons.
 `;
 
 export const getBentoSections = () => [
     {
-        title: "Grille de 4 colonnes : tailles, lien, chargement, appel à l'action",
+        title: "4-column grid: sizes, link, loading, call to action",
         code: BENTO_CODE,
         component: (
             <BentoGridLib columns={4}>
-                <BentoTileLib colSpan={2} rowSpan={2} href="#"><Contenu titre="2 × 2, lien" texte="Grande tuile" /></BentoTileLib>
-                <BentoTileLib colSpan={2}><Contenu titre="2 × 1" texte="Tuile large" /></BentoTileLib>
-                <BentoTileLib variant="solid"><Contenu titre="1 × 1, solid" texte="Opaque" /></BentoTileLib>
+                <BentoTileLib colSpan={2} rowSpan={2} href="#"><Content title="2 × 2, link" text="Large tile" /></BentoTileLib>
+                <BentoTileLib colSpan={2}><Content title="2 × 1" text="Wide tile" /></BentoTileLib>
+                <BentoTileLib variant="solid"><Content title="1 × 1, solid" text="Opaque" /></BentoTileLib>
                 <BentoTileLib loading />
-                <BentoTileLib colSpan={2}><Contenu titre="2 × 1" texte="Tuile large" /></BentoTileLib>
-                <BentoTileLib><Contenu titre="1 × 1" texte="Petite" /></BentoTileLib>
-                <BentoTileLib href="#" variant="accent"><span className="text-xl font-extrabold">Appel à l&apos;action →</span></BentoTileLib>
+                <BentoTileLib colSpan={2}><Content title="2 × 1" text="Wide tile" /></BentoTileLib>
+                <BentoTileLib><Content title="1 × 1" text="Small" /></BentoTileLib>
+                <BentoTileLib href="#" variant="accent"><span className="text-xl font-extrabold">Call to action →</span></BentoTileLib>
             </BentoGridLib>
         ),
     },
     {
-        title: "Grille de 3 colonnes, rangées plus basses",
+        title: "3-column grid, shorter rows",
         code: BENTO_3_CODE,
         component: (
             <BentoGridLib columns={3} rowMinHeight={140}>
-                <BentoTileLib colSpan={2}><Contenu titre="2 × 1" texte="Large" /></BentoTileLib>
-                <BentoTileLib rowSpan={2}><Contenu titre="1 × 2" texte="Haute" /></BentoTileLib>
-                <BentoTileLib><Contenu titre="1 × 1" texte="A" /></BentoTileLib>
-                <BentoTileLib><Contenu titre="1 × 1" texte="B" /></BentoTileLib>
+                <BentoTileLib colSpan={2}><Content title="2 × 1" text="Wide" /></BentoTileLib>
+                <BentoTileLib rowSpan={2}><Content title="1 × 2" text="Tall" /></BentoTileLib>
+                <BentoTileLib><Content title="1 × 1" text="A" /></BentoTileLib>
+                <BentoTileLib><Content title="1 × 1" text="B" /></BentoTileLib>
             </BentoGridLib>
         ),
     },
     {
-        title: "fill : remplit la hauteur du conteneur (ici 420px)",
+        title: "fill: fills the container's height (420px here)",
         code: BENTO_FILL_CODE,
         component: (
             <div style={{ height: 420, display: "flex", flexDirection: "column" }}>
                 <BentoGridLib columns={3} rowMinHeight={100} fill>
-                    <BentoTileLib colSpan={2}><Contenu titre="2 × 1" texte="Large" /></BentoTileLib>
-                    <BentoTileLib rowSpan={2}><Contenu titre="1 × 2" texte="Haute" /></BentoTileLib>
-                    <BentoTileLib><Contenu titre="1 × 1" texte="A" /></BentoTileLib>
-                    <BentoTileLib><Contenu titre="1 × 1" texte="B" /></BentoTileLib>
+                    <BentoTileLib colSpan={2}><Content title="2 × 1" text="Wide" /></BentoTileLib>
+                    <BentoTileLib rowSpan={2}><Content title="1 × 2" text="Tall" /></BentoTileLib>
+                    <BentoTileLib><Content title="1 × 1" text="A" /></BentoTileLib>
+                    <BentoTileLib><Content title="1 × 1" text="B" /></BentoTileLib>
                 </BentoGridLib>
             </div>
         ),
     },
     {
-        title: "color + ink : tuiles colorées (halo, survol teinté) ; color pour l'accent, ink pour le texte",
+        title: "color + ink: colored tiles (halo, tinted hover); color for the accent, ink for the text",
         code: BENTO_COLOR_CODE,
         component: (
             <BentoGridLib columns={3} rowMinHeight={140}>
-                {[1, 2, 3].map((serie) => (
+                {[1, 2, 3].map((series) => (
                     <BentoTileLib
-                        key={serie}
+                        key={series}
                         href="#"
                         variant="solid"
-                        color={`var(--lana-chart-${serie})`}
-                        ink={`var(--lana-chart-${serie})`}
+                        color={`var(--lana-chart-${series})`}
+                        ink={`var(--lana-chart-${series})`}
                     >
                         <span
                             className="self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
@@ -115,23 +115,23 @@ export const getBentoSections = () => [
                                 color: "var(--bento-tile-ink)",
                             }}
                         >
-                            Série {serie}
+                            Series {series}
                         </span>
-                        <span className="text-3xl font-extrabold">Couleur</span>
+                        <span className="text-3xl font-extrabold">Color</span>
                     </BentoTileLib>
                 ))}
             </BentoGridLib>
         ),
     },
     {
-        title: "mobileColumns={2} : sur mobile, petites tuiles en demi-largeur (réduire la fenêtre sous 520px)",
+        title: "mobileColumns={2}: on mobile, small tiles at half width (shrink the window below 520px)",
         code: BENTO_MOBILE_CODE,
         component: (
             <div style={{ maxWidth: 400 }}>
                 <BentoGridLib columns={4} mobileColumns={2}>
-                    <BentoTileLib colSpan={2}><Contenu titre="2 × 1" texte="Pleine largeur" /></BentoTileLib>
-                    <BentoTileLib><Contenu titre="1 × 1" texte="A" /></BentoTileLib>
-                    <BentoTileLib><Contenu titre="1 × 1" texte="B" /></BentoTileLib>
+                    <BentoTileLib colSpan={2}><Content title="2 × 1" text="Full width" /></BentoTileLib>
+                    <BentoTileLib><Content title="1 × 1" text="A" /></BentoTileLib>
+                    <BentoTileLib><Content title="1 × 1" text="B" /></BentoTileLib>
                 </BentoGridLib>
             </div>
         ),

@@ -1,7 +1,7 @@
 import React from "react";
 
 export type BaseProps = {
-    /** Texte du badge */
+    /** Badge text */
     text: string;
 };
 
@@ -24,7 +24,7 @@ export const BadgeLib: React.FC<BadgeLibProps> = ({
                                                       variant = '',
                                                       style,
                                                   }) => {
-    // Badge personnalisé : couleurs passées par `style`, sans classe de variante.
+    // Custom badge: colors passed through `style`, no variant class.
     const isCustom = !!style;
 
     return (

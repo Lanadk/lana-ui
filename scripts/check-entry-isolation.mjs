@@ -1,5 +1,5 @@
-// Vérifie que l'entrée principale (dist/index.js) n'importe pas @mui, même indirectement :
-// les graphiques ne doivent être chargés que par `lana-ui/charts`.
+// Checks that the main entry (dist/index.js) does not import @mui, even indirectly:
+// charts must only be loaded through `lana-ui/charts`.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -24,4 +24,4 @@ if (offenders.length > 0) {
     console.error(`lana-ui importe MUI hors de lana-ui/charts :\n${offenders.join("\n")}`);
     process.exit(1);
 }
-console.log(`Entrée principale isolée de MUI (${seen.size} fichiers parcourus).`);
+console.log(`Main entry isolated from MUI (${seen.size} files checked).`);

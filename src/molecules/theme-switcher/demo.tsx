@@ -12,7 +12,7 @@ export default function ThemeSwitcherPage() {
         <div>
             <PageHeaderLib
                 title="Theme Switcher"
-                subtitle="Bouton flottant pour choisir le thème du site"
+                subtitle="Control to choose the site theme"
             />
 
             <PageContentLib>

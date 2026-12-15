@@ -10,15 +10,15 @@ import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 export type OrgChartBadge = {
     label: string;
-    /** Couleurs de la pastille (ex. couleur d'une équipe). */
+    /** Badge colors (e.g. a team's color). */
     background: string;
     color: string;
-    /** Intitulé complet, en info-bulle et pour les lecteurs d'écran. */
+    /** Full label, as a tooltip and for screen readers. */
     title?: string;
 };
 
 export type OrgChartInfo = {
-    /** Ce que la bulle explique (ex. « Trésorerie »), pour le nom accessible du bouton. */
+    /** What the bubble explains (e.g. "Treasury"), for the button's accessible name. */
     subject: string;
     content: React.ReactNode;
 };
@@ -27,58 +27,58 @@ export type OrgChartNode = {
     id: string;
     title: string;
     subtitle?: string | null;
-    /** Lien vers une fiche (ex. celle d'une personne). */
+    /** Link to a detail page (e.g. a person's). */
     href?: string | null;
-    /** Mention secondaire (ex. « jusqu'au 01/03/2026 »). */
+    /** Secondary note (e.g. "until 03/01/2026"). */
     note?: string | null;
-    /** Avatar : photo si `src`, sinon initiales de `title`. Absent : pas d'avatar. */
+    /** Avatar: photo when `src`, otherwise initials of `title`. Absent: no avatar. */
     avatar?: { src: string | null } | null;
     badge?: OrgChartBadge | null;
     /**
-     * Bulle d'information (ex. définition de la fonction) : icône « i » après
-     * l'intitulé d'un regroupement, ou après le sous-titre d'une carte.
+     * Info bubble (e.g. definition of the role): "i" icon after
+     * a group label, or after a card's subtitle.
      */
     info?: OrgChartInfo | null;
     /**
-     * `group` : simple intitulé de regroupement (ex. « Équipe technique »),
-     * affiché comme un titre de section et non comme une carte. `subtitle` y
-     * devient un compteur discret.
+     * `group`: plain group label (e.g. "Tech team"),
+     * shown as a section heading rather than a card. `subtitle` there
+     * becomes a discreet counter.
      */
     variant?: "card" | "group";
     children?: OrgChartNode[];
 };
 
 /**
- * `arbre` : listes indentées, de haut en bas et de gauche à droite (par défaut).
- * `pyramide` : chaque niveau centré sous le précédent, les feuilles d'un même
- * parent en rangée ; plus visuel, plus large.
+ * `tree`: indented lists, top to bottom and left to right (default).
+ * `pyramid`: each level centered under the previous one, leaves of the same
+ * parent in a row; more visual, wider.
  */
-export type OrgChartLayout = "arbre" | "pyramide";
+export type OrgChartLayout = "tree" | "pyramid";
 
 export type OrgChartLibProps = {
     className?: string;
     root: OrgChartNode;
     ariaLabel?: string;
-    /** Affiche « Tout déplier / Tout replier » au-dessus de l'arbre. */
+    /** Shows "Expand all / Collapse all" above the tree. */
     showExpandControls?: boolean;
-    /** Affichage ; sans `onLayoutChange`, valeur initiale d'un état interne. */
+    /** Layout; without `onLayoutChange`, initial value of an internal state. */
     layout?: OrgChartLayout;
-    /** Rend l'affichage contrôlé (ex. conservé d'un onglet à l'autre par la page). */
+    /** Makes the layout controlled (e.g. kept from one tab to another by the page). */
     onLayoutChange?: (layout: OrgChartLayout) => void;
-    /** Affiche le sélecteur « Arbre / Pyramide » à côté des boutons. */
+    /** Shows the "Tree / Pyramid" selector next to the buttons. */
     showLayoutToggle?: boolean;
     /**
-     * Ligne placée au-dessus des boutons (ex. des onglets), d'une hauteur
-     * minimale fixe. `null` ou `false` : ligne réservée mais vide, pour que les
-     * boutons restent à la même hauteur qu'une vue voisine qui en a une.
-     * Absent (`undefined`) : pas de ligne.
+     * Row placed above the buttons (e.g. tabs), with a fixed minimum
+     * height. `null` or `false`: row reserved but empty, so the
+     * buttons stay at the same height as a neighboring view that has one.
+     * Absent (`undefined`): no row.
      */
     toolbar?: React.ReactNode;
-    /** Attributs du conteneur de l'arbre seul (ex. `tabPanelProps` quand `toolbar` contient les onglets). */
+    /** Attributes of the tree container alone (e.g. `tabPanelProps` when `toolbar` holds the tabs). */
     treeProps?: React.HTMLAttributes<HTMLDivElement>;
 };
 
-/** Au-delà de ce nombre, des enfants sans descendance s'affichent en grille compacte. */
+/** Beyond this number, children without descendants are shown in a compact grid. */
 const GRID_THRESHOLD = 3;
 
 function NodeCard({ node, isRoot }: { node: OrgChartNode; isRoot?: boolean }) {
@@ -99,7 +99,7 @@ function NodeCard({ node, isRoot }: { node: OrgChartNode; isRoot?: boolean }) {
                 {!node.subtitle && node.info && <NodeInfo info={node.info} />}
                 {node.note && <span className="org-chart-lib__note">{node.note}</span>}
             </div>
-            {/* Toujours dans le coin haut-droit de la carte, quelle que soit la longueur du nom. */}
+            {/* Always in the top-right corner of the card, whatever the name length. */}
             {node.badge && (
                 <span
                     className="org-chart-lib__badge"
@@ -114,7 +114,7 @@ function NodeCard({ node, isRoot }: { node: OrgChartNode; isRoot?: boolean }) {
     );
 }
 
-/** Intitulé de regroupement : un titre de section, pas une carte. */
+/** Group label: a section heading, not a card. */
 function GroupLabel({ node }: { node: OrgChartNode }) {
     return (
         <div className="org-chart-lib__group">
@@ -129,11 +129,11 @@ function NodeInfo({ info }: { info: OrgChartInfo }) {
     return <InfoTipLib subject={info.subject}>{info.content}</InfoTipLib>;
 }
 
-/** Un nœud et, s'il en a, ses enfants repliables (ouverts par défaut). */
+/** A node and, if any, its collapsible children (open by default). */
 function Branch({ node, isRoot, defaultOpen }: { node: OrgChartNode; isRoot?: boolean; defaultOpen: boolean }) {
     const [open, setOpen] = useState(defaultOpen);
     const children = node.children ?? [];
-    const childrenId = `org-chart-${node.id}-enfants`;
+    const childrenId = `org-chart-${node.id}-children`;
 
     return (
         <>
@@ -166,7 +166,7 @@ function Children({ id, nodes, defaultOpen }: { id: string; nodes: OrgChartNode[
     );
 }
 
-/** Bouton de repli d'une branche (les deux affichages). */
+/** Collapse button of a branch (both layouts). */
 function ToggleButton({ open, childrenId, title, onClick }: { open: boolean; childrenId: string; title: string; onClick: () => void }) {
     const l = useLanaLabels().orgChart;
     return (
@@ -183,11 +183,11 @@ function ToggleButton({ open, childrenId, title, onClick }: { open: boolean; chi
     );
 }
 
-/** Pyramide : le nœud centré, puis ses enfants en dessous, reliés par un trait vertical. */
+/** Pyramid: the node centered, then its children below, joined by a vertical line. */
 function PyramidBranch({ node, isRoot, defaultOpen }: { node: OrgChartNode; isRoot?: boolean; defaultOpen: boolean }) {
     const [open, setOpen] = useState(defaultOpen);
     const children = node.children ?? [];
-    const childrenId = `org-chart-${node.id}-enfants`;
+    const childrenId = `org-chart-${node.id}-children`;
 
     return (
         <div className="org-chart-lib__pyr-node">
@@ -205,7 +205,7 @@ function PyramidBranch({ node, isRoot, defaultOpen }: { node: OrgChartNode; isRo
     );
 }
 
-/** Feuilles d'un même parent : une rangée centrée. Sinon : les sous-arbres empilés sur l'axe central. */
+/** Leaves of the same parent: a centered row. Otherwise: subtrees stacked on the central axis. */
 function PyramidChildren({ id, nodes, defaultOpen }: { id: string; nodes: OrgChartNode[]; defaultOpen: boolean }) {
     const allLeaves = nodes.every((n) => !n.children?.length);
     return (
@@ -221,26 +221,26 @@ function PyramidChildren({ id, nodes, defaultOpen }: { id: string; nodes: OrgCha
     );
 }
 
-const LAYOUTS: OrgChartLayout[] = ["arbre", "pyramide"];
+const LAYOUTS: OrgChartLayout[] = ["tree", "pyramid"];
 
 /**
- * Organigramme : un arbre hiérarchique en listes imbriquées (lisible par les
- * lecteurs d'écran). Deux affichages : `arbre` (listes indentées reliées par des
- * connecteurs ; une longue liste de feuilles, ex. douze secrétaires, en grille
- * compacte) et `pyramide` (niveaux centrés les uns sous les autres). Chaque
- * branche se replie et se déplie (ouverte par défaut).
+ * Org chart: a hierarchical tree as nested lists (readable by
+ * screen readers). Two layouts: `tree` (indented lists joined by
+ * connectors; a long list of leaves, e.g. twelve secretaries, in a compact
+ * grid) and `pyramid` (levels centered one under another). Each
+ * branch collapses and expands (open by default).
  */
 export function OrgChartLib({ className,
     root,
     ariaLabel,
     showExpandControls = false,
-    layout: layoutProp = "arbre",
+    layout: layoutProp = "tree",
     onLayoutChange,
     showLayoutToggle = false,
     toolbar,
     treeProps,
 }: OrgChartLibProps) {
-    // Changer la clé remonte l'arbre : toutes les branches reprennent l'état demandé.
+    // Changing the key remounts the tree: every branch takes the requested state.
     const [state, setState] = useState({ open: true, version: 0 });
     const [layoutInterne, setLayoutInterne] = useState<OrgChartLayout>(layoutProp);
     const layout = onLayoutChange ? layoutProp : layoutInterne;
@@ -281,7 +281,7 @@ export function OrgChartLib({ className,
                 </div>
             )}
             <div {...treeProps}>
-                {layout === "pyramide"
+                {layout === "pyramid"
                     ? <PyramidBranch key={state.version} node={root} isRoot defaultOpen={state.open} />
                     : <Branch key={state.version} node={root} isRoot defaultOpen={state.open} />}
             </div>

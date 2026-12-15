@@ -13,9 +13,9 @@ const VARIANTS: Record<CalloutVariant, { color: string; Icon: typeof Info }> = {
 };
 
 export interface CalloutLibProps {
-    /** `note` (Remarque, neutre), `info` (Info, bleu), `warning` (Attention, orange). */
+    /** `note` (neutral), `info` (blue), `warning` (orange). */
     variant?: CalloutVariant;
-    /** Titre en gras ; par défaut le libellé de la variante (« Attention »…). */
+    /** Bold title; defaults to the variant's label ("Warning"…). */
     title?: string;
     children: React.ReactNode;
     className?: string;
@@ -23,10 +23,10 @@ export interface CalloutLibProps {
 
 /**
  * CalloutLib
- * Encadré statique « Remarque / Info / Attention » pour prévenir le lecteur
- * dans le corps d'une page (limite d'une donnée, approximation d'un calcul) —
- * pas une notification : rien de temporaire ni d'interactif (`role="note"`,
- * pas `alert`, qui interromprait un lecteur d'écran au chargement).
+ * Static "Note / Info / Warning" box to warn the reader
+ * in the body of a page (a data limitation, an approximate computation) —
+ * not a notification: nothing temporary or interactive (`role="note"`,
+ * not `alert`, which would interrupt a screen reader on load).
  */
 export const CalloutLib: React.FC<CalloutLibProps> = ({ variant = "info", title, children, className = "" }) => {
     const { color, Icon } = VARIANTS[variant];
@@ -44,8 +44,8 @@ export const CalloutLib: React.FC<CalloutLibProps> = ({ variant = "info", title,
                 color: "var(--lana-foreground)",
             }}
         >
-            {/* Boîte de la hauteur d'UNE ligne de texte (1.625em = leading-relaxed, posé
-                sur l'encadré) : l'icône est centrée sur la ligne du titre, quelle que soit la taille de police. */}
+            {/* Box one text line high (1.625em = leading-relaxed, set
+                on the callout): the icon is centered on the title line, whatever the font size. */}
             <span className="flex h-[1.625em] shrink-0 items-center" aria-hidden="true">
                 <Icon className="h-4 w-4" style={{ color }} />
             </span>

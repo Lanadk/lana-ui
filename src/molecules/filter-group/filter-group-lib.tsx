@@ -4,22 +4,20 @@ import React from "react";
 import { SpanLib } from "@/atoms/span/span-lib";
 
 export interface FilterGroupLibProps {
-    /** Libellé affiché au-dessus du groupe (ex: "Édition", "Catégorie", "Domaine") */
+    /** Label shown above the group (e.g. "Edition", "Category", "Domain") */
     label: string;
-    /** Contrôles du groupe (boutons, select, input...) */
+    /** Group controls (buttons, select, input...) */
     children: React.ReactNode;
-    /** Classes additionnelles pour le conteneur des enfants (par défaut : flex-wrap gap-2) */
+    /** Extra classes for the children container (default: flex-wrap gap-2) */
     className?: string;
 }
 
 /**
- * Regroupe un ensemble de contrôles de filtre (boutons de choix, select,
- * champ de recherche...) sous un label explicite, avec une séparation
- * visuelle nette entre groupes voisins. Pensé pour les rangées de boutons
- * qui, seules, ne disent pas ce qu'elles filtrent (ex: les EntityResolver de
- * Statistiques — app/(ui)/components/statistics/entity-resolvers/ — ou les
- * tuiles de domaine de StatPicker) : on entoure les contrôles existants sans
- * changer leur logique, on ajoute juste le "quoi".
+ * Groups a set of filter controls (choice buttons, select,
+ * search field...) under an explicit label, with a clear visual
+ * separation between neighboring groups. Meant for rows of buttons
+ * that, on their own, do not say what they filter: the existing controls
+ * are wrapped without changing their logic, only the "what" is added.
  */
 export const FilterGroupLib: React.FC<FilterGroupLibProps> = ({ label, children, className }) => {
     return (

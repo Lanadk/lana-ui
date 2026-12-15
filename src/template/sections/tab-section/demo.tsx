@@ -12,7 +12,7 @@ export default function TabSectionLibPage() {
         <div>
             <PageHeaderLib
                 title="Tab Section — Templates"
-                subtitle="Layouts déclaratifs Config Driven : TabLayout"
+                subtitle="Config-driven declarative layouts: TabLayout"
             />
 
             <PageContentLib>

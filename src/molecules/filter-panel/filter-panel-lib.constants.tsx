@@ -5,28 +5,28 @@ import { FilterPanelLib } from "@/molecules/filter-panel/filter-panel-lib";
 import { InputLib } from "@/molecules/input/input-lib";
 import { SelectLib } from "@/molecules/select/select-lib";
 
-const DEFAULTS = { resultat: "tous", type: "tous" };
+const DEFAULTS = { status: "all", type: "all" };
 
-const RESULTAT_OPTIONS = [
-    { value: "tous", label: "Tous les résultats" },
-    { value: "adopte", label: "Adopté" },
-    { value: "rejete", label: "Rejeté" },
+const STATUS_OPTIONS = [
+    { value: "all", label: "All statuses" },
+    { value: "shipped", label: "Shipped" },
+    { value: "cancelled", label: "Cancelled" },
 ];
 
 const TYPE_OPTIONS = [
-    { value: "tous", label: "Tous les types" },
-    { value: "SPO", label: "Commande standard" },
-    { value: "SPS", label: "Commande express" },
+    { value: "all", label: "All types" },
+    { value: "standard", label: "Standard order" },
+    { value: "express", label: "Express order" },
 ];
 
 const CODE_GRID = `<div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 sm:grid-cols-3 items-end">
-  <InputLib label="Recherche" value={search} onChange={setSearch} />
+  <InputLib label="Search" value={search} onChange={setSearch} />
   <FilterPanelLib
     activeCount={countActiveFilters(filters)}
-    resultLabel={\`Voir \${total} résultat(s)\`}
+    resultLabel={\`See \${total} result(s)\`}
     onReset={() => setFilters(DEFAULTS)}
   >
-    <SelectLib label="Résultat" ... />
+    <SelectLib label="Status" ... />
     <SelectLib label="Type" ... />
   </FilterPanelLib>
 </div>
@@ -41,17 +41,17 @@ function FilterPanelGridExample() {
     return (
         <div className="flex flex-col gap-3">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 sm:grid-cols-3 items-end">
-                <InputLib label="Recherche" placeholder="Rechercher dans le titre" value={search} onChange={setSearch}/>
+                <InputLib label="Search" placeholder="Search in the title" value={search} onChange={setSearch}/>
                 <FilterPanelLib
                     activeCount={activeCount}
-                    resultLabel="Voir 42 résultat(s)"
+                    resultLabel="See 42 result(s)"
                     onReset={() => setFilters(DEFAULTS)}
                 >
                     <SelectLib
-                        label="Résultat"
-                        options={RESULTAT_OPTIONS}
-                        value={filters.resultat}
-                        onChange={(resultat) => setFilters((prev) => ({ ...prev, resultat }))}
+                        label="Status"
+                        options={STATUS_OPTIONS}
+                        value={filters.status}
+                        onChange={(status) => setFilters((prev) => ({ ...prev, status }))}
                     />
                     <SelectLib
                         label="Type"
@@ -62,7 +62,7 @@ function FilterPanelGridExample() {
                 </FilterPanelLib>
             </div>
             <span className="text-sm text-subtitle-accent">
-                Filtres : {filters.resultat} · {filters.type} — {activeCount} actif(s)
+                Filters: {filters.status} · {filters.type} — {activeCount} active
             </span>
         </div>
     );
@@ -70,7 +70,7 @@ function FilterPanelGridExample() {
 
 export const getFilterPanelSections = () => [
     {
-        title: "Recherche visible, filtres en panneau sur téléphone (réduire la fenêtre sous 640 px)",
+        title: "Visible search, filters in a panel on phones (shrink the window below 640 px)",
         code: CODE_GRID,
         component: <FilterPanelGridExample/>,
     },

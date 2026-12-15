@@ -20,7 +20,7 @@ export type ScatterPoint = {
     x: number;
     y: number;
     z?: number;
-    /** Texte de l'info-bulle du point (sinon « (x, y) »). */
+    /** Tooltip text of the point (otherwise "(x, y)"). */
     label?: string;
 };
 
@@ -28,17 +28,17 @@ export type ScatterSeriesLib = {
     id: string;
     label: string;
     data: ScatterPoint[];
-    /** Couleur imposée (ex. `var(--lana-ui-danger)`) ; sinon `colorByLabel`, puis la palette. */
+    /** Forced color (e.g. `var(--lana-ui-danger)`); otherwise `colorByLabel`, then the palette. */
     color?: string;
 };
 
-/** Ligne de repère (un seuil) : verticale avec `x`, horizontale avec `y` ; libellé en haut ou à gauche. */
+/** Reference line (a threshold): vertical with `x`, horizontal with `y`; label at the top or on the left. */
 export type ScatterReferenceLine = { x: number; label: string } | { y: number; label: string };
 
-/** Un jeu de couleurs proposé au lecteur : les mêmes points, répartis en d'autres séries (ex. par catégorie). */
+/** A coloring offered to the reader: the same points, split into other series (e.g. by category). */
 export type ScatterColoring = { id: string; label: string; series: ScatterSeriesLib[] };
 
-/** Graduation nommée de l'axe vertical (ex. une rangée par catégorie, nuage « en bandes »). */
+/** Named tick of the vertical axis (e.g. one row per category, "banded" scatter). */
 export type ScatterAxisTick = { value: number; label: string };
 
 type ScatterChartLibProps = {
@@ -52,30 +52,30 @@ type ScatterChartLibProps = {
     emptyLabel?: string;
     className?: string;
     showLegend?: boolean;
-    /** Couleur propre au libellé de chaque série (sinon la palette). */
+    /** Color specific to each series' label (otherwise the palette). */
     colorByLabel?: ChartColorByLabel;
-    /** Rayon des points, en px (défaut MUI : 4). */
+    /** Point radius, in px (MUI default: 4). */
     markerSize?: number;
     referenceLines?: ScatterReferenceLine[];
     xMin?: number;
     xMax?: number;
     /**
-     * Unité accolée aux graduations de l'axe horizontal (ex. « % »). Une chaîne,
-     * pas une fonction : le composant reste utilisable depuis un composant serveur.
+     * Unit appended to the horizontal axis ticks (e.g. "%"). A string,
+     * not a function: the component stays usable from a server component.
      */
     xSuffix?: string;
     yMin?: number;
     yMax?: number;
-    /** Unité accolée aux graduations de l'axe vertical (ignorée avec `yTicks`). */
+    /** Unit appended to the vertical axis ticks (ignored with `yTicks`). */
     ySuffix?: string;
-    /** Graduations nommées de l'axe vertical : seules celles-ci sont tracées. */
+    /** Named ticks of the vertical axis: only these are drawn. */
     yTicks?: ScatterAxisTick[];
     /**
-     * Jeux de couleurs au choix du lecteur (sélecteur sous le titre) ; le premier
-     * est affiché d'abord. Avec deux jeux ou plus, ils remplacent `series`.
+     * Colorings the reader can choose from (selector under the title); the first one
+     * is shown first. With two or more, they replace `series`.
      */
     colorings?: ScatterColoring[];
-    /** Locale du formatage des graduations. */
+    /** Locale used to format the ticks. */
     locale?: string;
 };
 
@@ -108,17 +108,17 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
     locale ??= contextLocale;
     const idPrefix = useId();
     const [coloringId, setColoringId] = useState(colorings[0]?.id);
-    const choix = colorings.length >= 2;
-    const coloring = choix ? colorings.find((c) => c.id === coloringId) ?? colorings[0] : undefined;
-    const affichees = coloring?.series ?? series;
-    // Séries choisies dans la légende (vide = toutes), propres à chaque jeu de couleurs.
+    const canChooseColoring = colorings.length >= 2;
+    const coloring = canChooseColoring ? colorings.find((c) => c.id === coloringId) ?? colorings[0] : undefined;
+    const shownSeries = coloring?.series ?? series;
+    // Series picked in the legend (empty = all), specific to each coloring.
     const [selection, setSelection] = useState<{ coloring?: string; ids: string[] }>({ ids: [] });
-    const choisies = selection.coloring === coloring?.id ? selection.ids : [];
-    const choisir = (ids: string[]) => setSelection({ coloring: coloring?.id, ids });
-    const empty = affichees.length === 0 || affichees.every((s) => s.data.length === 0);
+    const pickedIds = selection.coloring === coloring?.id ? selection.ids : [];
+    const pick = (ids: string[]) => setSelection({ coloring: coloring?.id, ids });
+    const empty = shownSeries.length === 0 || shownSeries.every((s) => s.data.length === 0);
 
-    // Couleur fixée avant tout filtrage : une série masquée ne décale pas celles des autres.
-    const seriesWithColors = withLabelColors(affichees, colorByLabel, defaultChartColors).map((s) => {
+    // Color fixed before any filtering: a hidden series does not shift the others' colors.
+    const seriesWithColors = withLabelColors(shownSeries, colorByLabel, defaultChartColors).map((s) => {
         const labels = new Map(s.data.filter((p) => p.label).map((p) => [p.id, p.label as string]));
         return {
             ...s,
@@ -128,10 +128,10 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
                 : {}),
         };
     });
-    // MUI plante sur une série sans point (« Unexpected numItems value: 0 ») : séries vides et masquées écartées.
-    const seriesDessinees = seriesWithColors.filter((s) => s.data.length > 0 && (choisies.length === 0 || choisies.includes(s.id)));
-    const nomsY = yTicks ? new Map(yTicks.map((t) => [t.value, t.label])) : null;
-    const graduation = (suffixe: string) => (v: number) => `${v.toLocaleString(locale, { maximumFractionDigits: 1 })} ${suffixe}`;
+    // MUI crashes on a series without points ("Unexpected numItems value: 0"): empty and hidden series are left out.
+    const drawnSeries = seriesWithColors.filter((s) => s.data.length > 0 && (pickedIds.length === 0 || pickedIds.includes(s.id)));
+    const yTickLabels = yTicks ? new Map(yTicks.map((t) => [t.value, t.label])) : null;
+    const tickFormatter = (suffix: string) => (v: number) => `${v.toLocaleString(locale, { maximumFractionDigits: 1 })} ${suffix}`;
 
     return (
         <ChartContainerLib
@@ -142,16 +142,16 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
             emptyLabel={emptyLabel}
             className={className}
             height={height}
-            // Légende HTML sous le dessin : celle de MUI s'ajoute à `height` et poussait le titre de l'axe horizontal hors du cadre.
+            // HTML legend under the drawing: MUI's adds to `height` and pushed the horizontal axis title out of the frame.
             legend={showLegend && (
                 <ChartLegendLib
                     items={buildLegendItems(seriesWithColors, defaultChartColors)}
-                    {...(affichees.length >= 2
-                        ? { selected: choisies, onToggle: (id: string) => choisir(toggleLegendSelection(choisies, id)), onReset: () => choisir([]) }
+                    {...(shownSeries.length >= 2
+                        ? { selected: pickedIds, onToggle: (id: string) => pick(toggleLegendSelection(pickedIds, id)), onReset: () => pick([]) }
                         : {})}
                 />
             )}
-            toolbar={choix && coloring ? (
+            toolbar={canChooseColoring && coloring ? (
                 <TabsLib
                     tabs={colorings.map(({ id, label }) => ({ id, label }))}
                     activeId={coloring.id}
@@ -170,12 +170,12 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
                         label: xLabel,
                         min: xMin,
                         max: xMax,
-                        ...(xSuffix ? { valueFormatter: graduation(xSuffix) } : {}),
-                        // MUI ajoute 20px à la hauteur par défaut (25px) quand
-                        // un `label` est fourni, soit 45px pour DEUX lignes de
-                        // texte (ticks + libellé d'unité) — trop juste combiné
-                        // au conteneur à overflow: hidden, le libellé d'unité
-                        // se faisait couper.
+                        ...(xSuffix ? { valueFormatter: tickFormatter(xSuffix) } : {}),
+                        // MUI adds 20px to the default height (25px) when
+                        // a `label` is given, i.e. 45px for TWO lines of
+                        // text (ticks + unit label) — too tight combined
+                        // with the overflow: hidden container, the unit label
+                        // got cut.
                         height: xLabel ? 56 : 36,
                         tickLabelStyle: {
                             fill: axisTextColor,
@@ -193,19 +193,19 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
                         label: yLabel,
                         min: yMin,
                         max: yMax,
-                        ...(ySuffix && !yTicks ? { valueFormatter: graduation(ySuffix) } : {}),
-                        ...(yTicks && nomsY
+                        ...(ySuffix && !yTicks ? { valueFormatter: tickFormatter(ySuffix) } : {}),
+                        ...(yTicks && yTickLabels
                             ? {
                                 min: Math.min(...yTicks.map((t) => t.value)) - 0.5,
                                 max: Math.max(...yTicks.map((t) => t.value)) + 0.5,
                                 tickInterval: yTicks.map((t) => t.value),
-                                valueFormatter: (v: number) => nomsY.get(v) ?? "",
+                                valueFormatter: (v: number) => yTickLabels.get(v) ?? "",
                                 disableTicks: true,
                             }
                             : {}),
-                        // Même logique que xAxis, en largeur : 45px/65px par
-                        // défaut (label ou non) pour loger ticks + libellé
-                        // d'unité pivoté verticalement.
+                        // Same logic as xAxis, in width: 45px/65px by
+                        // default (label or not) to fit ticks + a vertically
+                        // rotated unit label.
                         width: yLabel ? 80 : yTicks ? 90 : 55,
                         tickLabelStyle: {
                             fill: axisTextColor,
@@ -218,7 +218,7 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
                         },
                     },
                 ]}
-                series={seriesDessinees}
+                series={drawnSeries}
                 hideLegend
                 sx={cartesianChartSx}
             >

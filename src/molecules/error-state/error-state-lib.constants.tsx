@@ -5,30 +5,30 @@ const CODE_DEFAULT = `<ErrorStateLib onRetry={retry} />
 `;
 
 const CODE_MESSAGE = `<ErrorStateLib
-  message="Impossible de charger les articles pour le moment."
+  message="Could not load the articles right now."
   onRetry={retry}
 />
 `;
 
-const CODE_NO_RETRY = `<ErrorStateLib message="Date de mise à jour indisponible." />
+const CODE_NO_RETRY = `<ErrorStateLib message="Update date unavailable." />
 `;
 
 const noop = () => {};
 
 export const getErrorStateSections = () => [
     {
-        title: "Par défaut — message générique et bouton « Réessayer »",
+        title: "Default — generic message and “Retry” button",
         code: CODE_DEFAULT,
         component: <ErrorStateLib onRetry={noop} />,
     },
     {
-        title: "Message propre au contenu",
+        title: "Content-specific message",
         code: CODE_MESSAGE,
-        component: <ErrorStateLib message="Impossible de charger les articles pour le moment." onRetry={noop} />,
+        component: <ErrorStateLib message="Could not load the articles right now." onRetry={noop} />,
     },
     {
-        title: "Sans nouvel essai possible",
+        title: "Without a retry",
         code: CODE_NO_RETRY,
-        component: <ErrorStateLib message="Date de mise à jour indisponible." />,
+        component: <ErrorStateLib message="Update date unavailable." />,
     },
 ];

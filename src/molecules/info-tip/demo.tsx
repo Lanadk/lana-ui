@@ -12,7 +12,7 @@ export default function InfoTipPage() {
         <div>
             <PageHeaderLib
                 title="InfoTip"
-                subtitle="Icône « i » qui ouvre une bulle d'information (définition, explication)"
+                subtitle="“i” icon that opens an info bubble (definition, explanation)"
             />
 
             <PageContentLib>

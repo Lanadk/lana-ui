@@ -1,9 +1,9 @@
 import type { FilterField } from "@/_core/filtering/filter-bar.types";
-import { LANA_LABELS_FR, type LanaLabels } from "@/_core/i18n/lana-labels";
+import { LANA_LABELS_EN, type LanaLabels } from "@/_core/i18n/lana-labels";
 
 type OperatorLabelKey = keyof LanaLabels["filterBar"]["operators"];
 
-/** Opérateurs proposés par type de champ : valeur envoyée au filtre, clé du libellé. */
+/** Operators offered per field type: value sent to the filter, label key. */
 const OPERATOR_KEYS: Record<FilterField["type"], { value: string; key: OperatorLabelKey }[]> = {
     string: [
         { value: "contains", key: "contains" },
@@ -27,7 +27,7 @@ const OPERATOR_KEYS: Record<FilterField["type"], { value: string; key: OperatorL
 
 export function operatorsFor(
     type: FilterField["type"],
-    labels: LanaLabels["filterBar"]["operators"] = LANA_LABELS_FR.filterBar.operators,
+    labels: LanaLabels["filterBar"]["operators"] = LANA_LABELS_EN.filterBar.operators,
 ): { value: string; label: string }[] {
     return OPERATOR_KEYS[type].map(({ value, key }) => ({ value, label: labels[key] }));
 }

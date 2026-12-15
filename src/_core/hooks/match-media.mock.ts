@@ -1,7 +1,7 @@
 /**
- * `window.matchMedia` pour les tests (jsdom n'en a pas), sur une fenêtre de largeur donnée.
- * Comprend les requêtes `(min-width: Nrem)` et `(min-width: Npx)`, avec 1rem = 16px.
- * `resize` change la largeur et prévient les requêtes dont le résultat change.
+ * `window.matchMedia` for tests (jsdom has none), on a window of a given width.
+ * Understands `(min-width: Nrem)` and `(min-width: Npx)` queries, with 1rem = 16px.
+ * `resize` changes the width and notifies the queries whose result changes.
  */
 export function mockMatchMedia(initialWidth: number): { resize: (width: number) => void } {
     let width = initialWidth;

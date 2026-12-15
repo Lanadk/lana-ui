@@ -2,17 +2,17 @@ import {CsvColumn, toCsv} from "@/_core/export/csv";
 import {ExportFormat} from "@/_core/export/export.types";
 
 type ExportOptions<T> = {
-    /** base sans extension (ex: "acteurs_export") */
+    /** base name without extension (e.g. "items_export") */
     filenameBase: string;
 
-    /** csv: colonnes (ordre + format). requis si format="csv" */
+    /** csv: columns (order + format). Required when format="csv" */
     csvColumns?: CsvColumn<T>[];
 
     /** csv options */
     delimiter?: string;   // default ";"
     includeBom?: boolean; // default true
 
-    /** si true => ajoute _YYYY-MM-DD au filename */
+    /** when true, appends _YYYY-MM-DD to the filename */
     addDateSuffix?: boolean; // default true
 
     /** json: pretty print */

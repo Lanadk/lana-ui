@@ -5,35 +5,35 @@ import { TargetTotalLib } from "./target-total-lib";
 function renderLib(total: number, dirty = true) {
     const onApply = jest.fn();
     const onCancel = jest.fn();
-    render(<TargetTotalLib total={total} hint="Doit faire 100 %." dirty={dirty} applyLabel="Appliquer" onApply={onApply} onCancel={onCancel} />);
+    render(<TargetTotalLib total={total} hint="Must add up to 100%." dirty={dirty} applyLabel="Apply" onApply={onApply} onCancel={onCancel} />);
     return { onApply, onCancel };
 }
 
 describe("TargetTotalLib", () => {
-    it("dit l'écart et bloque la validation tant que le total n'est pas atteint", () => {
+    it("states the gap and blocks validation until the total is reached", () => {
         renderLib(103);
-        expect(screen.getByText(/Total : 103 %/).parentElement).toHaveTextContent("3 points de trop");
-        expect(screen.getByText("Doit faire 100 %.")).toBeInTheDocument();
-        const appliquer = screen.getByRole("button", { name: "Appliquer" });
-        expect(appliquer).toBeDisabled();
-        expect(appliquer).toHaveAccessibleDescription(/3 points de trop/);
+        expect(screen.getByText(/Total: 103/).parentElement).toHaveTextContent("3 points too many");
+        expect(screen.getByText("Must add up to 100%.")).toBeInTheDocument();
+        const applyButton = screen.getByRole("button", { name: "Apply" });
+        expect(applyButton).toBeDisabled();
+        expect(applyButton).toHaveAccessibleDescription(/3 points too many/);
     });
 
-    it("dit ce qui manque, au singulier pour un point", () => {
+    it("states what is missing, singular for one point", () => {
         renderLib(99);
-        expect(screen.getByText(/Total : 99 %/).parentElement).toHaveTextContent("il manque 1 point");
+        expect(screen.getByText(/Total: 99/).parentElement).toHaveTextContent("1 point missing");
     });
 
-    it("valide et annule quand le total est juste", () => {
+    it("validates and cancels when the total is exact", () => {
         const { onApply, onCancel } = renderLib(100);
-        expect(screen.queryByText("Doit faire 100 %.")).not.toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button", { name: "Appliquer" }));
-        fireEvent.click(screen.getByRole("button", { name: "Annuler" }));
+        expect(screen.queryByText("Must add up to 100%.")).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+        fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
         expect(onApply).toHaveBeenCalledTimes(1);
         expect(onCancel).toHaveBeenCalledTimes(1);
     });
 
-    it("n'affiche pas les actions sans modification", () => {
+    it("does not show the actions without a change", () => {
         renderLib(100, false);
         expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
