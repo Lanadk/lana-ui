@@ -25,10 +25,22 @@ jobs:
             echo "Tag $GITHUB_REF_NAME ≠ version $VERSION de package.json" >&2
             exit 1
           fi
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm publish --provenance --access public
+      - name: Version déjà publiée ?
+        id: published
+        run: |
+          if npm view "lana-ui@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
+            echo "Version ${GITHUB_REF_NAME#v} déjà sur npm : rien à publier."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.published.outputs.skip != 'true'
+        run: npm ci
+      - if: steps.published.outputs.skip != 'true'
+        run: npm run typecheck
+      - if: steps.published.outputs.skip != 'true'
+        run: npm test
+      - if: steps.published.outputs.skip != 'true'
+        run: npm run build
+      - if: steps.published.outputs.skip != 'true'
+        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
