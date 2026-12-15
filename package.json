@@ -1,6 +1,6 @@
 {
   "name": "lana-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Themable React component library (Tailwind CSS v4), optional MUI X charts.",
   "license": "MIT",
   "repository": {
