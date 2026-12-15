@@ -1,7 +1,6 @@
 node_modules/
 dist/
-storybook-static/
-.storybook/generated/
+site-dist/
 coverage/
 *.log
 .DS_Store

@@ -1,4 +1,4 @@
-name: Storybook (GitHub Pages)
+name: Catalogue (GitHub Pages)
 
 on:
   push:
@@ -24,11 +24,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build-storybook
+      - run: npm run build-site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: storybook-static
+          path: site-dist
 
   deploy:
     needs: build

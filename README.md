@@ -2,7 +2,7 @@
 
 Bibliothèque de composants React 19 pour Tailwind CSS v4 : atomes, molécules et gabarits de page, thème clair/sombre par variables CSS, libellés traduisibles, graphiques MUI X optionnels.
 
-Catalogue des composants (Storybook) : voir la page GitHub Pages du dépôt.
+Catalogue des composants : https://lanadk.github.io/lana-ui/
 
 ## Installation
 
@@ -105,7 +105,7 @@ const NextAvatarImage = (props: AvatarImageProps) => <Image {...props} unoptimiz
 
 ```bash
 npm install
-npm run storybook        # catalogue local, http://localhost:6006
+npm run site             # catalogue local (site/), http://localhost:5173
 npm test                 # jest
 npm run typecheck
 npm run build            # dist/ (ESM + .d.ts) et contrôle que lana-ui n'importe pas MUI
@@ -113,7 +113,7 @@ npm run build            # dist/ (ESM + .d.ts) et contrôle que lana-ui n'import
 
 Les points d'entrée `src/index.ts` et `src/charts.ts` sont générés (`npm run barrels`) : tout module de `src/` hors démos, tests et constantes est exporté ; ceux de `molecules/chart/` vont dans `lana-ui/charts`.
 
-Chaque composant a sa démo `demo.tsx`, transformée en story par `npm run stories`.
+Chaque composant a sa démo `demo.tsx`, ouverte par le catalogue (`?page=<dossier>`). Un nouveau composant s'ajoute aussi à la grille (`site/catalogue/catalog-page.tsx`) et à ses aperçus (`component-previews.tsx`).
 
 ## Publication
 

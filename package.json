@@ -33,12 +33,11 @@
   },
   "scripts": {
     "barrels": "node scripts/generate-barrels.mjs",
-    "stories": "node scripts/generate-stories.mjs",
     "build": "npm run barrels && tsup && node scripts/check-entry-isolation.mjs",
-    "typecheck": "npm run barrels && npm run stories && tsc --noEmit",
+    "typecheck": "npm run barrels && tsc --noEmit",
     "test": "jest",
-    "storybook": "npm run stories && storybook dev -p 6006",
-    "build-storybook": "npm run stories && storybook build",
+    "site": "vite",
+    "build-site": "vite build",
     "prepublishOnly": "npm run build"
   },
   "engines": {
@@ -81,7 +80,6 @@
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^7.3.11",
     "@mui/x-charts": "^8.29.3",
-    "@storybook/react-vite": "^11.0.6",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
@@ -98,7 +96,6 @@
     "jest-environment-jsdom": "^30.5.2",
     "react": "^19.2.9",
     "react-dom": "^19.2.9",
-    "storybook": "^11.0.6",
     "tailwindcss": "^4.3.5",
     "ts-jest": "^29.4.15",
     "tsup": "^9.0.0",
