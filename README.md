@@ -90,16 +90,20 @@ The provider is optional. A component's text props take precedence over the labe
 
 ## Images (Next.js)
 
-`AvatarLib` renders an `<img>` tag. To go through `next/image`, pass a component:
+Avatars render an `<img>` tag. To go through `next/image` everywhere (org chart, people, conversations…), give a component to the provider:
 
 ```tsx
 import Image from "next/image";
-import { AvatarLib, type AvatarImageProps } from "lana-ui";
+import { LanaUIProvider, type AvatarImageProps } from "lana-ui";
 
 const NextAvatarImage = (props: AvatarImageProps) => <Image {...props} unoptimized={props.src.endsWith(".svg")} />;
 
-<AvatarLib src="/photo.jpg" alt="" imageComponent={NextAvatarImage} />;
+<LanaUIProvider imageComponent={NextAvatarImage}>
+    <App />
+</LanaUIProvider>;
 ```
+
+A single `AvatarLib` can also take its own `imageComponent`.
 
 ## Development
 

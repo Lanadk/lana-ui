@@ -1,3 +1,4 @@
+import { AvatarLib } from "@/atoms/badge-avatar/avatar-picture-lib";
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
@@ -67,5 +68,20 @@ describe("LanaUIProvider", () => {
         expect(
             screen.getByText(`${LANA_LABELS_FR.common.loading} | ${LANA_LABELS_FR.common.noData} | Everything | en-GB`),
         ).toBeInTheDocument();
+    });
+});
+
+describe("imageComponent", () => {
+    const Custom = ({ alt }: { alt: string }) => <span data-testid="custom">{alt}</span>;
+
+    it("is used by every avatar, unless the avatar has its own", () => {
+        render(
+            <LanaUIProvider imageComponent={Custom}>
+                <AvatarLib name="Alice Martin" src="/a.jpg" />
+                <AvatarLib name="Bruno Petit" src="/b.jpg" imageComponent={() => <i>own</i>} />
+            </LanaUIProvider>,
+        );
+        expect(screen.getAllByTestId("custom").map((e) => e.textContent)).toEqual(["Alice Martin"]);
+        expect(screen.getByText("own")).toBeInTheDocument();
     });
 });
