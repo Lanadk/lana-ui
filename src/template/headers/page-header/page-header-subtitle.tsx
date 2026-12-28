@@ -2,6 +2,7 @@
 
 import React, { useId, useState } from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
 
 type Props = {
     children: React.ReactNode;
@@ -13,25 +14,28 @@ type Props = {
 export function PageHeaderCollapsibleSubtitle({ children, more }: Props) {
     const [expanded, setExpanded] = useState(false);
     const id = useId();
+    const [textRef, exceeds] = useExceedsLines(2);
     const labels = useLanaLabels().pageHeader;
 
     return (
         <>
             <div id={id}>
-                <p className={`subtitle mt-2 ${expanded ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
+                <p ref={textRef} className={`subtitle mt-2 ${expanded ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
                     {children}
                 </p>
                 {expanded && more && <div className="mt-3 sm:hidden">{more}</div>}
             </div>
-            <button
-                type="button"
-                className="page-header-lib__more sm:hidden"
-                aria-expanded={expanded}
-                aria-controls={id}
-                onClick={() => setExpanded((value) => !value)}
-            >
-                {expanded ? labels.readLess : labels.readMore}
-            </button>
+            {(exceeds || more) && (
+                <button
+                    type="button"
+                    className="page-header-lib__more sm:hidden"
+                    aria-expanded={expanded}
+                    aria-controls={id}
+                    onClick={() => setExpanded((value) => !value)}
+                >
+                    {expanded ? labels.readLess : labels.readMore}
+                </button>
+            )}
         </>
     );
 }

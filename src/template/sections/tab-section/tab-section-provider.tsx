@@ -1,5 +1,6 @@
 "use client";
 
+import { followAnchor } from "@/template/sections/tab-section/follow-anchor";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 type TabSectionContextType = {
@@ -26,8 +27,11 @@ const serverHash = () => "";
  * Tab state of a TabLayout: the open section. Without a choice by
  * the user, it is the URL's `#id` one (direct link, reload,
  * Back button), otherwise the first one.
+ *
+ * `sectionTabs` (see `tabsBySection`): the `#id` can also be the one of a
+ * section inside a tab, which then opens scrolled to it.
  */
-export function TabSectionProvider({ ids, children }: { ids: string[]; children: React.ReactNode }) {
+export function TabSectionProvider({ ids, sectionTabs = {}, children }: { ids: string[]; sectionTabs?: Record<string, string>; children: React.ReactNode }) {
     const hash = useSyncExternalStore(subscribeHash, readHash, serverHash);
     const [chosen, setChosen] = useState<string | null>(null);
 
@@ -43,7 +47,13 @@ export function TabSectionProvider({ ids, children }: { ids: string[]; children:
         if (window.location.hash !== `#${id}`) window.history.replaceState(null, "", `#${id}`);
     }, []);
 
-    const activeId = chosen ?? (ids.includes(hash) ? hash : ids[0] ?? "");
+    const tabOfHash = Object.hasOwn(sectionTabs, hash) ? sectionTabs[hash] : undefined;
+    const activeId = chosen ?? (ids.includes(hash) ? hash : tabOfHash ?? ids[0] ?? "");
+
+    useEffect(() => {
+        if (tabOfHash && chosen === null) return followAnchor(hash);
+    }, [hash, tabOfHash, chosen]);
+
     const value = useMemo(() => ({ activeId, select }), [activeId, select]);
 
     return <TabSectionContext.Provider value={value}>{children}</TabSectionContext.Provider>;

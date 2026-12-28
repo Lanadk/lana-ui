@@ -1,0 +1,67 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+
+export interface MatchNavigatorLibProps {
+    /** Area whose `<mark>` elements are the matches to go through. */
+    targetRef: React.RefObject<HTMLElement | null>;
+    /** Searched word; empty: the bar disappears. */
+    query: string;
+}
+
+const CURRENT = "is-current-match";
+const marksOf = (zone: HTMLElement | null) => Array.from(zone?.querySelectorAll<HTMLElement>("mark") ?? []);
+
+/** Bar fixed at the bottom of the screen: number of matches and jump from one to the next. */
+export function MatchNavigatorLib({ targetRef, query }: Readonly<MatchNavigatorLibProps>) {
+    const labels = useLanaLabels().matchNavigator;
+    const [total, setTotal] = useState(0);
+    const [position, setPosition] = useState({ query, index: -1 });
+    const index = position.query === query ? Math.min(position.index, total - 1) : -1;
+    const active = query.trim() !== "";
+
+    useEffect(() => {
+        const zone = targetRef.current;
+        if (!zone || !active) return;
+        const count = () => setTotal(marksOf(zone).length);
+        const frame = requestAnimationFrame(count);
+        const observer = new MutationObserver(count);
+        observer.observe(zone, { childList: true, subtree: true });
+        return () => {
+            cancelAnimationFrame(frame);
+            observer.disconnect();
+            marksOf(zone).forEach((mark) => mark.classList.remove(CURRENT));
+        };
+    }, [targetRef, query, active]);
+
+    if (!active) return null;
+
+    const go = (step: 1 | -1) => {
+        const marks = marksOf(targetRef.current);
+        if (marks.length === 0) return;
+        const start = index < 0 && step < 0 ? 0 : index;
+        const next = (start + step + marks.length) % marks.length;
+        marks.forEach((mark, i) => mark.classList.toggle(CURRENT, i === next));
+        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        const mark = marks[next];
+        // In a clamped text, its block is what gets scrolled to.
+        (mark?.closest("[data-match-folded]") ?? mark)?.scrollIntoView?.({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+        setPosition({ query, index: next });
+    };
+
+    return (
+        <div className="match-navigator-lib">
+            <span className="match-navigator-lib__count" aria-live="polite">
+                {index < 0 ? labels.total(total) : labels.position(index + 1, total)}
+            </span>
+            <button type="button" className="match-navigator-lib__button" aria-label={labels.previous} disabled={total === 0} onClick={() => go(-1)}>
+                <ChevronUp aria-hidden="true" size={20} />
+            </button>
+            <button type="button" className="match-navigator-lib__button" aria-label={labels.next} disabled={total === 0} onClick={() => go(1)}>
+                <ChevronDown aria-hidden="true" size={20} />
+            </button>
+        </div>
+    );
+}

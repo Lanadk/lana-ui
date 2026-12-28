@@ -1,6 +1,7 @@
 import React from "react";
 import { Activity, BarChart3, Users } from "lucide-react";
 import {WireBox, WireLabel} from "@/template/debug/wireframe/wire-frame.utils";
+import { AnchorMenuLib } from "@/template/sections/anchor-section/anchor-menu-lib";
 import { AnchorNavLib } from "@/template/sections/anchor-section/anchor-nav-lib";
 import { AnchorSectionProvider } from "@/template/sections/anchor-section/anchor-section-provider";
 import { AnchorSection } from "@/template/sections/anchor-section/anchor.types";
@@ -8,7 +9,7 @@ import { AnchorSection } from "@/template/sections/anchor-section/anchor.types";
 const DEMO_NAV_SECTIONS: AnchorSection[] = [
     { id: "demo-audience", label: "Audience", icon: Users },
     { id: "demo-activity", label: "Activity", icon: Activity },
-    { id: "demo-activity", label: "Activity", icon: BarChart3 },
+    { id: "demo-reports", label: "Reports", icon: BarChart3 },
 ];
 
 // Real nav render: the first section is active (no target to scroll to here).
@@ -16,6 +17,28 @@ const AnchorNavDemo = () => (
     <div className="w-52">
         <AnchorSectionProvider initialId={DEMO_NAV_SECTIONS[0]?.id}>
             <AnchorNavLib sections={DEMO_NAV_SECTIONS} label="Sections" />
+        </AnchorSectionProvider>
+    </div>
+);
+
+const DEMO_MENU_SECTIONS: AnchorSection[] = [
+    { id: "menu-demographics", label: "Demographics", icon: Users },
+    {
+        id: "menu-activity",
+        label: "Activity",
+        icon: Activity,
+        children: [
+            { id: "menu-by-team", label: "By team" },
+            { id: "menu-monthly", label: "Month by month" },
+        ],
+    },
+];
+
+// Forced visible on large screens, where it is normally hidden.
+const AnchorMenuDemo = () => (
+    <div className="w-full max-w-sm">
+        <AnchorSectionProvider initialId="menu-by-team">
+            <AnchorMenuLib sections={DEMO_MENU_SECTIONS} className="xl:block static" />
         </AnchorSectionProvider>
     </div>
 );
@@ -164,9 +187,14 @@ const CODE_ANCHOR_NAV = `
     <AnchorNavLib sections={sections} label="Sections" />
 </AnchorSectionProvider>`;
 
+const CODE_ANCHOR_MENU = `
+<AnchorLayout sections={sections} mobileMenu>
+    {children}
+</AnchorLayout>`;
+
 const CODE_ANCHOR_LAYOUT_FIX_HEADER = `
 <AnchorLayoutFixHeader
-    header={<MonHeader />}
+    header={<MyHeader />}
     fixedBar={<FilterBarLib ... />}
     sections={SECTIONS}
 >
@@ -192,6 +220,12 @@ export const getAnchorSectionLibSections = () => [
         description: "Real render. On a page, the visible section becomes active while scrolling and a click scrolls to the section. Must be inside an AnchorSectionProvider (provided by the layouts).",
         code: CODE_ANCHOR_NAV,
         component: <AnchorNavDemo />,
+    },
+    {
+        title: "AnchorMenuLib — Table of contents on small screens",
+        description: "Below xl, where the side nav disappears: a sticky bar tells where you are and opens the table of contents at the bottom of the screen. Enabled with AnchorLayout's mobileMenu option.",
+        code: CODE_ANCHOR_MENU,
+        component: <AnchorMenuDemo />,
     },
     {
         title: "AnchorLayoutFixHeader — Variant with a custom header and a fixed bar",

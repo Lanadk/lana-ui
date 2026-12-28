@@ -1,9 +1,12 @@
+import { mockTextHeight } from "@/_core/hooks/text-height.mock";
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PageHeaderLib } from "@/template/headers/page-header/page-header-lib";
 
 describe("PageHeaderLib", () => {
+    beforeEach(() => mockTextHeight(400));
+
     it("shows the whole subtitle, without a button, by default", () => {
         render(<PageHeaderLib title="Messages" subtitle="The shop's orders."/>);
         expect(screen.getByText("The shop's orders.")).not.toHaveClass("line-clamp-2");

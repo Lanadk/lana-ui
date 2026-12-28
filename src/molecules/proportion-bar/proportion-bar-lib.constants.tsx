@@ -25,4 +25,9 @@ export const getProportionBarSections = () => [
         code: CODE,
         component: <ProportionBarLib segments={SEGMENTS} ariaLabel="Breakdown of the 103 items by category" />,
     },
+    {
+        title: "Formatted values (minutes here)",
+        code: `<ProportionBarLib segments={segments} formatValue={(n) => \`\${n} min\`} ariaLabel="…" />`,
+        component: <ProportionBarLib segments={SEGMENTS} formatValue={(n) => `${n} min`} ariaLabel="Breakdown of the 103 minutes by category" />,
+    },
 ];

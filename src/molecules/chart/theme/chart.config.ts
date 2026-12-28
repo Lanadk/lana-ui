@@ -36,6 +36,26 @@ export const cartesianChartSx = {
     },
 } as const;
 
+/**
+ * Chart tooltip: rendered in a portal outside the chart, without a default
+ * maximum width, with `nowrap` labels. A long label made it overflow the
+ * screen; it is bounded to the window and allowed to wrap.
+ */
+export const chartTooltipSlotProps = {
+    tooltip: {
+        sx: {
+            maxWidth: "calc(100vw - 32px)",
+            "& .MuiChartsTooltip-paper": {maxWidth: "100%"},
+            "& .MuiChartsTooltip-table": {maxWidth: "100%"},
+            // `!important`: MUI's cell styles (nowrap) are injected after ours, with equal specificity.
+            "& .MuiChartsTooltip-table caption, & .MuiChartsTooltip-labelCell": {
+                whiteSpace: "normal !important",
+                overflowWrap: "anywhere",
+            },
+        },
+    },
+} as const;
+
 export const polarChartSx = {
     "& .MuiChartsLegend-root": {
         color: axisTextColor,

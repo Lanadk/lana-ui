@@ -23,7 +23,7 @@ export interface ThemeSwitcherLibProps {
 /**
  * Switches theme without transitions: otherwise every animated element (button, tile, and above all
  * MUI charts, which animate `fill`) fades to its new colors at its own speed.
- * The `theme-switching` class turns transitions off; it is removed only after
+ * The `theme-switching` class (application stylesheet) turns transitions off; it is removed only after
  * a forced style recalculation (`offsetHeight`) with the new theme class set. Removed
  * before that recalculation (after a few frames, or with `disableTransitionOnChange` from
  * next-themes), the browser sees the color change with transitions back on.

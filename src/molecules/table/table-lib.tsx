@@ -25,8 +25,17 @@ type TableLibProps<T> = {
     striped?: boolean;
     /** Key (`getRowKeyAction`) of the highlighted row (e.g. the entity the user came from), marked `aria-current`. */
     highlightedRowKey?: string | null;
+    /**
+     * Rendering on small screens (< 640px): `cards` (default) stacks each row as a “label: value” card,
+     * `scroll` keeps the table and scrolls it horizontally.
+     */
+    mobileLayout?: "cards" | "scroll";
     className?: string;
 };
+
+function hasHeaderLabel(header: React.ReactNode): boolean {
+    return header !== null && header !== undefined && header !== false && header !== "";
+}
 
 /** Floor width of a column without `width`: below it, the table scrolls instead of squashing its content. */
 export const MIN_FLEX_COLUMN_WIDTH = 120;
@@ -51,13 +60,22 @@ export function TableLib<T>({
                                 emptyLabel,
                                 striped = false,
                                 highlightedRowKey = null,
+                                mobileLayout = "cards",
                                 className,
                             }: TableLibProps<T>) {
     const labels = useLanaLabels();
+    const tableStyle = { "--table-lib-min-width": `${tableMinWidth(columns)}px` } as React.CSSProperties;
     return (
-        <div className={cn("table-lib", striped && "table-lib--striped", className)}>
+        <div
+            className={cn(
+                "table-lib",
+                striped && "table-lib--striped",
+                mobileLayout === "cards" && "table-lib--mobile-cards",
+                className,
+            )}
+        >
             <div className="table-lib__wrap">
-                <table className="table-lib__table" style={{ minWidth: tableMinWidth(columns) }}>
+                <table className="table-lib__table" style={tableStyle}>
                     <colgroup>
                         {columns.map((c) => <col key={c.id} style={{ width: c.width }} />)}
                     </colgroup>
@@ -79,13 +97,13 @@ export function TableLib<T>({
                     {loading ? (
                         <tr className="table-lib__tr">
                             <td className="table-lib__td" colSpan={columns.length}>
-                                <SpanLib>{labels.common.loading}</SpanLib>
+                                <div className="table-lib__td-value"><SpanLib>{labels.common.loading}</SpanLib></div>
                             </td>
                         </tr>
                     ) : rows.length === 0 ? (
                         <tr className="table-lib__tr">
                             <td className="table-lib__td" colSpan={columns.length}>
-                                <SpanLib>{emptyLabel ?? labels.table.empty}</SpanLib>
+                                <div className="table-lib__td-value"><SpanLib>{emptyLabel ?? labels.table.empty}</SpanLib></div>
                             </td>
                         </tr>
                     ) : (
@@ -104,7 +122,11 @@ export function TableLib<T>({
                                         className="table-lib__td"
                                         style={{ textAlign: c.align ?? "center" }}
                                     >
-                                        {c.cell(row)}
+                                        {/* Label only shown in card mode, where the header is hidden */}
+                                        {hasHeaderLabel(c.header) && (
+                                            <span className="table-lib__td-label">{c.header}</span>
+                                        )}
+                                        <div className="table-lib__td-value">{c.cell(row)}</div>
                                     </td>
                                 ))}
                             </tr>

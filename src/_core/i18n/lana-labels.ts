@@ -3,6 +3,11 @@
  * set; a project provides another one (or part of one) through `LanaUIProvider`.
  */
 export interface LanaLabels {
+    backLink: { ariaLabel: (destination: string) => string };
+    mobileDisclosure: { show: string; hide: string };
+    stepper: { previous: string; next: string; position: (step: number, total: number) => string };
+    thresholdBars: { threshold: (name: string) => string };
+    codeViewer: { loading: string; error: string; lines: (start: number, end: number) => string; excerptOf: (file: string, start: number, end: number) => string };
     common: {
         noData: string;
         loading: string;
@@ -26,8 +31,26 @@ export interface LanaLabels {
         levels: [string, string, string, string, string];
         ariaLabel: (label: string, level: number) => string;
     };
+    conversation: {
+        participants: (count: number) => string;
+        readMore: string;
+        readLess: string;
+        showMore: (remaining: number) => string;
+    };
     errorState: { message: string; retry: string };
-    expandableCard: { empty: string; loadError: string };
+    matchNavigator: {
+        previous: string;
+        next: string;
+        total: (count: number) => string;
+        position: (current: number, count: number) => string;
+    };
+    expandableCard: {
+        empty: string;
+        loadError: string;
+        readMore: string;
+        readLess: string;
+        showMore: (remaining: number) => string;
+    };
     filterBar: {
         sortTitle: string;
         filtersTitle: string;
@@ -84,6 +107,11 @@ export interface LanaLabels {
 
 /** French labels, for a French-speaking project: `<LanaUIProvider base={LANA_LABELS_FR} locale="fr-FR">`. */
 export const LANA_LABELS_FR: LanaLabels = {
+    backLink: { ariaLabel: (destination) => `Retour : ${destination}` },
+    mobileDisclosure: { show: "Le détail +", hide: "Masquer le détail −" },
+    stepper: { previous: "Étape précédente", next: "Étape suivante", position: (step, total) => `Étape ${step} sur ${total}` },
+    thresholdBars: { threshold: (name) => `Trait en pointillés : ${name}.` },
+    codeViewer: { loading: "Chargement du code…", error: "Le code n'a pas pu être chargé.", lines: (start, end) => `Lignes ${start} à ${end}`, excerptOf: (file, start, end) => `Extrait de ${file}, lignes ${start} à ${end}` },
     common: {
         noData: "Aucune donnée",
         loading: "Chargement…",
@@ -107,8 +135,20 @@ export const LANA_LABELS_FR: LanaLabels = {
         levels: ["Facile", "Accessible", "Modéré", "Avancé", "Expert"],
         ariaLabel: (label, level) => `Difficulté : ${label} (${level}/5)`,
     },
+    conversation: {
+        participants: (n) => `${n} participant${n > 1 ? "s" : ""}`,
+        readMore: "Lire la suite",
+        readLess: "Réduire",
+        showMore: (n) => `Afficher la suite (${n})`,
+    },
     errorState: { message: "Impossible de charger ces données pour le moment.", retry: "Réessayer" },
-    expandableCard: { empty: "Aucun élément à afficher.", loadError: "Impossible de charger le détail." },
+    matchNavigator: {
+        previous: "Occurrence précédente", next: "Occurrence suivante",
+        total: (n) => `${n} occurrence${n > 1 ? "s" : ""}`, position: (i, n) => `${i} sur ${n}`,
+    },
+    expandableCard: { empty: "Aucun élément à afficher.", loadError: "Impossible de charger le détail.",
+        readMore: "Lire la suite", readLess: "Réduire", showMore: (n) => `Afficher la suite (${n})`,
+    },
     filterBar: {
         sortTitle: "Tri",
         filtersTitle: "Filtres",
@@ -174,6 +214,11 @@ export const LANA_LABELS_FR: LanaLabels = {
 
 /** English labels, the default set. */
 export const LANA_LABELS_EN: LanaLabels = {
+    backLink: { ariaLabel: (destination) => `Back to ${destination}` },
+    mobileDisclosure: { show: "Details +", hide: "Hide details −" },
+    stepper: { previous: "Previous step", next: "Next step", position: (step, total) => `Step ${step} of ${total}` },
+    thresholdBars: { threshold: (name) => `Dashed line: ${name}.` },
+    codeViewer: { loading: "Loading code…", error: "The code could not be loaded.", lines: (start, end) => `Lines ${start} to ${end}`, excerptOf: (file, start, end) => `Excerpt of ${file}, lines ${start} to ${end}` },
     common: {
         noData: "No data",
         loading: "Loading…",
@@ -197,8 +242,21 @@ export const LANA_LABELS_EN: LanaLabels = {
         levels: ["Easy", "Accessible", "Moderate", "Advanced", "Expert"],
         ariaLabel: (label, level) => `Difficulty: ${label} (${level}/5)`,
     },
+    conversation: {
+        participants: (n) => `${n} participant${n > 1 ? "s" : ""}`,
+        readMore: "Read more",
+        readLess: "Show less",
+        showMore: (n) => `Show more (${n})`,
+    },
     errorState: { message: "This data cannot be loaded right now.", retry: "Retry" },
-    expandableCard: { empty: "Nothing to show.", loadError: "Could not load the details." },
+    matchNavigator: {
+        previous: "Previous match", next: "Next match",
+        total: (n) => `${n} match${n > 1 ? "es" : ""}`, position: (i, n) => `${i} of ${n}`,
+    },
+    expandableCard: {
+        empty: "Nothing to show.", loadError: "Could not load the details.",
+        readMore: "Read more", readLess: "Show less", showMore: (n) => `Show more (${n})`,
+    },
     filterBar: {
         sortTitle: "Sort",
         filtersTitle: "Filters",

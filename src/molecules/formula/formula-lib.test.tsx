@@ -44,6 +44,16 @@ describe("FormulaLib", () => {
         expect(formulaToText("Σ_{s ∈ S_{m}} V_{s}")).toBe("Σ subscript s ∈ S subscript m V subscript s");
     });
 
+    it("descriptions and note: subscripts are formatted, no brace of the syntax is shown", () => {
+        const { container } = render(
+            <FormulaLib result="τ" numerator="1" legend={[{ symbol: "A", description: "expected day: S_{j} ∧ M_{d,j}" }]} note="Presence P_{d,j}, except {vote}." />
+        );
+
+        expect(container.querySelector("dd")!.textContent).toBe("expected day: Sj ∧ Md,j");
+        expect(container.querySelector("dd sub")).toBeInTheDocument();
+        expect(container.querySelector("p")!.textContent).toBe("Presence Pd,j, except {vote}.");
+    });
+
     it("a brace without _ or ^ before it stays text", () => {
         expect(formulaToText("v ∈ {yes, no}")).toBe("v ∈ {yes, no}");
     });

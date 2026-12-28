@@ -28,7 +28,7 @@ interface ChartLegendLibProps {
  * SVG and its legend overflowed
  * `.chart-lib__body` instead of adapting. Here, plain HTML flexbox
  * (`flex-wrap`) that pushes the card height instead of overflowing —
- * see `.chart-legend-lib` in lana-ui.css.
+ * see `.chart-legend-lib` in chart-legend-lib.css.
  */
 export const ChartLegendLib: React.FC<ChartLegendLibProps> = ({ items, selected = [], onToggle, onReset }) => {
     const labels = useLanaLabels().chart;
