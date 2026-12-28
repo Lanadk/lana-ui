@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
 import { cn } from "@/_core/utils/cn";
 import { BadgeLib } from "@/atoms/badge/badge-lib";
 
@@ -23,10 +24,16 @@ export type ExpandableCardItem = {
     tone?: ExpandableCardItemTone;
     date?: string | null;
     summary?: string | null;
+    /** Replaces `label` at the top of the item (e.g. a portrait and a name). */
+    media?: React.ReactNode;
+    /** Long `summary`: clamped, with “Read more”; line breaks are kept. */
+    expandableSummary?: boolean;
     href?: string;
 };
 
 export type ExpandableCardLibProps = {
+    /** Banner under the title and the secondary line (e.g. portraits). */
+    media?: React.ReactNode;
     /** Card title */
     title: string;
     /** External link of the title (opened in a new tab) */
@@ -47,6 +54,7 @@ export type ExpandableCardLibProps = {
 };
 
 export const ExpandableCardLib: React.FC<ExpandableCardLibProps> = ({
+    media,
     title,
     href,
     subtitle,
@@ -93,6 +101,7 @@ export const ExpandableCardLib: React.FC<ExpandableCardLibProps> = ({
                     <span className="expandable-card-lib__title">{title}</span>
                 )}
                 {subtitle && <span className="expandable-card-lib__subtitle">{subtitle}</span>}
+                {media}
                 {badges.length > 0 && (
                     <div className="expandable-card-lib__badges">
                         {badges.map((badge) => (
@@ -159,17 +168,51 @@ function groupItems(items: ExpandableCardItem[]): { group: string | undefined; i
     return groups;
 }
 
-function ItemList({ items }: { items: ExpandableCardItem[] }) {
+/** Beyond this, the detail items are shown in batches. */
+const BATCH_SIZE = 10;
+/** Lines of a clamped text (see `.expandable-card-lib__item-summary--lines`). */
+const CLAMPED_LINES = 3;
+
+function Summary({ item }: { item: ExpandableCardItem }) {
+    const labels = useLanaLabels().expandableCard;
+    const [open, setOpen] = useState(false);
+    const [textRef, exceeds] = useExceedsLines(CLAMPED_LINES);
+    if (!item.summary) return null;
+    const long = !!item.expandableSummary && exceeds;
     return (
+        <>
+            <p ref={textRef} className={cn(
+                "expandable-card-lib__item-summary",
+                item.expandableSummary && "expandable-card-lib__item-summary--lines",
+                open && "expandable-card-lib__item-summary--open"
+            )}>
+                {item.summary}
+            </p>
+            {long && (
+                <button type="button" className="expandable-card-lib__more" aria-expanded={open} onClick={() => setOpen(!open)}>
+                    {open ? labels.readLess : labels.readMore}
+                </button>
+            )}
+        </>
+    );
+}
+
+function ItemList({ items: all }: { items: ExpandableCardItem[] }) {
+    const labels = useLanaLabels().expandableCard;
+    const [visible, setVisible] = useState(BATCH_SIZE);
+    const items = all.slice(0, visible);
+    const remaining = all.length - items.length;
+    return (
+        <>
         <ul className="expandable-card-lib__items">
             {items.map((item) => (
                 <li key={item.id} className="expandable-card-lib__item">
                     <div className="expandable-card-lib__item-head">
-                        {item.href ? (
+                        {item.media ?? (item.href ? (
                             <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
                         ) : (
                             <span>{item.label}</span>
-                        )}
+                        ))}
                         {item.context && <span className="expandable-card-lib__item-context">{item.context}</span>}
                         {item.status && (
                             <span className={`expandable-card-lib__item-status expandable-card-lib__item-status--${item.tone ?? "neutral"}`}>
@@ -178,9 +221,15 @@ function ItemList({ items }: { items: ExpandableCardItem[] }) {
                         )}
                         {item.date && <span className="expandable-card-lib__item-date">{item.date}</span>}
                     </div>
-                    {item.summary && <p className="expandable-card-lib__item-summary">{item.summary}</p>}
+                    <Summary item={item} />
                 </li>
             ))}
         </ul>
+        {remaining > 0 && (
+            <button type="button" className="expandable-card-lib__more" onClick={() => setVisible(visible + BATCH_SIZE)}>
+                {labels.showMore(remaining)}
+            </button>
+        )}
+        </>
     );
 }

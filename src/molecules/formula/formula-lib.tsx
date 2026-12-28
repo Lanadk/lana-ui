@@ -7,6 +7,7 @@ import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 export interface FormulaLegendItem {
     /** Symbol as it appears in the formula (same mini-syntax: `J_{d}`). */
     symbol: string;
+    /** May quote symbols in the same mini-syntax, like the note. */
     description: string;
 }
 
@@ -129,13 +130,13 @@ export const FormulaLib: React.FC<FormulaLibProps> = ({ label, result, numerator
                     {legend.map((item) => (
                         <React.Fragment key={item.symbol}>
                             <dt className="font-serif italic" style={{ color: "var(--lana-foreground)" }}>{parseFormula(item.symbol)}</dt>
-                            <dd style={{ color: "var(--lana-subtitle-accent)" }}>{item.description}</dd>
+                            <dd style={{ color: "var(--lana-subtitle-accent)" }}>{parseFormula(item.description)}</dd>
                         </React.Fragment>
                     ))}
                 </dl>
             )}
 
-            {note && <p className="text-xs leading-relaxed" style={{ color: "var(--lana-subtitle-accent)" }}>{note}</p>}
+            {note && <p className="text-xs leading-relaxed" style={{ color: "var(--lana-subtitle-accent)" }}>{parseFormula(note)}</p>}
         </figure>
     );
 };

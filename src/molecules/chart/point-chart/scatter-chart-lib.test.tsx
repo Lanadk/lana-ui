@@ -5,14 +5,15 @@ import "@testing-library/jest-dom";
 // @mui/x-charts is ESM: the drawing is replaced by each series' point count;
 // like the real one, it rejects an empty series ("Unexpected numItems value: 0").
 jest.mock("@mui/x-charts/ScatterChart", () => ({
-    ScatterChart: ({ series }: { series: { id: string; data: unknown[] }[] }) => {
+    ScatterChart: ({ series, children }: { series: { id: string; data: unknown[] }[]; children?: React.ReactNode }) => {
         if (series.some((s) => s.data.length === 0)) throw new Error("Unexpected numItems value: 0.");
-        return <ul>{series.map((s) => <li key={s.id} data-testid="series">{`${s.id}:${s.data.length}`}</li>)}</ul>;
+        return <ul>{series.map((s) => <li key={s.id} data-testid="series">{`${s.id}:${s.data.length}`}</li>)}{children}</ul>;
     },
 }));
-jest.mock("@mui/x-charts/ChartsReferenceLine", () => ({ ChartsReferenceLine: () => null }));
+jest.mock("@mui/x-charts/ChartsReferenceLine", () => ({ ChartsReferenceLine: ({ label }: { label: string }) => <li data-testid="reference">{label}</li> }));
 
 import { ScatterChartLib } from "@/molecules/chart/point-chart/scatter-chart-lib";
+import { mockMatchMedia } from "@/_core/hooks/match-media.mock";
 
 const point = (id: string) => ({ id, x: 1, y: 1 });
 const BY_RULE = [
@@ -27,6 +28,19 @@ const BY_CATEGORY = [
 const series = () => screen.getAllByTestId("series").map((li) => li.textContent);
 
 describe("ScatterChartLib", () => {
+    beforeEach(() => { mockMatchMedia(1280); });
+
+    it("reference lines: short label on phones only", () => {
+        const lines = [{ x: 50, label: "½: penalty doubled", shortLabel: "½" }, { x: 66, label: "Threshold without a short label" }];
+        const { unmount } = render(<ScatterChartLib series={BY_RULE} referenceLines={lines} />);
+        expect(screen.getAllByTestId("reference").map((e) => e.textContent)).toEqual(["½: penalty doubled", "Threshold without a short label"]);
+        unmount();
+
+        mockMatchMedia(390);
+        render(<ScatterChartLib series={BY_RULE} referenceLines={lines} />);
+        expect(screen.getAllByTestId("reference").map((e) => e.textContent)).toEqual(["½", "Threshold without a short label"]);
+    });
+
     it("clicking a legend item: only that series keeps its points; “Show all” restores them", () => {
         render(<ScatterChartLib series={BY_RULE} />);
 

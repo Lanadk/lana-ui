@@ -4,11 +4,14 @@ import React from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import {BarChart} from "@mui/x-charts/BarChart";
 import {ChartContainerLib} from "@/molecules/chart/wrapper/chart-container-lib";
+import {ChartLegendLib, buildLegendItems} from "@/molecules/chart/wrapper/chart-legend-lib";
 import {
     axisTextColor,
     cartesianChartSx,
+    chartTooltipSlotProps,
 } from "@/molecules/chart/theme/chart.config";
 import {defaultChartColors} from "@/molecules/chart/theme/chart-default-theme";
+import { useChartValueFormatter } from "@/molecules/chart/theme/chart-number-format";
 import type {ChartColorByLabel} from "@/molecules/chart/theme/chart-colors";
 
 export type BarChartDatum = {
@@ -68,6 +71,7 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
                                                             series,
                                                         }) => {
     const labels = useLanaLabels().common;
+    const formatValue = useChartValueFormatter();
     const empty = data.length === 0;
     const isMultiSeries = Array.isArray(series) && series.length > 0;
     const colorPerBar = !isMultiSeries && colorByLabel !== undefined;
@@ -100,17 +104,18 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
         },
     ];
 
-    const yAxis = [{tickLabelStyle, labelStyle}];
+    const yAxis = [{tickLabelStyle, labelStyle, valueFormatter: formatValue}];
 
     const resolvedSeries = isMultiSeries
         ? series.map((item) => {
             const color = item.color ?? colorByLabel?.(item.label);
-            return {...item, ...(color ? {color} : {})};
+            return {...item, ...(color ? {color} : {}), valueFormatter: formatValue};
         })
         : [
             {
                 dataKey: "value",
                 label: title ?? labels.value,
+                valueFormatter: formatValue,
             },
         ];
 
@@ -123,6 +128,7 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
             emptyLabel={emptyLabel}
             className={className}
             height={height}
+            legend={!colorPerBar && <ChartLegendLib items={buildLegendItems(resolvedSeries, defaultChartColors)} />}
         >
             <BarChart
                 height={height}
@@ -130,7 +136,8 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
                 colors={defaultChartColors}
                 xAxis={xAxis}
                 yAxis={yAxis}
-                hideLegend={colorPerBar}
+                hideLegend
+                slotProps={chartTooltipSlotProps}
                 series={resolvedSeries}
                 sx={cartesianChartSx}
             />

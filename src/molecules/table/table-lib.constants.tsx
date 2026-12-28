@@ -142,6 +142,35 @@ function TableHighlightExample() {
     );
 }
 
+const CODE_MOBILE_LAYOUT = `// Below 640px, by default (mobileLayout="cards") each row becomes a
+// “label | value” card: long text wraps, without horizontal scrolling.
+<TableLib rows={people} columns={columns} getRowKeyAction={(a) => a.id} />
+
+// To keep the table and scroll it horizontally:
+<TableLib rows={people} columns={columns} getRowKeyAction={(a) => a.id} mobileLayout="scroll" />
+`;
+
+const LONG_TEXT_COLUMNS: ColumnDef<DemoPerson>[] = [
+    ...columns,
+    {
+        id: "note",
+        header: "Note",
+        align: "left",
+        cell: (a) => `${a.firstName} ${a.lastName} works as a ${a.profession.toLowerCase()} and left a deliberately long comment to show how the text wraps.`,
+    },
+];
+
+function TableMobileLayoutExample() {
+    const people = useMemo(() => makeDemoPeople(3), []);
+
+    return (
+        <div style={{display: "flex", flexDirection: "column", gap: 16}}>
+            <TableLib rows={people} columns={LONG_TEXT_COLUMNS} getRowKeyAction={(a) => a.id} striped/>
+            <TableLib rows={people} columns={LONG_TEXT_COLUMNS} getRowKeyAction={(a) => a.id} mobileLayout="scroll"/>
+        </div>
+    );
+}
+
 function TableWithLocalPaginationExample() {
     const people = useMemo(() => makeDemoPeople(67), []);
     const [page, setPage] = useState(1);
@@ -335,6 +364,11 @@ export const getTableSections = () => [
         title: "Table — highlighted row (highlightedRowKey)",
         code: CODE_HIGHLIGHT,
         component: <TableHighlightExample/>,
+    },
+    {
+        title: "Table — mobile display (mobileLayout: cards / scroll)",
+        code: CODE_MOBILE_LAYOUT,
+        component: <TableMobileLayoutExample/>,
     },
     {
         title: "Table — local pagination (client-side)",

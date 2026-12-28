@@ -6,7 +6,7 @@ import { RadarChart } from "@mui/x-charts/RadarChart";
 import { useDrawingArea, useRadiusAxes, useRotationAxis } from "@mui/x-charts/hooks";
 import { ChartContainerLib } from "@/molecules/chart/wrapper/chart-container-lib";
 import { ChartLegendLib, buildLegendItems } from "@/molecules/chart/wrapper/chart-legend-lib";
-import { axisTextColor, gridColor } from "@/molecules/chart/theme/chart.config";
+import { axisTextColor, gridColor, chartTooltipSlotProps} from "@/molecules/chart/theme/chart.config";
 import { defaultChartColors } from "@/molecules/chart/theme/chart-default-theme";
 import { type ChartColorByLabel, withLabelColors } from "@/molecules/chart/theme/chart-colors";
 import {
@@ -58,6 +58,8 @@ type RadarChartLibProps = {
      * `colorByLabel` gives the axis label.
      */
     coloredAxes?: boolean;
+    /** Angle of the first axis in degrees, clockwise from the top (default: 0). */
+    startAngle?: number;
     /** Locale used to format the values. */
     locale?: string;
 };
@@ -138,6 +140,7 @@ export const RadarChartLib: React.FC<RadarChartLibProps> = ({
                                                                 maxSelected = 3,
                                                                 selectLabel,
                                                                 coloredAxes = false,
+                                                                startAngle,
                                                                 locale,
                                                             }) => {
     const labels = useLanaLabels().chart;
@@ -211,6 +214,7 @@ export const RadarChartLib: React.FC<RadarChartLibProps> = ({
                 radar={{
                     metrics: axes,
                     max,
+                    startAngle,
                     // Colored labels: MUI's are emptied, ColoredMetricLabels redraws them.
                     ...(axisColors ? { labelFormatter: (name: string, { location }: { location: "tick" | "tooltip" }) => (location === "tick" ? "" : name) } : {}),
                 }}
@@ -224,6 +228,7 @@ export const RadarChartLib: React.FC<RadarChartLibProps> = ({
                 }))}
                 stripeColor={null}
                 hideLegend
+                slotProps={chartTooltipSlotProps}
                 sx={radarChartSx}
             >
                 {axisColors && <ColoredMetricLabels axes={axes} colors={axisColors} />}

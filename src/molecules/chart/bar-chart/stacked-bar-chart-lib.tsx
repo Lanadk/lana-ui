@@ -3,11 +3,14 @@
 import React from "react";
 import { ChartContainerLib } from "@/molecules/chart/wrapper/chart-container-lib";
 import { BarChart } from "@mui/x-charts/BarChart";
+import { ChartLegendLib, buildLegendItems } from "@/molecules/chart/wrapper/chart-legend-lib";
 import {
     axisTextColor,
     cartesianChartSx,
+    chartTooltipSlotProps,
 } from "@/molecules/chart/theme/chart.config";
 import {defaultChartColors} from "@/molecules/chart/theme/chart-default-theme";
+import { useChartValueFormatter } from "@/molecules/chart/theme/chart-number-format";
 
 /** One bar: its label and one value per segment (key = a series' `dataKey`). */
 export type StackedBarDatum = {
@@ -43,6 +46,7 @@ export const StackedBarChartLib: React.FC<StackedBarChartLibProps> = ({
                                                                           emptyLabel,
                                                                           className,
                                                                       }) => {
+    const formatValue = useChartValueFormatter();
     const empty = data.length === 0 || series.length === 0;
 
     return (
@@ -54,8 +58,11 @@ export const StackedBarChartLib: React.FC<StackedBarChartLibProps> = ({
             emptyLabel={emptyLabel}
             className={className}
             height={height}
+            legend={<ChartLegendLib items={buildLegendItems(series, defaultChartColors)} />}
         >
             <BarChart
+                hideLegend
+                slotProps={chartTooltipSlotProps}
                 dataset={data}
                 colors={defaultChartColors}
                 height={height}
@@ -80,6 +87,7 @@ export const StackedBarChartLib: React.FC<StackedBarChartLibProps> = ({
                 ]}
                 yAxis={[
                     {
+                        valueFormatter: formatValue,
                         tickLabelStyle: {
                             fill: axisTextColor,
                             color: axisTextColor,
@@ -95,6 +103,7 @@ export const StackedBarChartLib: React.FC<StackedBarChartLibProps> = ({
                     dataKey: s.dataKey,
                     label: s.label,
                     stack: "total",
+                    valueFormatter: formatValue,
                     ...(s.color ? { color: s.color } : {}),
                 }))}
                 sx={cartesianChartSx}

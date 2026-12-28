@@ -17,6 +17,7 @@ const components: Record<CatalogType, ComponentTheme[]> = {
             items: [
                 { name: 'Button', description: 'Button and its variants', path: '/atoms/button' },
                 { name: 'BareButton', description: 'Unstyled button around any content', path: '/atoms/bare-button' },
+                { name: 'BackLink', description: 'Back link: chevron and destination', path: '/atoms/back-link' },
             ],
         },
         {
@@ -55,6 +56,8 @@ const components: Record<CatalogType, ComponentTheme[]> = {
                 { name: 'Timeline', description: 'Timeline in lanes', path: '/molecules/timeline' },
                 { name: 'OrgChart', description: 'Org chart (hierarchy tree)', path: '/molecules/org-chart' },
                 { name: 'ProportionBar', description: 'Breakdown of a total in one bar', path: '/molecules/proportion-bar' },
+                { name: 'ThresholdBars', description: 'Bars compared with a threshold', path: '/molecules/threshold-bars' },
+                { name: 'TileGrid', description: 'Colored or hatched tiles, counted by state', path: '/molecules/tile-grid' },
             ],
         },
         {
@@ -63,6 +66,10 @@ const components: Record<CatalogType, ComponentTheme[]> = {
                 { name: 'KpiCards', description: 'KPI cards, bar and summary list', path: '/molecules/cards' },
                 { name: 'ExpandableCard', description: 'Expandable card', path: '/molecules/expandable-card' },
                 { name: 'Bento', description: 'Grid of tiles of various sizes', path: '/molecules/bento' },
+                { name: 'LinkCard', description: 'Fully clickable card', path: '/molecules/link-card' },
+                { name: 'HeroPanel', description: 'Page header set apart from the content', path: '/molecules/hero-panel' },
+                { name: 'Person', description: 'Photo or initials, name and affiliation', path: '/molecules/person' },
+                { name: 'Conversation', description: 'Exchange shown as a messaging app', path: '/molecules/conversation' },
                 { name: 'ScrollHint', description: 'Animated invitation to scroll', path: '/molecules/scroll-hint' },
                 { name: 'ScrollProgress', description: 'Page progress bar, one dot per section', path: '/molecules/scroll-progress' },
                 { name: 'DeviceFrame', description: 'Tablet or phone frame around content', path: '/molecules/device-frame' },
@@ -79,9 +86,10 @@ const components: Record<CatalogType, ComponentTheme[]> = {
                 { name: 'HeadingInfo', description: 'Block title and its information bubble', path: '/molecules/heading-info' },
                 { name: 'StatusBanner', description: 'Banner of the applied setting, with an action', path: '/molecules/status-banner' },
                 { name: 'Tooltip', description: 'Help bubble on hover and keyboard focus', path: '/molecules/tooltip' },
-                { name: 'Notification', description: 'Notification temporaire (toast)', path: '/molecules/notification' },
+                { name: 'Notification', description: 'Temporary notification (toast)', path: '/molecules/notification' },
                 { name: 'InstallPrompt', description: 'Suggests installing the app', path: '/molecules/install-prompt' },
                 { name: 'Spinner', description: 'Loading indicator', path: '/molecules/spinner' },
+                { name: 'SkeletonCards', description: 'Greyed cards in place of a loading list', path: '/molecules/skeleton-cards' },
             ],
         },
         {
@@ -89,19 +97,24 @@ const components: Record<CatalogType, ComponentTheme[]> = {
             items: [
                 { name: 'ThemeSwitcher', description: 'Site theme picker', path: '/molecules/theme-switcher' },
                 { name: 'CodeBlock', description: 'Preview + code of the demos', path: '/molecules/code-block' },
+                { name: 'CodeViewer', description: 'Code file with a highlighted passage', path: '/molecules/code-viewer' },
             ],
         },
         {
             theme: 'Navigation',
             items: [
                 { name: 'Tabs', description: 'Accessible tabs', path: '/molecules/tabs' },
-                { name: 'Accordion', description: 'Panneaux repliables accessibles', path: '/molecules/accordion' },
+                { name: 'Accordion', description: 'Accessible collapsible panels', path: '/molecules/accordion' },
+                { name: 'MobileDisclosure', description: 'Folded on mobile, open on large screens', path: '/molecules/mobile-disclosure' },
+                { name: 'StepList', description: 'Numbered steps, one highlighted', path: '/molecules/step-list' },
+                { name: 'Stepper', description: 'Previous, position, next', path: '/molecules/stepper' },
+                { name: 'MatchNavigator', description: 'Jump between the matches of a search', path: '/molecules/match-navigator' },
             ],
         },
     ],
     Templates: [
         {
-            theme: 'Mise en page',
+            theme: 'Layout',
             items: [
                 { name: 'BaseLayout', description: 'Common page container', path: '/template/base-layout' },
                 { name: 'PageContent', description: 'Section stacking', path: '/template/page-content' },

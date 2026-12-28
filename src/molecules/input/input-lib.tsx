@@ -11,6 +11,10 @@ export interface InputLibProps {
   value: string;
   /** Callback when the value changes */
   onChange: (value: string) => void;
+  /** `search`: search keyboard and clear button. */
+  type?: 'text' | 'search';
+  /** Accessible name when no label is shown. */
+  ariaLabel?: string;
   /** Disabled state */
   disabled?: boolean;
   /** Required field */
@@ -21,6 +25,8 @@ export const InputLib: React.FC<InputLibProps> = ({ className,
                                                     label,
                                                     placeholder = '',
                                                     value,
+                                                    type = 'text',
+                                                    ariaLabel,
                                                     onChange,
                                                     disabled = false,
                                                     required = false
@@ -34,6 +40,8 @@ export const InputLib: React.FC<InputLibProps> = ({ className,
             </label>
         )}
         <input
+            type={type}
+            aria-label={ariaLabel}
             value={value}
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}

@@ -23,6 +23,12 @@ const DEMO_ITEMS: ExpandableCardItem[] = [
         date: "16/10/2024",
         summary: "Proposal on team funding.",
     },
+    {
+        id: "am-41",
+        label: "Long clamped text",
+        summary: "First paragraph.\nSecond paragraph.\nThird paragraph.\n" + "The rest is shown with “Read more”. ".repeat(8),
+        expandableSummary: true,
+    },
 ];
 
 const delay = <T,>(value: T, ms = 600) => new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));

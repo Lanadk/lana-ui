@@ -1,10 +1,11 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
 import { Gauge, Activity, BookOpen } from "lucide-react";
 import { TabSectionProvider } from "@/template/sections/tab-section/tab-section-provider";
 import { TabBarLib } from "@/template/sections/tab-section/tab-bar-lib";
+import { tabsBySection } from "@/template/sections/tab-section/tab.types";
 import { TabPanelLib } from "@/template/sections/tab-section/tab-panel-lib";
 
 const SECTIONS = [
@@ -102,6 +103,34 @@ describe("TabBarLib / TabPanelLib", () => {
         expect(screen.getByRole("link", { name: "Month by month" })).toHaveAttribute("href", "#presence-monthly");
         expect(screen.getByRole("navigation", { name: "Navigation — History", hidden: true })).toBeInTheDocument();
         expect(screen.queryByRole("navigation", { name: "Navigation — Other", hidden: true })).not.toBeInTheDocument();
+    });
+
+    it("link to a section: opens its tab and scrolls to it, until the user takes over", async () => {
+        const scrolled = jest.fn();
+        Element.prototype.scrollIntoView = scrolled;
+        window.history.replaceState(null, "", "/profiles/P1#activity-recent");
+        const tabs = SECTIONS.map((tab) => ({ ...tab, sections: [{ id: `${tab.id}-recent`, label: tab.label, icon: tab.icon }] }));
+        const tree = (loaded: boolean) => (
+            <TabSectionProvider ids={tabs.map(({ id }) => id)} sectionTabs={tabsBySection(tabs)}>
+                {tabs.map(({ id, sections }) => (
+                    <TabPanelLib key={id} id={id}>{loaded && <p id={sections[0]?.id}>Content {id}</p>}</TabPanelLib>
+                ))}
+            </TabSectionProvider>
+        );
+        const { rerender } = render(tree(false));
+        expect(scrolled).not.toHaveBeenCalled();
+
+        rerender(tree(true));
+        visible("Content activity");
+        hidden("Content presence");
+        await waitFor(() => expect(scrolled.mock.contexts[0]).toHaveAttribute("id", "activity-recent"));
+
+        window.dispatchEvent(new Event("wheel"));
+        scrolled.mockClear();
+        rerender(tree(false));
+        rerender(tree(true));
+        await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+        expect(scrolled).not.toHaveBeenCalled();
     });
 
     it("direct link: #section opens that tab; an unknown # keeps the first one", () => {

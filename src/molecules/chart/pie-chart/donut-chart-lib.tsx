@@ -4,8 +4,9 @@ import React from "react";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { ChartContainerLib } from "@/molecules/chart/wrapper/chart-container-lib";
 import { ChartLegendLib, buildLegendItems } from "@/molecules/chart/wrapper/chart-legend-lib";
-import {polarChartSx} from "@/molecules/chart/theme/chart.config";
+import {polarChartSx, chartTooltipSlotProps} from "@/molecules/chart/theme/chart.config";
 import {defaultChartColors} from "@/molecules/chart/theme/chart-default-theme";
+import { useChartValueFormatter } from "@/molecules/chart/theme/chart-number-format";
 import { type ChartColorByLabel, withLabelColors } from "@/molecules/chart/theme/chart-colors";
 
 export type DonutChartDatum = {
@@ -43,6 +44,7 @@ export const DonutChartLib: React.FC<DonutChartLibProps> = ({
                                                                 outerRadius = 100,
                                                                 colorByLabel,
                                                             }) => {
+    const formatValue = useChartValueFormatter();
     const empty = data.length === 0;
     const seriesWithColors = withLabelColors(data, colorByLabel, defaultChartColors);
 
@@ -63,6 +65,7 @@ export const DonutChartLib: React.FC<DonutChartLibProps> = ({
                 series={[
                     {
                         data: seriesWithColors,
+                        valueFormatter: (part: { value: number }) => formatValue(part.value),
                         innerRadius,
                         outerRadius,
                         paddingAngle: 2,
@@ -70,6 +73,7 @@ export const DonutChartLib: React.FC<DonutChartLibProps> = ({
                     },
                 ]}
                 hideLegend
+                slotProps={chartTooltipSlotProps}
                 sx={polarChartSx}
             />
         </ChartContainerLib>

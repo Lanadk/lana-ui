@@ -3,6 +3,7 @@ import { getButtonSections } from "@/atoms/button/button-lib.constants";
 import { getSpanSections } from "@/atoms/span/span-lib.constants";
 import { getBadgeSections } from "@/atoms/badge/badge-lib.constants";
 import { getAvatarSections } from "@/atoms/badge-avatar/avatar-picture-lib.constants";
+import { getBackLinkSections } from "@/atoms/back-link/back-link-lib.constants";
 import { getInputSections } from "@/molecules/input/input-lib.constants";
 import { getSelectSections } from "@/molecules/select/select-lib.constants";
 import { getCheckboxSections } from "@/molecules/checkbox/checkbox-lib.constants";
@@ -43,6 +44,18 @@ import { getStatusBannerSections } from "@/molecules/status-banner/status-banner
 import { getRadioCardsSections } from "@/molecules/radio-cards/radio-cards-lib.constants";
 import { getRangeStepperSections } from "@/molecules/range-stepper/range-stepper-lib.constants";
 import { getTargetTotalSections } from "@/molecules/target-total/target-total-lib.constants";
+import { getCodeViewerSections } from "@/molecules/code-viewer/code-viewer-lib.constants";
+import { getConversationSections } from "@/molecules/conversation/conversation-lib.constants";
+import { getHeroPanelSections } from "@/molecules/hero-panel/hero-panel-lib.constants";
+import { getLinkCardSections } from "@/molecules/link-card/link-card-lib.constants";
+import { getMatchNavigatorSections } from "@/molecules/match-navigator/match-navigator-lib.constants";
+import { getMobileDisclosureSections } from "@/molecules/mobile-disclosure/mobile-disclosure-lib.constants";
+import { getPersonSections } from "@/molecules/person/person-lib.constants";
+import { getSkeletonCardsSections } from "@/molecules/skeleton-cards/skeleton-cards-lib.constants";
+import { getStepListSections } from "@/molecules/step-list/step-list-lib.constants";
+import { getStepperSections } from "@/molecules/stepper/stepper-lib.constants";
+import { getThresholdBarsSections } from "@/molecules/threshold-bars/threshold-bars-lib.constants";
+import { getTileGridSections } from "@/molecules/tile-grid/tile-grid-lib.constants";
 import { getBaseLayoutSections } from "@/template/base-layout/base-layout-lib.constants";
 import { getPageContentSections } from "@/template/page-content/page-content-lib.constants";
 import { getPageHeaderSections } from "@/template/headers/page-header/page-header-lib.constants";
@@ -65,6 +78,7 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     '/atoms/span': { width: 440, render: () => getSpanSections(0, noop)[2]?.component },
     '/atoms/badge': { width: 440, render: () => getBadgeSections()[3]?.component },
     '/atoms/badge-avatar': { width: 520, render: () => getAvatarSections()[0]?.component },
+    '/atoms/back-link': { width: 440, render: () => getBackLinkSections()[0]?.component },
     // Molecules
     '/molecules/input': { width: 440, render: () => getInputSections("", noop, "", noop, "Disabled")[1]?.component },
     '/molecules/select': { width: 440, render: () => getSelectSections("", noop, "", noop, "", noop)[1]?.component },
@@ -105,6 +119,18 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     '/molecules/code-block': { width: 600, render: () => getCodeBlockSections()[0]?.component },
     '/molecules/tabs': { width: 560, render: () => getTabsSections()[1]?.component },
     '/molecules/accordion': { width: 600, render: () => getAccordionSections()[1]?.component },
+    '/molecules/code-viewer': { width: 700, render: () => getCodeViewerSections()[0]?.component },
+    '/molecules/conversation': { width: 600, render: () => getConversationSections()[0]?.component },
+    '/molecules/hero-panel': { width: 700, render: () => getHeroPanelSections()[0]?.component },
+    '/molecules/link-card': { width: 440, render: () => getLinkCardSections()[0]?.component },
+    '/molecules/match-navigator': { width: 440, render: () => getMatchNavigatorSections()[0]?.component },
+    '/molecules/mobile-disclosure': { width: 440, render: () => getMobileDisclosureSections()[0]?.component },
+    '/molecules/person': { width: 440, render: () => getPersonSections()[0]?.component },
+    '/molecules/skeleton-cards': { width: 440, render: () => getSkeletonCardsSections()[0]?.component },
+    '/molecules/step-list': { width: 560, render: () => getStepListSections()[0]?.component },
+    '/molecules/stepper': { width: 440, render: () => getStepperSections()[0]?.component },
+    '/molecules/threshold-bars': { width: 560, render: () => getThresholdBarsSections()[0]?.component },
+    '/molecules/tile-grid': { width: 440, render: () => getTileGridSections()[0]?.component },
     // Templates
     '/template/base-layout': { width: 700, render: () => getBaseLayoutSections()[0]?.component },
     '/template/page-content': { width: 600, render: () => getPageContentSections()[0]?.component },

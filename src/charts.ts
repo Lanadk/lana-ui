@@ -11,6 +11,7 @@ export * from "./molecules/chart/radar-chart/radar-chart-lib.helpers";
 export * from "./molecules/chart/radar-chart/radar-chart-lib";
 export * from "./molecules/chart/theme/chart-colors";
 export * from "./molecules/chart/theme/chart-default-theme";
+export * from "./molecules/chart/theme/chart-number-format";
 export * from "./molecules/chart/theme/chart.config";
 export * from "./molecules/chart/wrapper/chart-container-lib";
 export * from "./molecules/chart/wrapper/chart-legend-lib";
