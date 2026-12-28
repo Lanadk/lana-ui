@@ -14,7 +14,7 @@ function visit(file) {
     const code = fs.readFileSync(path.join(dist, file), "utf8");
     for (const m of code.matchAll(STATIC_IMPORT)) {
         const spec = m[1] ?? m[2];
-        if (spec.startsWith("./")) visit(spec.slice(2));
+        if (spec.startsWith(".")) visit(path.join(path.dirname(file), spec));
         else if (spec.startsWith("@mui/") || spec.startsWith("@emotion/")) offenders.push(`${file} → ${spec}`);
     }
 }
