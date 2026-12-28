@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { cn } from "@/_core/utils/cn";
+import { useLanaImage } from "@/_core/i18n/lana-ui-provider";
 import { getInitials } from '@/_core/utils/format';
 
 export type AvatarImageProps = {
@@ -19,7 +20,7 @@ export interface AvatarLibProps {
     name: string;
     size?: 'small' | 'medium' | 'large' | 'picture';
     alt?: string;
-    /** Image component to use instead of `<img>` (e.g. the framework's optimized image component). */
+    /** Image component to use instead of `<img>`; defaults to the one given to `LanaUIProvider`. */
     imageComponent?: React.ComponentType<AvatarImageProps>;
 }
 
@@ -39,10 +40,12 @@ export const AvatarLib: React.FC<AvatarLibProps> = ({ className,
                                                         name,
                                                         size = 'medium',
                                                         alt,
-                                                        imageComponent: Image = DefaultImage,
+                                                        imageComponent,
                                                     }) => {
     const [imageError, setImageError] = React.useState(false);
     const initials = getInitials(name);
+    const sharedImage = useLanaImage();
+    const Image = imageComponent ?? sharedImage ?? DefaultImage;
 
     return (
         <div className={cn(`avatar-lib avatar-lib--${size}`, className)}>
