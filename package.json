@@ -1,6 +1,6 @@
 {
   "name": "lana-ui",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Themable React 19 component library for Tailwind CSS v4: 64 components, dark theme, translatable labels, optional charts.",
   "keywords": [
     "react",

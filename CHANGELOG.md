@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-31
+
+Components that stay safe with data from someone else. Nothing to change in your code to upgrade.
+
 ### Added
 
 - `exportRows`: `jsonFields` chooses the fields written in a JSON file. Without it, the file still holds every field of the rows, even those the page does not show.
@@ -189,7 +193,8 @@ First stable version. To upgrade from 0.5.0, rename the components listed under 
 
 First version of this library: React 19 and Tailwind CSS v4 components, optional MUI X charts in `lana-ui/charts`, and the `npx lana-ui init` command. Earlier versions on npm (0.0.x and 0.1.x) are not covered here.
 
-[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/Lanadk/lana-ui/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Lanadk/lana-ui/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Lanadk/lana-ui/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/Lanadk/lana-ui/compare/v0.4.0...v0.5.0
