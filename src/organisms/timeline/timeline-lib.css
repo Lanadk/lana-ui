@@ -1,0 +1,183 @@
+@layer components {
+    /* TimelineLib — timeline in lanes */
+    .timeline-lib {
+        --timeline-label-width: 11rem;
+        margin: 0;
+    }
+
+    .timeline-lib__scroll { overflow-x: auto; }
+
+    /* Minimum width: on small screens, the timeline scrolls inside its frame instead of shrinking. */
+    .timeline-lib__canvas { min-width: 720px; }
+
+    .timeline-lib__axis {
+        position: relative;
+        height: 1.5rem;
+        margin-left: var(--timeline-label-width);
+        border-bottom: 1px solid var(--lana-border-main);
+    }
+
+    .timeline-lib__tick {
+        position: absolute;
+        bottom: 4px;
+        transform: translateX(-50%);
+        font-size: var(--text-caption);
+        color: var(--lana-subtitle-accent);
+    }
+
+    .timeline-lib__body { position: relative; }
+
+    .timeline-lib__lane {
+        display: grid;
+        grid-template-columns: var(--timeline-label-width) minmax(0, 1fr);
+        align-items: center;
+        border-bottom: 1px solid var(--lana-border-main);
+    }
+
+    /* Stays visible when the timeline scrolls horizontally (small screen). */
+    .timeline-lib__lane-label {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        padding: 8px 12px 8px 0;
+        font-size: var(--text-small);
+        font-weight: 600;
+        background-color: var(--lana-background);
+    }
+
+    @media (max-width: 639px) {
+        .timeline-lib { --timeline-label-width: 7rem; }
+        .timeline-lib__lane-label { font-size: var(--text-caption); }
+    }
+
+    .timeline-lib__track {
+        position: relative;
+        height: 2.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .timeline-lib__period {
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        min-width: 3px;
+        overflow: hidden;
+        border-left: 3px solid var(--timeline-color);
+        border-radius: var(--radius-sm);
+        background-color: color-mix(in srgb, var(--timeline-color) 22%, var(--lana-surface-2));
+    }
+
+    .timeline-lib__period > a,
+    .timeline-lib__period > span {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 6px;
+        color: var(--lana-foreground);
+        text-decoration: none;
+    }
+
+    /* Period linked to a page: underlined without hover. */
+    .timeline-lib__period > a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+    }
+
+    .timeline-lib__period > a:hover { text-decoration-thickness: 2px; }
+
+    .timeline-lib__period > a:focus-visible {
+        outline: 2px solid var(--lana-accent);
+        outline-offset: -2px;
+    }
+
+    .timeline-lib__period-label {
+        overflow: hidden;
+        font-size: var(--text-caption);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    /* Numbered event markers, above the axis; two markers too close
+       stack on two rows (--timeline-marker-row). */
+    .timeline-lib__markers {
+        position: relative;
+        height: calc(var(--timeline-marker-rows, 1) * 24px);
+        margin-left: var(--timeline-label-width);
+    }
+
+    .timeline-lib__marker {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background-color: var(--lana-ui-warning);
+        color: var(--lana-timeline-marker-text);
+        font-size: var(--text-caption);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+    }
+
+    /* z-index 3: above the event lines (z-index 2), which then go
+       behind a neighboring bubble rather than crossing it. */
+    .timeline-lib__markers > .timeline-lib__marker {
+        position: absolute;
+        z-index: 3;
+        bottom: calc(var(--timeline-marker-row, 0) * 24px + 2px);
+        transform: translateX(-50%);
+        cursor: default;
+    }
+
+    /* Above the periods (z-index 2) but below the lanes' sticky heading (z-index 3). */
+    .timeline-lib__events {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--timeline-label-width);
+        right: 0;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* Crosses the axis (1.5rem) and goes up to the bottom of its marker's bubble,
+       whatever its row (same computation as the marker's `bottom`). */
+    .timeline-lib__event-line {
+        position: absolute;
+        top: calc(-1.5rem - var(--timeline-marker-row, 0) * 24px - 2px);
+        bottom: 0;
+        width: 0;
+        border-left: 2px dashed var(--lana-ui-warning);
+        transform: translateX(-1px);
+        pointer-events: auto;
+    }
+
+    .timeline-lib__legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: var(--text-small);
+    }
+
+    .timeline-lib__legend > li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .timeline-lib__legend-date {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+}

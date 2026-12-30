@@ -1,0 +1,24 @@
+@layer components {
+    /* Filter group (generic label above a group of controls —
+       choice buttons, select... — used outside FilterBarLib, e.g.
+       entity pickers) */
+    .filter-group-lib {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .filter-group-lib__label {
+        font-size: var(--text-caption);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--lana-subtitle-accent);
+    }
+
+    .filter-group-lib__content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

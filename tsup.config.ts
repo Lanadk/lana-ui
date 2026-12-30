@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { defineConfig } from "tsup";
 
@@ -24,6 +24,9 @@ function collect(file: string, found = new Set<string>()) {
 
 const sources = Object.values(BARRELS).flatMap((barrel) => [...collect(barrel)].filter((file) => file !== barrel));
 
+/** The stylesheet with its imports written in place: the application only knows one file. */
+const bundleStyles = (file: string) => readFileSync(file, "utf8").replace(/@import "(.+)";\r?\n/g, (_, spec: string) => `${readFileSync(join(dirname(file), spec), "utf8")}\n`);
+
 export default defineConfig({
     entry: { ...BARRELS, ...Object.fromEntries(sources.map((file) => [file.replace(/^src\/(.+)\.tsx?$/, "modules/$1"), file])) },
     format: ["esm"],
@@ -46,6 +49,6 @@ export default defineConfig({
             writeFileSync(file, `"use client";\n${readFileSync(file, "utf8")}`);
         }
         rmSync("dist/metafile-esm.json");
-        copyFileSync("src/_core/styles/lana-ui.css", "dist/lana-ui.css");
+        writeFileSync("dist/lana-ui.css", bundleStyles("src/styles.css"));
     },
 });

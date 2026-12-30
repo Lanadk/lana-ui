@@ -1,0 +1,58 @@
+@layer components {
+    /* Table actions buttons lib */
+    .table-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+    }
+
+    .table-actions__left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .table-actions__title {
+        font-weight: 700;
+        color: var(--lana-foreground);
+    }
+
+    .table-actions__hint {
+        color: var(--lana-subtitle-accent);
+    }
+
+    .table-actions__right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+        .table-actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .table-actions__left {
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .table-actions__right {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .table-actions__right .btn-lib {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+}

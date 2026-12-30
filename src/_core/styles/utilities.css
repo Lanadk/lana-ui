@@ -1,0 +1,110 @@
+@custom-variant dark (&:is(.dark *));
+
+/* Text size scale: Tailwind utilities (`text-caption`…) or
+   `font-size: var(--text-caption)` in a class. `static`: the variables
+   exist even when no utility uses them. */
+@theme static {
+    --text-caption: 12px;   /* floor on phones: legends, axes, metadata, table headers */
+    --text-small: 13px;     /* table cells, secondary text */
+    --text-body: 14px;      /* components' body text */
+    --text-lead: 16px;      /* intro, highlighted text */
+    --text-title: 18px;     /* title of a block */
+    --text-kpi: 20px;       /* KPI value */
+}
+
+@utility bg-surface-1 {
+    background-color: var(--lana-surface-1);
+}
+
+@utility bg-surface-2 {
+    background-color: var(--lana-surface-2);
+}
+
+@utility bg-surface-3 {
+    background-color: var(--lana-surface-3);
+}
+
+@utility text-accent {
+    color: var(--lana-accent);
+}
+
+@utility text-accent-warm {
+    color: var(--lana-accent-warm);
+}
+
+@utility text-accent-danger {
+    color: var(--lana-accent-danger);
+}
+
+@utility text-title-accent {
+    color: var(--lana-title-accent);
+}
+
+@utility text-subtitle-accent {
+    color: var(--lana-subtitle-accent);
+}
+
+@utility text-card-muted {
+    color: var(--lana-card-text-muted);
+}
+
+@utility text-main {
+    color: var(--lana-foreground);
+}
+
+@utility text-highlight {
+    color: var(--lana-highlight);
+}
+
+@utility bg-main {
+    background-color: var(--lana-background);
+}
+
+@utility bg-card {
+    background-color: var(--lana-bg-card);
+}
+
+@utility bg-accent {
+    background-color: var(--lana-accent);
+}
+
+@utility bg-accent-warm {
+    background-color: var(--lana-accent-warm);
+}
+
+@utility bg-accent-danger {
+    background-color: var(--lana-accent-danger);
+}
+
+@utility border-main {
+    border-color: var(--lana-border-main);
+}
+
+@utility border-header {
+    border-color: var(--lana-border-header);
+}
+
+@utility border-accent {
+    border-color: var(--lana-accent);
+}
+
+@utility border-accent-warm {
+    border-color: var(--lana-accent-warm);
+}
+
+@utility border-accent-danger {
+    border-color: var(--lana-accent-danger);
+}
+
+@utility divide-main {
+    > :not(:last-child) {
+        border-color: var(--lana-border-main);
+    }
+}
+
+@utility ring-accent {
+    @variant focus-visible {
+        outline: 2px solid var(--lana-toggle-focus);
+        outline-offset: 2px;
+    }
+}

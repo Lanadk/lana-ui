@@ -1,0 +1,29 @@
+@layer components {
+    /* PersonLib */
+    .person-lib { display: inline-flex; align-items: center; gap: 8px; }
+
+    .person-lib__identity { display: flex; flex-direction: column; text-align: left; }
+    .person-lib__name { font-size: var(--text-body); font-weight: 700; }
+    .person-lib__tag { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-caption); font-weight: 500; }
+    .person-lib__tag::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--person-tag-color, currentColor); }
+    .person-list-lib { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    .person-list-lib__more { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; border-radius: 999px; background: var(--lana-surface-3); padding: 0 10px; font-size: var(--text-small); font-weight: 700; }
+
+    /* Neutral background: a cut-out photo shows what is behind it. */
+    .person-lib .avatar-lib, .conversation-lib .avatar-lib { background: var(--lana-surface-3); }
+
+    .person-lib .avatar-lib { width: 44px; height: 44px; }
+    .person-lib .avatar-lib__image, .conversation-lib .avatar-lib__image { object-position: top; }
+    .person-lib .avatar-lib__initials, .conversation-lib .avatar-lib__initials { color: var(--lana-foreground); }
+
+    /* Phone: people of a list side by side, portrait above the name. */
+    @media (max-width: 639px) {
+        .person-list-lib { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; gap: 6px; width: 100%; }
+        .person-list-lib .person-lib { display: flex; flex-direction: column; gap: 4px; }
+        .person-list-lib .person-lib__identity { align-items: center; text-align: center; }
+        .person-list-lib .person-lib__name { font-size: var(--text-caption); line-height: 1.25; }
+        /* The tag is still read out, and visible through its dot. */
+        .person-list-lib .person-lib__tag { gap: 0; font-size: 0; }
+        .person-list-lib__more { justify-self: center; }
+    }
+}

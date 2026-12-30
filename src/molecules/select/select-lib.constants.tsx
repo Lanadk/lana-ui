@@ -14,6 +14,7 @@ const countries = [
   options={countries}
   value={country}
   onChange={setCountry}
+  ariaLabel="Country"
   placeholder="Choose a country"
 />`;
 
@@ -95,6 +96,7 @@ export const getSelectSections = (
                     options={COUNTRIES}
                     value={country}
                     onChange={setCountry}
+                    ariaLabel="Country"
                     placeholder="Choose a country"
                 />
             </div>

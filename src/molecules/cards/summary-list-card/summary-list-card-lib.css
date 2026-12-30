@@ -1,0 +1,11 @@
+@layer components {
+    /* External links in lists */
+    .summary-list-card__link {
+        overflow-wrap: anywhere;
+    }
+
+    a.summary-list-card__link:hover {
+        color: var(--lana-span-clickable);
+        text-decoration: underline;
+    }
+}

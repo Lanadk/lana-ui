@@ -1,0 +1,42 @@
+@layer components {
+    /* SideBar component */
+    .sidebar-link {
+        color: var(--lana-subtitle-accent);
+    }
+
+    .sidebar-link:hover {
+        background-color: var(--lana-surface-3);
+        color: var(--lana-accent);
+    }
+
+    .sidebar-link--active {
+        background-color: var(--lana-surface-3);
+        color: var(--lana-accent);
+    }
+
+    /* AnchorNavLib: an entry with sub-entries, and these as a tree below it. */
+    .anchor-nav__parent:not(.sidebar-link--active):not(:hover) { color: var(--lana-foreground); }
+
+    .anchor-nav__sublist {
+        margin: 2px 0 10px 18px;
+    }
+
+    .anchor-nav__sublist > li {
+        position: relative;
+        padding-left: 12px;
+    }
+
+    /* The vertical line stops at the last sub-entry, each one has its branch. */
+    .anchor-nav__sublist > li::before,
+    .anchor-nav__sublist > li::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        background-color: var(--lana-subtitle-accent);
+        opacity: .45;
+    }
+
+    .anchor-nav__sublist > li::before { top: 0; bottom: 0; width: 2px; }
+    .anchor-nav__sublist > li:last-child::before { bottom: 50%; }
+    .anchor-nav__sublist > li::after { top: 50%; width: 10px; height: 2px; }
+}

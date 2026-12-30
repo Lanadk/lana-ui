@@ -1,0 +1,9 @@
+@layer components {
+    /* Sections (subtopics) of a TabLayoutLib tab: gap carried by the
+       container, independent of the sections' margins. */
+    .tab-panel__sections {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+}

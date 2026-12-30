@@ -25,6 +25,7 @@ export const TOGGLE_CODE_WITHOUT_LABEL = `const [isActive, setIsActive] = useSta
 <ToggleSwitchLib 
   isActive={isActive}
   onToggle={() => setIsActive(!isActive)}
+  ariaLabel="Wi-Fi"
 />`;
 
 export const TOGGLE_CODE_WITH_LABEL = `const [isBluetoothOn, setIsBluetoothOn] = useState(true);
@@ -89,6 +90,7 @@ export const getToggleSwitchSections = (
             <ToggleSwitchLib
                 isActive={isWifiOn}
                 onToggle={() => setIsWifiOn(!isWifiOn)}
+                ariaLabel="Wi-Fi"
             />
         )
     },
