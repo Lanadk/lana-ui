@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - `FormFieldLib`, a label tied to any control, and the bare `InputControlLib` and `SelectControlLib`. `InputLib` and `SelectLib` are built with them and keep their props.
+- `LanaLabels`: `rangeStepper` group. The − / + buttons of `RangeStepperLib` are named in the provider's language ([#9]).
 
 ### Changed
 
@@ -16,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The required mark of `InputLib` and `SelectLib` has the `form-field__required` class instead of `input-required` and `select-required`.
 - `AnchorLayoutLib` gains `fixedBar` and `collapsibleSubtitle`, and hides its navigation without sections. `TabLayoutLib` gains `collapsibleSubtitle`. Their default header is more compact on phones ([#16]).
 - **Breaking** (types): `AnchorLayoutLib`, `AnchorLayoutFixHeader` and `TabLayoutLib` require `title` when there is no `header` ([#16]).
+- **Breaking** (types): an object that implements the whole `LanaLabels` interface must provide `rangeStepper`. Nothing to do with `LANA_LABELS_EN`, `LANA_LABELS_FR` or the `labels` prop ([#9]).
 
 ### Deprecated
 
@@ -115,6 +117,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#5]: https://github.com/Lanadk/lana-ui/issues/5
 [#6]: https://github.com/Lanadk/lana-ui/issues/6
 [#8]: https://github.com/Lanadk/lana-ui/issues/8
+[#9]: https://github.com/Lanadk/lana-ui/issues/9
 [#10]: https://github.com/Lanadk/lana-ui/issues/10
 [#11]: https://github.com/Lanadk/lana-ui/issues/11
 [#12]: https://github.com/Lanadk/lana-ui/issues/12

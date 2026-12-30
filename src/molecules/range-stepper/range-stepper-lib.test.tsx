@@ -1,5 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { LANA_LABELS_FR } from "@/_core/i18n/lana-labels";
+import { LanaUIProvider } from "@/_core/i18n/lana-ui-provider";
 import { RangeStepperLib } from "./range-stepper-lib";
 
 function renderLib(value: number, props: Partial<React.ComponentProps<typeof RangeStepperLib>> = {}) {
@@ -36,5 +38,16 @@ describe("RangeStepperLib", () => {
         renderLib(0, { decrementLabel: "one less" });
         expect(screen.getByRole("button", { name: "one less" })).toBeDisabled();
         expect(screen.getByRole("button", { name: "Weight: increase" })).toBeEnabled();
+    });
+
+    it("names the buttons in the language of the provider; the props keep precedence", () => {
+        render(
+            <LanaUIProvider base={LANA_LABELS_FR}>
+                <RangeStepperLib label="Poids" value={20} onChange={jest.fn()} max={50} valueLabel="20 %" />
+                <RangeStepperLib label="Taille" value={20} onChange={jest.fn()} max={50} valueLabel="20 %" incrementLabel="Un de plus" />
+            </LanaUIProvider>,
+        );
+        const names = screen.getAllByRole("button").map((button) => button.getAttribute("aria-label"));
+        expect(names).toEqual(["Poids : diminuer", "Poids : augmenter", "Taille : diminuer", "Un de plus"]);
     });
 });
