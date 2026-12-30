@@ -2,12 +2,12 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import { CodeViewerLib } from "@/organisms/code-viewer/code-viewer-lib";
 
-jest.mock("react-syntax-highlighter", () => ({
-    Prism: ({ children, lineProps }: { children: string; lineProps?: (n: number) => object }) => (
+jest.mock("react-syntax-highlighter/dist/esm/prism-async-light", () => ({
+    __esModule: true,
+    default: ({ children, lineProps }: { children: string; lineProps?: (n: number) => object }) => (
         <pre>{children.split("\n").map((line, i) => <div key={i} {...lineProps?.(i + 1)}>{line}</div>)}</pre>
     ),
 }));
-jest.mock("react-syntax-highlighter/dist/esm/styles/prism", () => ({ vscDarkPlus: {} }), { virtual: true });
 
 const CODE = "a\n    b\n    c\nd";
 

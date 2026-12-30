@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
+// Not the package root: it holds the grammars of 300 languages. Here, the one of `language` is downloaded when needed.
+import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism-async-light";
+import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
 import { ErrorStateLib } from "@/molecules/error-state/error-state-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { scrollBehavior } from "@/_core/utils/scroll-behavior";
@@ -11,6 +12,7 @@ import { cn } from "@/_core/utils/cn";
 export interface CodeViewerLibProps {
     /** File content; `null` until it is loaded. */
     code: string | null;
+    /** Prism name of the language (`sql`, `tsx`, `python`…), downloaded with the first file that uses it. */
     language: string;
     /** File path: its name is shown at the top. */
     fileName: string;
