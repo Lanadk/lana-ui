@@ -14,6 +14,7 @@ import {
 import {defaultChartColors} from "@/organisms/chart/theme/chart-default-theme";
 import { useChartValueFormatter } from "@/organisms/chart/theme/chart-number-format";
 import type {ChartColorByLabel} from "@/organisms/chart/theme/chart-colors";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type BarChartDatum = {
     label: string;
@@ -78,7 +79,7 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
                         type: "ordinal" as const,
                         values: data.map((item) => String(item.label)),
                         colors: data.map((item, i) =>
-                            colorByLabel(String(item.label)) ?? defaultChartColors[i % defaultChartColors.length] ?? ""),
+                            safeColor(colorByLabel(String(item.label))) ?? defaultChartColors[i % defaultChartColors.length] ?? ""),
                         unknownColor: defaultChartColors[0],
                     },
                 }
@@ -89,8 +90,8 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
     const yAxis = [{ ...axisTextStyles, valueFormatter: formatValue }];
 
     const resolvedSeries = isMultiSeries
-        ? series.map((item) => {
-            const color = item.color ?? colorByLabel?.(item.label);
+        ? series.map(({ color: requestedColor, ...item }) => {
+            const color = safeColor(requestedColor) ?? safeColor(colorByLabel?.(item.label));
             return {...item, ...(color ? {color} : {}), valueFormatter: formatValue};
         })
         : [

@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export interface HeroPanelLibProps {
     /** Page title (`h1`). */
@@ -18,7 +19,8 @@ export interface HeroPanelLibProps {
  * Page header set apart from the content: tinted banner, edge to edge on phones
  * (within the `BaseLayoutLib` margin), a card above that.
  */
-export function HeroPanelLib({ title, eyebrow, icon: Icon, color, children, className }: Readonly<HeroPanelLibProps>) {
+export function HeroPanelLib({ title, eyebrow, icon: Icon, color: requestedColor, children, className }: Readonly<HeroPanelLibProps>) {
+    const color = safeColor(requestedColor);
     return (
         <header
             className={cn("hero-panel-lib", className)}

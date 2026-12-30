@@ -4,6 +4,7 @@ import React from "react";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type ChartLegendItem = {
     /** Series id, required for a clickable legend (otherwise the label). */
@@ -42,7 +43,7 @@ export const ChartLegendLib: React.FC<ChartLegendLibProps> = ({ items, selected 
             <div className={cn("chart-legend-lib", className)}>
                 {items.map((item, i) => (
                     <div className="chart-legend-lib__item" key={`${item.label}-${i}`}>
-                        <span className="chart-legend-lib__swatch" style={{ backgroundColor: item.color }} />
+                        <span className="chart-legend-lib__swatch" style={{ backgroundColor: safeColor(item.color) }} />
                         <span className="chart-legend-lib__label">{item.label}</span>
                     </div>
                 ))}
@@ -64,7 +65,7 @@ export const ChartLegendLib: React.FC<ChartLegendLibProps> = ({ items, selected 
                         className={`chart-legend-lib__item chart-legend-lib__item--toggle${filtering && !isPicked ? " chart-legend-lib__item--off" : ""}`}
                         onClick={() => onToggle(id)}
                     >
-                        <span className="chart-legend-lib__swatch" style={{ backgroundColor: item.color }} />
+                        <span className="chart-legend-lib__swatch" style={{ backgroundColor: safeColor(item.color) }} />
                         <span className="chart-legend-lib__label">{item.label}</span>
                     </button>
                 );

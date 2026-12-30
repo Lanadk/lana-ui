@@ -8,6 +8,7 @@ import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { InfoTipLib } from "@/molecules/info-tip/info-tip-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type OrgChartBadge = {
     label: string;
@@ -104,7 +105,7 @@ function NodeCard({ node, isRoot }: { node: OrgChartNode; isRoot?: boolean }) {
             {node.badge && (
                 <span
                     className="org-chart-lib__badge"
-                    style={{ backgroundColor: node.badge.background, color: node.badge.color }}
+                    style={{ backgroundColor: safeColor(node.badge.background), color: safeColor(node.badge.color) }}
                     title={node.badge.title}
                 >
                     {node.badge.title

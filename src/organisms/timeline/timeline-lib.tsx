@@ -6,6 +6,7 @@ import { formatDay } from "@/_core/utils/format";
 import type { LanaLabels } from "@/_core/i18n/lana-labels";
 import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 /** A period on a lane (YYYY-MM-DD dates; `end` null = ongoing, up to the end of the timeline). */
 export type TimelinePeriod = {
@@ -135,7 +136,7 @@ export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale,
                         {lanes.map((lane) => (
                             <div key={lane.id} className="timeline-lib__lane">
                                 <div className="timeline-lib__lane-label">{lane.label}</div>
-                                <ol className="timeline-lib__track" aria-label={lane.label} style={{ "--timeline-color": lane.color } as React.CSSProperties}>
+                                <ol className="timeline-lib__track" aria-label={lane.label} style={{ "--timeline-color": safeColor(lane.color) } as React.CSSProperties}>
                                     {lane.periods.map((p) => {
                                         const left = pos(p.start);
                                         const width = Math.max(pos(p.end ?? end) - left, 0.4);

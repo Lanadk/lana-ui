@@ -1,6 +1,7 @@
 import React from "react";
 import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export interface PersonLibProps {
     name: string;
@@ -25,7 +26,7 @@ export function PersonLib({ name, avatarName, avatarSrc, tag, tagColor, classNam
             <span className="person-lib__identity">
                 <span className="person-lib__name">{name}</span>
                 {tag && (
-                    <span className="person-lib__tag" style={{ "--person-tag-color": tagColor } as React.CSSProperties}>{tag}</span>
+                    <span className="person-lib__tag" style={{ "--person-tag-color": safeColor(tagColor) } as React.CSSProperties}>{tag}</span>
                 )}
             </span>
         </span>

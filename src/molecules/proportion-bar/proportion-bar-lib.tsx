@@ -3,6 +3,7 @@
 import React from "react";
 import { useLanaLocale } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type ProportionSegment = {
     id: string;
@@ -41,7 +42,7 @@ export function ProportionBarLib({ segments, ariaLabel, formatValue, className }
                     <span
                         key={s.id}
                         className="proportion-bar-lib__segment"
-                        style={{ flexGrow: s.value, backgroundColor: s.color }}
+                        style={{ flexGrow: s.value, backgroundColor: safeColor(s.color) }}
                         title={`${s.label} : ${format(s.value)} (${PERCENT.format(s.value / total)})`}
                     />
                 ))}
@@ -50,7 +51,7 @@ export function ProportionBarLib({ segments, ariaLabel, formatValue, className }
                 {visible.map((s) => (
                     <li key={s.id} className="proportion-bar-lib__item">
                         <span className="proportion-bar-lib__figures">
-                            <span className="proportion-bar-lib__dot" style={{ backgroundColor: s.color }} aria-hidden="true" />
+                            <span className="proportion-bar-lib__dot" style={{ backgroundColor: safeColor(s.color) }} aria-hidden="true" />
                             <span className="proportion-bar-lib__value">{format(s.value)}</span>
                             <span className="proportion-bar-lib__percent">{PERCENT.format(s.value / total)}</span>
                         </span>
