@@ -37,6 +37,7 @@
     "build": "npm run barrels && tsup && node scripts/check-entry-isolation.mjs",
     "typecheck": "npm run barrels && tsc --noEmit",
     "check:levels": "node scripts/check-levels.mjs",
+    "check:readme": "npm run barrels && node scripts/check-readme.mjs",
     "test": "jest",
     "site": "vite",
     "build-site": "vite build",

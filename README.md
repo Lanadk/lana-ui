@@ -113,6 +113,7 @@ npm run site             # local catalogue (site/), http://localhost:5173
 npm test                 # jest
 npm run typecheck
 npm run check:levels     # no component imports a higher level
+npm run check:readme     # the examples of this file compile
 npm run build            # dist/ (ESM + .d.ts) and a check that lana-ui does not import MUI
 ```
 
