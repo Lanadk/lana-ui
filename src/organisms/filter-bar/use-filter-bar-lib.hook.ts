@@ -18,6 +18,7 @@ function parseDefaultQuery(
 ) {
     let activeId: string | null = null;
     const activeFieldFilters: Record<string, ActiveFieldFilter> = {};
+    const originalValues: Record<string, unknown> = {};
     const visibleFields: string[] = [];
 
     const firstOrder = defaultQuery.orderBy?.[0];
@@ -36,11 +37,8 @@ function parseDefaultQuery(
     }
 
     for (const { field, operator, value } of whereConditions(defaultQuery.where)) {
-        activeFieldFilters[field] = {
-            operator,
-            value: String(value),
-            ...(typeof value === "string" ? {} : { originalValue: value }),
-        };
+        activeFieldFilters[field] = { operator, value: String(value) };
+        originalValues[field] = value;
 
         if (!visibleFields.includes(field)) {
             visibleFields.push(field);
@@ -50,6 +48,7 @@ function parseDefaultQuery(
     return {
         activeId,
         activeFieldFilters,
+        originalValues,
         visibleFields,
     };
 }
@@ -73,6 +72,7 @@ export function useFilterBar(props: FilterBarProps) {
     const [activeFieldFilters, setActiveFieldFilters] = useState<Record<string, ActiveFieldFilter>>(
         initialState.activeFieldFilters
     );
+    const [originalValues, setOriginalValues] = useState(initialState.originalValues);
     const [visibleFields, setVisibleFields] = useState<string[]>(initialState.visibleFields);
 
     // only useful in manual mode (the state is always kept, without updating it in an effect)
@@ -86,13 +86,7 @@ export function useFilterBar(props: FilterBarProps) {
         setActiveFieldFilters((prev) => {
             const next = { ...prev };
             if (value === null) delete next[field];
-            else {
-                const previous = prev[field];
-                // Keep the original type when the displayed value is unchanged or restored.
-                next[field] = previous && "originalValue" in previous
-                    ? { ...value, originalValue: previous.originalValue }
-                    : value;
-            }
+            else next[field] = value;
             return next;
         });
     }, []);
@@ -111,8 +105,8 @@ export function useFilterBar(props: FilterBarProps) {
     }, []);
 
     const draftQuery = useMemo(
-        () => buildQuery(activeId, sortOptions, activeFieldFilters),
-        [activeId, sortOptions, activeFieldFilters]
+        () => buildQuery(activeId, sortOptions, activeFieldFilters, originalValues),
+        [activeId, sortOptions, activeFieldFilters, originalValues]
     );
 
     const onQueryChangeRef = useRef(onQueryChange);
@@ -164,6 +158,7 @@ export function useFilterBar(props: FilterBarProps) {
     const reset = useCallback(() => {
         setActiveId(initialState.activeId);
         setActiveFieldFilters(initialState.activeFieldFilters);
+        setOriginalValues(initialState.originalValues);
         setVisibleFields(initialState.visibleFields);
 
         // Applied at once: the bar and the results of the page must agree.

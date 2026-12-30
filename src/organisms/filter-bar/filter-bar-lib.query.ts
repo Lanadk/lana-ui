@@ -3,7 +3,9 @@ import type { FilterBarQuery, SortDirection, SortOption, ActiveFieldFilter } fro
 export function buildQuery(
     activeId: string | null,
     sortOptions: SortOption[],
-    activeFieldFilters: Record<string, ActiveFieldFilter>
+    activeFieldFilters: Record<string, ActiveFieldFilter>,
+    /** Typed values of the default query, by field: inputs only hold text. */
+    originalValues: Record<string, unknown> = {},
 ): FilterBarQuery {
     const orderBy: Record<string, SortDirection>[] = [];
 
@@ -15,7 +17,7 @@ export function buildQuery(
     const conditions = Object.entries(activeFieldFilters)
         .filter(([, f]) => f.value.trim() !== "")
         .map(([field, f]) => {
-            const value = "originalValue" in f && String(f.originalValue) === f.value ? f.originalValue : f.value;
+            const value = field in originalValues && String(originalValues[field]) === f.value ? originalValues[field] : f.value;
             return { [field]: { [f.operator]: value } };
         });
 

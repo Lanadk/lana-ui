@@ -22,8 +22,6 @@ export interface FilterField {
 export interface ActiveFieldFilter {
     operator: string;
     value: string;
-    /** Original typed value from defaultQuery, if different from the input's string representation. */
-    originalValue?: unknown;
 }
 
 export interface FilterBarQuery {

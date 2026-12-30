@@ -113,6 +113,18 @@ describe("FilterBarLib — numeric defaults", () => {
         expect(apply).toBeDisabled();
     });
 
+    it("keeps the original type when a removed default filter is typed again", async () => {
+        const onDraftChange = jest.fn();
+        const query: FilterBarQuery = { orderBy: [], where: { count: { equals: 5 } } };
+        render(<FilterBarLib filterFields={fields} defaultQuery={query} applyMode="manual" onDraftChange={onDraftChange} onQueryChange={jest.fn()} />);
+        await userEvent.clear(screen.getByLabelText("Value for “Count”"));
+        await userEvent.click(screen.getByRole("button", { name: "+ Add a filter" }));
+        await userEvent.click(screen.getByText("Count"));
+        await userEvent.type(screen.getByLabelText("Value for “Count”"), "5");
+        expect(onDraftChange).toHaveBeenLastCalledWith(query);
+        expect(screen.getByRole("button", { name: "Apply" })).toBeDisabled();
+    });
+
     it("emits the original numeric types in automatic mode", () => {
         const onQueryChange = jest.fn();
         render(<FilterBarLib sortOptions={SORTS} filterFields={fields} defaultQuery={defaultQuery} onQueryChange={onQueryChange} />);
