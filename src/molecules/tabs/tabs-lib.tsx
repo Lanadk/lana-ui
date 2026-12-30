@@ -32,16 +32,6 @@ interface TabsLibProps {
     fullWidth?: boolean;
 }
 
-/** Attributes of the panel tied to a tab (to set on the content container). */
-export function tabPanelProps(idPrefix: string, id: string) {
-    return {
-        role: "tabpanel" as const,
-        id: `${idPrefix}-panel-${id}`,
-        "aria-labelledby": `${idPrefix}-tab-${id}`,
-        tabIndex: 0,
-    };
-}
-
 /**
  * Accessible tab list (ARIA "tabs" pattern): a single tab in
  * the tab order, left/right arrows, Home/End to switch

@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useState } from "react";
 
 /** Is the content of an area wider than the area? Followed when either changes size. */

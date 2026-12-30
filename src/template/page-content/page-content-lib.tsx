@@ -1,5 +1,3 @@
-"use client"
-
 import React from 'react';
 import { cn } from "@/_core/utils/cn";
 

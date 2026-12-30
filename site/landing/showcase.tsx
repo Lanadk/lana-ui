@@ -11,7 +11,8 @@ import { ProportionBarLib } from "@/molecules/proportion-bar/proportion-bar-lib"
 import { RadioCardsLib } from "@/molecules/radio-cards/radio-cards-lib";
 import { RangeStepperLib } from "@/molecules/range-stepper/range-stepper-lib";
 import { SelectLib } from "@/molecules/select/select-lib";
-import { TabsLib, tabPanelProps } from "@/molecules/tabs/tabs-lib";
+import { tabPanelProps } from "@/molecules/tabs/tab-panel-props";
+import { TabsLib } from "@/molecules/tabs/tabs-lib";
 import { LazyLineChartLib } from "@/organisms/chart/lazy-charts";
 import { ConversationLib } from "@/organisms/conversation/conversation-lib";
 import { useNotifications } from "@/organisms/notification/notification-lib";

@@ -43,8 +43,6 @@ export function Page() {
 }
 ```
 
-Modules are marked `"use client"`: they can also be imported from a Server Component (Next.js App Router).
-
 ### Charts
 
 Charts have their own entry point, so that `lana-ui` alone does not bundle MUI:
@@ -84,6 +82,12 @@ import { ThemeSwitcherLib } from "lana-ui";
 ```
 
 Every component accepts `className`, merged with its own classes (yours win).
+
+## Server Components
+
+With Next.js, components are used as is in a Server Component: those that need the browser carry `"use client"`. The others (`BadgeLib`, `KpiCardLib`, `AnchorSectionBlockLib`…) are rendered on the server and send no JavaScript.
+
+The helpers can be called on the server too: `cn`, `getInitials`, `splitMatches`, `applyFilterBarQueryClient`, `tabPanelProps`, `gridColsClass`, and the default heights of the charts. The labels (`LANA_LABELS_FR`) can be given to `LanaUIProvider` from the server, but not read there.
 
 ## Labels and locale
 

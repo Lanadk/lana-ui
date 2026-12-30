@@ -23,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Breaking:** `FilterGroupLib` puts `className` on the group, like the other components, and no longer on the container of the controls ([#18]).
 - A Tailwind class in `className` replaces the component's own class for the same property (`p-2` over `p-5`), in every component ([#18]).
 - `CodeViewerLib` downloads the grammar of its language only: 27 kB instead of 319 kB (compressed) for the component. The code shows at once, its colors follow ([#39]).
+- Only the components that need the browser carry `"use client"`: the others are rendered on the server without sending JavaScript, and accept an icon there. `cn`, `tabPanelProps`, `gridColsClass` and the default chart heights can be called in a Server Component ([#38]).
 
 ### Deprecated
 
@@ -193,6 +194,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#29]: https://github.com/Lanadk/lana-ui/issues/29
 [#33]: https://github.com/Lanadk/lana-ui/issues/33
 [#34]: https://github.com/Lanadk/lana-ui/issues/34
+[#38]: https://github.com/Lanadk/lana-ui/issues/38
 [#39]: https://github.com/Lanadk/lana-ui/issues/39
 [#40]: https://github.com/Lanadk/lana-ui/issues/40
 [#47]: https://github.com/Lanadk/lana-ui/issues/47

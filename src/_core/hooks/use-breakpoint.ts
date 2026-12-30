@@ -1,3 +1,5 @@
+"use client";
+
 import { useMediaQuery } from "@/_core/hooks/use-media-query";
 
 /**

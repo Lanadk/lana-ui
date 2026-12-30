@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { TabsLib, tabPanelProps, TabsLibVariant } from "@/molecules/tabs/tabs-lib";
+import { tabPanelProps } from "@/molecules/tabs/tab-panel-props";
+import { TabsLib, TabsLibVariant } from "@/molecules/tabs/tabs-lib";
 import { SpanLib } from "@/atoms/span/span-lib";
 
 const DEMO_TABS = [

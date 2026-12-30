@@ -5,7 +5,8 @@
 
 export { BarChartLib, type BarChartDatum, type BarChartDatasetRow, type BarChartSeriesConfig, type BarChartLibProps } from "./organisms/chart/bar-chart/bar-chart-lib";
 export { StackedBarChartLib, type StackedBarDatum, type StackedBarSeriesConfig } from "./organisms/chart/bar-chart/stacked-bar-chart-lib";
-export { ChartLoadingFrameLib, CHART_DEFAULT_HEIGHT, SCATTER_DEFAULT_HEIGHT, RADAR_DEFAULT_HEIGHT, LazyBarChartLib, LazyStackedBarChartLib, LazyLineChartLib, LazyDashedLineChartLib, LazyPieChartLib, LazyDonutChartLib, LazyScatterChartLib, LazyRadarChartLib } from "./organisms/chart/lazy-charts";
+export { CHART_DEFAULT_HEIGHT, SCATTER_DEFAULT_HEIGHT, RADAR_DEFAULT_HEIGHT } from "./organisms/chart/chart-heights";
+export { ChartLoadingFrameLib, LazyBarChartLib, LazyStackedBarChartLib, LazyLineChartLib, LazyDashedLineChartLib, LazyPieChartLib, LazyDonutChartLib, LazyScatterChartLib, LazyRadarChartLib } from "./organisms/chart/lazy-charts";
 export { DashedLineChartLib, type DashedLineDatum, type DashedLineDatasetRow, type DashedLineSeriesConfig } from "./organisms/chart/line-chart/dashed-line-chart-lib";
 export { LineChartLib, type LineChartDatum, type LineChartDatasetRow, type LineChartSeriesConfig } from "./organisms/chart/line-chart/line-chart-lib";
 export { DonutChartLib, type DonutChartDatum } from "./organisms/chart/pie-chart/donut-chart-lib";

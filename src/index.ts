@@ -63,7 +63,8 @@ export { SkeletonCardsLib, type SkeletonCardsLibProps } from "./molecules/skelet
 export { StatusBannerLib, type StatusBannerAction, type StatusBannerLibProps } from "./molecules/status-banner/status-banner-lib";
 export { StepListLib, type StepListLibProps } from "./molecules/step-list/step-list-lib";
 export { StepperLib, type StepperLibProps } from "./molecules/stepper/stepper-lib";
-export { tabPanelProps, TabsLib, type TabLibItem, type TabsLibVariant } from "./molecules/tabs/tabs-lib";
+export { tabPanelProps } from "./molecules/tabs/tab-panel-props";
+export { TabsLib, type TabLibItem, type TabsLibVariant } from "./molecules/tabs/tabs-lib";
 export { TargetTotalLib, type TargetTotalLibProps } from "./molecules/target-total/target-total-lib";
 export { ThemeSwitcherLib, type ThemeSwitcherTheme, type ThemeSwitcherLibProps } from "./molecules/theme-switcher/theme-switcher-lib";
 export { ThresholdBarsLib, type ThresholdBar, type ThresholdBarsLibProps } from "./molecules/threshold-bars/threshold-bars-lib";

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-// Not the package root: it holds the grammars of 300 languages. Here, the one of `language` is downloaded when needed.
-import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism-async-light";
-import vscDarkPlus from "react-syntax-highlighter/dist/esm/styles/prism/vsc-dark-plus";
+// The async build: the highlighter and the grammar of `language` are downloaded when needed.
+import { PrismAsyncLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { ErrorStateLib } from "@/molecules/error-state/error-state-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { scrollBehavior } from "@/_core/utils/scroll-behavior";
