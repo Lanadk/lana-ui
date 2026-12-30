@@ -10,6 +10,7 @@ import { useChartValueFormatter } from "@/organisms/chart/theme/chart-number-for
 import { type ChartColorByLabel, withLabelColors } from "@/organisms/chart/theme/chart-colors";
 
 export type PieChartDatum = {
+    id?: string | number;
     label: string;
     value: number;
     color?: string;
@@ -24,6 +25,10 @@ export interface PieChartLibProps {
     emptyLabel?: string;
     className?: string;
     showLegend?: boolean;
+    /** Radius of the hole, in px: a donut (see `DonutChartLib`). */
+    innerRadius?: number;
+    /** Outer radius, in px (default: the available space). */
+    outerRadius?: number;
     /** Color specific to each slice's label (otherwise the palette). */
     colorByLabel?: ChartColorByLabel;
 }
@@ -37,6 +42,8 @@ export const PieChartLib: React.FC<PieChartLibProps> = ({
                                                             emptyLabel,
                                                             className,
                                                             showLegend = true,
+                                                            innerRadius,
+                                                            outerRadius,
                                                             colorByLabel,
                                                         }) => {
     const formatValue = useChartValueFormatter();
@@ -61,6 +68,8 @@ export const PieChartLib: React.FC<PieChartLibProps> = ({
                     {
                         data: seriesWithColors,
                         valueFormatter: (part: { value: number }) => formatValue(part.value),
+                        ...(outerRadius === undefined ? {} : { outerRadius }),
+                        ...(innerRadius ? { innerRadius, paddingAngle: 2, cornerRadius: 4 } : {}),
                     },
                 ]}
                 hideLegend

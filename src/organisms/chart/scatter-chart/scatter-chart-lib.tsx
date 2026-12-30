@@ -11,7 +11,9 @@ import { ChartContainerLib } from "@/organisms/chart/wrapper/chart-container-lib
 import {
     axisTextColor,
     cartesianChartSx,
+    axisTextStyles,
     chartTooltipSlotProps,
+    X_AXIS_HEIGHT,
 } from "@/organisms/chart/theme/chart.config";
 import {defaultChartColors} from "@/organisms/chart/theme/chart-default-theme";
 import { useChartValueFormatter } from "@/organisms/chart/theme/chart-number-format";
@@ -189,21 +191,8 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
                         min: xMin,
                         max: xMax,
                         valueFormatter: tickFormatter(xSuffix),
-                        // MUI adds 20px to the default height (25px) when
-                        // a `label` is given, i.e. 45px for TWO lines of
-                        // text (ticks + unit label) — too tight combined
-                        // with the overflow: hidden container, the unit label
-                        // got cut.
-                        height: 36,
-                        tickLabelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
-                            fontSize: 12,
-                        },
-                        labelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
-                        },
+                        height: X_AXIS_HEIGHT,
+                        ...axisTextStyles,
                     },
                 ]}
                 yAxis={[
@@ -226,16 +215,11 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
                         // rotated unit label. With named ticks,
                         // just enough for a short label: the rest goes to the drawing.
                         width: yLabel ? 80 : yTicks ? 28 : 55,
+                        ...axisTextStyles,
                         tickLabelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
-                            fontSize: 12,
+                            ...axisTextStyles.tickLabelStyle,
                             // Row labels laid along the axis: they only take one line of width.
                             ...(yTicks ? { angle: -90, textAnchor: "middle" } : {}),
-                        },
-                        labelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
                         },
                     },
                 ]}

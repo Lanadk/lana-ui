@@ -10,12 +10,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - `SpinnerLib`: `label` says what is loading, `decorative` hides the spinner next to a visible text ([#34]).
 - `TableLib`: `ariaLabel` names the table ([#34]).
+- `LineChartLib`: `dashed` draws dashed lines, with `markers` too. `PieChartLib`: `innerRadius` and `outerRadius`. `StackedBarChartLib`: `colorByLabel` ([#14]).
 
 ### Changed
 
 - The public API is now an explicit list. Components, the types of their props and the documented helpers are still exported; only the internal names below are not ([#20]).
 - **Breaking** (types): `ButtonLib` without `text` requires `ariaLabel`; its icon is hidden from screen readers ([#4]).
 - **Breaking** (types): an object that implements the whole `LanaLabels` interface must provide `table.region` and no longer has `codeBlock`.
+
+### Deprecated
+
+- `DashedLineChartLib`, `LazyDashedLineChartLib` and the `DashedLine…` types: use `LineChartLib` or `LazyLineChartLib` with `dashed` ([#14]).
 
 ### Removed
 
@@ -164,6 +169,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#11]: https://github.com/Lanadk/lana-ui/issues/11
 [#12]: https://github.com/Lanadk/lana-ui/issues/12
 [#13]: https://github.com/Lanadk/lana-ui/issues/13
+[#14]: https://github.com/Lanadk/lana-ui/issues/14
 [#16]: https://github.com/Lanadk/lana-ui/issues/16
 [#17]: https://github.com/Lanadk/lana-ui/issues/17
 [#20]: https://github.com/Lanadk/lana-ui/issues/20
