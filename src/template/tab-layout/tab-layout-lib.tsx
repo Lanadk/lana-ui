@@ -1,26 +1,20 @@
 "use client";
 
 import React from "react";
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
+import { LayoutHeaderLib, type LayoutHeaderProps } from "@/template/_internal/layout-header-lib";
 import { BaseLayoutLib } from "@/template/base-layout/base-layout-lib";
 import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
 import { TabSectionProvider } from "@/organisms/tab-section/tab-section-provider";
 import { TabBarLib } from "@/organisms/tab-section/tab-bar-lib";
 
-interface TabLayoutLibProps {
-    /** Title shown in the PageHeaderLib (without `header`) */
-    title?: string;
-    /** Subtitle shown in the PageHeaderLib (without `header`) */
-    subtitle?: string;
-    /** Custom header, always visible above the tabs */
-    header?: React.ReactNode;
+type TabLayoutLibProps = LayoutHeaderProps & {
     /** Sections, one per tab */
     sections: AnchorSection[];
     /** Accessible name of the tab bar (default: "Sections") */
     tabsLabel?: string;
     /** Content: one `TabPanelLib` per section, same `id` */
     children: React.ReactNode;
-}
+};
 
 /**
  * TabLayoutLib
@@ -35,15 +29,11 @@ interface TabLayoutLibProps {
  *     ))}
  *   </TabLayoutLib>
  */
-export function TabLayoutLib({ title, subtitle, header, sections, tabsLabel, children }: TabLayoutLibProps) {
+export function TabLayoutLib({ sections, tabsLabel, children, ...header }: TabLayoutLibProps) {
     return (
         <TabSectionProvider ids={sections.map((s) => s.id)}>
             <BaseLayoutLib>
-                {header ?? (
-                    <div className="border-b border-main pb-6 mb-8">
-                        <PageHeaderLib title={title!} subtitle={subtitle} />
-                    </div>
-                )}
+                <LayoutHeaderLib {...header} />
 
                 <TabBarLib sections={sections} label={tabsLabel} />
                 {children}

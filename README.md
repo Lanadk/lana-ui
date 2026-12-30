@@ -129,7 +129,7 @@ A component only imports from its own level or a lower one, `_core/` being the l
 
 Names: every visual component ends in `Lib`. Its file has the same name in kebab-case (`AnchorSpacerLib` in `anchor-spacer-lib.tsx`), with `.test` and `.constants` for its tests and demos, and its folder drops the suffix (`avatar/` for `AvatarLib`); components of one family share a folder. Providers, hooks and functions have no suffix (`LanaUIProvider`, `useBreakpoint`, `gridColsClass`). A renamed component keeps its old name as a `@deprecated` alias for one version.
 
-The entry points `src/index.ts` and `src/charts.ts` are generated (`npm run barrels`): every module of `src/` except demos, tests and constants is exported; those of `organisms/chart/` go to `lana-ui/charts`.
+The entry points `src/index.ts` and `src/charts.ts` are generated (`npm run barrels`): every module of `src/` except demos, tests, constants and `_internal/` folders is exported; those of `organisms/chart/` go to `lana-ui/charts`.
 
 Each component has its `demo.tsx`, opened by the catalogue (`?page=<folder>`). A new component is also added to the grid (`site/catalogue/catalog-page.tsx`) and to its previews (`component-previews.tsx`).
 

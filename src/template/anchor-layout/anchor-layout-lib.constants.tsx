@@ -172,7 +172,7 @@ export default function StatisticsLayout({ children }: { children: React.ReactNo
 }`;
 
 const CODE_ANCHOR_SECTION_BLOCK = `
-<AnchorSectionBlock
+<AnchorSectionBlockLib
     id="demographics"
     title="Audience profile"
     description="Age, gender, regional breakdown."
@@ -180,7 +180,7 @@ const CODE_ANCHOR_SECTION_BLOCK = `
     cols={4}
 >
     {/* blocks here */}
-</AnchorSectionBlock>`;
+</AnchorSectionBlockLib>`;
 
 const CODE_ANCHOR_NAV = `
 <AnchorSectionProvider initialId={sections[0].id}>
@@ -193,13 +193,13 @@ const CODE_ANCHOR_MENU = `
 </AnchorLayoutLib>`;
 
 const CODE_ANCHOR_LAYOUT_FIX_HEADER = `
-<AnchorLayoutFixHeader
+<AnchorLayoutLib
     header={<MyHeader />}
     fixedBar={<FilterBarLib ... />}
     sections={SECTIONS}
 >
     {children}
-</AnchorLayoutFixHeader>`;
+</AnchorLayoutLib>`;
 
 //Section export
 export const getAnchorLayoutSections = () => [
@@ -228,8 +228,8 @@ export const getAnchorLayoutSections = () => [
         component: <AnchorMenuDemo />,
     },
     {
-        title: "AnchorLayoutFixHeader — Variant with a custom header and a fixed bar",
-        description: "Like AnchorLayoutLib, with a customizable header and a bar (fixedBar) above the content. Useful for a page with a rich header.",
+        title: "AnchorLayoutLib — Custom header and bar above the content",
+        description: "The header prop replaces the title and subtitle, and fixedBar puts a bar (search, filters) above the content. Without sections, the side nav disappears.",
         code: CODE_ANCHOR_LAYOUT_FIX_HEADER,
         component: <WireframeAnchorLayoutFixHeader />,
     },

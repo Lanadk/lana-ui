@@ -1,32 +1,27 @@
 "use client";
 
-import {AnchorSpacerLib} from "@/organisms/anchor-section/anchor-spacer-lib";
 import React from "react";
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import {AnchorSectionProvider} from "@/organisms/anchor-section/anchor-section-provider";
-import {AnchorSection} from "@/organisms/anchor-section/anchor.types";
-import {AnchorNavLib} from "@/organisms/anchor-section/anchor-nav-lib";
-import {AnchorMenuLib} from "@/organisms/anchor-section/anchor-menu-lib";
-import {BaseLayoutLib} from "@/template/base-layout/base-layout-lib";
+import { AnchorMenuLib } from "@/organisms/anchor-section/anchor-menu-lib";
+import { AnchorNavLib } from "@/organisms/anchor-section/anchor-nav-lib";
+import { AnchorSectionProvider } from "@/organisms/anchor-section/anchor-section-provider";
+import { AnchorSpacerLib } from "@/organisms/anchor-section/anchor-spacer-lib";
+import type { AnchorSection } from "@/organisms/anchor-section/anchor.types";
+import { LayoutHeaderLib, type LayoutHeaderProps } from "@/template/_internal/layout-header-lib";
+import { BaseLayoutLib } from "@/template/base-layout/base-layout-lib";
 
-interface AnchorLayoutLibProps {
-    /** Title shown in the PageHeaderLib */
-    title?: string;
-    /** Subtitle shown in the PageHeaderLib */
-    subtitle?: string;
-    /** Header custom */
-    header?: React.ReactNode;
-    /** Sections for the anchor nav */
+export type AnchorLayoutLibProps = LayoutHeaderProps & {
+    /** Sections for the anchor nav (no nav when empty) */
     sections: AnchorSection[];
     /** Label above the nav (default: "Sections") */
     navLabel?: string;
     /** Below xl, where the side nav disappears: a table of contents in a sticky bar. */
     mobileMenu?: boolean;
+    /** Bar above the content, next to the nav (search, filters…) */
+    fixedBar?: React.ReactNode;
     children: React.ReactNode;
-}
+};
 
 /**
- * AnchorLayoutLib
  * Generic template: full-width header + sticky anchor nav + content.
  *
  * Usage:
@@ -34,38 +29,33 @@ interface AnchorLayoutLibProps {
  *     {children}
  *   </AnchorLayoutLib>
  *
- *   <AnchorLayoutLib title="Profile" subtitle="..." sections={PROFILE_SECTIONS}>
+ *   <AnchorLayoutLib header={<ProfileHeader … />} sections={PROFILE_SECTIONS} mobileMenu>
  *     {children}
  *   </AnchorLayoutLib>
  */
-export const AnchorLayoutLib: React.FC<AnchorLayoutLibProps> = ({
-                                                                    title,
-                                                                    subtitle,
-                                                                    sections,
-                                                                    header,
-                                                                    navLabel,
-                                                                    mobileMenu = false,
-                                                                    children,
-                                                                }: AnchorLayoutLibProps) => {
+export function AnchorLayoutLib({ sections, navLabel, mobileMenu = false, fixedBar, children, ...header }: AnchorLayoutLibProps) {
+    const hasNav = sections.length > 0;
     return (
         <AnchorSectionProvider initialId={sections[0]?.id}>
             <BaseLayoutLib>
-                {/* Header — soit custom, soit PageHeaderLib */}
-                {header ?? (
-                    <div className="border-b border-main pb-6 mb-8">
-                        <PageHeaderLib title={title!} subtitle={subtitle} />
-                    </div>
-                )}
+                <LayoutHeaderLib {...header} />
 
-                {mobileMenu && <AnchorMenuLib sections={sections} label={navLabel} />}
+                {mobileMenu && hasNav && <AnchorMenuLib sections={sections} label={navLabel} />}
 
-                {/* ── Two columns: sticky anchor nav + content ── */}
+                {/* Two columns: sticky anchor nav + content */}
                 <div className="flex gap-8 items-start">
-                    <aside className="hidden xl:block w-52 shrink-0 sticky top-8 self-start max-h-[calc(100vh-4rem)] overflow-y-auto">
-                        <AnchorNavLib sections={sections} label={navLabel} />
-                    </aside>
+                    {hasNav && (
+                        <aside className="hidden xl:block w-52 shrink-0 sticky top-8 self-start max-h-[calc(100vh-4rem)] overflow-y-auto">
+                            <AnchorNavLib sections={sections} label={navLabel} />
+                        </aside>
+                    )}
 
                     <div className="flex-1 min-w-0">
+                        {fixedBar && (
+                            <div className="border-b border-main pb-3 mb-4 sm:py-3 sm:mb-6">
+                                {fixedBar}
+                            </div>
+                        )}
                         {children}
                         <AnchorSpacerLib sections={sections} />
                     </div>
@@ -73,7 +63,7 @@ export const AnchorLayoutLib: React.FC<AnchorLayoutLibProps> = ({
             </BaseLayoutLib>
         </AnchorSectionProvider>
     );
-};
+}
 
 /** @deprecated Renamed `AnchorLayoutLib`. */
 export const AnchorLayout = AnchorLayoutLib;
