@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-30
+
+A lighter library, usable in Server Components, with a public API limited to what is documented.
+
+To upgrade from 1.0.0, let TypeScript guide you: it reports the removed names and the icon-only buttons without a name. Then check three things by hand:
+
+- a `className` given to `FilterGroupLib` now applies to the whole group;
+- a rule of yours for `.theme-switching` can go, the library has it;
+- a test that replaces `react-syntax-highlighter` must provide `PrismAsyncLight` instead of `Prism`.
+
 ### Added
 
 - `SpinnerLib`: `label` says what is loading, `decorative` hides the spinner next to a visible text ([#34]).
@@ -46,6 +56,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Accessibility ([#34]): `SpinnerLib` says that something is loading; `FilterGroupLib` ties its label to its controls; `AnchorNavLib` marks the current link and lets Ctrl or Cmd + click open a tab; `TableLib` scrolls with the keyboard when it is wider than the screen, and ties its cells to their headers; the colors of `ScatterChartLib` are chosen with buttons, no longer with tabs without a panel; periods of `TimelineLib`, badges of `OrgChartLib` and areas of `CodeViewerLib` are always read; `AnchorNavLib` and `CodeViewerLib` no longer scroll smoothly when animations are refused.
 - `cn` keeps the library's text sizes next to a color: `text-main` removed `text-caption` ([#18]).
 - `ThemeSwitcherLib`: the rule that stops transitions while the theme changes ships with the styles. Without a copy in the app, each element faded at its own speed ([#40]).
+- `CardItem` (3D card) follows its `translate` and `rotate` props when they change.
 
 ## [1.0.0] - 2026-12-30
 
@@ -164,7 +175,8 @@ First stable version. To upgrade from 0.5.0, rename the components listed under 
 
 First version of this library: React 19 and Tailwind CSS v4 components, optional MUI X charts in `lana-ui/charts`, and the `npx lana-ui init` command. Earlier versions on npm (0.0.x and 0.1.x) are not covered here.
 
-[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Lanadk/lana-ui/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Lanadk/lana-ui/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/Lanadk/lana-ui/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Lanadk/lana-ui/compare/v0.3.1...v0.4.0
