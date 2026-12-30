@@ -11,13 +11,13 @@ describe("operatorsFor", () => {
         ]);
         expect(operatorsFor("date")).toEqual([
             { value: "equals", label: "equals" },
-            { value: "gte", label: "after" },
-            { value: "lte", label: "before" },
+            { value: "gte", label: "on or after" },
+            { value: "lte", label: "on or before" },
         ]);
         expect(operatorsFor("number")).toEqual([
             { value: "equals", label: "equals" },
-            { value: "gte", label: "greater than" },
-            { value: "lte", label: "less than" },
+            { value: "gte", label: "at least" },
+            { value: "lte", label: "at most" },
         ]);
         expect(operatorsFor("enum")).toEqual([{ value: "equals", label: "equals" }]);
         expect(operatorsFor("select")).toEqual([{ value: "equals", label: "equals" }]);
@@ -25,6 +25,8 @@ describe("operatorsFor", () => {
 
     it("given labels", () => {
         expect(operatorsFor("number", LANA_LABELS_FR.filterBar.operators).map((o) => o.label))
-            .toEqual(["égal à", "supérieur à", "inférieur à"]);
+            .toEqual(["égal à", "au moins", "au plus"]);
+        expect(operatorsFor("date", LANA_LABELS_FR.filterBar.operators).map((o) => o.label))
+            .toEqual(["égal à", "à partir du", "jusqu’au"]);
     });
 });

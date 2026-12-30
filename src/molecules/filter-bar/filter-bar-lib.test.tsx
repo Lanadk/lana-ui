@@ -1,7 +1,7 @@
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { FilterField, SortOption } from "@/_core/filtering/filter-bar.types";
+import type { FilterBarQuery, FilterField, SortOption } from "@/_core/filtering/filter-bar.types";
 import { LANA_LABELS_FR } from "@/_core/i18n/lana-labels";
 import { LanaUIProvider } from "@/_core/i18n/lana-ui-provider";
 import { FilterBarLib } from "@/molecules/filter-bar/filter-bar-lib";
@@ -68,5 +68,54 @@ describe("FilterBarLib — accessibility", () => {
         expect(screen.getByText("Texte")).toBeInTheDocument();
         expect(screen.getAllByText("Liste")).toHaveLength(2);
         expect(screen.queryByText("string")).not.toBeInTheDocument();
+    });
+});
+
+
+describe("FilterBarLib — numeric defaults", () => {
+    const fields: FilterField[] = [
+        { field: "amount", label: "Amount", type: "number" },
+        { field: "count", label: "Count", type: "number" },
+        { field: "date", label: "Date", type: "date" },
+    ];
+    const defaultQuery: FilterBarQuery = {
+        orderBy: [],
+        where: { AND: [{ amount: { gte: 20 } }, { count: { equals: 0 } }, { date: { lte: "2026-12-30" } }] },
+    };
+
+    it("shows a numeric default in manual mode without a spurious pending change", async () => {
+        const onDraftChange = jest.fn();
+        const onQueryChange = jest.fn();
+        render(<FilterBarLib sortOptions={SORTS} filterFields={fields} defaultQuery={defaultQuery} applyMode="manual" onDraftChange={onDraftChange} onQueryChange={onQueryChange} />);
+        const apply = screen.getByRole("button", { name: "Apply" });
+        const amount = screen.getByLabelText("Value for “Amount”");
+        expect(amount).toHaveValue("20");
+        expect(screen.getByLabelText("Value for “Count”")).toHaveValue("0");
+        expect(screen.getByLabelText("Value for “Date”")).toHaveValue("2026-12-30");
+        expect(apply).toBeDisabled();
+        expect(onDraftChange).toHaveBeenLastCalledWith(defaultQuery);
+        expect(onQueryChange).not.toHaveBeenCalled();
+
+        // The operator changes, not the numeric value from the default query.
+        await userEvent.selectOptions(screen.getByRole("combobox", { name: "Operator for “Amount”" }), "lte");
+        const changed: FilterBarQuery = { ...defaultQuery, where: { AND: [{ amount: { lte: 20 } }, { count: { equals: 0 } }, { date: { lte: "2026-12-30" } }] } };
+        expect(apply).toBeEnabled();
+        expect(onDraftChange).toHaveBeenLastCalledWith(changed);
+        await userEvent.click(apply);
+        expect(onQueryChange).toHaveBeenLastCalledWith(changed);
+
+        // User-entered values continue to be strings. Returning to the same text
+        // restores the original numeric default, rather than changing its type.
+        fireEvent.change(amount, { target: { value: "100" } });
+        expect(onDraftChange).toHaveBeenLastCalledWith({ ...changed, where: { AND: [{ amount: { lte: "100" } }, { count: { equals: 0 } }, { date: { lte: "2026-12-30" } }] } });
+        fireEvent.change(amount, { target: { value: "20" } });
+        expect(onDraftChange).toHaveBeenLastCalledWith(changed);
+        expect(apply).toBeDisabled();
+    });
+
+    it("emits the original numeric types in automatic mode", () => {
+        const onQueryChange = jest.fn();
+        render(<FilterBarLib sortOptions={SORTS} filterFields={fields} defaultQuery={defaultQuery} onQueryChange={onQueryChange} />);
+        expect(onQueryChange).toHaveBeenLastCalledWith(defaultQuery);
     });
 });
