@@ -1,15 +1,15 @@
 "use client";
 
-import {AnchorSpacer} from "@/organisms/anchor-section/anchor-spacer";
+import {AnchorSpacerLib} from "@/organisms/anchor-section/anchor-spacer-lib";
 import React from "react";
 import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import {AnchorSectionProvider} from "@/organisms/anchor-section/anchor-section-provider";
 import {AnchorSection} from "@/organisms/anchor-section/anchor.types";
 import {AnchorNavLib} from "@/organisms/anchor-section/anchor-nav-lib";
 import {AnchorMenuLib} from "@/organisms/anchor-section/anchor-menu-lib";
-import {BaseLayout} from "@/template/base-layout/base-layout-lib";
+import {BaseLayoutLib} from "@/template/base-layout/base-layout-lib";
 
-interface AnchorLayoutProps {
+interface AnchorLayoutLibProps {
     /** Title shown in the PageHeaderLib */
     title?: string;
     /** Subtitle shown in the PageHeaderLib */
@@ -38,7 +38,7 @@ interface AnchorLayoutProps {
  *     {children}
  *   </AnchorLayoutLib>
  */
-export const AnchorLayout: React.FC<AnchorLayoutProps> = ({
+export const AnchorLayoutLib: React.FC<AnchorLayoutLibProps> = ({
                                                                     title,
                                                                     subtitle,
                                                                     sections,
@@ -46,10 +46,10 @@ export const AnchorLayout: React.FC<AnchorLayoutProps> = ({
                                                                     navLabel,
                                                                     mobileMenu = false,
                                                                     children,
-                                                                }: AnchorLayoutProps) => {
+                                                                }: AnchorLayoutLibProps) => {
     return (
         <AnchorSectionProvider initialId={sections[0]?.id}>
-            <BaseLayout>
+            <BaseLayoutLib>
                 {/* Header — soit custom, soit PageHeaderLib */}
                 {header ?? (
                     <div className="border-b border-main pb-6 mb-8">
@@ -67,10 +67,13 @@ export const AnchorLayout: React.FC<AnchorLayoutProps> = ({
 
                     <div className="flex-1 min-w-0">
                         {children}
-                        <AnchorSpacer sections={sections} />
+                        <AnchorSpacerLib sections={sections} />
                     </div>
                 </div>
-            </BaseLayout>
+            </BaseLayoutLib>
         </AnchorSectionProvider>
     );
 };
+
+/** @deprecated Renamed `AnchorLayoutLib`. */
+export const AnchorLayout = AnchorLayoutLib;

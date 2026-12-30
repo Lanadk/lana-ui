@@ -171,7 +171,7 @@
         color: var(--lana-accent);
     }
 
-    /* TabLayout tab bar (TabBarLib): same colors as AnchorLayout's side
+    /* TabLayoutLib tab bar (TabBarLib): same colors as AnchorLayoutLib's side
        nav. On small screens, it scrolls horizontally
        (finger, trackpad, Shift + wheel) without a visible scrollbar. Nothing
        overflows vertically: the active tab's underline is an inset
@@ -431,7 +431,7 @@
     .target-total__text { display: block; margin-top: 2px; font-size: 12px; }
     .target-total__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* Sections (subtopics) of a TabLayout tab: gap carried by the
+    /* Sections (subtopics) of a TabLayoutLib tab: gap carried by the
        container, independent of the sections' margins. */
     .tab-panel__sections {
         display: flex;
@@ -3725,7 +3725,7 @@
     .hero-panel-lib__eyebrow { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: color-mix(in srgb, var(--hero-color) 22%, var(--lana-surface-2)); color: var(--lana-foreground); padding: 5px 12px; font-size: var(--text-caption); font-weight: 800; }
     .hero-panel-lib__title { font-size: clamp(22px, 4vw, 34px); font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; }
     @media (max-width: 639px) {
-        /* Edge to edge: cancels the BaseLayout margin. */
+        /* Edge to edge: cancels the BaseLayoutLib margin. */
         .hero-panel-lib { width: auto; align-self: stretch; margin: -24px -16px 0; border-width: 0 0 1px; border-radius: 0 0 24px 24px; padding: 16px; gap: 10px; }
     }
 

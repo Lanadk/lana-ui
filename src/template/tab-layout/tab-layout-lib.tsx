@@ -2,12 +2,12 @@
 
 import React from "react";
 import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import { BaseLayout } from "@/template/base-layout/base-layout-lib";
+import { BaseLayoutLib } from "@/template/base-layout/base-layout-lib";
 import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
 import { TabSectionProvider } from "@/organisms/tab-section/tab-section-provider";
 import { TabBarLib } from "@/organisms/tab-section/tab-bar-lib";
 
-interface TabLayoutProps {
+interface TabLayoutLibProps {
     /** Title shown in the PageHeaderLib (without `header`) */
     title?: string;
     /** Subtitle shown in the PageHeaderLib (without `header`) */
@@ -23,22 +23,22 @@ interface TabLayoutProps {
 }
 
 /**
- * TabLayout
+ * TabLayoutLib
  * Generic template: full-width header, tab bar, then one
  * section at a time across the full width. For a page too long to
- * scroll through (compare: AnchorLayout, all sections and a side nav).
+ * scroll through (compare: AnchorLayoutLib, all sections and a side nav).
  *
  * Usage:
- *   <TabLayout header={<ProfileHeader … />} sections={SECTIONS}>
+ *   <TabLayoutLib header={<ProfileHeader … />} sections={SECTIONS}>
  *     {SECTIONS.map((s) => (
  *       <TabPanelLib key={s.id} id={s.id}>…</TabPanelLib>
  *     ))}
- *   </TabLayout>
+ *   </TabLayoutLib>
  */
-export function TabLayout({ title, subtitle, header, sections, tabsLabel, children }: TabLayoutProps) {
+export function TabLayoutLib({ title, subtitle, header, sections, tabsLabel, children }: TabLayoutLibProps) {
     return (
         <TabSectionProvider ids={sections.map((s) => s.id)}>
-            <BaseLayout>
+            <BaseLayoutLib>
                 {header ?? (
                     <div className="border-b border-main pb-6 mb-8">
                         <PageHeaderLib title={title!} subtitle={subtitle} />
@@ -47,7 +47,10 @@ export function TabLayout({ title, subtitle, header, sections, tabsLabel, childr
 
                 <TabBarLib sections={sections} label={tabsLabel} />
                 {children}
-            </BaseLayout>
+            </BaseLayoutLib>
         </TabSectionProvider>
     );
 }
+
+/** @deprecated Renamed `TabLayoutLib`. */
+export const TabLayout = TabLayoutLib;

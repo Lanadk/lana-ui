@@ -156,18 +156,18 @@ const WireframeAnchorSectionBlock = () => (
 const CODE_ANCHOR_LAYOUT = `
 "use client";
 
-import { AnchorLayout } from "lana-ui";
+import { AnchorLayoutLib } from "lana-ui";
 import { STATISTICS_SECTIONS } from "./sections.config";
 
 export default function StatisticsLayout({ children }: { children: React.ReactNode }) {
     return (
-        <AnchorLayout
+        <AnchorLayoutLib
             title="Statistics"
             subtitle="Explore the key data..."
             sections={STATISTICS_SECTIONS}
         >
             {children}
-        </AnchorLayout>
+        </AnchorLayoutLib>
     );
 }`;
 
@@ -188,9 +188,9 @@ const CODE_ANCHOR_NAV = `
 </AnchorSectionProvider>`;
 
 const CODE_ANCHOR_MENU = `
-<AnchorLayout sections={sections} mobileMenu>
+<AnchorLayoutLib sections={sections} mobileMenu>
     {children}
-</AnchorLayout>`;
+</AnchorLayoutLib>`;
 
 const CODE_ANCHOR_LAYOUT_FIX_HEADER = `
 <AnchorLayoutFixHeader
@@ -202,7 +202,7 @@ const CODE_ANCHOR_LAYOUT_FIX_HEADER = `
 </AnchorLayoutFixHeader>`;
 
 //Section export
-export const getAnchorSectionLibSections = () => [
+export const getAnchorLayoutSections = () => [
     {
         title: "AnchorLayoutLib — Overall structure",
         description: "Generic layout with a full-width header, sticky anchor navigation on the left and a main content area.",
@@ -223,13 +223,13 @@ export const getAnchorSectionLibSections = () => [
     },
     {
         title: "AnchorMenuLib — Table of contents on small screens",
-        description: "Below xl, where the side nav disappears: a sticky bar tells where you are and opens the table of contents at the bottom of the screen. Enabled with AnchorLayout's mobileMenu option.",
+        description: "Below xl, where the side nav disappears: a sticky bar tells where you are and opens the table of contents at the bottom of the screen. Enabled with AnchorLayoutLib's mobileMenu option.",
         code: CODE_ANCHOR_MENU,
         component: <AnchorMenuDemo />,
     },
     {
         title: "AnchorLayoutFixHeader — Variant with a custom header and a fixed bar",
-        description: "Like AnchorLayout, with a customizable header and a bar (fixedBar) above the content. Useful for a page with a rich header.",
+        description: "Like AnchorLayoutLib, with a customizable header and a bar (fixedBar) above the content. Useful for a page with a rich header.",
         code: CODE_ANCHOR_LAYOUT_FIX_HEADER,
         component: <WireframeAnchorLayoutFixHeader />,
     },

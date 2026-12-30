@@ -1,7 +1,7 @@
 "use client"
 
 import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import { getActivityCalendarSections } from "@/organisms/activity-calendar/activity-calendar.constants-lib";
+import { getActivityCalendarSections } from "@/organisms/activity-calendar/activity-calendar-lib.constants";
 import {PageContentLib} from "@/template/page-content/page-content-lib";
 import {
     ComponentSectionCodeBlockLib

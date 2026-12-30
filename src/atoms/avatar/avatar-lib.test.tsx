@@ -1,6 +1,6 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { AvatarLib } from "@/atoms/badge-avatar/avatar-picture-lib";
+import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 
 describe("AvatarLib", () => {
     it("describes the image with the name by default", () => {

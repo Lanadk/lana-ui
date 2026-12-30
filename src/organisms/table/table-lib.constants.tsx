@@ -8,7 +8,7 @@ import {FilterBarLib} from "@/organisms/filter-bar/filter-bar-lib";
 import {DEMO_PEOPLE_FILTER_FIELDS, DEMO_PEOPLE_SORT_OPTIONS, DemoPerson, makeDemoPeople} from "@/_demo/people.fixtures";
 import {FilterBarQuery} from "@/_core/filtering/filter-bar.types";
 import {applyFilterBarQueryClient} from "@/organisms/filter-bar/filter-bar-lib.client-query";
-import {TableExportActions} from "@/organisms/table/components/table-export-actions";
+import {TableExportActionsLib} from "@/organisms/table/components/table-export-actions-lib";
 import {exportRows} from "@/_core/export/export-rows";
 import {CsvColumn} from "@/_core/export/csv";
 
@@ -317,7 +317,7 @@ function TableWithFilterExportAndLocalPaginationExample() {
                 onQueryChange={handleQueryChange}
             />
 
-            <TableExportActions
+            <TableExportActionsLib
                 title="People"
                 hint={`Export: ${filtered.length} filtered result(s)`}
                 onExportAction={(format) => exportRows(filtered, format, {

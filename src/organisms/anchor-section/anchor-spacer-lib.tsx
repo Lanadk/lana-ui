@@ -7,7 +7,7 @@ import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
  * Empty room under the content, just enough for the last entry of the
  * table of contents to reach the top of the screen like the others.
  */
-export function AnchorSpacer({ sections }: { sections: AnchorSection[] }) {
+export function AnchorSpacerLib({ sections }: { sections: AnchorSection[] }) {
     const spacer = useRef<HTMLDivElement>(null);
     const [height, setHeight] = useState(0);
 
@@ -35,3 +35,6 @@ export function AnchorSpacer({ sections }: { sections: AnchorSection[] }) {
 
     return <div ref={spacer} aria-hidden="true" style={{ height }} />;
 }
+
+/** @deprecated Renamed `AnchorSpacerLib`. */
+export const AnchorSpacer = AnchorSpacerLib;

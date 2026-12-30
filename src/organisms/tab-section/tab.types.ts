@@ -1,6 +1,6 @@
 import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
 
-/** A TabLayout tab and its sections (subtopics), in display order. */
+/** A TabLayoutLib tab and its sections (subtopics), in display order. */
 export type TabDefinition<S extends AnchorSection = AnchorSection> = AnchorSection & { sections: S[] };
 
 /** The tab of each section, to open the right tab from a link to a section. */

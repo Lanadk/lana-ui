@@ -9,7 +9,7 @@ import { AnchorNavLib } from "@/organisms/anchor-section/anchor-nav-lib";
 
 interface TabPanelLibProps {
     className?: string;
-    /** Tab id (the one passed to TabLayout / TabBarLib). */
+    /** Tab id (the one passed to TabLayoutLib / TabBarLib). */
     id: string;
     /**
      * The tab's sections (its subtopics). From one on, a side nav
@@ -23,7 +23,7 @@ interface TabPanelLibProps {
 }
 
 /**
- * Panel of a TabLayout tab: visible only when the tab is
+ * Panel of a TabLayoutLib tab: visible only when the tab is
  * open. The others stay mounted, hidden (`hidden`): a `lazy` section
  * loads the first time its tab opens, then is not reloaded.
  */

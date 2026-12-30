@@ -1,5 +1,5 @@
 import React from "react";
-import { AvatarLib } from "@/atoms/badge-avatar/avatar-picture-lib";
+import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 import { cn } from "@/_core/utils/cn";
 
 export interface PersonLibProps {

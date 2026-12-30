@@ -11,7 +11,7 @@ type Props = {
 };
 
 /** Subtitle clamped to two lines on phones, with "Read more"; whole from `sm` on. */
-export function PageHeaderCollapsibleSubtitle({ children, more }: Props) {
+export function PageHeaderCollapsibleSubtitleLib({ children, more }: Props) {
     const [expanded, setExpanded] = useState(false);
     const id = useId();
     const [textRef, exceeds] = useExceedsLines(2);
@@ -39,3 +39,6 @@ export function PageHeaderCollapsibleSubtitle({ children, more }: Props) {
         </>
     );
 }
+
+/** @deprecated Renamed `PageHeaderCollapsibleSubtitleLib`. */
+export const PageHeaderCollapsibleSubtitle = PageHeaderCollapsibleSubtitleLib;

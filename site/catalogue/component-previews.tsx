@@ -5,7 +5,7 @@ import { getFormFieldSections } from "@/molecules/form-field/form-field-lib.cons
 import { getButtonSections } from "@/atoms/button/button-lib.constants";
 import { getSpanSections } from "@/atoms/span/span-lib.constants";
 import { getBadgeSections } from "@/atoms/badge/badge-lib.constants";
-import { getAvatarSections } from "@/atoms/badge-avatar/avatar-picture-lib.constants";
+import { getAvatarSections } from "@/atoms/avatar/avatar-lib.constants";
 import { getBackLinkSections } from "@/atoms/back-link/back-link-lib.constants";
 import { getInputSections } from "@/molecules/input/input-lib.constants";
 import { getSelectSections } from "@/molecules/select/select-lib.constants";
@@ -16,7 +16,7 @@ import { getFilterBarSections } from "@/organisms/filter-bar/filter-bar-lib.cons
 import { getFilterPanelSections } from "@/organisms/filter-panel/filter-panel-lib.constants";
 import { getTableSections } from "@/organisms/table/table-lib.constants";
 import { getChartSection } from "@/organisms/chart/chart.constants";
-import { getActivityCalendarSections } from "@/organisms/activity-calendar/activity-calendar.constants-lib";
+import { getActivityCalendarSections } from "@/organisms/activity-calendar/activity-calendar-lib.constants";
 import { getDifficultyGaugeSections } from "@/atoms/difficulty-gauge/difficulty-gauge-lib.constants";
 import { getCardsSections } from "@/molecules/cards/cards-lib.constants";
 import { getExpandableCardSections } from "@/organisms/expandable-card/expandable-card-lib.constants";
@@ -62,8 +62,8 @@ import { getTileGridSections } from "@/molecules/tile-grid/tile-grid-lib.constan
 import { getBaseLayoutSections } from "@/template/base-layout/base-layout-lib.constants";
 import { getPageContentSections } from "@/template/page-content/page-content-lib.constants";
 import { getPageHeaderSections } from "@/organisms/page-header/page-header-lib.constants";
-import { getAnchorSectionLibSections } from "@/template/sections/anchor-section/anchor-section-lib.constants";
-import { getTabSectionLibSections } from "@/template/sections/tab-section/tab-section-lib.constants";
+import { getAnchorLayoutSections } from "@/template/anchor-layout/anchor-layout-lib.constants";
+import { getTabLayoutSections } from "@/template/tab-layout/tab-layout-lib.constants";
 
 /*
  * Catalog previews: reuse a section of the demo pages (the most
@@ -80,7 +80,7 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     '/atoms/bare-button': { width: 440, render: () => getBareButtonSections()[1]?.component },
     '/atoms/span': { width: 440, render: () => getSpanSections(0, noop)[2]?.component },
     '/atoms/badge': { width: 440, render: () => getBadgeSections()[3]?.component },
-    '/atoms/badge-avatar': { width: 520, render: () => getAvatarSections()[0]?.component },
+    '/atoms/avatar': { width: 520, render: () => getAvatarSections()[0]?.component },
     '/atoms/back-link': { width: 440, render: () => getBackLinkSections()[0]?.component },
     '/atoms/checkbox': { width: 440, render: () => getCheckboxSections(true, noop, true, noop, [], noop)[3]?.component },
     '/atoms/toggle-switch': { width: 440, render: () => getToggleSwitchSections(true, noop, false, noop, true, noop, false, noop, true, noop)[0]?.component },
@@ -142,6 +142,6 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     // Templates
     '/template/base-layout': { width: 700, render: () => getBaseLayoutSections()[0]?.component },
     '/template/page-content': { width: 600, render: () => getPageContentSections()[0]?.component },
-    '/template/sections/anchor-section': { width: 1000, render: () => getAnchorSectionLibSections()[0]?.component },
-    '/template/sections/tab-section': { width: 1000, render: () => getTabSectionLibSections()[0]?.component },
+    '/template/anchor-layout': { width: 1000, render: () => getAnchorLayoutSections()[0]?.component },
+    '/template/tab-layout': { width: 1000, render: () => getTabLayoutSections()[0]?.component },
 };

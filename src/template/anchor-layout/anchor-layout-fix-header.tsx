@@ -1,12 +1,12 @@
 "use client";
 
-import {AnchorSpacer} from "@/organisms/anchor-section/anchor-spacer";
+import {AnchorSpacerLib} from "@/organisms/anchor-section/anchor-spacer-lib";
 import React from "react";
 import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import { AnchorSectionProvider } from "@/organisms/anchor-section/anchor-section-provider";
 import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
 import { AnchorNavLib } from "@/organisms/anchor-section/anchor-nav-lib";
-import { BaseLayout } from "@/template/base-layout/base-layout-lib";
+import { BaseLayoutLib } from "@/template/base-layout/base-layout-lib";
 
 interface AnchorLayoutFixHeaderProps {
     /** Title shown in the PageHeaderLib */
@@ -38,7 +38,7 @@ export const AnchorLayoutFixHeader: React.FC<AnchorLayoutFixHeaderProps> = ({
                                                                              }: AnchorLayoutFixHeaderProps) => {
     return (
         <AnchorSectionProvider initialId={sections[0]?.id}>
-            <BaseLayout>
+            <BaseLayoutLib>
                 {/* Header — soit custom, soit PageHeaderLib */}
                 {header ?? (
                     <div className="border-b border-main pb-2 mb-4 sm:pb-6 sm:mb-8">
@@ -61,10 +61,10 @@ export const AnchorLayoutFixHeader: React.FC<AnchorLayoutFixHeaderProps> = ({
                             </div>
                         )}
                         {children}
-                        <AnchorSpacer sections={sections} />
+                        <AnchorSpacerLib sections={sections} />
                     </div>
                 </div>
-            </BaseLayout>
+            </BaseLayoutLib>
         </AnchorSectionProvider>
     );
 };

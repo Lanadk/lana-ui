@@ -8,7 +8,7 @@ interface BaseLayoutLibProps {
     bleedOnMobile?: boolean;
 }
 
-export const BaseLayout: React.FC<BaseLayoutLibProps> = ({ className, children, bleedOnMobile = false }) => {
+export const BaseLayoutLib: React.FC<BaseLayoutLibProps> = ({ className, children, bleedOnMobile = false }) => {
     const padding = bleedOnMobile ? "sm:px-6 sm:py-6 lg:px-8 lg:py-10" : "px-4 py-6 sm:px-6 lg:px-8 lg:py-10";
     return (
         <div className={cn("min-h-screen bg-main", className)}>
@@ -18,3 +18,6 @@ export const BaseLayout: React.FC<BaseLayoutLibProps> = ({ className, children, 
         </div>
     );
 };
+
+/** @deprecated Renamed `BaseLayoutLib`. */
+export const BaseLayout = BaseLayoutLib;
