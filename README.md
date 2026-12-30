@@ -121,7 +121,7 @@ Each component has its `demo.tsx`, opened by the catalogue (`?page=<folder>`). A
 
 ## Publishing
 
-Update `version` in `package.json`, then push a `v<version>` tag: the `release.yml` workflow tests, builds and publishes to npm (`NPM_TOKEN` secret).
+Describe each change under `Unreleased` in [CHANGELOG.md](https://github.com/Lanadk/lana-ui/blob/main/CHANGELOG.md), in the pull request that makes it. To publish, give that section its version and date, update `version` in `package.json`, then push a `v<version>` tag: the `release.yml` workflow tests, builds and publishes to npm (`NPM_TOKEN` secret).
 
 ## License
 
