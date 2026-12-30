@@ -1,5 +1,6 @@
 import React from "react";
 import {BadgeLib, CustomProps, VariantProps} from "@/atoms/badge/badge-lib";
+import { safeHref } from "@/_core/utils/safe-href";
 import { cn } from "@/_core/utils/cn";
 
 /** Optional links of a row: `href` on the label, `secondaryLink` shown below it. */
@@ -29,15 +30,15 @@ export const SummaryListCardLib: React.FC<SummaryListCardLibProps> = ({title, it
             {items.map((item, i) => (
                 <div key={i} className="flex items-center justify-between gap-3 py-2.5">
                     <span className="flex flex-col gap-0.5">
-                        {item.href ? (
-                            <a className="summary-list-card__link text-sm text-main" href={item.href} target="_blank" rel="noopener noreferrer">
+                        {safeHref(item.href) ? (
+                            <a className="summary-list-card__link text-sm text-main" href={safeHref(item.href)} target="_blank" rel="noopener noreferrer">
                                 {item.label}
                             </a>
                         ) : (
                             <span className="text-sm text-main">{item.label}</span>
                         )}
                         {item.secondaryLink && (
-                            <a className="summary-list-card__link text-xs text-subtitle-accent" href={item.secondaryLink.href} target="_blank" rel="noopener noreferrer">
+                            <a className="summary-list-card__link text-xs text-subtitle-accent" href={safeHref(item.secondaryLink.href)} target="_blank" rel="noopener noreferrer">
                                 {item.secondaryLink.label}
                             </a>
                         )}

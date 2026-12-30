@@ -13,6 +13,15 @@ describe("TimelineLib — computations", () => {
 
     it("year ticks inside the axis", () => {
         expect(yearTicks("2022-05-17", "2025-03-01")).toEqual(["2023-01-01", "2024-01-01", "2025-01-01"]);
+        expect(yearTicks("2022-05-17", "2022-12-31")).toEqual([]);
+    });
+
+    it("year ticks: none for a date that is not valid, a limited number on an endless axis", () => {
+        expect(yearTicks("2022-05-17", "present")).toEqual([]);
+        expect(yearTicks("", "2025-03-01")).toEqual([]);
+        const ticks = yearTicks("2020-01-01", "9999-12-31");
+        expect(ticks.length).toBeLessThanOrEqual(200);
+        expect(ticks[0]).toBe("2021-01-01");
     });
 });
 

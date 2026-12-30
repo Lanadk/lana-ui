@@ -1,4 +1,5 @@
 import React from "react";
+import { safeHref } from "@/_core/utils/safe-href";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/_core/utils/cn";
 
@@ -27,7 +28,7 @@ export function LinkCardLib({
 }: Readonly<LinkCardLibProps>) {
     return (
         <Anchor
-            href={href}
+            href={safeHref(href) ?? "#"}
             className={cn("link-card-lib", color && "link-card-lib--accent", className)}
             style={color ? ({ "--link-card-color": color } as React.CSSProperties) : undefined}
         >

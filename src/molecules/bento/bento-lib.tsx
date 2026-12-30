@@ -1,4 +1,5 @@
 import React from "react";
+import { safeHref } from "@/_core/utils/safe-href";
 import { cn } from "@/_core/utils/cn";
 
 export type BentoGridLibProps = {
@@ -95,6 +96,7 @@ export function BentoTileLib({
         : style;
 
     if (loading) return <div className={classes} style={styles} aria-hidden="true" />;
-    if (href) return <a href={href} className={`${classes} bento-tile--link`} style={styles}>{children}</a>;
+    const link = safeHref(href);
+    if (link) return <a href={link} className={`${classes} bento-tile--link`} style={styles}>{children}</a>;
     return <div className={classes} style={styles}>{children}</div>;
 }

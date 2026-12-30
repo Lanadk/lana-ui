@@ -23,4 +23,9 @@ describe("AvatarLib", () => {
         rerender(<AvatarLib name="Alice Martin" src="/a.jpg" />);
         expect(screen.getByRole("img")).toHaveAttribute("src", "/a.jpg");
     });
+
+    it("does not tell the site of the photo which page is read", () => {
+        render(<AvatarLib name="Alice Martin" src="https://hostname.domain/a.jpg" />);
+        expect(screen.getByRole("img")).toHaveAttribute("referrerpolicy", "no-referrer");
+    });
 });

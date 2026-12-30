@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `exportRows`: `jsonFields` chooses the fields written in a JSON file. Without it, the file still holds every field of the rows, even those the page does not show.
+
+### Security
+
+- A link to a `javascript:`, `data:` or `vbscript:` address is ignored, also when `linkAs` replaces `<a>`: the text stays, without its link. Other addresses, those of mobile apps included, work as before.
+- `exportRows`: in a CSV file, a formula is also neutralised in the middle of a text, where a spreadsheet set to another separator starts a new cell, and when it is written with full-width signs.
+- `TimelineLib`: a date that is not valid no longer blocks the page. An axis of more than 200 years shows one year out of several.
+- `FormulaLib`: a very long expression no longer slows the page down. Beyond 50 levels, a subscript stays text.
+- `AvatarLib`: the site that hosts the photo no longer receives the address of the page. A component given to `imageComponent` chooses for itself.
+
 ## [2.0.0] - 2026-12-30
 
 A lighter library, usable in Server Components, with a public API limited to what is documented.

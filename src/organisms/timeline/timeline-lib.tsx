@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { safeHref } from "@/_core/utils/safe-href";
 import { formatDay } from "@/_core/utils/format";
 import type { LanaLabels } from "@/_core/i18n/lana-labels";
 import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
@@ -52,11 +53,19 @@ export function timelinePosition(date: string, start: string, end: string): numb
     return Math.min(100, Math.max(0, ((toTime(date) - toTime(start)) / span) * 100));
 }
 
-/** January 1st of each year strictly inside the axis. */
+const yearOf = (date: string) => Number(/^(\d{4})-/.exec(date)?.[1]);
+/** Above this number, the axis only shows one year out of several. */
+const MAX_TICKS = 200;
+
+/** January 1st of each year strictly inside the axis; none when a date is not valid. */
 export function yearTicks(start: string, end: string): string[] {
-    const ticks: string[] = [];
-    for (let y = Number(start.slice(0, 4)) + 1; `${y}-01-01` <= end; y++) ticks.push(`${y}-01-01`);
-    return ticks;
+    const first = yearOf(start) + 1;
+    const count = yearOf(end) - first + 1;
+    // NaN fails the comparison too.
+    if (!(count > 0)) return [];
+    // An "endless" date such as 9999-12-31 would otherwise draw thousands of ticks.
+    const step = Math.ceil(count / MAX_TICKS);
+    return Array.from({ length: Math.ceil(count / step) }, (_, i) => `${String(first + i * step).padStart(4, "0")}-01-01`);
 }
 
 /** Minimum gap (% of the axis) between two event markers on the same row. */
@@ -135,8 +144,8 @@ export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale,
                                         const content = <span className={width < NARROW_PERIOD_PCT ? "sr-only" : "timeline-lib__period-label"}>{p.label}</span>;
                                         return (
                                             <li key={p.id} className="timeline-lib__period" style={{ left: `${left}%`, width: `${width}%` }} title={describe(p, day, l)}>
-                                                {p.href
-                                                    ? <a href={p.href} aria-label={describe(p, day, l)}>{content}</a>
+                                                {safeHref(p.href)
+                                                    ? <a href={safeHref(p.href)} aria-label={describe(p, day, l)}>{content}</a>
                                                     // A name on a plain `span` may be ignored: the text itself is there, hidden.
                                                     : <><span aria-hidden="true">{content}</span><span className="sr-only">{describe(p, day, l)}</span></>}
                                             </li>

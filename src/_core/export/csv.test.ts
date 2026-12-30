@@ -62,4 +62,21 @@ describe("toCsv", () => {
         expect(cells(formulas, { escapeFormulas: false })).toEqual(formulas);
         expect(cells(["-5", "+3.2 %", "-1 234,5", "a=b"], { delimiter: ";" }).map((line) => line.replace(/;-1$/, ""))).toEqual(["-5", "+3.2 %", "-1 234,5", "a=b"]);
     });
+
+    it("neutralises a formula after a character where another spreadsheet starts a cell", () => {
+        const cell = (name: unknown) => toCsv([{ name }], [{ header: "name", value: (r) => r.name as string }], { includeBom: false }).slice("name\n".length);
+        expect(cell("x,=1+1")).toBe("x,'=1+1");
+        expect(cell("x\t@SUM(A1)")).toBe("x\t'@SUM(A1)");
+        expect(cell("x\n-1+cmd")).toBe('"x\n\'-1+cmd"');
+        expect(cell("-5,=1+1")).toBe("'-5,'=1+1");
+        // Ordinary texts do not change.
+        expect(cell("a, b=c,-5")).toBe("a, b=c,-5");
+        expect(cell("List:\n- one\n- two")).toBe('"List:\n- one\n- two"');
+    });
+
+    it("neutralises full-width signs, and a value that is not a text", () => {
+        const cell = (name: unknown) => toCsv([{ name }], [{ header: "name", value: (r) => r.name as string }], { includeBom: false }).slice("name\n".length);
+        expect(cell("\uFF1D1+1")).toBe("'\uFF1D1+1");
+        expect(cell(["=1+1"])).toBe("'=1+1");
+    });
 });

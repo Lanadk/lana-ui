@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { decodeHash } from "@/_core/utils/decode-hash";
 
 type Heading = { id: string; text: string; level: string };
 
@@ -20,7 +21,7 @@ export function TableOfContents({ page }: { page: string }) {
             if (key === previous) return;
             previous = key;
             setHeadings(found);
-            const target = decodeURIComponent(window.location.hash.slice(1));
+            const target = decodeHash(window.location.hash);
             if (!targetReached && found.some(({ id }) => id === target)) {
                 targetReached = true;
                 document.getElementById(target)?.scrollIntoView();
