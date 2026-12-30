@@ -14,10 +14,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Components are sorted into atoms, molecules, organisms and templates ([#11]), and CI checks that none imports a higher level ([#12]). Imports from `lana-ui` and `lana-ui/charts` do not change; the catalogue has an Organisms tab and new page addresses.
 - The required mark of `InputLib` and `SelectLib` has the `form-field__required` class instead of `input-required` and `select-required`.
+- `AnchorLayoutLib` gains `fixedBar` and `collapsibleSubtitle`, and hides its navigation without sections. `TabLayoutLib` gains `collapsibleSubtitle`. Their default header is more compact on phones ([#16]).
+- **Breaking** (types): `AnchorLayoutLib`, `AnchorLayoutFixHeader` and `TabLayoutLib` require `title` when there is no `header` ([#16]).
 
 ### Deprecated
 
 - Every visual component now ends in `Lib` ([#21]). The old names still work in this version and will be removed in the next one: `BaseLayout`, `AnchorLayout`, `TabLayout`, `AnchorSpacer`, `TableExportActions`, `PageHeaderCollapsibleSubtitle` and `ChartLoadingFrame` become `BaseLayoutLib`, `AnchorLayoutLib`, `TabLayoutLib`, `AnchorSpacerLib`, `TableExportActionsLib`, `PageHeaderCollapsibleSubtitleLib` and `ChartLoadingFrameLib`.
+- `AnchorLayoutFixHeader`: use `AnchorLayoutLib`, which has the same props ([#16]).
 
 ### Fixed
 
@@ -115,6 +118,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#10]: https://github.com/Lanadk/lana-ui/issues/10
 [#11]: https://github.com/Lanadk/lana-ui/issues/11
 [#12]: https://github.com/Lanadk/lana-ui/issues/12
+[#16]: https://github.com/Lanadk/lana-ui/issues/16
 [#17]: https://github.com/Lanadk/lana-ui/issues/17
 [#21]: https://github.com/Lanadk/lana-ui/issues/21
 [#22]: https://github.com/Lanadk/lana-ui/issues/22
