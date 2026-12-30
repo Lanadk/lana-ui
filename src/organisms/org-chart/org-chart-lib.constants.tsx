@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { OrgChartLib, OrgChartNode } from "@/organisms/org-chart/org-chart-lib";
-import { TabsLib, tabPanelProps } from "@/molecules/tabs/tabs-lib";
+import { tabPanelProps } from "@/molecules/tabs/tab-panel-props";
+import { TabsLib } from "@/molecules/tabs/tabs-lib";
 
 const ROOT: OrgChartNode = {
     id: "direction",

@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useState } from "react";
 
 /** Line height assumed when the style gives none. */

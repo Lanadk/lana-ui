@@ -1,3 +1,8 @@
+"use client";
+
+// The labels hold functions: a Server Component can only hand them to `LanaUIProvider`
+// as a reference to this file, which `"use client"` makes them.
+
 /**
  * Texts displayed by the library components. `LANA_LABELS_EN` is the default
  * set; a project provides another one (or part of one) through `LanaUIProvider`.

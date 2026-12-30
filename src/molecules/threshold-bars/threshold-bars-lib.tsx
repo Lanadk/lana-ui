@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";

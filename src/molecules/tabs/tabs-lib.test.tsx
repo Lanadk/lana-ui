@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { TabsLib, tabPanelProps } from "@/molecules/tabs/tabs-lib";
+import { tabPanelProps } from "@/molecules/tabs/tab-panel-props";
+import { TabsLib } from "@/molecules/tabs/tabs-lib";
 
 const TABS = [
     { id: "a", label: "Alpha" },

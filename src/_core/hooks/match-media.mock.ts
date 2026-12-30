@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * `window.matchMedia` for tests (jsdom has none), on a window of a given width.
  * Understands `(min-width: Nrem)` and `(min-width: Npx)` queries, with 1rem = 16px.

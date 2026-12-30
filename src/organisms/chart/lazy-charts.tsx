@@ -2,6 +2,7 @@
 
 import React, { lazy, Suspense } from "react";
 import { ChartContainerLib } from "@/organisms/chart/wrapper/chart-container-lib";
+import { CHART_DEFAULT_HEIGHT, RADAR_DEFAULT_HEIGHT, SCATTER_DEFAULT_HEIGHT } from "@/organisms/chart/chart-heights";
 import type { BarChartLib as BarChart } from "@/organisms/chart/bar-chart/bar-chart-lib";
 import type { StackedBarChartLib as StackedBarChart } from "@/organisms/chart/bar-chart/stacked-bar-chart-lib";
 import type { LineChartLib as LineChart } from "@/organisms/chart/line-chart/line-chart-lib";
@@ -12,11 +13,6 @@ import type { ScatterChartLib as ScatterChart } from "@/organisms/chart/scatter-
 import type { RadarChartLib as RadarChart } from "@/organisms/chart/radar-chart/radar-chart-lib";
 
 type ChartFrameProps = { title?: string; subtitle?: string; height?: number; className?: string };
-
-/** Default chart heights, to reserve their space before their code is loaded. */
-export const CHART_DEFAULT_HEIGHT = 320;
-export const SCATTER_DEFAULT_HEIGHT = 360;
-export const RADAR_DEFAULT_HEIGHT = 420;
 
 /** Frame of a loading chart, without the @mui/x-charts code. */
 export function ChartLoadingFrameLib({ title, subtitle, height = CHART_DEFAULT_HEIGHT, className }: ChartFrameProps) {
