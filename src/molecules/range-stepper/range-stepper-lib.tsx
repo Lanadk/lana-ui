@@ -29,11 +29,25 @@ export interface RangeStepperLibProps {
     className?: string;
 }
 
+/** Number of decimals of a number, also in scientific notation (1e-7). */
+function decimalsOf(n: number) {
+    const [digits = "", exponent = "0"] = String(n).split("e");
+    return Math.max(0, (digits.split(".")[1]?.length ?? 0) - Number(exponent));
+}
+
+/** Step before (-1) or after (1) `value`, counted from `min` like the browser's slider. */
+function neighborStep(value: number, min: number, step: number, direction: -1 | 1) {
+    // 0.6 / 0.1 gives 5.999…: without rounding, + would stay on 0.6.
+    const position = Number(((value - min) / step).toFixed(6));
+    const index = direction === 1 ? Math.floor(position) + 1 : Math.ceil(position) - 1;
+    return Number((min + index * step).toFixed(Math.max(decimalsOf(min), decimalsOf(step))));
+}
+
 /**
  * RangeStepperLib
  * Setting a value with a slider, with − / + buttons to hit a precise
  * step (by finger, a slider alone rarely lands on the wanted value).
- * A decimal value is brought back to the nearest whole step in the
+ * A value between two steps is brought back to the nearest one in the
  * button's direction.
  */
 export function RangeStepperLib({
@@ -71,7 +85,7 @@ export function RangeStepperLib({
                     className="range-stepper__step"
                     ariaLabel={decrementLabel ?? `${label}: decrease`}
                     disabled={value <= min}
-                    onClick={() => onChange(clampValue(Math.ceil(value / step) * step - step))}
+                    onClick={() => onChange(clampValue(neighborStep(value, min, step, -1)))}
                 />
                 <input
                     id={id}
@@ -92,7 +106,7 @@ export function RangeStepperLib({
                     className="range-stepper__step"
                     ariaLabel={incrementLabel ?? `${label}: increase`}
                     disabled={value >= max}
-                    onClick={() => onChange(clampValue(Math.floor(value / step) * step + step))}
+                    onClick={() => onChange(clampValue(neighborStep(value, min, step, 1)))}
                 />
             </div>
         </div>
