@@ -3,16 +3,16 @@
 import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import { PageContentLib } from "@/template/page-content/page-content-lib";
 import { ComponentSectionCodeBlockLib } from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { getTabSectionLibSections } from "@/template/sections/tab-section/tab-section-lib.constants";
+import { getTabLayoutSections } from "@/template/tab-layout/tab-layout-lib.constants";
 
 export default function TabSectionLibPage() {
-    const sections = getTabSectionLibSections();
+    const sections = getTabLayoutSections();
 
     return (
         <div>
             <PageHeaderLib
                 title="Tab Section — Templates"
-                subtitle="Config-driven declarative layouts: TabLayout"
+                subtitle="Config-driven declarative layouts: TabLayoutLib"
             />
 
             <PageContentLib>

@@ -16,7 +16,7 @@ const SECTIONS = [
 
 beforeEach(() => window.history.replaceState(null, "", "/profiles/P1"));
 
-/** Same assembly as TabLayout (without BaseLayout): tab bar, one panel per section. */
+/** Same assembly as TabLayoutLib (without BaseLayoutLib): tab bar, one panel per section. */
 function Page() {
     return (
         <TabSectionProvider ids={SECTIONS.map((s) => s.id)}>

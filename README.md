@@ -123,9 +123,11 @@ Components are sorted by level, one folder each in `src/`:
 | Atom | `atoms/` | a single element | `ButtonLib`, `CheckboxLib`, `SpinnerLib` |
 | Molecule | `molecules/` | a small assembly with one purpose, even if it holds some state | `InputLib`, `AccordionLib`, `TooltipLib` |
 | Organism | `organisms/` | a self-contained block with its own data or several areas | `FilterBarLib`, charts, `PageHeaderLib` |
-| Template | `template/` | the layout of a page, without content | `BaseLayout`, `AnchorLayout` |
+| Template | `template/` | the layout of a page, without content | `BaseLayoutLib`, `AnchorLayoutLib` |
 
 A component only imports from its own level or a lower one, `_core/` being the lowest. When in doubt between two levels, choose the lower one.
+
+Names: every visual component ends in `Lib`. Its file has the same name in kebab-case (`AnchorSpacerLib` in `anchor-spacer-lib.tsx`), with `.test` and `.constants` for its tests and demos, and its folder drops the suffix (`avatar/` for `AvatarLib`); components of one family share a folder. Providers, hooks and functions have no suffix (`LanaUIProvider`, `useBreakpoint`, `gridColsClass`). A renamed component keeps its old name as a `@deprecated` alias for one version.
 
 The entry points `src/index.ts` and `src/charts.ts` are generated (`npm run barrels`): every module of `src/` except demos, tests and constants is exported; those of `organisms/chart/` go to `lana-ui/charts`.
 

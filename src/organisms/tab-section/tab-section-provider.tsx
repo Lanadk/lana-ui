@@ -24,7 +24,7 @@ const readHash = () => window.location.hash.slice(1);
 const serverHash = () => "";
 
 /**
- * Tab state of a TabLayout: the open section. Without a choice by
+ * Tab state of a TabLayoutLib: the open section. Without a choice by
  * the user, it is the URL's `#id` one (direct link, reload,
  * Back button), otherwise the first one.
  *

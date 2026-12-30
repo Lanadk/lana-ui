@@ -16,7 +16,7 @@ interface TabBarLibProps {
 }
 
 /**
- * Tab bar of a TabLayout: one tab per section. ARIA "tabs" pattern:
+ * Tab bar of a TabLayoutLib: one tab per section. ARIA "tabs" pattern:
  * left / right arrows (looping), Home / End, immediate activation.
  */
 export function TabBarLib({ className, sections, label }: TabBarLibProps) {

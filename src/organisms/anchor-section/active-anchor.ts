@@ -6,7 +6,7 @@ const TOLERANCE = 24;
 
 /**
  * Entry of the table of contents to highlight: the last heading that reached the
- * top of the screen, `positions` being in page order. `AnchorSpacer` leaves enough
+ * top of the screen, `positions` being in page order. `AnchorSpacerLib` leaves enough
  * room at the bottom for the last one to get there.
  */
 export function activeAnchor(positions: AnchorPosition[], current: string): string | undefined {

@@ -2,12 +2,12 @@ import React from "react";
 import { WireBox, WireLabel } from "@/template/debug/wireframe/wire-frame.utils";
 
 /*
- * Wireframe rather than a real render: BaseLayout takes the full screen
+ * Wireframe rather than a real render: BaseLayoutLib takes the full screen
  * height (`min-h-screen`), it would overflow the demo frame.
  */
 const WireframeBaseLayout = () => (
     <div className="w-full border border-main rounded-lg p-2" style={{ borderStyle: "dashed", backgroundColor: "var(--lana-surface-2)" }}>
-        <div className="mb-2"><WireLabel>BaseLayout · min-h-screen, fond de page</WireLabel></div>
+        <div className="mb-2"><WireLabel>BaseLayoutLib · min-h-screen, fond de page</WireLabel></div>
         <div className="mx-auto max-w-2xl border border-main rounded p-4 flex flex-col gap-3" style={{ borderStyle: "dashed" }}>
             <WireLabel>max-w-screen-2xl · marges responsives (px-4 → px-8)</WireLabel>
             <WireBox label="PageHeaderLib" height="h-10" />
@@ -16,10 +16,10 @@ const WireframeBaseLayout = () => (
     </div>
 );
 
-const CODE_BASE_LAYOUT = `<BaseLayout>
+const CODE_BASE_LAYOUT = `<BaseLayoutLib>
     <PageHeaderLib title="Teams" subtitle="The teams" />
     {/* page content */}
-</BaseLayout>`;
+</BaseLayoutLib>`;
 
 const WireframeBleedOnMobile = () => (
     <div className="grid w-full grid-cols-[1fr_2fr] gap-4">
@@ -38,14 +38,14 @@ const WireframeBleedOnMobile = () => (
     </div>
 );
 
-const CODE_BLEED_ON_MOBILE = `<BaseLayout bleedOnMobile>
+const CODE_BLEED_ON_MOBILE = `<BaseLayoutLib bleedOnMobile>
     <CardLib … />
-</BaseLayout>`;
+</BaseLayoutLib>`;
 
 export const getBaseLayoutSections = () => [
     {
         title: "Structure",
-        description: "Page container: background, centered max width and responsive margins. Used by view pages (lists, details, statistics…) and by AnchorLayout.",
+        description: "Page container: background, centered max width and responsive margins. Used by view pages (lists, details, statistics…) and by AnchorLayoutLib.",
         code: CODE_BASE_LAYOUT,
         component: <WireframeBaseLayout />,
     },

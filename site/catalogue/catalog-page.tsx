@@ -25,7 +25,7 @@ const components: Record<CatalogType, ComponentTheme[]> = {
             items: [
                 { name: 'Span', description: 'Inline text with an icon', path: '/atoms/span' },
                 { name: 'Badge', description: 'Label, tag or status', path: '/atoms/badge' },
-                { name: 'Avatar', description: 'Round photo or initials', path: '/atoms/badge-avatar' },
+                { name: 'Avatar', description: 'Round photo or initials', path: '/atoms/avatar' },
             ],
         },
         {
@@ -179,8 +179,8 @@ const components: Record<CatalogType, ComponentTheme[]> = {
         {
             theme: 'Sections',
             items: [
-                { name: 'AnchorSection', description: 'Anchor navigation and its layouts', path: '/template/sections/anchor-section' },
-                { name: 'TabSection', description: 'One section per tab and its layout', path: '/template/sections/tab-section' },
+                { name: 'AnchorLayout', description: 'Anchor navigation and its layouts', path: '/template/anchor-layout' },
+                { name: 'TabLayout', description: 'One section per tab and its layout', path: '/template/tab-layout' },
             ],
         },
     ],

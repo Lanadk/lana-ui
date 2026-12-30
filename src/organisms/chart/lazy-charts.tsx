@@ -8,7 +8,7 @@ import type { LineChartLib as LineChart } from "@/organisms/chart/line-chart/lin
 import type { DashedLineChartLib as DashedLineChart } from "@/organisms/chart/line-chart/dashed-line-chart-lib";
 import type { PieChartLib as PieChart } from "@/organisms/chart/pie-chart/pie-chart-lib";
 import type { DonutChartLib as DonutChart } from "@/organisms/chart/pie-chart/donut-chart-lib";
-import type { ScatterChartLib as ScatterChart } from "@/organisms/chart/point-chart/scatter-chart-lib";
+import type { ScatterChartLib as ScatterChart } from "@/organisms/chart/scatter-chart/scatter-chart-lib";
 import type { RadarChartLib as RadarChart } from "@/organisms/chart/radar-chart/radar-chart-lib";
 
 type ChartFrameProps = { title?: string; subtitle?: string; height?: number };
@@ -19,7 +19,7 @@ export const SCATTER_DEFAULT_HEIGHT = 360;
 export const RADAR_DEFAULT_HEIGHT = 420;
 
 /** Frame of a loading chart, without the @mui/x-charts code. */
-export function ChartLoadingFrame({ title, subtitle, height = CHART_DEFAULT_HEIGHT }: ChartFrameProps) {
+export function ChartLoadingFrameLib({ title, subtitle, height = CHART_DEFAULT_HEIGHT }: ChartFrameProps) {
     return <ChartContainerLib title={title} subtitle={subtitle} height={height} loading>{null}</ChartContainerLib>;
 }
 
@@ -32,7 +32,7 @@ type LazyChart<P> = React.FC<P> & { preload: () => Promise<unknown> };
 function lazyChart<P extends ChartFrameProps>(load: () => Promise<React.ComponentType<P>>, defaultHeight: number): LazyChart<P> {
     const Chart = lazy(async () => ({ default: await load() }));
     const LazyChartLib = ((props: P) => (
-        <Suspense fallback={<ChartLoadingFrame title={props.title} subtitle={props.subtitle} height={props.height ?? defaultHeight} />}>
+        <Suspense fallback={<ChartLoadingFrameLib title={props.title} subtitle={props.subtitle} height={props.height ?? defaultHeight} />}>
             <Chart {...props} />
         </Suspense>
     )) as LazyChart<P>;
@@ -47,7 +47,7 @@ const chartModules = {
     dashedLine: () => import("@/organisms/chart/line-chart/dashed-line-chart-lib"),
     pie: () => import("@/organisms/chart/pie-chart/pie-chart-lib"),
     donut: () => import("@/organisms/chart/pie-chart/donut-chart-lib"),
-    scatter: () => import("@/organisms/chart/point-chart/scatter-chart-lib"),
+    scatter: () => import("@/organisms/chart/scatter-chart/scatter-chart-lib"),
     radar: () => import("@/organisms/chart/radar-chart/radar-chart-lib"),
 };
 
@@ -59,3 +59,6 @@ export const LazyPieChartLib = lazyChart<React.ComponentProps<typeof PieChart>>(
 export const LazyDonutChartLib = lazyChart<React.ComponentProps<typeof DonutChart>>(() => chartModules.donut().then((m) => m.DonutChartLib), CHART_DEFAULT_HEIGHT);
 export const LazyScatterChartLib = lazyChart<React.ComponentProps<typeof ScatterChart>>(() => chartModules.scatter().then((m) => m.ScatterChartLib), SCATTER_DEFAULT_HEIGHT);
 export const LazyRadarChartLib = lazyChart<React.ComponentProps<typeof RadarChart>>(() => chartModules.radar().then((m) => m.RadarChartLib), RADAR_DEFAULT_HEIGHT);
+
+/** @deprecated Renamed `ChartLoadingFrameLib`. */
+export const ChartLoadingFrame = ChartLoadingFrameLib;

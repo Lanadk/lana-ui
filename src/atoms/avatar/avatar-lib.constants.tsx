@@ -1,6 +1,6 @@
 "use client"
 
-import { AvatarLib } from "@/atoms/badge-avatar/avatar-picture-lib";
+import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 
 export const AVATAR_CODE_SIZES = `<div className="flex gap-6 items-center">
     <AvatarLib

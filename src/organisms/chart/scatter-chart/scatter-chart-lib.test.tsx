@@ -12,7 +12,7 @@ jest.mock("@mui/x-charts/ScatterChart", () => ({
 }));
 jest.mock("@mui/x-charts/ChartsReferenceLine", () => ({ ChartsReferenceLine: ({ label }: { label: string }) => <li data-testid="reference">{label}</li> }));
 
-import { ScatterChartLib } from "@/organisms/chart/point-chart/scatter-chart-lib";
+import { ScatterChartLib } from "@/organisms/chart/scatter-chart/scatter-chart-lib";
 import { mockMatchMedia } from "@/_core/hooks/match-media.mock";
 
 const point = (id: string) => ({ id, x: 1, y: 1 });

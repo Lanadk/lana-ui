@@ -58,13 +58,13 @@ const WireframeTabLayout = () => (
 );
 
 const CODE_TAB_LAYOUT = `
-<TabLayout header={<ProfileHeader identity={identity} />} sections={SECTIONS} tabsLabel="Profile page">
+<TabLayoutLib header={<ProfileHeader identity={identity} />} sections={SECTIONS} tabsLabel="Profile page">
     {SECTIONS.map((section) => (
         <TabPanelLib key={section.id} id={section.id}>
             <SectionBlockLoader section={section} params={params} />
         </TabPanelLib>
     ))}
-</TabLayout>`;
+</TabLayoutLib>`;
 
 const CODE_TAB_BAR = `
 <TabSectionProvider ids={sections.map((s) => s.id)}>
@@ -74,12 +74,12 @@ const CODE_TAB_BAR = `
     ))}
 </TabSectionProvider>`;
 
-export const getTabSectionLibSections = () => [
+export const getTabLayoutSections = () => [
     {
-        title: "TabLayout — Overall structure",
+        title: "TabLayoutLib — Overall structure",
         description:
             "Full-width header always visible, tab bar, then one section at a time across the full width. " +
-            "For a page too long to scroll through (compare with AnchorLayout). Same sections as the " +
+            "For a page too long to scroll through (compare with AnchorLayoutLib). Same sections as the " +
             "other templates. Useful for a detail page.",
         code: CODE_TAB_LAYOUT,
         component: <WireframeTabLayout />,
@@ -89,7 +89,7 @@ export const getTabSectionLibSections = () => [
         description:
             "Real render. ARIA \"tabs\" pattern: arrows (looping), Home, End. Sections stay mounted, hidden: " +
             "a lazy section loads the first time its tab opens, then is not reloaded. The open tab is kept in the URL (#section) and a " +
-            "direct link opens it. Must be inside a TabSectionProvider (provided by TabLayout).",
+            "direct link opens it. Must be inside a TabSectionProvider (provided by TabLayoutLib).",
         code: CODE_TAB_BAR,
         component: <TabsDemo />,
     },

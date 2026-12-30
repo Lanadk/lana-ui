@@ -16,7 +16,7 @@ export interface HeroPanelLibProps {
 
 /**
  * Page header set apart from the content: tinted banner, edge to edge on phones
- * (within the `BaseLayout` margin), a card above that.
+ * (within the `BaseLayoutLib` margin), a card above that.
  */
 export function HeroPanelLib({ title, eyebrow, icon: Icon, color, children, className }: Readonly<HeroPanelLibProps>) {
     return (

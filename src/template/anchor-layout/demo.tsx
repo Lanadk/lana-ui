@@ -4,18 +4,18 @@ import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import { PageContentLib } from "@/template/page-content/page-content-lib";
 import { ComponentSectionCodeBlockLib } from "@/template/sections/code-block-section/component-section-code-block-lib";
 import {
-    getAnchorSectionLibSections
-} from "@/template/sections/anchor-section/anchor-section-lib.constants";
+    getAnchorLayoutSections
+} from "@/template/anchor-layout/anchor-layout-lib.constants";
 
 
 export default function AnchorSectionLibPage() {
-    const sections = getAnchorSectionLibSections();
+    const sections = getAnchorLayoutSections();
 
     return (
         <div>
             <PageHeaderLib
                 title="Anchor Section — Templates"
-                subtitle="Config-driven declarative layouts: AnchorLayout"
+                subtitle="Config-driven declarative layouts: AnchorLayoutLib"
             />
 
             <PageContentLib>

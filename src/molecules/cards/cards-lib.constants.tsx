@@ -2,7 +2,7 @@
 
 import {KpiCardLib} from "@/molecules/cards/kpi-card/kpi-card-lib";
 import {KpiBarCardLib} from "@/molecules/cards/kpi-bar-card/kpi-bar-card-lib";
-import {SummaryListCardLib} from "@/molecules/cards/summary-list-card/summary-list-card";
+import {SummaryListCardLib} from "@/molecules/cards/summary-list-card/summary-list-card-lib";
 
 const KPI_CODE_SIMPLE_USAGE = `<KpiCardLib
     kpiValue="88"

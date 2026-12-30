@@ -2,11 +2,11 @@ import { BarChartLib } from "@/organisms/chart/bar-chart/bar-chart-lib";
 import { PieChartLib } from "@/organisms/chart/pie-chart/pie-chart-lib";
 import { LineChartLib } from "@/organisms/chart/line-chart/line-chart-lib";
 import { StackedBarChartLib } from "@/organisms/chart/bar-chart/stacked-bar-chart-lib";
-import { ScatterChartLib } from "@/organisms/chart/point-chart/scatter-chart-lib";
+import { ScatterChartLib } from "@/organisms/chart/scatter-chart/scatter-chart-lib";
 import { DashedLineChartLib } from "@/organisms/chart/line-chart/dashed-line-chart-lib";
 import { DonutChartLib } from "@/organisms/chart/pie-chart/donut-chart-lib";
 import { RadarChartLib } from "@/organisms/chart/radar-chart/radar-chart-lib";
-import { ChartLoadingFrame, LazyBarChartLib } from "@/organisms/chart/lazy-charts";
+import { ChartLoadingFrameLib, LazyBarChartLib } from "@/organisms/chart/lazy-charts";
 import type { ChartColorByLabel } from "@/organisms/chart/theme/chart-colors";
 
 /** Fixed color per category: a region keeps its color from one chart to another, whatever the data order. */
@@ -39,7 +39,7 @@ LazyBarChartLib.preload(); // optional: starts the download earlier
 <LazyBarChartLib title="Sales per month" data={monthlySales} />`;
 
 const CODE_CHART_LOADING_FRAME = `// Chart waiting for its data, without loading @mui/x-charts.
-<ChartLoadingFrame title="Sales per month" subtitle="Waiting for data" />`;
+<ChartLoadingFrameLib title="Sales per month" subtitle="Waiting for data" />`;
 
 const CODE_BAR_CHART_DEFAULT = `const monthlySales = [
   { label: "Jan", value: 12 },
@@ -915,8 +915,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Loading frame · ChartLoadingFrame",
+        title: "Loading frame · ChartLoadingFrameLib",
         code: CODE_CHART_LOADING_FRAME,
-        component: <ChartLoadingFrame title="Sales per month" subtitle="Waiting for data" />,
+        component: <ChartLoadingFrameLib title="Sales per month" subtitle="Waiting for data" />,
     },
 ];

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { cn } from "@/_core/utils/cn";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import { AvatarLib } from "@/atoms/badge-avatar/avatar-picture-lib";
+import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { InfoTipLib } from "@/molecules/info-tip/info-tip-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";

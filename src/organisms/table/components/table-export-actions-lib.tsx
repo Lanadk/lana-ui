@@ -8,7 +8,7 @@ import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";
 
 
-type TableActionsProps = {
+type TableExportActionsLibProps = {
     title?: string;
 
     exportEnabled?: boolean;
@@ -21,7 +21,7 @@ type TableActionsProps = {
     className?: string;
 };
 
-export const TableExportActions: React.FC<TableActionsProps> = ({
+export const TableExportActionsLib: React.FC<TableExportActionsLibProps> = ({
                                                               title,
                                                               exportEnabled = true,
                                                               exporting = false,
@@ -60,3 +60,6 @@ export const TableExportActions: React.FC<TableActionsProps> = ({
         </div>
     );
 };
+
+/** @deprecated Renamed `TableExportActionsLib`. */
+export const TableExportActions = TableExportActionsLib;

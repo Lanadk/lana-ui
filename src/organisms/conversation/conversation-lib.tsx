@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Fragment, useState } from "react";
-import { AvatarLib } from "@/atoms/badge-avatar/avatar-picture-lib";
+import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";

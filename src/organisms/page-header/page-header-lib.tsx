@@ -1,7 +1,7 @@
 import React from 'react';
 import { LucideIcon } from 'lucide-react';
 import { IconType } from 'react-icons';
-import { PageHeaderCollapsibleSubtitle } from './page-header-subtitle';
+import { PageHeaderCollapsibleSubtitleLib } from './page-header-collapsible-subtitle-lib';
 
 export interface PageHeaderProps {
     /** Page title */
@@ -40,7 +40,7 @@ export const PageHeaderLib: React.FC<PageHeaderProps> = ({
                 <div className="min-w-0">
                     <h2 className="page-header-lib__title">{title}</h2>
                     {subtitle && (collapsible ? (
-                        <PageHeaderCollapsibleSubtitle more={collapsibleMore}>{subtitle}</PageHeaderCollapsibleSubtitle>
+                        <PageHeaderCollapsibleSubtitleLib more={collapsibleMore}>{subtitle}</PageHeaderCollapsibleSubtitleLib>
                     ) : (
                         <p className="page-header-lib__subtitle mt-2">{subtitle}</p>
                     ))}

@@ -1,6 +1,6 @@
 "use client"
 
-import { getAvatarSections } from "@/atoms/badge-avatar/avatar-picture-lib.constants";
+import { getAvatarSections } from "@/atoms/avatar/avatar-lib.constants";
 import {
     ComponentSectionCodeBlockLib
 } from "@/template/sections/code-block-section/component-section-code-block-lib";
