@@ -35,6 +35,11 @@ function usage() {
   --yes             accepts the defaults (no charts)`);
 }
 
+function fail(message) {
+    console.error(message);
+    process.exit(1);
+}
+
 function findTailwindEntry(dir, depth = 0) {
     if (depth > 4) return undefined;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -51,8 +56,13 @@ function findTailwindEntry(dir, depth = 0) {
 }
 
 function resolveCssEntry(cwd) {
-    const explicit = option("--css");
-    if (explicit) return path.resolve(cwd, explicit);
+    if (flag("--css")) {
+        const explicit = option("--css");
+        if (!explicit || explicit.startsWith("--")) fail("--css expects a file");
+        const full = path.resolve(cwd, explicit);
+        if (!fs.statSync(full, { throwIfNoEntry: false })?.isFile()) fail(`Stylesheet not found: ${explicit}`);
+        return full;
+    }
     for (const candidate of CSS_CANDIDATES) {
         const full = path.join(cwd, candidate);
         if (fs.existsSync(full) && /@import\s+["']tailwindcss["']/.test(fs.readFileSync(full, "utf8"))) return full;
@@ -60,21 +70,40 @@ function resolveCssEntry(cwd) {
     return findTailwindEntry(cwd);
 }
 
-function patchCss(cssFile, cwd) {
-    const css = fs.readFileSync(cssFile, "utf8");
-    const eol = css.includes("\r\n") ? "\r\n" : "\n";
-    const dist = path.relative(path.dirname(cssFile), path.join(cwd, "node_modules/lana-ui/dist")).split(path.sep).join("/");
-    const lines = [];
-    if (!css.includes("lana-ui/styles.css")) lines.push(`@import "lana-ui/styles.css";`);
-    if (!css.includes("node_modules/lana-ui/dist")) lines.push(`@source "${dist}";`);
-    if (lines.length === 0) return false;
+/** Folder of the installed package: in a monorepo, it can be in a parent's `node_modules`. */
+function findPackageDir(cwd) {
+    for (let dir = cwd; ; dir = path.dirname(dir)) {
+        const candidate = path.join(dir, "node_modules/lana-ui");
+        if (fs.existsSync(candidate)) return candidate;
+        if (dir === path.dirname(dir)) return path.join(cwd, "node_modules/lana-ui");
+    }
+}
 
-    const tailwindImport = css.match(/@import\s+["']tailwindcss["'][^;]*;[^\S\r\n]*\r?\n?/);
-    const block = lines.join(eol) + eol;
-    const patched = tailwindImport
-        ? css.replace(tailwindImport[0], tailwindImport[0].endsWith("\n") ? tailwindImport[0] + block : tailwindImport[0] + eol + block)
-        : block + css;
-    fs.writeFileSync(cssFile, patched);
+/** The `@import` rules, up to the end of their line; an address can contain a `;`. */
+function findImports(css) {
+    // Comments blanked, not removed: the positions stay those of the file.
+    const code = css.replace(/\/\*[\s\S]*?\*\//g, (comment) => " ".repeat(comment.length));
+    const rule = /@import\s+(?:url\(\s*(?:"[^"]*"|'[^']*'|[^)]*)\s*\)|"[^"]*"|'[^']*')[^;]*;[^\S\r\n]*(?:\r?\n)?/g;
+    return [...code.matchAll(rule)].map((match) => ({ text: match[0], end: match.index + match[0].length }));
+}
+
+function patchCss(cssFile, cwd) {
+    let css = fs.readFileSync(cssFile, "utf8");
+    const eol = css.includes("\r\n") ? "\r\n" : "\n";
+    const dist = path.relative(path.dirname(cssFile), path.join(findPackageDir(cwd), "dist")).split(path.sep).join("/");
+    const missingStyles = !css.includes("lana-ui/styles.css");
+    const missingSource = !css.includes("node_modules/lana-ui/dist");
+    if (!missingStyles && !missingSource) return false;
+
+    const insertAt = (position, line) => {
+        const before = css.slice(0, position);
+        css = before + (before === "" || before.endsWith("\n") ? "" : eol) + line + eol + css.slice(position);
+    };
+    // The styles right after Tailwind, so that the project's own files can override them.
+    if (missingStyles) insertAt(findImports(css).find(({ text }) => /["']tailwindcss["']/.test(text))?.end ?? 0, `@import "lana-ui/styles.css";`);
+    // CSS expects every @import before the other rules.
+    if (missingSource) insertAt(findImports(css).at(-1)?.end ?? 0, `@source "${dist}";`);
+    fs.writeFileSync(cssFile, css);
     return true;
 }
 
@@ -113,11 +142,10 @@ function install(pm, packages, cwd) {
 
 async function init() {
     const cwd = process.cwd();
-    if (!fs.existsSync(path.join(cwd, "package.json"))) {
-        console.error("No package.json here: run the command at the project root.");
-        process.exit(1);
-    }
+    if (!fs.existsSync(path.join(cwd, "package.json"))) fail("No package.json here: run the command at the project root.");
 
+    // Before installing anything: a wrong --css stops here.
+    const cssFile = resolveCssEntry(cwd);
     const deps = readDependencies(cwd);
     const withCharts = await askCharts();
     const toInstall = [];
@@ -125,7 +153,6 @@ async function init() {
     if (withCharts) toInstall.push(...CHART_PEERS.filter((p) => !deps[p]));
     if (toInstall.length > 0) install(detectPackageManager(cwd), toInstall, cwd);
 
-    const cssFile = resolveCssEntry(cwd);
     if (!cssFile) {
         console.warn(`\nTailwind stylesheet not found. Add after @import "tailwindcss":
   @import "lana-ui/styles.css";
