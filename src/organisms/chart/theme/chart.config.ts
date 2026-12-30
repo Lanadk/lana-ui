@@ -71,3 +71,16 @@ export const polarChartSx = {
         color: axisTextColor,
     },
 } as const;
+
+/** Text of the axes, shared by every cartesian chart. */
+export const axisTextStyles = {
+    tickLabelStyle: { fill: axisTextColor, color: axisTextColor, fontSize: 12 },
+    labelStyle: { fill: axisTextColor, color: axisTextColor },
+};
+
+/**
+ * Height kept for the ticks under the drawing. MUI reserves 25px whatever the text,
+ * and `.chart-lib__body` has a fixed height with `overflow: hidden`: a taller label
+ * was silently cut instead of pushing the container.
+ */
+export const X_AXIS_HEIGHT = 36;

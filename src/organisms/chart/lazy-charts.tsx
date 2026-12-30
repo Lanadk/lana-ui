@@ -54,6 +54,7 @@ const chartModules = {
 export const LazyBarChartLib = lazyChart<React.ComponentProps<typeof BarChart>>(() => chartModules.bar().then((m) => m.BarChartLib), CHART_DEFAULT_HEIGHT);
 export const LazyStackedBarChartLib = lazyChart<React.ComponentProps<typeof StackedBarChart>>(() => chartModules.stackedBar().then((m) => m.StackedBarChartLib), CHART_DEFAULT_HEIGHT);
 export const LazyLineChartLib = lazyChart<React.ComponentProps<typeof LineChart>>(() => chartModules.line().then((m) => m.LineChartLib), CHART_DEFAULT_HEIGHT);
+/** @deprecated Use `LazyLineChartLib` with `dashed`. */
 export const LazyDashedLineChartLib = lazyChart<React.ComponentProps<typeof DashedLineChart>>(() => chartModules.dashedLine().then((m) => m.DashedLineChartLib), CHART_DEFAULT_HEIGHT);
 export const LazyPieChartLib = lazyChart<React.ComponentProps<typeof PieChart>>(() => chartModules.pie().then((m) => m.PieChartLib), CHART_DEFAULT_HEIGHT);
 export const LazyDonutChartLib = lazyChart<React.ComponentProps<typeof DonutChart>>(() => chartModules.donut().then((m) => m.DonutChartLib), CHART_DEFAULT_HEIGHT);

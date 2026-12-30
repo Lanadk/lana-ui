@@ -9,7 +9,9 @@ import { ChartLegendLib, buildLegendItems } from "@/organisms/chart/wrapper/char
 import {
     axisTextColor,
     cartesianChartSx,
+    axisTextStyles,
     chartTooltipSlotProps,
+    X_AXIS_HEIGHT,
 } from "@/organisms/chart/theme/chart.config";
 import {defaultChartColors} from "@/organisms/chart/theme/chart-default-theme";
 import { useChartValueFormatter } from "@/organisms/chart/theme/chart-number-format";
@@ -44,6 +46,8 @@ type LineChartLibProps = {
     /** Color specific to each series' label, with several series. */
     colorByLabel?: ChartColorByLabel;
     series?: LineChartSeriesConfig[];
+    /** Dashed lines, e.g. for a forecast. */
+    dashed?: boolean;
     /**
      * Vertical markers: `at` = a label of the x axis (e.g. "2024-07"),
      * `label` = the marker text (e.g. "New release"). A marker whose
@@ -51,6 +55,8 @@ type LineChartLibProps = {
      */
     markers?: { at: string; label: string }[];
 };
+
+const dashedChartSx = { ...cartesianChartSx, "& .MuiLineElement-root": { strokeDasharray: "6 4" } };
 
 export const LineChartLib: React.FC<LineChartLibProps> = ({
                                                               data,
@@ -63,6 +69,7 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
                                                               color,
                                                               colorByLabel,
                                                               series,
+                                                              dashed = false,
                                                               markers = [],
                                                           }) => {
     const labels = useLanaLabels().common;
@@ -118,37 +125,18 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
                         // dataset rows and yields an empty chart (see BarChartLib,
                         // which already uses `dataKey` for its dataset mode).
                         ...(isMultiSeries ? { dataKey: "label" } : { data: data.map((d) => d.label) }),
-                        // See BarChartLib: the default tick height is fixed
-                        // (25px, does not adapt to the text) + container with
-                        // overflow: hidden = text cut without a safety margin.
-                        height: 36,
-                        tickLabelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
-                            fontSize: 12,
-                        },
-                        labelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
-                        },
+                        height: X_AXIS_HEIGHT,
+                        ...axisTextStyles,
                     },
                 ]}
                 yAxis={[
                     {
                         valueFormatter: formatValue,
-                        tickLabelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
-                            fontSize: 12,
-                        },
-                        labelStyle: {
-                            fill: axisTextColor,
-                            color: axisTextColor,
-                        },
+                        ...axisTextStyles,
                     },
                 ]}
                 series={resolvedSeries}
-                sx={cartesianChartSx}
+                sx={dashed ? dashedChartSx : cartesianChartSx}
             >
                 {visibleMarkers.map((m) => (
                     <ChartsReferenceLine

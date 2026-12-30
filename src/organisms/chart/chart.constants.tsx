@@ -3,7 +3,6 @@ import { PieChartLib } from "@/organisms/chart/pie-chart/pie-chart-lib";
 import { LineChartLib } from "@/organisms/chart/line-chart/line-chart-lib";
 import { StackedBarChartLib } from "@/organisms/chart/bar-chart/stacked-bar-chart-lib";
 import { ScatterChartLib } from "@/organisms/chart/scatter-chart/scatter-chart-lib";
-import { DashedLineChartLib } from "@/organisms/chart/line-chart/dashed-line-chart-lib";
 import { DonutChartLib } from "@/organisms/chart/pie-chart/donut-chart-lib";
 import { RadarChartLib } from "@/organisms/chart/radar-chart/radar-chart-lib";
 import { ChartLoadingFrameLib, LazyBarChartLib } from "@/organisms/chart/lazy-charts";
@@ -206,13 +205,15 @@ const CODE_LINE_CHART_MULTI_COLOR_BY_LABEL = `const lineRegions = [
   ]}
 />`;
 
-const CODE_DASHED_LINE_CHART_DEFAULT = `<DashedLineChartLib
+const CODE_DASHED_LINE_CHART_DEFAULT = `<LineChartLib
+  dashed
   title="Estimated monthly sales"
   subtitle="Default palette"
   data={trendData}
 />`;
 
-const CODE_DASHED_LINE_CHART_COLOR = `<DashedLineChartLib
+const CODE_DASHED_LINE_CHART_COLOR = `<LineChartLib
+  dashed
   title="Estimated sales of the South region"
   subtitle="Forced color"
   color="var(--lana-chart-2)"
@@ -226,7 +227,8 @@ const CODE_DASHED_LINE_CHART_MULTI_DEFAULT = `const dashedComparison = [
   { label: "Apr", projectionA: 17, projectionB: 13 },
 ];
 
-<DashedLineChartLib
+<LineChartLib
+  dashed
   title="Compared projection"
   subtitle="Multi-series, default palette"
   data={dashedComparison}
@@ -236,7 +238,8 @@ const CODE_DASHED_LINE_CHART_MULTI_DEFAULT = `const dashedComparison = [
   ]}
 />`;
 
-const CODE_DASHED_LINE_CHART_MULTI_COLOR_BY_LABEL = `<DashedLineChartLib
+const CODE_DASHED_LINE_CHART_MULTI_COLOR_BY_LABEL = `<LineChartLib
+  dashed
   title="Regions projection"
   subtitle="Multi-series, one color per category"
   colorByLabel={regionColor}
@@ -772,7 +775,8 @@ export const getChartSection = () => [
         description: "Same props as the line chart. The dashes suit estimates and projections.",
         code: CODE_DASHED_LINE_CHART_DEFAULT,
         component: (
-            <DashedLineChartLib
+            <LineChartLib
+                dashed
                 title="Estimated monthly sales"
                 subtitle="Default palette"
                 data={trendData}
@@ -784,7 +788,8 @@ export const getChartSection = () => [
         description: "Use the color of the real data the projection extends.",
         code: CODE_DASHED_LINE_CHART_COLOR,
         component: (
-            <DashedLineChartLib
+            <LineChartLib
+                dashed
                 title="Estimated sales of the South region"
                 subtitle="Forced color"
                 color="var(--lana-chart-2)"
@@ -797,7 +802,8 @@ export const getChartSection = () => [
         description: "Compare several scenarios.",
         code: CODE_DASHED_LINE_CHART_MULTI_DEFAULT,
         component: (
-            <DashedLineChartLib
+            <LineChartLib
+                dashed
                 title="Compared projection"
                 subtitle="Multi-series, default palette"
                 data={dashedComparison}
@@ -813,7 +819,8 @@ export const getChartSection = () => [
         description: "One projection per category, each in its own color.",
         code: CODE_DASHED_LINE_CHART_MULTI_COLOR_BY_LABEL,
         component: (
-            <DashedLineChartLib
+            <LineChartLib
+                dashed
                 title="Regions projection"
                 subtitle="Multi-series, one color per category"
                 colorByLabel={regionColor}

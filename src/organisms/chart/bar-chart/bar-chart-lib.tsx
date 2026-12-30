@@ -6,9 +6,10 @@ import {BarChart} from "@mui/x-charts/BarChart";
 import {ChartContainerLib} from "@/organisms/chart/wrapper/chart-container-lib";
 import {ChartLegendLib, buildLegendItems} from "@/organisms/chart/wrapper/chart-legend-lib";
 import {
-    axisTextColor,
+    axisTextStyles,
     cartesianChartSx,
     chartTooltipSlotProps,
+    X_AXIS_HEIGHT,
 } from "@/organisms/chart/theme/chart.config";
 import {defaultChartColors} from "@/organisms/chart/theme/chart-default-theme";
 import { useChartValueFormatter } from "@/organisms/chart/theme/chart-number-format";
@@ -48,17 +49,6 @@ export interface BarChartLibProps {
     series?: BarChartSeriesConfig[];
 }
 
-const tickLabelStyle = {
-    fill: axisTextColor,
-    color: axisTextColor,
-    fontSize: 12,
-};
-
-const labelStyle = {
-    fill: axisTextColor,
-    color: axisTextColor,
-};
-
 export const BarChartLib: React.FC<BarChartLibProps> = ({
                                                             data,
                                                             title,
@@ -80,16 +70,8 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
         {
             scaleType: "band" as const,
             dataKey: "label",
-            // By default MUI reserves a fixed 25px height for the
-            // bottom ticks (constants/index.js, DEFAULT_AXIS_SIZE_HEIGHT)
-            // — it does NOT adapt to the text length. Combined with the
-            // `.chart-lib__body` container (fixed height + overflow:
-            // hidden), a label overflowing these 25px is
-            // silently cut instead of pushing the
-            // container. More room is reserved explicitly.
-            height: 36,
-            tickLabelStyle,
-            labelStyle,
+            height: X_AXIS_HEIGHT,
+            ...axisTextStyles,
             ...(colorPerBar
                 ? {
                     colorMap: {
@@ -104,7 +86,7 @@ export const BarChartLib: React.FC<BarChartLibProps> = ({
         },
     ];
 
-    const yAxis = [{tickLabelStyle, labelStyle, valueFormatter: formatValue}];
+    const yAxis = [{ ...axisTextStyles, valueFormatter: formatValue }];
 
     const resolvedSeries = isMultiSeries
         ? series.map((item) => {
