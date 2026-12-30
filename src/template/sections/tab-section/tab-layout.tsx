@@ -1,11 +1,11 @@
 "use client";
 
 import React from "react";
-import { PageHeaderLib } from "@/template/headers/page-header/page-header-lib";
+import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import { BaseLayout } from "@/template/base-layout/base-layout-lib";
-import { AnchorSection } from "@/template/sections/anchor-section/anchor.types";
-import { TabSectionProvider } from "@/template/sections/tab-section/tab-section-provider";
-import { TabBarLib } from "@/template/sections/tab-section/tab-bar-lib";
+import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
+import { TabSectionProvider } from "@/organisms/tab-section/tab-section-provider";
+import { TabBarLib } from "@/organisms/tab-section/tab-bar-lib";
 
 interface TabLayoutProps {
     /** Title shown in the PageHeaderLib (without `header`) */

@@ -1745,15 +1745,17 @@
     /* -------------------------------------------------------
        InputLib
        ------------------------------------------------------- */
-    .input-wrapper {
+    /* Label and control. `input-wrapper`, `input-label`, `select-wrapper` and `select-label`
+       are set along with these classes, for applications that target them. */
+    .form-field {
         @apply flex flex-col gap-2;
     }
 
-    .input-label {
+    .form-field__label {
         color: var(--lana-foreground);
     }
 
-    .input-required {
+    .form-field__required {
         color: var(--lana-accent-danger);
         margin-left: 2px;
     }
@@ -1788,19 +1790,6 @@
     /* -------------------------------------------------------
        SelectLib
        ------------------------------------------------------- */
-    .select-wrapper {
-        @apply flex flex-col gap-2;
-    }
-
-    .select-label {
-        color: var(--lana-foreground);
-    }
-
-    .select-required {
-        color: var(--lana-accent-danger);
-        margin-left: 2px;
-    }
-
     .select-lib {
         @apply px-4 py-2 rounded-lg border appearance-none;
         background-color: var(--lana-field-surface) !important;

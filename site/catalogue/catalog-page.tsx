@@ -1,14 +1,14 @@
 import { CatalogCard } from "./catalog-card";
 import { COMPONENT_PREVIEWS } from "./component-previews";
-import { PageHeaderLib } from "@/template/headers/page-header/page-header-lib";
+import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 
 type ComponentEntry = { name: string; description: string; path: string };
 type ComponentTheme = { theme: string; items: ComponentEntry[] };
 
-export const CATALOG_TYPES = ["Atoms", "Molecules", "Templates"] as const;
+export const CATALOG_TYPES = ["Atoms", "Molecules", "Organisms", "Templates"] as const;
 export type CatalogType = (typeof CATALOG_TYPES)[number];
 
-// Sorted by level (atoms / molecules / templates), then by theme. The names
+// Sorted by level (atoms / molecules / organisms / templates), then by theme. The names
 // are the component names, without the `Lib` suffix.
 const components: Record<CatalogType, ComponentTheme[]> = {
     Atoms: [
@@ -28,18 +28,42 @@ const components: Record<CatalogType, ComponentTheme[]> = {
                 { name: 'Avatar', description: 'Round photo or initials', path: '/atoms/badge-avatar' },
             ],
         },
+        {
+            theme: 'Forms and filters',
+            items: [
+                { name: 'Checkbox', description: 'Checkbox', path: '/atoms/checkbox' },
+                { name: 'ToggleSwitch', description: 'On / off switch', path: '/atoms/toggle-switch' },
+                { name: 'InputControl', description: 'Input alone, without a label', path: '/atoms/input-control' },
+                { name: 'SelectControl', description: 'Dropdown list alone, without a label', path: '/atoms/select-control' },
+            ],
+        },
+        {
+            theme: 'Data',
+            items: [
+                { name: 'DifficultyGauge', description: '1 to 5 gauge', path: '/atoms/difficulty-gauge' },
+            ],
+        },
+        {
+            theme: 'Navigation',
+            items: [
+                { name: 'ScrollHint', description: 'Animated invitation to scroll', path: '/atoms/scroll-hint' },
+            ],
+        },
+        {
+            theme: 'Page states',
+            items: [
+                { name: 'Spinner', description: 'Loading indicator', path: '/atoms/spinner' },
+            ],
+        },
     ],
     Molecules: [
         {
             theme: 'Forms and filters',
             items: [
+                { name: 'FormField', description: 'Label tied to any control', path: '/molecules/form-field' },
                 { name: 'Input', description: 'Text and search field', path: '/molecules/input' },
                 { name: 'Select', description: 'Dropdown list', path: '/molecules/select' },
-                { name: 'Checkbox', description: 'Checkbox', path: '/molecules/checkbox' },
-                { name: 'ToggleSwitch', description: 'On / off switch', path: '/molecules/toggle-switch' },
                 { name: 'FilterGroup', description: 'Group of filter controls', path: '/molecules/filter-group' },
-                { name: 'FilterPanel', description: 'Filters in a "Filter (n)" panel on phones', path: '/molecules/filter-panel' },
-                { name: 'FilterBar', description: 'Full filter bar', path: '/molecules/filter-bar' },
                 { name: 'RadioCards', description: 'Single choice shown as cards', path: '/molecules/radio-cards' },
                 { name: 'RangeStepper', description: 'Slider with − / + buttons for precise steps', path: '/molecules/range-stepper' },
                 { name: 'TargetTotal', description: 'Target total, submission blocked otherwise', path: '/molecules/target-total' },
@@ -48,13 +72,7 @@ const components: Record<CatalogType, ComponentTheme[]> = {
         {
             theme: 'Data',
             items: [
-                { name: 'Table', description: 'Table, paginated or not', path: '/molecules/table' },
-                { name: 'Charts', description: 'Bars, lines, pies, scatter plots', path: '/molecules/chart' },
                 { name: 'Formula', description: "An indicator's formula and its legend", path: '/molecules/formula' },
-                { name: 'ActivityCalendar', description: 'Activity calendar', path: '/molecules/activity-calendar' },
-                { name: 'DifficultyGauge', description: '1 to 5 gauge', path: '/molecules/difficulty-gauge' },
-                { name: 'Timeline', description: 'Timeline in lanes', path: '/molecules/timeline' },
-                { name: 'OrgChart', description: 'Org chart (hierarchy tree)', path: '/molecules/org-chart' },
                 { name: 'ProportionBar', description: 'Breakdown of a total in one bar', path: '/molecules/proportion-bar' },
                 { name: 'ThresholdBars', description: 'Bars compared with a threshold', path: '/molecules/threshold-bars' },
                 { name: 'TileGrid', description: 'Colored or hatched tiles, counted by state', path: '/molecules/tile-grid' },
@@ -64,21 +82,15 @@ const components: Record<CatalogType, ComponentTheme[]> = {
             theme: 'Cards',
             items: [
                 { name: 'KpiCards', description: 'KPI cards, bar and summary list', path: '/molecules/cards' },
-                { name: 'ExpandableCard', description: 'Expandable card', path: '/molecules/expandable-card' },
                 { name: 'Bento', description: 'Grid of tiles of various sizes', path: '/molecules/bento' },
                 { name: 'LinkCard', description: 'Fully clickable card', path: '/molecules/link-card' },
-                { name: 'HeroPanel', description: 'Page header set apart from the content', path: '/molecules/hero-panel' },
                 { name: 'Person', description: 'Photo or initials, name and affiliation', path: '/molecules/person' },
-                { name: 'Conversation', description: 'Exchange shown as a messaging app', path: '/molecules/conversation' },
-                { name: 'ScrollHint', description: 'Animated invitation to scroll', path: '/molecules/scroll-hint' },
-                { name: 'ScrollProgress', description: 'Page progress bar, one dot per section', path: '/molecules/scroll-progress' },
                 { name: 'DeviceFrame', description: 'Tablet or phone frame around content', path: '/molecules/device-frame' },
             ],
         },
         {
             theme: 'Page states',
             items: [
-                { name: 'PageState', description: '404, error, no results', path: '/molecules/page-state' },
                 { name: 'ErrorState', description: 'Loading error and "Retry"', path: '/molecules/error-state' },
                 { name: 'Callout', description: 'Note / Info / Warning box', path: '/molecules/callout' },
                 { name: 'ComingSoon', description: 'Blurred "Coming soon" preview', path: '/molecules/coming-soon' },
@@ -86,9 +98,6 @@ const components: Record<CatalogType, ComponentTheme[]> = {
                 { name: 'HeadingInfo', description: 'Block title and its information bubble', path: '/molecules/heading-info' },
                 { name: 'StatusBanner', description: 'Banner of the applied setting, with an action', path: '/molecules/status-banner' },
                 { name: 'Tooltip', description: 'Help bubble on hover and keyboard focus', path: '/molecules/tooltip' },
-                { name: 'Notification', description: 'Temporary notification (toast)', path: '/molecules/notification' },
-                { name: 'InstallPrompt', description: 'Suggests installing the app', path: '/molecules/install-prompt' },
-                { name: 'Spinner', description: 'Loading indicator', path: '/molecules/spinner' },
                 { name: 'SkeletonCards', description: 'Greyed cards in place of a loading list', path: '/molecules/skeleton-cards' },
             ],
         },
@@ -97,7 +106,6 @@ const components: Record<CatalogType, ComponentTheme[]> = {
             items: [
                 { name: 'ThemeSwitcher', description: 'Site theme picker', path: '/molecules/theme-switcher' },
                 { name: 'CodeBlock', description: 'Preview + code of the demos', path: '/molecules/code-block' },
-                { name: 'CodeViewer', description: 'Code file with a highlighted passage', path: '/molecules/code-viewer' },
             ],
         },
         {
@@ -112,18 +120,60 @@ const components: Record<CatalogType, ComponentTheme[]> = {
             ],
         },
     ],
+    Organisms: [
+        {
+            theme: 'Forms and filters',
+            items: [
+                { name: 'FilterPanel', description: 'Filters in a "Filter (n)" panel on phones', path: '/organisms/filter-panel' },
+                { name: 'FilterBar', description: 'Full filter bar', path: '/organisms/filter-bar' },
+            ],
+        },
+        {
+            theme: 'Data',
+            items: [
+                { name: 'Table', description: 'Table, paginated or not', path: '/organisms/table' },
+                { name: 'Charts', description: 'Bars, lines, pies, scatter plots', path: '/organisms/chart' },
+                { name: 'ActivityCalendar', description: 'Activity calendar', path: '/organisms/activity-calendar' },
+                { name: 'Timeline', description: 'Timeline in lanes', path: '/organisms/timeline' },
+                { name: 'OrgChart', description: 'Org chart (hierarchy tree)', path: '/organisms/org-chart' },
+            ],
+        },
+        {
+            theme: 'Cards',
+            items: [
+                { name: 'ExpandableCard', description: 'Expandable card', path: '/organisms/expandable-card' },
+                { name: 'HeroPanel', description: 'Page header set apart from the content', path: '/organisms/hero-panel' },
+                { name: 'Conversation', description: 'Exchange shown as a messaging app', path: '/organisms/conversation' },
+                { name: 'ScrollProgress', description: 'Page progress bar, one dot per section', path: '/organisms/scroll-progress' },
+            ],
+        },
+        {
+            theme: 'Page states',
+            items: [
+                { name: 'PageState', description: '404, error, no results', path: '/organisms/page-state' },
+                { name: 'Notification', description: 'Temporary notification (toast)', path: '/organisms/notification' },
+                { name: 'InstallPrompt', description: 'Suggests installing the app', path: '/organisms/install-prompt' },
+            ],
+        },
+        {
+            theme: 'Tools',
+            items: [
+                { name: 'CodeViewer', description: 'Code file with a highlighted passage', path: '/organisms/code-viewer' },
+            ],
+        },
+        {
+            theme: 'Headers',
+            items: [
+                { name: 'PageHeader', description: 'Page title and subtitle', path: '/organisms/page-header' },
+            ],
+        },
+    ],
     Templates: [
         {
             theme: 'Layout',
             items: [
                 { name: 'BaseLayout', description: 'Common page container', path: '/template/base-layout' },
                 { name: 'PageContent', description: 'Section stacking', path: '/template/page-content' },
-            ],
-        },
-        {
-            theme: 'Headers',
-            items: [
-                { name: 'PageHeader', description: 'Page title and subtitle', path: '/template/headers/page-header' },
             ],
         },
         {

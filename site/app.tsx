@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from "react";
 import { ThemeSwitcherLib } from "@/molecules/theme-switcher/theme-switcher-lib";
-import { SpinnerLib } from "@/molecules/spinner/spinner-lib";
-import { PageStateLib } from "@/molecules/page-state/page-state-lib";
+import { SpinnerLib } from "@/atoms/spinner/spinner-lib";
+import { PageStateLib } from "@/organisms/page-state/page-state-lib";
 import { CATALOG_TYPES, CatalogPage, type CatalogType } from "./catalogue/catalog-page";
 
 // One demo page per component: src/<path>/demo.tsx, opened with ?page=<path>.
@@ -13,7 +13,7 @@ const demos = new Map(
     ]),
 );
 
-const TYPE_BY_FOLDER: Record<string, CatalogType> = { atoms: "Atoms", molecules: "Molecules", template: "Templates" };
+const TYPE_BY_FOLDER: Record<string, CatalogType> = { atoms: "Atoms", molecules: "Molecules", organisms: "Organisms", template: "Templates" };
 
 function readRoute() {
     const params = new URLSearchParams(window.location.search);

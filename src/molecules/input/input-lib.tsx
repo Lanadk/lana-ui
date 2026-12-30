@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useId } from 'react';
+import React from 'react';
 import { cn } from "@/_core/utils/cn";
+import { InputControlLib } from "@/atoms/input-control/input-control-lib";
+import { FormFieldLib } from "@/molecules/form-field/form-field-lib";
 
 export interface InputLibProps {
     className?: string;
@@ -36,27 +38,20 @@ export const InputLib: React.FC<InputLibProps> = ({ className,
                                                     disabled = false,
                                                     required = false
                                                   }) => {
-  const generatedId = useId();
-  const fieldId = id ?? generatedId;
   return (
-      <div className={cn("input-wrapper", className)}>
-        {label && (
-            <label htmlFor={fieldId} className="input-label">
-              {label}
-              {required && <span className="input-required" aria-hidden="true">*</span>}
-            </label>
+      <FormFieldLib id={id} label={label} required={required} className={cn("input-wrapper", className)} labelClassName="input-label">
+        {(fieldId) => (
+            <InputControlLib
+                id={fieldId}
+                type={type}
+                aria-label={ariaLabel}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                placeholder={placeholder}
+                disabled={disabled}
+                required={required}
+            />
         )}
-        <input
-            id={fieldId}
-            type={type}
-            aria-label={ariaLabel}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            placeholder={placeholder}
-            disabled={disabled}
-            required={required}
-            className="input-lib"
-        />
-      </div>
+      </FormFieldLib>
   );
 };

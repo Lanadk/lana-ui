@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useId } from 'react';
+import React from 'react';
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";
+import { SelectControlLib } from "@/atoms/select-control/select-control-lib";
+import { FormFieldLib } from "@/molecules/form-field/form-field-lib";
 
 export interface SelectOption {
   value: string;
@@ -45,36 +47,29 @@ export const SelectLib: React.FC<SelectLibProps> = ({
                                                     }) => {
   const labels = useLanaLabels().select;
   placeholder ??= labels.placeholder;
-  const generatedId = useId();
-  const fieldId = id ?? generatedId;
   return (
-      <div className={cn("select-wrapper", className)}>
-        {label && (
-            <label htmlFor={fieldId} className="select-label">
-              {label}
-              {required && <span className="select-required" aria-hidden="true">*</span>}
-            </label>
+      <FormFieldLib id={id} label={label} required={required} className={cn("select-wrapper", className)} labelClassName="select-label">
+        {(fieldId) => (
+            <SelectControlLib
+                id={fieldId}
+                aria-label={ariaLabel}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                disabled={disabled}
+                required={required}
+            >
+              {placeholder !== "" && (
+                  <option value="" disabled>
+                    {placeholder}
+                  </option>
+              )}
+              {options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+              ))}
+            </SelectControlLib>
         )}
-        <select
-            id={fieldId}
-            aria-label={ariaLabel}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            disabled={disabled}
-            required={required}
-            className="select-lib"
-        >
-          {placeholder !== "" && (
-              <option value="" disabled>
-                {placeholder}
-              </option>
-          )}
-          {options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-          ))}
-        </select>
-      </div>
+      </FormFieldLib>
   );
 };

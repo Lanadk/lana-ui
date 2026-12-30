@@ -1,6 +1,6 @@
 "use client"
 
-import {PageHeaderLib} from "@/template/headers/page-header/page-header-lib";
+import {PageHeaderLib} from "@/organisms/page-header/page-header-lib";
 import {getCardsSections} from "@/molecules/cards/cards-lib.constants";
 export default function KpiCardPage() {
     const sections = getCardsSections();

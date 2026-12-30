@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "next-themes";
-import { NotificationProvider } from "@/molecules/notification/notification-lib";
+import { NotificationProvider } from "@/organisms/notification/notification-lib";
 import { App } from "./app";
 import "./site.css";
 

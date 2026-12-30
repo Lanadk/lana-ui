@@ -1,7 +1,7 @@
 "use client"
 
 import { getBentoSections } from "@/molecules/bento/bento-lib.constants";
-import { PageHeaderLib } from "@/template/headers/page-header/page-header-lib";
+import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import {
     ComponentSectionCodeBlockLib
 } from "@/template/sections/code-block-section/component-section-code-block-lib";
