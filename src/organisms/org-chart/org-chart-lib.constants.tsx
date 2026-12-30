@@ -80,17 +80,20 @@ const [layout, setLayout] = useState<OrgChartLayout>("tree");
 
 export const getOrgChartSections = () => [
     {
-        title: "Hierarchical tree (beyond 3 leaves: compact grid; “group” variant: label without a card)",
+        title: "Tree",
+        description: "The default layout. Beyond three people without a team, they are shown in a compact grid. The `group` variant shows a label without a card.",
         code: CODE,
         component: <OrgChartLib root={ROOT} />,
     },
     {
-        title: "Controls and toolbar (toolbar above “Expand / Collapse all”; toolbar={null}: empty reserved row)",
+        title: "With controls",
+        description: "`showExpandControls` adds “Expand all” and “Collapse all”. `toolbar` puts your own controls above, tabs for instance.",
         code: CODE_TOOLBAR,
         component: <OrgChartToolbarDemo />,
     },
     {
-        title: "Pyramid layout (centered levels; leaves of the same parent in a row) and “Tree / Pyramid” selector",
+        title: "Pyramid",
+        description: "`layout=\"pyramid\"` centers each level under the previous one. `showLayoutToggle` lets the reader choose.",
         code: CODE_PYRAMID,
         component: <OrgChartLib root={ROOT} layout="pyramid" showExpandControls showLayoutToggle />,
     },

@@ -62,6 +62,7 @@ export const getToggleSwitchSections = (
 ) => [
     {
         title: "Sizes",
+        description: "`medium` by default, `small` for a dense settings list.",
         code: TOGGLE_CODE_SIZES,
         component: (
             <div className="flex gap-6 items-center">
@@ -82,6 +83,7 @@ export const getToggleSwitchSections = (
     },
     {
         title: "Without a label",
+        description: "When the text is elsewhere on the page, name the switch with `ariaLabel`.",
         code: TOGGLE_CODE_WITHOUT_LABEL,
         component: (
             <ToggleSwitchLib
@@ -92,6 +94,7 @@ export const getToggleSwitchSections = (
     },
     {
         title: "With a label",
+        description: "`label` is written on the right and is part of the clickable area.",
         code: TOGGLE_CODE_WITH_LABEL,
         component: (
             <ToggleSwitchLib
@@ -102,7 +105,8 @@ export const getToggleSwitchSections = (
         )
     },
     {
-        title: "With an effect (trigger)",
+        title: "React to the change",
+        description: "`onToggle` is called at each change: save the setting there, the user does not expect a confirmation button.",
         code: TOGGLE_CODE_WITH_TRIGGER,
         component: (
             <div className="space-y-2">

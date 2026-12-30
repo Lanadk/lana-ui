@@ -45,7 +45,7 @@ const CODE_SEGMENTED = `<TabsLib
   activeId={active}
   onChange={setActive}
   ariaLabel="Shown organization"
-  idPrefix="institutions"
+  idPrefix="organization"
   variant="segmented"
 />`;
 
@@ -58,7 +58,7 @@ const CODE_FULL_WIDTH = `<TabsLib
 
 export const getTabsSections = () => [
     {
-        title: "Simple tabs",
+        title: "Underlined tabs",
         description: "Click or keyboard: left / right arrows, Home / End. A single tab in the tab order (ARIA “tabs” pattern).",
         code: CODE_SIMPLE,
         component: <TabsDemo withBadges={false} />,
@@ -70,7 +70,7 @@ export const getTabsSections = () => [
         component: <TabsDemo withBadges />,
     },
     {
-        title: "“segmented” variant",
+        title: "Segmented tabs",
         description: "Pill selector, active tab filled. To tell one level of tabs from another, underlined level on the same page (e.g. team / management on one page). Same keyboard behavior.",
         code: CODE_SEGMENTED,
         component: <TabsDemo withBadges={false} variant="segmented" />,

@@ -70,7 +70,8 @@ function FilterPanelGridExample() {
 
 export const getFilterPanelSections = () => [
     {
-        title: "Visible search, filters in a panel on phones (shrink the window below 640 px)",
+        title: "Search and filters",
+        description: "Shrink the window below 640 px: the search field stays visible, and the filters move into a panel behind a button that shows how many are active.",
         code: CODE_GRID,
         component: <FilterPanelGridExample/>,
     },

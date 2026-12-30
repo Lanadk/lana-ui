@@ -25,7 +25,8 @@ const CODE_MINIMAL = `<PageStateLib title="No results" />
 
 export const getPageStateSections = () => [
     {
-        title: "Page not found (404) — code, text and links",
+        title: "Page not found",
+        description: "`code`, a title, a sentence, and one or two ways out as children.",
         code: CODE_NOT_FOUND,
         component: (
             <PageStateLib
@@ -39,7 +40,8 @@ export const getPageStateSections = () => [
         ),
     },
     {
-        title: "Error — with a “Retry” button",
+        title: "Error",
+        description: "Any action can go in the children, here a retry button.",
         code: CODE_ERROR,
         component: (
             <PageStateLib title="Something went wrong" description="The page failed to load.">
@@ -48,7 +50,8 @@ export const getPageStateSections = () => [
         ),
     },
     {
-        title: "Minimal — title only",
+        title: "Title only",
+        description: "Only `title` is required.",
         code: CODE_MINIMAL,
         component: <PageStateLib title="No results" />,
     },

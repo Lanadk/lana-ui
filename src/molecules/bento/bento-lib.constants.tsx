@@ -55,7 +55,8 @@ export const BENTO_COLOR_CODE = `<BentoGridLib columns={3} rowMinHeight={140}>
 
 export const getBentoSections = () => [
     {
-        title: "4-column grid: sizes, link, loading, call to action",
+        title: "Tiles of various sizes",
+        description: "`colSpan` and `rowSpan` give each tile its place. A tile with `href` is a link, and `loading` keeps the place of a tile whose content is not there yet.",
         code: BENTO_CODE,
         component: (
             <BentoGridLib columns={4}>
@@ -70,7 +71,8 @@ export const getBentoSections = () => [
         ),
     },
     {
-        title: "3-column grid, shorter rows",
+        title: "Three columns",
+        description: "`columns` sets the number of columns on a large screen, `rowMinHeight` the height of the rows.",
         code: BENTO_3_CODE,
         component: (
             <BentoGridLib columns={3} rowMinHeight={140}>
@@ -82,7 +84,8 @@ export const getBentoSections = () => [
         ),
     },
     {
-        title: "fill: fills the container's height (420px here)",
+        title: "Fill the available height",
+        description: "With `fill`, the rows share the height of the container, 420 px here. The container must have a height.",
         code: BENTO_FILL_CODE,
         component: (
             <div style={{ height: 420, display: "flex", flexDirection: "column" }}>
@@ -96,7 +99,8 @@ export const getBentoSections = () => [
         ),
     },
     {
-        title: "color + ink: colored tiles (halo, tinted hover); color for the accent, ink for the text",
+        title: "Colored tiles",
+        description: "`color` tints the halo and the border, `ink` is the matching color to use for text: it stays readable on the tile.",
         code: BENTO_COLOR_CODE,
         component: (
             <BentoGridLib columns={3} rowMinHeight={140}>
@@ -124,7 +128,8 @@ export const getBentoSections = () => [
         ),
     },
     {
-        title: "mobileColumns={2}: on mobile, small tiles at half width (shrink the window below 520px)",
+        title: "Two columns on phones",
+        description: "`mobileColumns={2}` puts small tiles side by side on a phone. Shrink the window until the grid is under 520 px to see it.",
         code: BENTO_MOBILE_CODE,
         component: (
             <div style={{ maxWidth: 400 }}>

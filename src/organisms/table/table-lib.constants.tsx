@@ -52,8 +52,7 @@ const columns = [
 `;
 
 const CODE_LOCAL_PAGINATION = `import { useMemo, useState } from "react";
-import { TableLib } from "lana-ui";
-import { TablePaginationLib } from "lana-ui";
+import { TableLib, TablePaginationLib } from "lana-ui";
 
 function Example({ people }) {
   const [page, setPage] = useState(1);
@@ -68,14 +67,14 @@ function Example({ people }) {
 
   return (
     <>
-      <TableLib rows={pageRows} columns={columns} getRowKey={(a) => a.id} />
+      <TableLib rows={pageRows} columns={columns} getRowKeyAction={(a) => a.id} />
 
       <TablePaginationLib
         page={page}
         pageCount={pageCount}
         total={people.length}
-        onPrev={() => setPage((p) => Math.max(1, p - 1))}
-        onNext={() => setPage((p) => Math.min(pageCount, p + 1))}
+        onPrevAction={() => setPage((p) => Math.max(1, p - 1))}
+        onNextAction={() => setPage((p) => Math.min(pageCount, p + 1))}
         onFirstAction={() => setPage(1)}
         onLastAction={() => setPage(pageCount)}
       />
@@ -348,46 +347,112 @@ function TableWithFilterExportAndLocalPaginationExample() {
     );
 }
 
+const CODE_WITH_FILTERS = `import { applyFilterBarQueryClient, FilterBarLib, TableLib } from "lana-ui";
+
+const [query, setQuery] = useState({ orderBy: [], where: {} });
+const filtered = useMemo(() => applyFilterBarQueryClient(people, query), [people, query]);
+
+<FilterBarLib
+  sortOptions={SORT_OPTIONS}
+  filterFields={FILTER_FIELDS}
+  applyMode="manual"
+  onQueryChange={setQuery}
+/>
+<TableLib rows={filtered} columns={columns} getRowKeyAction={(a) => a.id} />
+`;
+
+const CODE_FILTERS_AND_PAGINATION = `const pageSize = 10;
+const [page, setPage] = useState(1);
+const [query, setQuery] = useState({ orderBy: [], where: {} });
+
+const filtered = useMemo(() => applyFilterBarQueryClient(people, query), [people, query]);
+const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+const pageRows = filtered.slice((page - 1) * pageSize, page * pageSize);
+
+<FilterBarLib
+  sortOptions={SORT_OPTIONS}
+  filterFields={FILTER_FIELDS}
+  applyMode="auto"
+  onQueryChange={(next) => { setPage(1); setQuery(next); }}
+/>
+<TableLib rows={pageRows} columns={columns} getRowKeyAction={(a) => a.id} />
+<TablePaginationLib
+  page={page}
+  pageCount={pageCount}
+  total={filtered.length}
+  onPrevAction={() => setPage((p) => Math.max(1, p - 1))}
+  onNextAction={() => setPage((p) => Math.min(pageCount, p + 1))}
+/>
+`;
+
+const CODE_EXPORT = `import { exportRows, TableExportActionsLib } from "lana-ui";
+
+const CSV_COLUMNS = [
+  { header: "firstName", value: (a) => a.firstName },
+  { header: "lastName", value: (a) => a.lastName },
+];
+
+// \`filtered\`: every row that matches the filters, whatever the current page.
+<TableExportActionsLib
+  title="People"
+  hint={\`Export: \${filtered.length} filtered result(s)\`}
+  onExportAction={(format) => exportRows(filtered, format, {
+    filenameBase: "people_export",
+    csvColumns: CSV_COLUMNS,
+    delimiter: ";",
+    includeBom: true,
+    addDateSuffix: true,
+  })}
+/>
+`;
 
 export const getTableSections = () => [
     {
-        title: "Table — no pagination (short list)",
+        title: "Simple table",
+        description: "`columns` says how to draw each cell from a row, and `getRowKeyAction` gives the unique key of a row.",
         code: CODE_NO_PAGINATION,
         component: <TableNoPaginationExample/>,
     },
     {
-        title: "Table — striped rows",
+        title: "Striped rows",
+        description: "`striped` helps the eye follow a line in a wide table.",
         code: CODE_STRIPED,
         component: <TableStripedExample/>,
     },
     {
-        title: "Table — highlighted row (highlightedRowKey)",
+        title: "Highlighted row",
+        description: "`highlightedRowKey` points out one row, for instance the one the user came from.",
         code: CODE_HIGHLIGHT,
         component: <TableHighlightExample/>,
     },
     {
-        title: "Table — mobile display (mobileLayout: cards / scroll)",
+        title: "On phones",
+        description: "Below 640 px, each row becomes a card. With `mobileLayout=\"scroll\"`, the table is kept and scrolls sideways. Shrink the window to compare.",
         code: CODE_MOBILE_LAYOUT,
         component: <TableMobileLayoutExample/>,
     },
     {
-        title: "Table — local pagination (client-side)",
+        title: "With pagination",
+        description: "`TablePaginationLib` only draws the buttons: you keep the page number and cut the rows.",
         code: CODE_LOCAL_PAGINATION,
         component: <TableWithLocalPaginationExample/>,
     },
     {
-        title: "Table + FilterBar (client-side) — no pagination",
-        code: "// See the implementation in table-lib.constants.tsx",
+        title: "With filters",
+        description: "`applyFilterBarQueryClient` applies the query of the filter bar to rows already in the browser.",
+        code: CODE_WITH_FILTERS,
         component: <TableWithFilterNoPaginationExample/>,
     },
     {
-        title: "Table + FilterBar (client-side) — local pagination",
-        code: "// See the implementation in table-lib.constants.tsx",
+        title: "With filters and pagination",
+        description: "Filter first, then cut the page. Go back to page 1 when the query changes.",
+        code: CODE_FILTERS_AND_PAGINATION,
         component: <TableWithFilterAndLocalPaginationExample/>,
     },
     {
-        title: "Table + FilterBar + Export (CSV / JSON)",
-        code: "// Export based on the filtered results (not the pagination)",
+        title: "With an export",
+        description: "`exportRows` downloads the rows you give it. Here, all the filtered rows, not only the current page.",
+        code: CODE_EXPORT,
         component: <TableWithFilterExportAndLocalPaginationExample/>,
     },
 ];

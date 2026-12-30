@@ -9,5 +9,5 @@ function Demo() {
 }
 
 export const getStepperSections = () => [
-    { title: "Four steps", code: `<StepperLib index={index} total={4} onChange={setIndex} />`, component: <Demo /> },
+    { title: "Four steps", description: "`index` starts at 0. The buttons stop at both ends.", code: `<StepperLib index={index} total={4} onChange={setIndex} />`, component: <Demo /> },
 ];

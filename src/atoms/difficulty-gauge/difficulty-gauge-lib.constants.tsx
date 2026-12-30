@@ -24,7 +24,8 @@ export const DIFFICULTY_GAUGE_CODE_USE_CASE = `<div className="flex items-center
 
 export const getDifficultyGaugeSections = () => [
     {
-        title: "The 5 levels",
+        title: "The five levels",
+        description: "The word next to the bars comes from the level, in the language of the provider.",
         code: DIFFICULTY_GAUGE_CODE_LEVELS,
         component: (
             <div className="flex flex-col gap-2">
@@ -37,22 +38,26 @@ export const getDifficultyGaugeSections = () => [
         )
     },
     {
-        title: "No label",
+        title: "Without the word",
+        description: "`showLabel={false}` keeps the bars alone, where space is short.",
         code: DIFFICULTY_GAUGE_CODE_NO_LABEL,
         component: <DifficultyGaugeLib level={4} showLabel={false}/>
     },
     {
-        title: "Custom label",
+        title: "Your own word",
+        description: "`label` replaces the default word.",
         code: DIFFICULTY_GAUGE_CODE_CUSTOM_LABEL,
         component: <DifficultyGaugeLib level={3} label="Seasoned"/>
     },
     {
         title: "Small size",
+        description: "`size=\"small\"` for a dense list or the footer of a card.",
         code: DIFFICULTY_GAUGE_CODE_SMALL,
         component: <DifficultyGaugeLib level={2} size="small"/>
     },
     {
-        title: "Use case",
+        title: "Next to a title",
+        description: "The gauge gives an idea of the effort before the reader opens the item.",
         code: DIFFICULTY_GAUGE_CODE_USE_CASE,
         component: (
             <div className="flex items-center justify-between gap-4 max-w-sm">

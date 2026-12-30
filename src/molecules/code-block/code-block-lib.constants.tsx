@@ -19,7 +19,7 @@ export const CODE_BLOCK_CODE_SECTION = `<ComponentSectionCodeBlockLib
 
 export const getCodeBlockSections = () => [
     {
-        title: "CodeBlockLib: preview + collapsible code",
+        title: "Preview and code",
         description: "Shows the component, then its code when clicking “Show Code”.",
         code: CODE_BLOCK_CODE_DEFAULT,
         component: (
@@ -29,8 +29,8 @@ export const getCodeBlockSections = () => [
         ),
     },
     {
-        title: "ComponentSectionCodeBlockLib: demo section",
-        description: "CodeBlockLib preceded by a title and a description. It is the building block of every page of this library.",
+        title: "With a title",
+        description: "`ComponentSectionCodeBlockLib` adds a title and a description above the block.",
         code: CODE_BLOCK_CODE_SECTION,
         component: (
             <ComponentSectionCodeBlockLib

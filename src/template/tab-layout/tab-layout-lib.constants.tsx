@@ -76,7 +76,7 @@ const CODE_TAB_BAR = `
 
 export const getTabLayoutSections = () => [
     {
-        title: "TabLayoutLib — Overall structure",
+        title: "Overall structure",
         description:
             "Full-width header always visible, tab bar, then one section at a time across the full width. " +
             "For a page too long to scroll through (compare with AnchorLayoutLib). Same sections as the " +
@@ -85,7 +85,7 @@ export const getTabLayoutSections = () => [
         component: <WireframeTabLayout />,
     },
     {
-        title: "TabBarLib + TabPanelLib — Tabs",
+        title: "Tab bar and panels",
         description:
             "Real render. ARIA \"tabs\" pattern: arrows (looping), Home, End. Sections stay mounted, hidden: " +
             "a lazy section loads the first time its tab opens, then is not reloaded. The open tab is kept in the URL (#section) and a " +

@@ -132,7 +132,13 @@ Names: every visual component ends in `Lib`. Its file has the same name in kebab
 
 The entry points `src/index.ts` and `src/charts.ts` are generated (`npm run barrels`): every module of `src/` except demos, tests, constants and `_internal/` folders is exported; those of `organisms/chart/` go to `lana-ui/charts`.
 
-Each component has its `demo.tsx`, opened by the catalogue (`?page=<folder>`). A new component is also added to the grid (`site/catalogue/catalog-page.tsx`) and to its previews (`component-previews.tsx`).
+Each component has its `demo.tsx`, opened by the catalogue (`?page=<folder>`). To document a new component:
+
+1. write its examples in `<name>-lib.constants.tsx`: a title, a `description` that says what the example shows, the code and the component;
+2. add its page to `site/catalogue/catalog.ts`: a summary, when to use it, what to use instead;
+3. add a preview to `site/catalogue/component-previews.tsx`.
+
+A test checks that nothing is missing. The table of props is read from the types: a comment above each prop is enough.
 
 ## Publishing
 

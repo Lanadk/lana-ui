@@ -11,7 +11,7 @@ const CODE = `const [value, setValue] = useState(20);
   value={value}
   onChange={setValue}
   max={50}
-  valueLabel={value === 0 ? "not counted" : \`\${value} %\`}
+  valueLabel={value === 0 ? "not counted" : \`\${value}%\`}
   muted={value === 0}
 />
 `;
@@ -29,7 +29,7 @@ function DemoWeight() {
                 value={value}
                 onChange={setValue}
                 max={50}
-                valueLabel={value === 0 ? "not counted" : `${value} %`}
+                valueLabel={value === 0 ? "not counted" : `${value}%`}
                 muted={value === 0}
             />
         </div>
@@ -46,6 +46,6 @@ function DemoStep() {
 }
 
 export const getRangeStepperSections = () => [
-    { title: "Weight in %, 0 shown dimmed", code: CODE, component: <DemoWeight /> },
-    { title: "Step of 5, non-zero minimum", code: CODE_STEP, component: <DemoStep /> },
+    { title: "A weight in percent", description: "`valueLabel` is the text shown on the right: you write the unit. `muted` dims it when the value has no effect, at 0 for instance.", code: CODE, component: <DemoWeight /> },
+    { title: "Bounds and step", description: "`min`, `max` and `step` apply to the slider and to the buttons.", code: CODE_STEP, component: <DemoStep /> },
 ];

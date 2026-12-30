@@ -10,7 +10,8 @@ export const SCROLL_HINT_CODE = `<ScrollHintLib target="next" label="Scroll for 
 
 export const getScrollHintSections = () => [
     {
-        title: "Basic usage (click: smooth scroll to the target)",
+        title: "Lead to a section",
+        description: "`target` is the id of the section to reach. The hint is a real link: it also works without JavaScript, and stays still for readers who turned animations off.",
         code: SCROLL_HINT_CODE,
         component: (
             <div className="flex flex-col items-center gap-6">

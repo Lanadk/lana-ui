@@ -1,31 +1,8 @@
-"use client"
+"use client";
 
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import { ComponentSectionCodeBlockLib } from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
+import { DemoPage } from "@/_demo/demo-page";
 import { getInfoTipSections } from "@/molecules/info-tip/info-tip-lib.constants";
 
-export default function InfoTipPage() {
-    const sections = getInfoTipSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="InfoTip"
-                subtitle="“i” icon that opens an info bubble (definition, explanation)"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function InfoTipDemo() {
+    return <DemoPage sections={getInfoTipSections()} />;
 }

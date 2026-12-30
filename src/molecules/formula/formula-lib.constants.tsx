@@ -25,7 +25,8 @@ const CODE_SIMPLE = `<FormulaLib
 
 export const getFormulaSections = () => [
     {
-        title: "Fraction, factor and legend",
+        title: "Fraction with a legend",
+        description: "`numerator` over `denominator`, then `factor`. `legend` explains each symbol.",
         code: CODE_FRACTION,
         component: (
             <FormulaLib
@@ -43,7 +44,8 @@ export const getFormulaSections = () => [
         ),
     },
     {
-        title: "Expression without a fraction, with a note",
+        title: "Expression with a note",
+        description: "Without `denominator`, the numerator is the whole expression. `note` holds exceptions and exclusions.",
         code: CODE_SIMPLE,
         component: (
             <FormulaLib

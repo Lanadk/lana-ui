@@ -19,7 +19,8 @@ const CODE_SIMPLE = `<HeadingInfoLib
 
 export const getHeadingInfoSections = () => [
     {
-        title: "With icon",
+        title: "With an icon",
+        description: "`info` is the content of the bubble, `infoLabel` the name of its button for screen readers.",
         code: CODE_ICON,
         component: (
             <HeadingInfoLib
@@ -31,7 +32,8 @@ export const getHeadingInfoSections = () => [
         ),
     },
     {
-        title: "Without icon",
+        title: "Without an icon",
+        description: "Set `level` so that the heading takes its right place in the page (h3 by default).",
         code: CODE_SIMPLE,
         component: (
             <HeadingInfoLib

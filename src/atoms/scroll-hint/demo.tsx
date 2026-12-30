@@ -1,29 +1,8 @@
-"use client"
+"use client";
 
+import { DemoPage } from "@/_demo/demo-page";
 import { getScrollHintSections } from "@/atoms/scroll-hint/scroll-hint-lib.constants";
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import {
-    ComponentSectionCodeBlockLib
-} from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
 
-export default function ScrollHintPage() {
-    const sections = getScrollHintSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="Scroll Hint"
-                subtitle="Animated invitation to scroll, with smooth scrolling to a target: bottom of a landing page's first screen"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib key={index} title={section.title} code={section.code}>
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function ScrollHintDemo() {
+    return <DemoPage sections={getScrollHintSections()} />;
 }

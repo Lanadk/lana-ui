@@ -87,6 +87,7 @@ export const getSelectSections = (
 ) => [
     {
         title: "Without a label",
+        description: "`placeholder` invites the user to choose. In a real page, add `ariaLabel` when no label is visible.",
         code: SELECT_CODE_BASIC,
         component: (
             <div className="w-1/2">
@@ -101,6 +102,7 @@ export const getSelectSections = (
     },
     {
         title: "With a label",
+        description: "`label` is tied to the list. `onChange` gives the chosen value directly, not the event.",
         code: SELECT_CODE_WITH_LABEL,
         component: (
             <div className="w-1/2">
@@ -115,7 +117,8 @@ export const getSelectSections = (
         )
     },
     {
-        title: "Category filter",
+        title: "As a filter",
+        description: "For a filter, add an “All” option with an empty value rather than rely on the placeholder: once a value is chosen, the placeholder cannot be selected again.",
         code: SELECT_CODE_FILTER,
         component: (
             <div className="w-1/2">
@@ -131,6 +134,7 @@ export const getSelectSections = (
     },
     {
         title: "Disabled",
+        description: "The chosen option stays readable.",
         code: SELECT_CODE_DISABLED,
         component: (
             <div className="w-1/2">

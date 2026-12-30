@@ -1,31 +1,8 @@
-"use client"
+"use client";
 
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import { ComponentSectionCodeBlockLib } from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
+import { DemoPage } from "@/_demo/demo-page";
 import { getComingSoonSections } from "@/molecules/coming-soon/coming-soon-lib.constants";
 
-export default function ComingSoonPage() {
-    const sections = getComingSoonSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="Coming soon"
-                subtitle="Blurred preview of upcoming content, under a Coming soon label"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function ComingSoonDemo() {
+    return <DemoPage sections={getComingSoonSections()} />;
 }

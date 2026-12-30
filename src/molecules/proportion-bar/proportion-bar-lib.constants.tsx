@@ -21,12 +21,14 @@ const CODE = `<ProportionBarLib
 
 export const getProportionBarSections = () => [
     {
-        title: "Breakdown of a total: segmented bar and legend (value, percentage)",
+        title: "Breakdown of a total",
+        description: "Give the values: the shares are computed. `ariaLabel` sums up in a sentence what the bar shows.",
         code: CODE,
         component: <ProportionBarLib segments={SEGMENTS} ariaLabel="Breakdown of the 103 items by category" />,
     },
     {
-        title: "Formatted values (minutes here)",
+        title: "With a unit",
+        description: "`formatValue` writes the values in your unit, minutes here.",
         code: `<ProportionBarLib segments={segments} formatValue={(n) => \`\${n} min\`} ariaLabel="…" />`,
         component: <ProportionBarLib segments={SEGMENTS} formatValue={(n) => `${n} min`} ariaLabel="Breakdown of the 103 minutes by category" />,
     },

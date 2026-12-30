@@ -181,17 +181,20 @@ export function PeopleWithServerPaginationExample() {
 
 export const getFilterBarSections = () => [
     {
-        title: "Simple sort — one active option at a time",
+        title: "Sorts only",
+        description: "`sortOptions` lists the sorts to offer. The box below shows the query you receive in `onQueryChange`.",
         code: CODE_BASIC_SORT,
         component: <BasicSort />,
     },
     {
-        title: "Sort + And sort",
+        title: "Sorts and filters",
+        description: "`filterFields` describes your fields. The `type` of a field decides which operators and which input are offered.",
         code: CODE_AND_SORT,
         component: <AndSort />,
     },
     {
-        title: "Server-side filtering and pagination (simulated API)",
+        title: "With an API",
+        description: "With `applyMode=\"manual\"`, the query is only sent when the user applies the filters. Send it to your API and go back to page 1 when it changes.",
         code: CODE_SERVER,
         component: <PeopleWithServerPaginationExample />,
     },

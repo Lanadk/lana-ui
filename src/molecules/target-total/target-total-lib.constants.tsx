@@ -39,9 +39,10 @@ function DemoGap() {
 }
 
 export const getTargetTotalSections = () => [
-    { title: "Gap to the total: validation blocked (− / + to try)", code: CODE, component: <DemoGap /> },
+    { title: "Total not reached", description: "Use − 1 and + 1: the gap is written in words, and the validation button stays blocked until the total is exact.", code: CODE, component: <DemoGap /> },
     {
         title: "Exact total, nothing changed",
+        description: "With `dirty={false}`, there is nothing to validate: the buttons are not shown.",
         code: CODE_EXACT,
         component: (
             <TargetTotalLib total={100} hint="The weights must add up to 100% to be applied." dirty={false} applyLabel="Apply" onApply={() => {}} onCancel={() => {}} />

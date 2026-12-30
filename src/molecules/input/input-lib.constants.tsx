@@ -33,6 +33,7 @@ export const getInputSections = (
 ) => [
     {
         title: "Search",
+        description: "`type=\"search\"` adds a clear button, and the search keyboard on phones.",
         code: INPUT_CODE_SEARCH,
         component: (
             <InputLib
@@ -44,6 +45,7 @@ export const getInputSections = (
     },
     {
         title: "With a label",
+        description: "`label` is tied to the field. `onChange` gives the text directly, not the event.",
         code: INPUT_CODE_WITH_LABEL,
         component: (
             <InputLib
@@ -56,6 +58,7 @@ export const getInputSections = (
     },
     {
         title: "Disabled",
+        description: "The value is shown but cannot be changed.",
         code: INPUT_CODE_DISABLED,
         component: (
             <InputLib

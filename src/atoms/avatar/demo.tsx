@@ -1,33 +1,8 @@
-"use client"
+"use client";
 
+import { DemoPage } from "@/_demo/demo-page";
 import { getAvatarSections } from "@/atoms/avatar/avatar-lib.constants";
-import {
-    ComponentSectionCodeBlockLib
-} from "@/template/sections/code-block-section/component-section-code-block-lib";
-import {PageContentLib} from "@/template/page-content/page-content-lib";
-import {PageHeaderLib} from "@/organisms/page-header/page-header-lib";
 
-export default function AvatarPage() {
-    const sections = getAvatarSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="Avatar"
-                subtitle="Round avatar with a photo, or initials as a fallback"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function AvatarDemo() {
+    return <DemoPage sections={getAvatarSections()} />;
 }

@@ -16,6 +16,7 @@ function Demo() {
 export const getMatchNavigatorSections = () => [
     {
         title: "Go through the matches",
+        description: "The bar is fixed at the bottom of the screen. It counts the `<mark>` elements inside `targetRef` and scrolls from one to the next. It disappears when `query` is empty.",
         code: `<MatchNavigatorLib targetRef={zone} query={word} />`,
         component: <Demo />,
     },

@@ -1,14 +1,10 @@
-"use client"
+"use client";
 
-import { useState } from 'react'
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
+import { useState } from "react";
+import { DemoPage } from "@/_demo/demo-page";
 import { getCheckboxSections } from "@/atoms/checkbox/checkbox-lib.constants";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
-import {
-    ComponentSectionCodeBlockLib
-} from "@/template/sections/code-block-section/component-section-code-block-lib";
 
-export default function CheckboxPage() {
+export default function CheckboxDemo() {
     const [checked, setChecked] = useState(false);
     const [labelChecked, setLabelChecked] = useState(true);
     const [selected, setSelected] = useState<string[]>(["age"]);
@@ -16,26 +12,5 @@ export default function CheckboxPage() {
     const toggle = (id: string) =>
         setSelected((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
 
-    const sections = getCheckboxSections(checked, setChecked, labelChecked, setLabelChecked, selected, toggle);
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="Checkbox"
-                subtitle="Checkbox for single or multiple selection"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    )
+    return <DemoPage sections={getCheckboxSections(checked, setChecked, labelChecked, setLabelChecked, selected, toggle)} />;
 }

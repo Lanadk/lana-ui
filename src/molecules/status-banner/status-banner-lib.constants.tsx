@@ -39,6 +39,7 @@ function DemoChoisi() {
 export const getStatusBannerSections = () => [
     {
         title: "Default value",
+        description: "Nothing was changed: the banner says which setting applies.",
         code: CODE_DEFAULT,
         component: (
             <StatusBannerLib
@@ -48,7 +49,8 @@ export const getStatusBannerSections = () => [
         ),
     },
     {
-        title: "User's choice, with a way back to the default",
+        title: "The user's own choice",
+        description: "`highlighted` marks a setting chosen by the user, and `action` offers the way back to the default.",
         code: CODE_CHOSEN,
         component: <DemoChoisi />,
     },

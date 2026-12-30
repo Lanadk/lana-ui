@@ -33,12 +33,14 @@ function Demo({ initial }: { initial: string | null }) {
 
 export const getRadioCardsSections = () => [
     {
-        title: "One option chosen (two columns on phones)",
+        title: "One option chosen",
+        description: "Real radio buttons: the arrows of the keyboard move the choice. On phones, the cards are shown in two columns.",
         code: CODE,
         component: <Demo initial="balanced" />,
     },
     {
-        title: "No option chosen (manual setting)",
+        title: "No option chosen",
+        description: "`value={null}` when the current setting matches none of the options.",
         code: CODE_NONE,
         component: <Demo initial={null} />,
     },

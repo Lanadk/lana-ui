@@ -10,6 +10,7 @@ const messages = [
 export const getConversationSections = () => [
     {
         title: "Received on the left, sent on the right",
+        description: "`outgoing` puts a message on the right. Messages in a row by the same author are grouped.",
         code: `<ConversationLib caption="March 12" messages={messages} />`,
         component: <ConversationLib caption="March 12" messages={messages} />,
     },

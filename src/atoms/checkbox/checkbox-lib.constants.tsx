@@ -44,6 +44,7 @@ export const getCheckboxSections = (
 ) => [
     {
         title: "Without a label",
+        description: "When the meaning is given elsewhere, in a table header for instance, name the box with `ariaLabel`.",
         code: CHECKBOX_CODE_BASIC,
         component: (
             <CheckboxLib isChecked={checked} onToggle={() => setChecked(!checked)} />
@@ -51,6 +52,7 @@ export const getCheckboxSections = (
     },
     {
         title: "With a label",
+        description: "The label is clickable too, which makes a bigger target on a phone.",
         code: CHECKBOX_CODE_LABEL,
         component: (
             <CheckboxLib
@@ -62,6 +64,7 @@ export const getCheckboxSections = (
     },
     {
         title: "Disabled",
+        description: "The box keeps showing its state but no longer reacts.",
         code: CHECKBOX_CODE_DISABLED,
         component: (
             <CheckboxLib
@@ -73,7 +76,8 @@ export const getCheckboxSections = (
         )
     },
     {
-        title: "Multiple selection list",
+        title: "Choose several items",
+        description: "Each box controls one item. Your component keeps the list of selected ids.",
         code: CHECKBOX_CODE_LIST,
         component: (
             <div className="flex flex-col gap-2">

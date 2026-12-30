@@ -20,7 +20,8 @@ const p = (t: string) => <p className="m-0">{t}</p>;
 
 export const getCalloutSections = () => [
     {
-        title: "Warning — flag a limitation or an approximation",
+        title: "Warning",
+        description: "A limitation or an approximation the reader must know before using the figures.",
         code: CODE_WARNING,
         component: (
             <CalloutLib variant="warning" title="Estimates, not a headcount">
@@ -29,12 +30,14 @@ export const getCalloutSections = () => [
         ),
     },
     {
-        title: "Info — information utile",
+        title: "Information",
+        description: "The default variant: something useful to understand what follows.",
         code: CODE_INFO,
         component: <CalloutLib variant="info">{p("Data updated every night from the open source.")}</CalloutLib>,
     },
     {
-        title: "Note — secondary detail",
+        title: "Note",
+        description: "The quietest one, for a secondary detail. `title` replaces the word shown at the top.",
         code: CODE_NOTE,
         component: <CalloutLib variant="note">{p("Unassigned members are left out of the ranking.")}</CalloutLib>,
     },

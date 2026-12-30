@@ -23,7 +23,8 @@ const buttonClass= "inline-flex items-center justify-center rounded-lg border bo
 
 export const getTooltipSections = () => [
     {
-        title: "Icon only: hover, or reach it with Tab (Escape closes the bubble)",
+        title: "Name an icon",
+        description: "Hover the button or reach it with Tab. Escape closes the bubble.",
         code: TOOLTIP_CODE,
         component: (
             <div className="flex gap-3">
@@ -41,6 +42,7 @@ export const getTooltipSections = () => [
     },
     {
         title: "The four sides",
+        description: "`placement` chooses the side; `top` is the default.",
         code: TOOLTIP_PLACEMENT_CODE,
         component: (
             <div className="flex flex-wrap gap-3 py-8">
@@ -52,7 +54,8 @@ export const getTooltipSections = () => [
         ),
     },
     {
-        title: "disabled: no bubble (here, as in an expanded menu)",
+        title: "Without a bubble",
+        description: "`disabled` turns the tooltip off without changing the markup: useful in a menu whose labels are visible once it is expanded.",
         code: TOOLTIP_DISABLED_CODE,
         component: (
             <TooltipLib content="Messages" disabled placement="right">

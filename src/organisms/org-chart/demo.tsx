@@ -1,31 +1,8 @@
-"use client"
+"use client";
 
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import { ComponentSectionCodeBlockLib } from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
+import { DemoPage } from "@/_demo/demo-page";
 import { getOrgChartSections } from "@/organisms/org-chart/org-chart-lib.constants";
 
-export default function OrgChartPage() {
-    const sections = getOrgChartSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="OrgChart"
-                subtitle="Org chart: hierarchical tree as nested lists"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function OrgChartDemo() {
+    return <DemoPage sections={getOrgChartSections()} />;
 }

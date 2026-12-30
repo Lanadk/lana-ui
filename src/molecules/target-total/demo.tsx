@@ -1,31 +1,8 @@
-"use client"
+"use client";
 
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import { ComponentSectionCodeBlockLib } from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
+import { DemoPage } from "@/_demo/demo-page";
 import { getTargetTotalSections } from "@/molecules/target-total/target-total-lib.constants";
 
-export default function TargetTotalPage() {
-    const sections = getTargetTotalSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="TargetTotal"
-                subtitle="Total of a setting that must be exact: gap shown, validation blocked otherwise"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function TargetTotalDemo() {
+    return <DemoPage sections={getTargetTotalSections()} />;
 }

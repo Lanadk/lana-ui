@@ -14,7 +14,7 @@ describe("library — cards", () => {
     });
 
     it("summary list card with badges: one badge per row", () => {
-        const section = getCardsSections().find((s) => s.title === "Summary list card badge usage")!;
+        const section = getCardsSections().find((s) => s.title === "A list with statuses")!;
         render(<>{section.component}</>);
         expect(screen.getAllByText("Done")).toHaveLength(2);
         expect(screen.getByText("Blocked")).toBeInTheDocument();

@@ -28,7 +28,8 @@ const text = (t: string) => <p className="text-sm" style={{ color: "var(--lana-f
 
 export const getAccordionSections = () => [
     {
-        title: "Default — several panels can be open, all closed",
+        title: "Several panels open",
+        description: "The default: everything is closed at first, and the reader can open as many panels as needed to compare them.",
         code: CODE_DEFAULT,
         component: (
             <AccordionLib
@@ -40,7 +41,8 @@ export const getAccordionSections = () => [
         ),
     },
     {
-        title: "One panel open at a time, the first one open, with formulas",
+        title: "One panel at a time",
+        description: "`multiple={false}` closes the open panel when another one opens. `defaultOpenIds` opens the first one from the start. A panel can hold any content, here formulas.",
         code: CODE_FORMULA,
         component: (
             <AccordionLib
