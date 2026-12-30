@@ -160,21 +160,18 @@ export function useFilterBar(props: FilterBarProps) {
         }
     }, [applyMode, draftQuery, sendQuery]);
 
+    // Back to the opening state. In auto mode, the effect above sends the query.
     const reset = useCallback(() => {
-        setActiveId(null);
-        setActiveFieldFilters({});
-        setVisibleFields([]);
+        setActiveId(initialState.activeId);
+        setActiveFieldFilters(initialState.activeFieldFilters);
+        setVisibleFields(initialState.visibleFields);
 
-        // reset the applied query for manual mode
-        setAppliedQuery(defaultQuery);
-
-        // in auto mode, the default query is pushed too
-        if (applyMode === "auto") {
+        // Applied at once: the bar and the results of the page must agree.
+        if (applyMode === "manual") {
+            setAppliedQuery(defaultQuery);
             sendQuery(defaultQuery);
-        } else {
-            sendDraft(defaultQuery);
         }
-    }, [applyMode, defaultQuery, sendDraft, sendQuery]);
+    }, [applyMode, defaultQuery, initialState, sendQuery]);
 
     const hasPendingChanges = useMemo(() => {
         if (applyMode === "auto") return false;
