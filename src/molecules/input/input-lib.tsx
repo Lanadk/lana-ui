@@ -1,8 +1,12 @@
-import React from 'react';
+"use client";
+
+import React, { useId } from 'react';
 import { cn } from "@/_core/utils/cn";
 
 export interface InputLibProps {
     className?: string;
+  /** Id of the field (default: generated). */
+  id?: string;
   /** Optional label shown above the input */
   label?: string;
   /** Placeholder de l'input */
@@ -22,6 +26,7 @@ export interface InputLibProps {
 }
 
 export const InputLib: React.FC<InputLibProps> = ({ className,
+                                                    id,
                                                     label,
                                                     placeholder = '',
                                                     value,
@@ -31,15 +36,18 @@ export const InputLib: React.FC<InputLibProps> = ({ className,
                                                     disabled = false,
                                                     required = false
                                                   }) => {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   return (
       <div className={cn("input-wrapper", className)}>
         {label && (
-            <label className="input-label">
+            <label htmlFor={fieldId} className="input-label">
               {label}
-              {required && <span className="input-required">*</span>}
+              {required && <span className="input-required" aria-hidden="true">*</span>}
             </label>
         )}
         <input
+            id={fieldId}
             type={type}
             aria-label={ariaLabel}
             value={value}

@@ -1622,6 +1622,12 @@
         user-select: none;
     }
 
+    .toggle-switch:disabled,
+    .toggle-switch:disabled + .toggle-switch__label {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
     .toggle-switch:focus-visible {
         outline: 2px solid var(--lana-toggle-focus);
         outline-offset: 2px;
@@ -2251,6 +2257,14 @@
         min-height: 44px;
     }
 
+    .page-header-lib__title {
+        @apply text-2xl md:text-3xl font-bold;
+        color: var(--lana-foreground);
+    }
+    .page-header-lib__subtitle {
+        @apply text-lg md:text-xl;
+        color: var(--lana-subtitle-accent);
+    }
     /* "Read more" of PageHeaderLib's collapsible subtitle (phone) */
     .page-header-lib__more {
         padding: 10px 0;

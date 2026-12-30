@@ -61,6 +61,7 @@ export const FilterBarLib: React.FC<FilterBarProps> = (props) => {
                                 text={option.label}
                                 size="small"
                                 variant={activeId === option.id ? "primary" : "secondary"}
+                                aria-pressed={activeId === option.id}
                                 onClick={() => handleSortClick(option.id)}
                                 type="button"
                             />

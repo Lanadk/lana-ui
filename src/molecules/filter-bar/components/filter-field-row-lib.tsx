@@ -24,6 +24,7 @@ export function FilterFieldRowLib({
     const operators = operatorsFor(field.type, l.operators);
     const currentOperator = active?.operator ?? operators[0]?.value ?? "";
     const currentValue = active?.value ?? "";
+    const valueLabel = l.valueLabel(field.label);
 
     return (
         <div className={`fb-field-row ${className}`}>
@@ -31,6 +32,7 @@ export function FilterFieldRowLib({
 
             <div className="fb-field-row__operator">
                 <SelectLib
+                    ariaLabel={l.operatorLabel(field.label)}
                     value={currentOperator}
                     options={operators.map((op) => ({ value: op.value, label: op.label }))}
                     onChange={(val) => onChangeAction(field.field, { operator: val, value: currentValue })}
@@ -40,6 +42,7 @@ export function FilterFieldRowLib({
             <div className="fb-field-row__value">
                 {field.type === "enum" ? (
                     <SelectLib
+                        ariaLabel={valueLabel}
                         value={currentValue}
                         placeholder={labels.common.choose}
                         options={(field.enumValues ?? []).map((v) => ({ value: v, label: v }))}
@@ -47,6 +50,7 @@ export function FilterFieldRowLib({
                     />
                 ) : field.type === "select" ? (
                     <SelectLib
+                        ariaLabel={valueLabel}
                         value={currentValue}
                         placeholder={labels.common.choose}
                         options={field.selectOptions ?? []}
@@ -55,12 +59,14 @@ export function FilterFieldRowLib({
                 ) : field.type === "date" ? (
                     <input
                         type="date"
+                        aria-label={valueLabel}
                         className="input-lib fb-date-input"
                         value={currentValue}
                         onChange={(e) => onChangeAction(field.field, e.target.value === "" ? null : { operator: currentOperator, value: e.target.value })}
                     />
                 ) : (
                     <InputLib
+                        ariaLabel={valueLabel}
                         value={currentValue}
                         placeholder={l.valuePlaceholder}
                         onChange={(val) => onChangeAction(field.field, val === "" ? null : { operator: currentOperator, value: val })}

@@ -9,6 +9,8 @@ export interface CheckboxLibProps {
     onToggle: () => void;
     /** Optional label shown to the right of the box */
     label?: string;
+    /** Accessible name when no label is shown. */
+    ariaLabel?: string;
     /** Disabled state */
     disabled?: boolean;
 }
@@ -17,6 +19,7 @@ export const CheckboxLib: React.FC<CheckboxLibProps> = ({ className,
                                                               isChecked,
                                                               onToggle,
                                                               label,
+                                                              ariaLabel,
                                                               disabled = false,
                                                           }) => {
     return (
@@ -24,6 +27,7 @@ export const CheckboxLib: React.FC<CheckboxLibProps> = ({ className,
             type="button"
             role="checkbox"
             aria-checked={isChecked}
+            aria-label={ariaLabel}
             disabled={disabled}
             className={cn("checkbox-lib", isChecked && "checkbox-lib--checked", className)}
             onClick={onToggle}

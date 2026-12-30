@@ -41,7 +41,7 @@ export function TabLayout({ title, subtitle, header, sections, tabsLabel, childr
             <BaseLayout>
                 {header ?? (
                     <div className="border-b border-main pb-6 mb-8">
-                        <PageHeaderLib title={title!} subtitle={subtitle!} />
+                        <PageHeaderLib title={title!} subtitle={subtitle} />
                     </div>
                 )}
 

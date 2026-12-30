@@ -42,7 +42,7 @@ export const AnchorLayoutFixHeader: React.FC<AnchorLayoutFixHeaderProps> = ({
                 {/* Header — soit custom, soit PageHeaderLib */}
                 {header ?? (
                     <div className="border-b border-main pb-2 mb-4 sm:pb-6 sm:mb-8">
-                        <PageHeaderLib title={title!} subtitle={subtitle!} collapsible={collapsibleSubtitle} />
+                        <PageHeaderLib title={title!} subtitle={subtitle} collapsible={collapsibleSubtitle} />
                     </div>
                 )}
 

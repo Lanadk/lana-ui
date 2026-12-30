@@ -13,6 +13,18 @@ describe("PageHeaderLib", () => {
         expect(screen.queryByRole("button")).not.toBeInTheDocument();
     });
 
+    it("styles the title and the subtitle with the library's own classes", () => {
+        render(<PageHeaderLib title="Messages" subtitle="The shop's orders."/>);
+        expect(screen.getByRole("heading", { name: "Messages" })).toHaveClass("page-header-lib__title");
+        expect(screen.getByText("The shop's orders.")).toHaveClass("page-header-lib__subtitle");
+    });
+
+    it("renders the title alone, without an empty paragraph", () => {
+        const { container } = render(<PageHeaderLib collapsible title="Messages"/>);
+        expect(screen.getByRole("heading", { name: "Messages" })).toBeInTheDocument();
+        expect(container.querySelector("p")).toBeNull();
+    });
+
     it("clamps the collapsible subtitle and expands it with “Read more”", async () => {
         render(<PageHeaderLib collapsible title="Messages" subtitle="The shop's orders."/>);
         const subtitle = screen.getByText("The shop's orders.");

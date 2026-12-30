@@ -1,7 +1,8 @@
 import React from 'react';
 import {IconLibType} from "@/types/icons.types";
 
-interface ButtonLibProps {
+/** Native attributes, listeners and `ref` go to the `<button>` (e.g. `aria-expanded`, or the listeners of TooltipLib). */
+export interface ButtonLibProps extends Omit<React.ComponentPropsWithRef<"button">, "children"> {
     /** Button text */
     text?: string;
     /** Icon left of the text (optional) */
@@ -10,12 +11,6 @@ interface ButtonLibProps {
     variant?: 'primary' | 'secondary' | 'tertiary';
     /** Button size */
     size?: 'small' | 'medium' | 'large';
-    /** Click callback */
-    onClick?: () => void;
-    /** Button type */
-    type?: "button" | "submit" | "reset";
-    /** Disabled mode */
-    disabled?: boolean;
     /** Accessible name, required for a button without text (icon only). */
     ariaLabel?: string;
     /** Id of the element that describes the button (e.g. why it is disabled). */
@@ -29,21 +24,19 @@ export const ButtonLib: React.FC<ButtonLibProps> = ({
                                                         icon: Icon,
                                                         variant = 'primary',
                                                         size = 'medium',
-                                                        onClick,
                                                         type="button",
-                                                        disabled = false,
                                                         ariaLabel,
                                                         ariaDescribedBy,
                                                         className = "",
+                                                        ...props
                                                     }) => {
     return (
         <button
+            {...props}
             type={type}
             className={`gap-2 btn-lib btn-lib--${variant} btn-lib--${size} ${className}`.trim()}
-            onClick={onClick}
-            disabled={disabled}
-            aria-label={ariaLabel}
-            aria-describedby={ariaDescribedBy}
+            aria-label={ariaLabel ?? props["aria-label"]}
+            aria-describedby={[ariaDescribedBy, props["aria-describedby"]].filter(Boolean).join(" ") || undefined}
         >
             {Icon && <span><Icon size={size === 'small' ? 16 : size === 'large' ? 24 : 20}/></span>}
             {text && <span>{text}</span>}
