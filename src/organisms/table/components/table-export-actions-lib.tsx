@@ -12,6 +12,7 @@ type TableExportActionsLibProps = {
     title?: string;
 
     exportEnabled?: boolean;
+    /** Export in progress: both buttons are disabled. */
     exporting?: boolean;
 
     onExportAction?: (format: ExportFormat) => void;
@@ -42,14 +43,16 @@ export const TableExportActionsLib: React.FC<TableExportActionsLibProps> = ({
             {exportEnabled && onExportAction && (
                 <div className="table-actions__right">
                     <ButtonLib
-                        text={exporting ? labels.exporting : labels.exportCsv}
+                        text={exporting ? `${labels.exporting} CSV` : labels.exportCsv}
+                        disabled={exporting}
                         size="small"
                         variant="secondary"
                         type="button"
                         onClick={() => onExportAction("csv")}
                     />
                     <ButtonLib
-                        text={exporting ? labels.exporting : labels.exportJson}
+                        text={exporting ? `${labels.exporting} JSON` : labels.exportJson}
+                        disabled={exporting}
                         size="small"
                         variant="tertiary"
                         type="button"
