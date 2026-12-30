@@ -28,6 +28,16 @@ function match(rowValue: unknown, operator: string, filterValue: unknown): boole
         return rowValue.some((v) => match(v, operator, filterValue));
     }
 
+    if (typeof rowValue === "number" && (operator === "equals" || operator === "gte" || operator === "lte")) {
+        const bound = typeof filterValue === "number" ? filterValue
+            : typeof filterValue === "string" && filterValue.trim() !== "" ? Number(filterValue)
+            : NaN;
+        if (!Number.isFinite(rowValue) || !Number.isFinite(bound)) return false;
+        if (operator === "gte") return rowValue >= bound;
+        if (operator === "lte") return rowValue <= bound;
+        return rowValue === bound;
+    }
+
     // Normalisation string (simple)
     const a = rowValue ?? "";
     const b = filterValue;
