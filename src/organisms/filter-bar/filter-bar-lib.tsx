@@ -30,7 +30,8 @@ export const FilterBarLib: React.FC<FilterBarProps> = (props) => {
         hasPendingChanges,
     } = useFilterBar(props);
 
-    const showActions = props.showActions ?? (applyMode === "manual");
+    const hasChoices = sortOptions.length > 0 || filterFields.length > 0;
+    const showActions = hasChoices && (props.showActions ?? (applyMode === "manual"));
     const l = useLanaLabels().filterBar;
 
     return (
@@ -67,18 +68,18 @@ export const FilterBarLib: React.FC<FilterBarProps> = (props) => {
                         activeFields={visibleFields}
                         onAdd={handleAddField}
                     />
-
-                    {showActions && (
-                        <FilterBarActionsLib
-                            applyMode={applyMode}
-                            hasPendingChanges={hasPendingChanges}
-                            onApply={apply}
-                            onReset={reset}
-                            applyLabel={props.applyLabel}
-                            resetLabel={props.resetLabel}
-                        />
-                    )}
                 </FilterBarSectionLib>
+            )}
+
+            {showActions && (
+                <FilterBarActionsLib
+                    applyMode={applyMode}
+                    hasPendingChanges={hasPendingChanges}
+                    onApply={apply}
+                    onReset={reset}
+                    applyLabel={props.applyLabel}
+                    resetLabel={props.resetLabel}
+                />
             )}
         </div>
     );

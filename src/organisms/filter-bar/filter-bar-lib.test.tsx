@@ -175,3 +175,65 @@ describe("FilterBarLib — notifications", () => {
         expect(onQueryChange.mock.calls).toEqual([[{ orderBy: [{ name: "asc" }], where: {} }]]);
     });
 });
+
+describe("FilterBarLib — Apply and Reset", () => {
+    const EMPTY: FilterBarQuery = { orderBy: [], where: {} };
+    const SORT_BY_NAME: SortOption[] = [{ id: "name-asc", label: "By name", field: "name", direction: "asc" }];
+    const FIELDS: FilterField[] = [{ field: "name", label: "Name", type: "string" }];
+    const DEFAULT: FilterBarQuery = { orderBy: [], where: { name: { contains: "ann" } } };
+    const DEFAULT_SORTED: FilterBarQuery = { ...DEFAULT, orderBy: [{ name: "asc" }] };
+    const SORTED: FilterBarQuery = { orderBy: [{ name: "asc" }], where: {} };
+
+    function renderBar(props: Partial<React.ComponentProps<typeof FilterBarLib>>) {
+        const onQueryChange = jest.fn();
+        const onDraftChange = jest.fn();
+        render(<FilterBarLib sortOptions={SORT_BY_NAME} filterFields={FIELDS} showActions {...props} onQueryChange={onQueryChange} onDraftChange={onDraftChange} />);
+        return { onQueryChange, onDraftChange };
+    }
+    const click = (name: string) => userEvent.click(screen.getByRole("button", { name }));
+
+    it.each([
+        ["without defaultQuery", undefined, SORTED, EMPTY],
+        ["with defaultQuery", DEFAULT, DEFAULT_SORTED, DEFAULT],
+    ])("manual mode, %s: Reset applies the opening query at once", async (_, defaultQuery, changed, opening) => {
+        const { onQueryChange, onDraftChange } = renderBar({ applyMode: "manual", defaultQuery });
+        await click("By name");
+        await click("Apply");
+        await click("Reset");
+        expect(onQueryChange.mock.calls).toEqual([[changed], [opening]]);
+        expect(onDraftChange).toHaveBeenLastCalledWith(opening);
+        expect(screen.getByRole("button", { name: "By name" })).toHaveAttribute("aria-pressed", "false");
+        expect(screen.getByRole("button", { name: "Apply" })).toBeDisabled();
+    });
+
+    it.each([
+        ["without defaultQuery", undefined, SORTED, EMPTY],
+        ["with defaultQuery", DEFAULT, DEFAULT_SORTED, DEFAULT],
+    ])("auto mode, %s: Reset sends the opening query once", async (_, defaultQuery, changed, opening) => {
+        const { onQueryChange } = renderBar({ defaultQuery });
+        await click("By name");
+        await click("Reset");
+        expect(onQueryChange.mock.calls).toEqual([[opening], [changed], [opening]]);
+    });
+
+    it("Reset shows a removed default filter again", async () => {
+        const { onQueryChange } = renderBar({ applyMode: "manual", defaultQuery: DEFAULT });
+        await userEvent.clear(screen.getByLabelText("Value for “Name”"));
+        await click("Apply");
+        await click("Reset");
+        expect(screen.getByLabelText("Value for “Name”")).toHaveValue("ann");
+        expect(onQueryChange.mock.calls).toEqual([[EMPTY], [DEFAULT]]);
+    });
+
+    it("applies a sort when there are no filter fields", async () => {
+        const { onQueryChange } = renderBar({ applyMode: "manual", filterFields: undefined, showActions: undefined });
+        await click("By name");
+        await click("Apply");
+        expect(onQueryChange.mock.calls).toEqual([[SORTED]]);
+    });
+
+    it("shows no actions when there is nothing to choose", () => {
+        renderBar({ applyMode: "manual", sortOptions: undefined, filterFields: undefined });
+        expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+});
