@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { cn } from "@/_core/utils/cn";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { AvatarLib } from "@/atoms/avatar/avatar-lib";
@@ -133,7 +133,7 @@ function NodeInfo({ info }: { info: OrgChartInfo }) {
 function Branch({ node, isRoot, defaultOpen }: { node: OrgChartNode; isRoot?: boolean; defaultOpen: boolean }) {
     const [open, setOpen] = useState(defaultOpen);
     const children = node.children ?? [];
-    const childrenId = `org-chart-${node.id}-children`;
+    const childrenId = useId();
 
     return (
         <>
@@ -187,7 +187,7 @@ function ToggleButton({ open, childrenId, title, onClick }: { open: boolean; chi
 function PyramidBranch({ node, isRoot, defaultOpen }: { node: OrgChartNode; isRoot?: boolean; defaultOpen: boolean }) {
     const [open, setOpen] = useState(defaultOpen);
     const children = node.children ?? [];
-    const childrenId = `org-chart-${node.id}-children`;
+    const childrenId = useId();
 
     return (
         <div className="org-chart-lib__pyr-node">

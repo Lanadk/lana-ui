@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import { cn } from "@/_core/utils/cn";
 
 export type PageStateLibProps = {
@@ -19,10 +19,11 @@ export type PageStateLibProps = {
  * `children` are plain `<a href>`.
  */
 export function PageStateLib({ className, code, title, description, children }: PageStateLibProps) {
+    const titleId = useId();
     return (
-        <section className={cn("page-state-lib", className)} aria-labelledby="page-state-title">
+        <section className={cn("page-state-lib", className)} aria-labelledby={titleId}>
             {code && <p className="page-state-lib__code" aria-hidden="true">{code}</p>}
-            <h1 id="page-state-title" className="page-state-lib__title">{title}</h1>
+            <h1 id={titleId} className="page-state-lib__title">{title}</h1>
             {description && <p className="page-state-lib__description">{description}</p>}
             {children && <div className="page-state-lib__actions">{children}</div>}
         </section>

@@ -9,7 +9,7 @@ import { TabPanelLib } from "@/organisms/tab-section/tab-panel-lib";
 const DEMO_SECTIONS: AnchorSection[] = [
     { id: "demo-tab-audience", label: "Audience", icon: Users },
     { id: "demo-tab-activity", label: "Activity", icon: Activity },
-    { id: "demo-tab-activity", label: "Activity", icon: BarChart3 },
+    { id: "demo-tab-trends", label: "Trends", icon: BarChart3 },
 ];
 
 // Real render: the tab bar and one panel per section.

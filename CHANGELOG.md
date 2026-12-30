@@ -31,6 +31,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `FilterBarLib`: no more endless rendering when `sortOptions` is missing or written inline. `onQueryChange` and `onDraftChange` are only called when the content changes ([#22]).
 - `FilterBarLib`: Reset goes back to `defaultQuery`, or to an empty bar without one, and applies it at once in manual mode ([#6]).
 - `FilterBarLib`: Apply and Reset are also shown when there are only sort options ([#25]).
+- `TimelineLib` and `ExpandableCardLib`: no more duplicate keys for events of the same date or a group that comes back. `OrgChartLib` and `PageStateLib`: unique ids with several of them on a page; the fixed `page-state-title` id is gone ([#30](https://github.com/Lanadk/lana-ui/issues/30)).
 - `RangeStepperLib`: the − / + buttons count steps from `min`, like the slider, and no longer get stuck on decimal steps ([#29]).
 
 ## [0.5.0] - 2026-12-30

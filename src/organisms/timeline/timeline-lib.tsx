@@ -104,7 +104,7 @@ export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale,
                         <div className="timeline-lib__markers" aria-hidden="true" style={{ "--timeline-marker-rows": rowCount } as React.CSSProperties}>
                             {sortedEvents.map((e, i) => (
                                 <span
-                                    key={e.date}
+                                    key={`${e.date}-${i}`}
                                     className="timeline-lib__marker"
                                     style={{ left: `${pos(e.date)}%`, "--timeline-marker-row": markerRows[i] } as React.CSSProperties}
                                     title={l.event(day(e.date), e.label)}
@@ -148,7 +148,7 @@ export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale,
                             {/* Same row as the marker: the line reaches up to its bubble, whatever its row. */}
                             {sortedEvents.map((e, i) => (
                                 <span
-                                    key={e.date}
+                                    key={`${e.date}-${i}`}
                                     className="timeline-lib__event-line"
                                     style={{ left: `${pos(e.date)}%`, "--timeline-marker-row": markerRows[i] } as React.CSSProperties}
                                     title={l.event(day(e.date), e.label)}
@@ -163,7 +163,7 @@ export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale,
                 <figcaption>
                     <ol className="timeline-lib__legend">
                         {sortedEvents.map((e, i) => (
-                            <li key={e.date}>
+                            <li key={`${e.date}-${i}`}>
                                 <span className="timeline-lib__marker timeline-lib__marker--legend" aria-hidden="true">{i + 1}</span>
                                 <span><time dateTime={e.date} className="timeline-lib__legend-date">{day(e.date)}</time> {e.label}</span>
                             </li>
