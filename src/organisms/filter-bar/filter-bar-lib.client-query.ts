@@ -18,11 +18,11 @@ function getFirstOrderBy(orderBy: FilterBarQuery["orderBy"]) {
     return { field, dir } as const;
 }
 
-/** Number typed in a filter: "2,5" and "1 234.5" are accepted. NaN when it is not a finite number. */
+/** Number typed in a filter, thousands spaces accepted ("1 234.5"). NaN when it is not a finite number. */
 function parseBound(filterValue: unknown): number {
     if (typeof filterValue === "number") return Number.isFinite(filterValue) ? filterValue : NaN;
     if (typeof filterValue !== "string") return NaN;
-    const text = filterValue.replace(/\s/g, "").replace(",", ".");
+    const text = filterValue.replace(/\s/g, "");
     const bound = text === "" ? NaN : Number(text);
     return Number.isFinite(bound) ? bound : NaN;
 }
