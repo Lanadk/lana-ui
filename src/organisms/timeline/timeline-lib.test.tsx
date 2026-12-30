@@ -32,7 +32,7 @@ describe("TimelineLib — rendering", () => {
 
         const lane = screen.getByRole("list", { name: "Teams" });
         expect(within(lane).getAllByRole("listitem")).toHaveLength(2);
-        expect(screen.getByLabelText("Team A (Lead: X), from 5/17/2022 to 1/8/2024")).toBeInTheDocument();
+        expect(screen.getByText("Team A (Lead: X), from 5/17/2022 to 1/8/2024")).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Team B, since 1/9/2024" })).toHaveAttribute("href", "/b");
     });
 
@@ -46,7 +46,7 @@ describe("TimelineLib — rendering", () => {
         );
 
         expect(screen.getByText("Short team")).toHaveClass("sr-only");
-        expect(screen.getByLabelText("Short team, from 9/9/2025 to 10/9/2025")).toBeInTheDocument();
+        expect(screen.getByText("Short team, from 9/9/2025 to 10/9/2025")).toBeInTheDocument();
     });
 
     it("events: numbered markers on the timeline, same numbers in the legend (chronological order)", () => {

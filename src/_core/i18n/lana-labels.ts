@@ -85,6 +85,8 @@ export interface LanaLabels {
     select: { placeholder: string };
     table: {
         empty: string;
+        /** Name of the area that scrolls sideways, for a table without `ariaLabel`. */
+        region: string;
         exportCsv: string;
         exportJson: string;
         exporting: string;
@@ -196,6 +198,7 @@ export const LANA_LABELS_FR: LanaLabels = {
     select: { placeholder: "Sélectionner une option" },
     table: {
         empty: "Aucun résultat",
+        region: "Tableau",
         exportCsv: "Exporter CSV",
         exportJson: "Exporter JSON",
         exporting: "Export",
@@ -308,6 +311,7 @@ export const LANA_LABELS_EN: LanaLabels = {
     select: { placeholder: "Select an option" },
     table: {
         empty: "No results",
+        region: "Table",
         exportCsv: "Export CSV",
         exportJson: "Export JSON",
         exporting: "Exporting",

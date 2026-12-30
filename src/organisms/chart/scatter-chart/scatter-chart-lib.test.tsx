@@ -69,7 +69,7 @@ describe("ScatterChartLib", () => {
             />,
         );
 
-        fireEvent.click(screen.getByRole("tab", { name: "Category" }));
+        fireEvent.click(screen.getByRole("button", { name: "Category", pressed: false }));
         expect(series()).toEqual(["cat-alpha:2", "cat-beta:1"]);
 
         fireEvent.click(screen.getByRole("button", { name: "Beta" }));

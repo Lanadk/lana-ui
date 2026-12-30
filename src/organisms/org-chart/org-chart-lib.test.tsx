@@ -112,7 +112,8 @@ describe("OrgChartLib", () => {
             />
         );
 
-        expect(screen.getByLabelText("Team: Engineering")).toHaveTextContent("ENG");
+        expect(screen.getByText("Team: Engineering")).toHaveClass("sr-only");
+        expect(screen.getByText("ENG")).toHaveAttribute("aria-hidden", "true");
         expect(document.querySelector("img")).toHaveAttribute("src", expect.stringContaining("photo.jpg"));
     });
 

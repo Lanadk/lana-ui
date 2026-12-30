@@ -6,9 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `SpinnerLib`: `label` says what is loading, `decorative` hides the spinner next to a visible text ([#34]).
+- `TableLib`: `ariaLabel` names the table ([#34]).
+
 ### Changed
 
 - The public API is now an explicit list. Components, the types of their props and the documented helpers are still exported; only the internal names below are not ([#20]).
+- **Breaking** (types): `ButtonLib` without `text` requires `ariaLabel`; its icon is hidden from screen readers ([#4]).
+- **Breaking** (types): an object that implements the whole `LanaLabels` interface must provide `table.region` and no longer has `codeBlock`.
 
 ### Removed
 
@@ -19,6 +26,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   - Charts: `formatChartValue` (use `useChartValueFormatter`), `axisTextColor`, `axisLineColor`, `gridColor`, `cartesianChartSx`, `polarChartSx`, `chartTooltipSlotProps`, `defaultChartColors`, `withLabelColors`, `buildLegendItems`, `toggleLegendSelection`, `initialRadarSelection`, `toggleRadarSelection`.
   - Navigation, tables and timeline: `GRID_COLS_CLASS` (use `gridColsClass`), `followAnchor`, `tabId`, `tabPanelId` (use `tabPanelProps`), `scrollShare`, `sectionPositions`, `activeSectionIndex`, `tableMinWidth`, `MIN_FLEX_COLUMN_WIDTH`, `timelinePosition`, `yearTicks`, `eventMarkerRows`.
   - Others: `tooltipAnchor`, `tooltipShift`, `tokenizeFormula`, `parseFormula`, `formulaToText`, `useMouseEnter`, `NotificationStackLib`, `DEFAULT_NOTIFICATION_DURATION_MS`, `ACTION_NOTIFICATION_DURATION_MS`, `DEFAULT_ERROR_MESSAGE`, and the `BaseProps`, `VariantProps` and `CustomProps` types of `BadgeLib` (use `BadgeLibProps`).
+
+### Fixed
+
+- Accessibility ([#34]): `SpinnerLib` says that something is loading; `FilterGroupLib` ties its label to its controls; `AnchorNavLib` marks the current link and lets Ctrl or Cmd + click open a tab; `TableLib` scrolls with the keyboard when it is wider than the screen, and ties its cells to their headers; the colors of `ScatterChartLib` are chosen with buttons, no longer with tabs without a panel; periods of `TimelineLib`, badges of `OrgChartLib` and areas of `CodeViewerLib` are always read; `AnchorNavLib` and `CodeViewerLib` no longer scroll smoothly when animations are refused.
 
 ## [1.0.0] - 2026-12-30
 
@@ -144,6 +155,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [0.3.1]: https://github.com/Lanadk/lana-ui/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Lanadk/lana-ui/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Lanadk/lana-ui/releases/tag/v0.2.0
+[#4]: https://github.com/Lanadk/lana-ui/issues/4
 [#5]: https://github.com/Lanadk/lana-ui/issues/5
 [#6]: https://github.com/Lanadk/lana-ui/issues/6
 [#8]: https://github.com/Lanadk/lana-ui/issues/8
@@ -164,4 +176,5 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#27]: https://github.com/Lanadk/lana-ui/issues/27
 [#28]: https://github.com/Lanadk/lana-ui/issues/28
 [#29]: https://github.com/Lanadk/lana-ui/issues/29
+[#34]: https://github.com/Lanadk/lana-ui/issues/34
 [#47]: https://github.com/Lanadk/lana-ui/issues/47

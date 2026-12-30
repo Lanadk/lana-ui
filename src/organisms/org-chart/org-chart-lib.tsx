@@ -105,9 +105,10 @@ function NodeCard({ node, isRoot }: { node: OrgChartNode; isRoot?: boolean }) {
                     className="org-chart-lib__badge"
                     style={{ backgroundColor: node.badge.background, color: node.badge.color }}
                     title={node.badge.title}
-                    aria-label={node.badge.title}
                 >
-                    {node.badge.label}
+                    {node.badge.title
+                        ? <><span aria-hidden="true">{node.badge.label}</span><span className="sr-only">{node.badge.title}</span></>
+                        : node.badge.label}
                 </span>
             )}
         </div>
