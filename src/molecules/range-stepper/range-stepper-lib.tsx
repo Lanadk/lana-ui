@@ -4,6 +4,7 @@ import React, { useId } from "react";
 import { Minus, Plus } from "lucide-react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { ButtonLib } from "@/atoms/button/button-lib";
+import { cn } from "@/_core/utils/cn";
 
 export interface RangeStepperLibProps {
     /** Setting name, the slider's label. */
@@ -64,7 +65,7 @@ export function RangeStepperLib({
     valueText,
     decrementLabel,
     incrementLabel,
-    className = "",
+    className,
 }: RangeStepperLibProps) {
     const id = useId();
     const l = useLanaLabels().rangeStepper;
@@ -73,7 +74,7 @@ export function RangeStepperLib({
     const fill = max > min ? ((shownValue - min) / (max - min)) * 100 : 0;
 
     return (
-        <div className={`range-stepper ${className}`}>
+        <div className={cn("range-stepper", className)}>
             <div className="range-stepper__head">
                 <label htmlFor={id} className="range-stepper__name">{label}</label>
                 <span className={`range-stepper__value ${muted ? "range-stepper__value--muted" : ""}`}>{valueLabel}</span>

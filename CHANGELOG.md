@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `SpinnerLib`: `label` says what is loading, `decorative` hides the spinner next to a visible text ([#34]).
 - `TableLib`: `ariaLabel` names the table ([#34]).
 - `LineChartLib`: `dashed` draws dashed lines, with `markers` too. `PieChartLib`: `innerRadius` and `outerRadius`. `StackedBarChartLib`: `colorByLabel` ([#14]).
+- `className` on every component: `BadgeLib`, `SummaryListCardLib`, `MatchNavigatorLib`, `TooltipLib` (its bubble), `NotificationLib`, `ChartLegendLib`, `ChartLoadingFrameLib`, `AnchorLayoutLib` and `TabLayoutLib` had none ([#18]).
 
 ### Changed
 
@@ -18,6 +19,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Breaking** (types): `ButtonLib` without `text` requires `ariaLabel`; its icon is hidden from screen readers ([#4]).
 - **Breaking** (types): an object that implements the whole `LanaLabels` interface must provide `table.region` and no longer has `codeBlock`.
 - `exportRows`: in a CSV file, a text that a spreadsheet would run as a formula (`=`, `+`, `-`, `@`…) starts with an apostrophe. Numbers do not change; `escapeFormulas: false` turns it off ([#33]).
+- **Breaking:** `FilterGroupLib` puts `className` on the group, like the other components, and no longer on the container of the controls ([#18]).
+- A Tailwind class in `className` replaces the component's own class for the same property (`p-2` over `p-5`), in every component ([#18]).
 
 ### Deprecated
 
@@ -36,6 +39,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 
 - Accessibility ([#34]): `SpinnerLib` says that something is loading; `FilterGroupLib` ties its label to its controls; `AnchorNavLib` marks the current link and lets Ctrl or Cmd + click open a tab; `TableLib` scrolls with the keyboard when it is wider than the screen, and ties its cells to their headers; the colors of `ScatterChartLib` are chosen with buttons, no longer with tabs without a panel; periods of `TimelineLib`, badges of `OrgChartLib` and areas of `CodeViewerLib` are always read; `AnchorNavLib` and `CodeViewerLib` no longer scroll smoothly when animations are refused.
+- `cn` keeps the library's text sizes next to a color: `text-main` removed `text-caption` ([#18]).
 
 ## [1.0.0] - 2026-12-30
 
@@ -173,6 +177,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#14]: https://github.com/Lanadk/lana-ui/issues/14
 [#16]: https://github.com/Lanadk/lana-ui/issues/16
 [#17]: https://github.com/Lanadk/lana-ui/issues/17
+[#18]: https://github.com/Lanadk/lana-ui/issues/18
 [#20]: https://github.com/Lanadk/lana-ui/issues/20
 [#21]: https://github.com/Lanadk/lana-ui/issues/21
 [#22]: https://github.com/Lanadk/lana-ui/issues/22

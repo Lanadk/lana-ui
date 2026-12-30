@@ -4,6 +4,7 @@ import React from "react";
 import { formatDay } from "@/_core/utils/format";
 import type { LanaLabels } from "@/_core/i18n/lana-labels";
 import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 /** A period on a lane (YYYY-MM-DD dates; `end` null = ongoing, up to the end of the timeline). */
 export type TimelinePeriod = {
@@ -86,7 +87,7 @@ const describe = (p: TimelinePeriod, day: (date: string) => string, l: LanaLabel
  * lanes, and repeated (same number) in the legend. Scrolls horizontally
  * on small screens.
  */
-export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale, className = "" }: TimelineLibProps) {
+export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale, className }: TimelineLibProps) {
     const l = useLanaLabels().timeline;
     const contextLocale = useLanaLocale();
     const pos = (date: string) => timelinePosition(date, start, end);
@@ -97,7 +98,7 @@ export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale,
     const rowCount = markerRows.length ? Math.max(...markerRows) + 1 : 0;
 
     return (
-        <figure className={`timeline-lib ${className}`} aria-label={ariaLabel ?? l.ariaLabel}>
+        <figure className={cn("timeline-lib", className)} aria-label={ariaLabel ?? l.ariaLabel}>
             <div className="timeline-lib__scroll">
                 <div className="timeline-lib__canvas">
                     {sortedEvents.length > 0 && (

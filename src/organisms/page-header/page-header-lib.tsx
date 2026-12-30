@@ -2,6 +2,7 @@ import React from 'react';
 import { LucideIcon } from 'lucide-react';
 import { IconType } from 'react-icons';
 import { PageHeaderCollapsibleSubtitleLib } from './page-header-collapsible-subtitle-lib';
+import { cn } from "@/_core/utils/cn";
 
 export interface PageHeaderProps {
     /** Page title */
@@ -27,7 +28,7 @@ export const PageHeaderLib: React.FC<PageHeaderProps> = ({
                                                           collapsibleMore,
                                                       }) => {
     return (
-        <div className={`mb-4 sm:mb-8 ${className ?? ""}`}>
+        <div className={cn("mb-4 sm:mb-8", className)}>
             <div className="flex items-start gap-3">
                 {Icon && (
                     <div

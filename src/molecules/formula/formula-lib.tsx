@@ -3,6 +3,7 @@
 import React from "react";
 import { LANA_LABELS_EN, type LanaLabels } from "@/_core/i18n/lana-labels";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export interface FormulaLegendItem {
     /** Symbol as it appears in the formula (same mini-syntax: `J_{d}`). */
@@ -94,14 +95,14 @@ export function formulaToText(expression: string, labels: LanaLabels["formula"] 
  * superscripts) followed by a legend for each of its symbols — to explain
  * the EXACT computation of a statistic rather than an approximate sentence.
  */
-export const FormulaLib: React.FC<FormulaLibProps> = ({ label, result, numerator, denominator, factor, legend, note, framed = true, className = "" }) => {
+export const FormulaLib: React.FC<FormulaLibProps> = ({ label, result, numerator, denominator, factor, legend, note, framed = true, className }) => {
     const l = useLanaLabels().formula;
     const text = (expression: string) => formulaToText(expression, l);
     const ariaLabel = `${text(result)} ${l.equals} ${text(numerator)}${denominator ? ` ${l.over} ${text(denominator)}` : ""}${factor ? ` ${factor}` : ""}`;
 
     return (
         <figure
-            className={`m-0 flex flex-col gap-3 ${framed ? "rounded-lg border border-main px-4 py-3" : ""} ${className}`}
+            className={cn("m-0 flex flex-col gap-3", framed && "rounded-lg border border-main px-4 py-3", className)}
             style={framed ? { backgroundColor: "var(--lana-surface-2)" } : undefined}
         >
             {label && (

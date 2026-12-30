@@ -1,5 +1,6 @@
 import React from 'react';
 import {IconLibType} from "@/types/icons.types";
+import { cn } from "@/_core/utils/cn";
 
 interface ButtonLibBaseProps extends Omit<React.ComponentPropsWithRef<"button">, "children" | "aria-label"> {
     /** Icon left of the text (optional) */
@@ -37,14 +38,14 @@ export const ButtonLib: React.FC<ButtonLibProps> = ({
                                                         type="button",
                                                         ariaLabel,
                                                         ariaDescribedBy,
-                                                        className = "",
+                                                        className,
                                                         ...props
                                                     }) => {
     return (
         <button
             {...props}
             type={type}
-            className={`gap-2 btn-lib btn-lib--${variant} btn-lib--${size} ${className}`.trim()}
+            className={cn(`gap-2 btn-lib btn-lib--${variant} btn-lib--${size}`, className)}
             aria-label={ariaLabel ?? props["aria-label"]}
             aria-describedby={[ariaDescribedBy, props["aria-describedby"]].filter(Boolean).join(" ") || undefined}
         >

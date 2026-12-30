@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId } from "react";
+import { cn } from "@/_core/utils/cn";
 
 export interface RadioCardOption {
     id: string;
@@ -27,10 +28,10 @@ export interface RadioCardsLibProps {
  * Single choice presented as cards (real radio buttons, native keyboard):
  * grid on large screens, small cards in two columns on phones.
  */
-export function RadioCardsLib({ legend, options, value, onSelect, className = "" }: RadioCardsLibProps) {
+export function RadioCardsLib({ legend, options, value, onSelect, className }: RadioCardsLibProps) {
     const name = useId();
     return (
-        <fieldset className={`radio-cards ${className}`}>
+        <fieldset className={cn("radio-cards", className)}>
             <legend className="radio-cards__legend">{legend}</legend>
             <div className="radio-cards__list">
                 {options.map((o) => (

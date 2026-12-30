@@ -5,19 +5,21 @@ import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export interface MatchNavigatorLibProps {
     /** Area whose `<mark>` elements are the matches to go through. */
     targetRef: React.RefObject<HTMLElement | null>;
     /** Searched word; empty: the bar disappears. */
     query: string;
+    className?: string;
 }
 
 const CURRENT = "is-current-match";
 const marksOf = (zone: HTMLElement | null) => Array.from(zone?.querySelectorAll<HTMLElement>("mark") ?? []);
 
 /** Bar fixed at the bottom of the screen: number of matches and jump from one to the next. */
-export function MatchNavigatorLib({ targetRef, query }: Readonly<MatchNavigatorLibProps>) {
+export function MatchNavigatorLib({ targetRef, query, className }: Readonly<MatchNavigatorLibProps>) {
     const labels = useLanaLabels().matchNavigator;
     const [total, setTotal] = useState(0);
     const [position, setPosition] = useState({ query, index: -1 });
@@ -57,7 +59,7 @@ export function MatchNavigatorLib({ targetRef, query }: Readonly<MatchNavigatorL
     };
 
     return (
-        <div className="match-navigator-lib">
+        <div className={cn("match-navigator-lib", className)}>
             <span className="match-navigator-lib__count" aria-live="polite">
                 {index < 0 ? labels.total(total) : labels.position(index + 1, total)}
             </span>

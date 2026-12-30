@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export type NotificationVariant = "error" | "warning" | "success" | "info";
 
@@ -45,9 +46,11 @@ export const ACTION_NOTIFICATION_DURATION_MS = 10_000;
 export function NotificationLib({
     notification,
     onDismiss,
+    className,
 }: {
     notification: Notification;
     onDismiss: (id: number) => void;
+    className?: string;
 }) {
     const { id, message, variant, action, duration } = notification;
     const [paused, setPaused] = useState(false);
@@ -61,7 +64,7 @@ export function NotificationLib({
 
     return (
         <div
-            className={`notification-lib__toast notification-lib__toast--${variant}`}
+            className={cn(`notification-lib__toast notification-lib__toast--${variant}`, className)}
             role={variant === "error" ? "alert" : "status"}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}

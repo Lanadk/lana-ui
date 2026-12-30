@@ -1,4 +1,5 @@
 import React from "react";
+import { cn } from "@/_core/utils/cn";
 
 export type BentoGridLibProps = {
     children: React.ReactNode;
@@ -28,10 +29,10 @@ export type BentoGridLibProps = {
  * width (container query): `columns` columns, then 2, then 1; tiles
  * wider than the grid are clamped to its width.
  */
-export function BentoGridLib({ children, columns = 4, rowMinHeight = 210, fill = false, mobileColumns = 1, className = "", ariaLabel }: BentoGridLibProps) {
+export function BentoGridLib({ children, columns = 4, rowMinHeight = 210, fill = false, mobileColumns = 1, className, ariaLabel }: BentoGridLibProps) {
     return (
         <div
-            className={`bento-lib${fill ? " bento-lib--fill" : ""}${mobileColumns === 2 ? " bento-lib--mobile-2" : ""} ${className}`}
+            className={cn("bento-lib", fill && "bento-lib--fill", mobileColumns === 2 && "bento-lib--mobile-2", className)}
             aria-label={ariaLabel}
         >
             <div
@@ -85,7 +86,7 @@ export function BentoTileLib({
     color,
     ink,
     loading = false,
-    className = "",
+    className,
     style,
 }: BentoTileLibProps) {
     const classes = `bento-tile bento-tile--${variant} bento-tile--c${colSpan} bento-tile--r${rowSpan}${color ? " bento-tile--tinted" : ""}${loading ? " is-loading" : ""} ${className}`;

@@ -5,6 +5,7 @@ import { ButtonLib } from "@/atoms/button/button-lib";
 import { SpanLib } from "@/atoms/span/span-lib";
 import { LANA_LABELS_EN } from "@/_core/i18n/lana-labels";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export const DEFAULT_ERROR_MESSAGE = LANA_LABELS_EN.errorState.message;
 
@@ -27,7 +28,7 @@ export function ErrorStateLib({
     message,
     onRetry,
     retryLabel,
-    className = "",
+    className,
 }: ErrorStateLibProps) {
     const labels = useLanaLabels().errorState;
     message ??= labels.message;
@@ -35,7 +36,7 @@ export function ErrorStateLib({
     return (
         <div
             role="alert"
-            className={`flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-main bg-surface-2 p-8 text-center ${className}`}
+            className={cn("flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-main bg-surface-2 p-8 text-center", className)}
         >
             <SpanLib className="text-subtitle-accent">{message}</SpanLib>
             {onRetry && <ButtonLib text={retryLabel} size="small" variant="tertiary" onClick={onRetry} />}

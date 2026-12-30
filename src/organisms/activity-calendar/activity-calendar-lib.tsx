@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { useState, useEffect, useMemo } from "react";
 import type { Props as ActivityCalendarProps } from "react-activity-calendar";
 import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 // var() rather than values read with getComputedStyle: the browser resolves them
 // in the active theme, and the cells change color at the same time as the rest of the page.
@@ -42,6 +43,7 @@ export interface ActivityCalendarLibProps extends Omit<ActivityCalendarProps, 't
 export const ActivityCalendarLib: React.FC<ActivityCalendarLibProps> = ({
                                                                             customTheme,
                                                                             fullWidth = false,
+                                                                            className,
                                                                             ...props
                                                                         }) => {
     const { resolvedTheme } = useTheme();
@@ -70,11 +72,11 @@ export const ActivityCalendarLib: React.FC<ActivityCalendarLibProps> = ({
 
     const firstDay = props.data[0];
     if (!firstDay && !props.loading) {
-        return <p className="text-sm text-subtitle-accent">{lanaLabels.common.noData}</p>;
+        return <p className={cn("text-sm text-subtitle-accent", className)}>{lanaLabels.common.noData}</p>;
     }
 
     if (!mounted) {
-        return <div style={{ height: 130 }} />;
+        return <div className={className} style={{ height: 130 }} />;
     }
 
     const calendarTheme = customTheme ?? CALENDAR_THEME;
@@ -101,6 +103,7 @@ export const ActivityCalendarLib: React.FC<ActivityCalendarLibProps> = ({
         <ActivityCalendar
             {...props}
             {...sizingProps}
+            className={fullWidth ? undefined : className}
             labels={labels}
             theme={calendarTheme}
             colorScheme={colorScheme}
@@ -112,7 +115,7 @@ export const ActivityCalendarLib: React.FC<ActivityCalendarLibProps> = ({
     }
 
     return (
-        <div ref={setContainerEl} className="w-full">
+        <div ref={setContainerEl} className={cn("w-full", className)}>
             {calendar}
         </div>
     );

@@ -4,15 +4,17 @@ import React, { useId, useState } from "react";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
+import { cn } from "@/_core/utils/cn";
 
 type Props = {
     children: React.ReactNode;
     /** Content revealed with the expanded subtitle, on phones only (the page shows it elsewhere from `sm` on). */
     more?: React.ReactNode;
+    className?: string;
 };
 
 /** Subtitle clamped to two lines on phones, with "Read more"; whole from `sm` on. */
-export function PageHeaderCollapsibleSubtitleLib({ children, more }: Props) {
+export function PageHeaderCollapsibleSubtitleLib({ children, more, className }: Props) {
     const [expanded, setExpanded] = useState(false);
     const id = useId();
     const [textRef, exceeds] = useExceedsLines(2);
@@ -21,7 +23,7 @@ export function PageHeaderCollapsibleSubtitleLib({ children, more }: Props) {
     return (
         <>
             <div id={id}>
-                <p ref={textRef} className={`page-header-lib__subtitle mt-2 ${expanded ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
+                <p ref={textRef} className={cn("page-header-lib__subtitle mt-2", !expanded && "line-clamp-2 sm:line-clamp-none", className)}>
                     {children}
                 </p>
                 {expanded && more && <div className="mt-3 sm:hidden">{more}</div>}

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export type SpinnerLibProps = {
     size?: number;
@@ -12,12 +13,12 @@ export type SpinnerLibProps = {
     decorative?: boolean;
 };
 
-export const SpinnerLib: React.FC<SpinnerLibProps> = ({ size = 32, className = "", label, decorative = false }) => {
+export const SpinnerLib: React.FC<SpinnerLibProps> = ({ size = 32, className, label, decorative = false }) => {
     const { loading } = useLanaLabels().common;
     return (
         <div
             {...(decorative ? { "aria-hidden": true } : { role: "status", "aria-label": label ?? loading })}
-            className={`rounded-full border-2 border-main animate-spin ${className}`}
+            className={cn("rounded-full border-2 border-main animate-spin", className)}
             style={{
                 width: size,
                 height: size,

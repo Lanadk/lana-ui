@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 type ComingSoonLibProps = {
     /** Label shown over the blurred content (default: "Coming soon"). */
@@ -18,11 +19,11 @@ type ComingSoonLibProps = {
  * soon" label. The preview is removed from the accessibility tree and from keyboard
  * navigation (`inert`): only the label is read.
  */
-export const ComingSoonLib: React.FC<ComingSoonLibProps> = ({ label, blur, children, className = "" }) => {
+export const ComingSoonLib: React.FC<ComingSoonLibProps> = ({ label, blur, children, className }) => {
     const defaultLabel = useLanaLabels().comingSoon;
     return (
     <div
-        className={`coming-soon ${className}`}
+        className={cn("coming-soon", className)}
         style={blur != null ? ({ "--coming-soon-blur": `${blur}px` } as React.CSSProperties) : undefined}
     >
         <div className="coming-soon__preview" aria-hidden="true" inert>

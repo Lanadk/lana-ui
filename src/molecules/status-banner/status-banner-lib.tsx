@@ -1,6 +1,7 @@
 import React from "react";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { IconLibType } from "@/types/icons.types";
+import { cn } from "@/_core/utils/cn";
 
 export interface StatusBannerAction {
     text: string;
@@ -25,9 +26,9 @@ export interface StatusBannerLibProps {
  * Banner saying which setting applies and that it can be changed (`role="status"`:
  * a change is announced to screen readers), with an optional action.
  */
-export function StatusBannerLib({ label, text, highlighted = false, action, className = "" }: StatusBannerLibProps) {
+export function StatusBannerLib({ label, text, highlighted = false, action, className }: StatusBannerLibProps) {
     return (
-        <div className={`status-banner ${highlighted ? "status-banner--chosen" : ""} ${className}`} role="status">
+        <div className={cn("status-banner", highlighted && "status-banner--chosen", className)} role="status">
             <div className="min-w-0">
                 <p className="status-banner__label">{label}</p>
                 <p className="status-banner__text">{text}</p>

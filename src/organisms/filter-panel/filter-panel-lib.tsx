@@ -7,6 +7,7 @@ import { ButtonLib } from "@/atoms/button/button-lib";
 import { MEDIA_QUERIES } from "@/_core/hooks/use-breakpoint";
 import { useMediaQuery } from "@/_core/hooks/use-media-query";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
@@ -36,7 +37,7 @@ export function FilterPanelLib({
                                    resultLabel,
                                    onReset,
                                    title,
-                                   className = "",
+                                   className,
                                }: FilterPanelLibProps) {
     const labels = useLanaLabels();
     const [open, setOpen] = useState(false);
@@ -99,7 +100,7 @@ export function FilterPanelLib({
                 onClick={() => setOpen(true)}
             />
 
-            <div className={`filter-panel-lib${open ? " filter-panel-lib--open" : ""} ${className}`}>
+            <div className={cn("filter-panel-lib", open && "filter-panel-lib--open", className)}>
                 <div className="filter-panel-lib__backdrop" aria-hidden="true" onClick={close}/>
                 <div
                     ref={sheetRef}

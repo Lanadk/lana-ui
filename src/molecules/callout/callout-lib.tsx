@@ -3,6 +3,7 @@
 import React from "react";
 import { Info, MessageSquareText, TriangleAlert } from "lucide-react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export type CalloutVariant = "note" | "info" | "warning";
 
@@ -28,7 +29,7 @@ export interface CalloutLibProps {
  * not a notification: nothing temporary or interactive (`role="note"`,
  * not `alert`, which would interrupt a screen reader on load).
  */
-export const CalloutLib: React.FC<CalloutLibProps> = ({ variant = "info", title, children, className = "" }) => {
+export const CalloutLib: React.FC<CalloutLibProps> = ({ variant = "info", title, children, className }) => {
     const { color, Icon } = VARIANTS[variant];
     const label = useLanaLabels().callout[variant];
 
@@ -36,7 +37,7 @@ export const CalloutLib: React.FC<CalloutLibProps> = ({ variant = "info", title,
         <aside
             role="note"
             aria-label={title ?? label}
-            className={`callout-lib flex gap-3 rounded-lg border border-l-4 px-4 py-3 text-sm leading-relaxed ${className}`}
+            className={cn("callout-lib flex gap-3 rounded-lg border border-l-4 px-4 py-3 text-sm leading-relaxed", className)}
             style={{
                 borderColor: "var(--lana-border-main)",
                 borderLeftColor: color,

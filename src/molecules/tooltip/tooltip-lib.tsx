@@ -2,6 +2,7 @@
 
 import React, { cloneElement, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { cn } from "@/_core/utils/cn";
 
 export type TooltipPlacement = "top" | "right" | "bottom" | "left";
 
@@ -18,6 +19,8 @@ export type TooltipLibProps = {
     /** Delay before opening on hover, in ms (keyboard focus opens right away). */
     delay?: number;
     disabled?: boolean;
+    /** Classes of the bubble. */
+    className?: string;
 };
 
 type TriggerProps = {
@@ -83,7 +86,7 @@ const isKeyboardFocus = (el: Element) => {
  * `document.body` (fixed position): never clipped by an `overflow` parent.
  * For an explanation opened on click, see `InfoTipLib`.
  */
-export function TooltipLib({ content, children, placement = "top", delay = 150, disabled = false }: TooltipLibProps) {
+export function TooltipLib({ content, children, placement = "top", delay = 150, disabled = false, className }: TooltipLibProps) {
     const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
     /** Hover waiting to open (the delay runs in the effect below). */
     const [pendingTarget, setPendingTarget] = useState<Element | null>(null);
@@ -165,7 +168,7 @@ export function TooltipLib({ content, children, placement = "top", delay = 150, 
                     ref={bubbleRef}
                     id={id}
                     role="tooltip"
-                    className={`tooltip-lib tooltip-lib--${placement}`}
+                    className={cn(`tooltip-lib tooltip-lib--${placement}`, className)}
                     style={{ left: position.left, top: position.top }}
                 >
                     {content}

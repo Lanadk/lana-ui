@@ -2,13 +2,14 @@
 
 import React, { useId } from "react";
 import { SpanLib } from "@/atoms/span/span-lib";
+import { cn } from "@/_core/utils/cn";
 
 export interface FilterGroupLibProps {
     /** Label shown above the group (e.g. "Edition", "Category", "Domain") */
     label: string;
     /** Group controls (buttons, select, input...) */
     children: React.ReactNode;
-    /** Extra classes for the children container (default: flex-wrap gap-2) */
+    /** Extra classes of the group (label and controls). */
     className?: string;
 }
 
@@ -22,9 +23,9 @@ export interface FilterGroupLibProps {
 export const FilterGroupLib: React.FC<FilterGroupLibProps> = ({ label, children, className }) => {
     const labelId = useId();
     return (
-        <div role="group" aria-labelledby={labelId} className="filter-group-lib">
+        <div role="group" aria-labelledby={labelId} className={cn("filter-group-lib", className)}>
             <SpanLib id={labelId} className="filter-group-lib__label">{label}</SpanLib>
-            <div className={`filter-group-lib__content flex flex-wrap gap-2 ${className ?? ""}`}>
+            <div className="filter-group-lib__content flex flex-wrap gap-2">
                 {children}
             </div>
         </div>

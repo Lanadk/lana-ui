@@ -4,6 +4,7 @@ import React, { useId } from "react";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
 import { formatNumber } from "@/_core/utils/format";
+import { cn } from "@/_core/utils/cn";
 
 export interface TargetTotalLibProps {
     /** Current total of the setting. */
@@ -44,7 +45,7 @@ export function TargetTotalLib({
     onApply,
     onCancel,
     cancelLabel,
-    className = "",
+    className,
 }: TargetTotalLibProps) {
     const id = useId();
     const labels = useLanaLabels();
@@ -57,7 +58,7 @@ export function TargetTotalLib({
     const delta = Math.round((total - target) * 10) / 10;
 
     return (
-        <div className={`target-total ${delta === 0 ? "" : "target-total--off"} ${className}`}>
+        <div className={cn("target-total", delta !== 0 && "target-total--off", className)}>
             <p id={id} aria-live="polite">
                 <span className="target-total__value">{l.total(formatTotal(total))}</span>
                 {delta > 0 && <span>{l.excess(formatGap(delta))}</span>}

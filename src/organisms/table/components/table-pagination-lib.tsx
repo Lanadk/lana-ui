@@ -4,6 +4,7 @@ import React from "react";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { SpanLib } from "@/atoms/span/span-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 type Props = {
     page: number;
@@ -29,13 +30,13 @@ export function TablePaginationLib({
                                        onNextAction,
                                        onFirstAction,
                                        onLastAction,
-                                       className = "",
+                                       className,
                                    }: Props) {
     const l = useLanaLabels().table;
     const atStart = page <= 1 || !!loading;
     const atEnd = page >= pageCount || !!loading;
     return (
-        <div className={`table-pagination ${className}`}>
+        <div className={cn("table-pagination", className)}>
             {onFirstAction && (
                 <ButtonLib
                     text={l.first}

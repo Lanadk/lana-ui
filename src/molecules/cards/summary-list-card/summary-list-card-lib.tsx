@@ -1,5 +1,6 @@
 import React from "react";
 import {BadgeLib, CustomProps, VariantProps} from "@/atoms/badge/badge-lib";
+import { cn } from "@/_core/utils/cn";
 
 /** Optional links of a row: `href` on the label, `secondaryLink` shown below it. */
 type SummaryListItemLinks = {
@@ -14,10 +15,11 @@ export type SummaryListItem =
 type SummaryListCardLibProps = {
     title?: string;
     items: SummaryListItem[];
+    className?: string;
 };
 
-export const SummaryListCardLib: React.FC<SummaryListCardLibProps> = ({title, items}) => (
-    <div className="chart-lib border border-main rounded-lg bg-surface-2 p-5">
+export const SummaryListCardLib: React.FC<SummaryListCardLibProps> = ({title, items, className}) => (
+    <div className={cn("chart-lib border border-main rounded-lg bg-surface-2 p-5", className)}>
         {title && (
             <h3 className="text-xs font-bold uppercase tracking-wide text-subtitle-accent mb-4">
                 {title}

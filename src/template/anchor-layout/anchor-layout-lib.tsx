@@ -19,6 +19,7 @@ export type AnchorLayoutLibProps = LayoutHeaderProps & {
     /** Bar above the content, next to the nav (search, filters…) */
     fixedBar?: React.ReactNode;
     children: React.ReactNode;
+    className?: string;
 };
 
 /**
@@ -33,11 +34,11 @@ export type AnchorLayoutLibProps = LayoutHeaderProps & {
  *     {children}
  *   </AnchorLayoutLib>
  */
-export function AnchorLayoutLib({ sections, navLabel, mobileMenu = false, fixedBar, children, ...header }: AnchorLayoutLibProps) {
+export function AnchorLayoutLib({ sections, navLabel, mobileMenu = false, fixedBar, children, className, ...header }: AnchorLayoutLibProps) {
     const hasNav = sections.length > 0;
     return (
         <AnchorSectionProvider initialId={sections[0]?.id}>
-            <BaseLayoutLib>
+            <BaseLayoutLib className={className}>
                 <LayoutHeaderLib {...header} />
 
                 {mobileMenu && hasNav && <AnchorMenuLib sections={sections} label={navLabel} />}

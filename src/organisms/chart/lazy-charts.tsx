@@ -11,7 +11,7 @@ import type { DonutChartLib as DonutChart } from "@/organisms/chart/pie-chart/do
 import type { ScatterChartLib as ScatterChart } from "@/organisms/chart/scatter-chart/scatter-chart-lib";
 import type { RadarChartLib as RadarChart } from "@/organisms/chart/radar-chart/radar-chart-lib";
 
-type ChartFrameProps = { title?: string; subtitle?: string; height?: number };
+type ChartFrameProps = { title?: string; subtitle?: string; height?: number; className?: string };
 
 /** Default chart heights, to reserve their space before their code is loaded. */
 export const CHART_DEFAULT_HEIGHT = 320;
@@ -19,8 +19,8 @@ export const SCATTER_DEFAULT_HEIGHT = 360;
 export const RADAR_DEFAULT_HEIGHT = 420;
 
 /** Frame of a loading chart, without the @mui/x-charts code. */
-export function ChartLoadingFrameLib({ title, subtitle, height = CHART_DEFAULT_HEIGHT }: ChartFrameProps) {
-    return <ChartContainerLib title={title} subtitle={subtitle} height={height} loading>{null}</ChartContainerLib>;
+export function ChartLoadingFrameLib({ title, subtitle, height = CHART_DEFAULT_HEIGHT, className }: ChartFrameProps) {
+    return <ChartContainerLib title={title} subtitle={subtitle} height={height} className={className} loading>{null}</ChartContainerLib>;
 }
 
 type LazyChart<P> = React.FC<P> & { preload: () => Promise<unknown> };
@@ -32,7 +32,7 @@ type LazyChart<P> = React.FC<P> & { preload: () => Promise<unknown> };
 function lazyChart<P extends ChartFrameProps>(load: () => Promise<React.ComponentType<P>>, defaultHeight: number): LazyChart<P> {
     const Chart = lazy(async () => ({ default: await load() }));
     const LazyChartLib = ((props: P) => (
-        <Suspense fallback={<ChartLoadingFrameLib title={props.title} subtitle={props.subtitle} height={props.height ?? defaultHeight} />}>
+        <Suspense fallback={<ChartLoadingFrameLib title={props.title} subtitle={props.subtitle} height={props.height ?? defaultHeight} className={props.className} />}>
             <Chart {...props} />
         </Suspense>
     )) as LazyChart<P>;

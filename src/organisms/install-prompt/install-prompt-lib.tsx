@@ -4,6 +4,7 @@ import React from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { ArrowDown, X } from "lucide-react";
 import { ButtonLib } from "@/atoms/button/button-lib";
+import { cn } from "@/_core/utils/cn";
 
 export interface InstallPromptLibProps {
     /** App icon (square image). */
@@ -38,14 +39,14 @@ export const InstallPromptLib: React.FC<InstallPromptLibProps> = ({
     pointsDown = false,
     onDismiss,
     dismissLabel,
-    className = "",
+    className,
 }) => {
     const titleId = React.useId();
     const defaultDismiss = useLanaLabels().installPrompt.dismiss;
     dismissLabel ??= defaultDismiss;
 
     return (
-        <section role="region" aria-labelledby={titleId} className={`install-prompt-lib ${className}`}>
+        <section role="region" aria-labelledby={titleId} className={cn("install-prompt-lib", className)}>
             <div className="install-prompt-lib__card">
                 <div className="install-prompt-lib__header">
                     <span className="install-prompt-lib__icon" aria-hidden="true">{icon}</span>

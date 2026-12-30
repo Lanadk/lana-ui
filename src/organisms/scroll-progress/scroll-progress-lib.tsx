@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export type ScrollProgressSection = {
     /** id of the page element that starts the section. */
@@ -49,7 +50,7 @@ const sameValues = (a: number[] | null, b: number[]) =>
  * on focus, and the current section's label while scrolling.
  * Without JavaScript, the dots remain anchors.
  */
-export function ScrollProgressLib({ sections, ariaLabel, fixed = true, className = "" }: ScrollProgressLibProps) {
+export function ScrollProgressLib({ sections, ariaLabel, fixed = true, className }: ScrollProgressLibProps) {
     const defaultAriaLabel = useLanaLabels().scrollProgress.ariaLabel;
     ariaLabel ??= defaultAriaLabel;
     const rootRef = useRef<HTMLElement>(null);
@@ -107,7 +108,7 @@ export function ScrollProgressLib({ sections, ariaLabel, fixed = true, className
     const lastIndex = Math.max(sections.length - 1, 1);
 
     return (
-        <nav ref={rootRef} className={`scroll-progress-lib${fixed ? " scroll-progress-lib--fixed" : ""} ${className}`} aria-label={ariaLabel}>
+        <nav ref={rootRef} className={cn("scroll-progress-lib", fixed && "scroll-progress-lib--fixed", className)} aria-label={ariaLabel}>
             <span className="scroll-progress-lib__track" aria-hidden="true">
                 <span className="scroll-progress-lib__fill" />
             </span>
