@@ -33,7 +33,11 @@ function parseDefaultQuery(
     }
 
     for (const { field, operator, value } of whereConditions(defaultQuery.where)) {
-        activeFieldFilters[field] = { operator, value: String(value) };
+        activeFieldFilters[field] = {
+            operator,
+            value: String(value),
+            ...(typeof value === "string" ? {} : { originalValue: value }),
+        };
 
         if (!visibleFields.includes(field)) {
             visibleFields.push(field);
@@ -79,7 +83,13 @@ export function useFilterBar(props: FilterBarProps) {
         setActiveFieldFilters((prev) => {
             const next = { ...prev };
             if (value === null) delete next[field];
-            else next[field] = value;
+            else {
+                const previous = prev[field];
+                // Keep the original type when the displayed value is unchanged or restored.
+                next[field] = previous && "originalValue" in previous
+                    ? { ...value, originalValue: previous.originalValue }
+                    : value;
+            }
             return next;
         });
     }, []);
