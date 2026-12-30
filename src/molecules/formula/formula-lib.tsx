@@ -33,39 +33,51 @@ export interface FormulaLibProps {
 
 type FormulaToken = { kind: "text"; value: string } | { kind: "sub" | "sup"; children: FormulaToken[] };
 
+/** Beyond this depth, an expression stays text: no formula goes that far, and each level calls the next one. */
+const MAX_DEPTH = 50;
+
+/** Position of the closing brace of each opening one, read in a single pass. */
+function matchBraces(expression: string): Map<number, number> {
+    const closing = new Map<number, number>();
+    const open: number[] = [];
+    for (let i = 0; i < expression.length; i++) {
+        if (expression[i] === "{") open.push(i);
+        else if (expression[i] === "}") {
+            const start = open.pop();
+            if (start !== undefined) closing.set(start, i);
+        }
+    }
+    return closing;
+}
+
 /**
  * Splits an expression of the mini-syntax: `_{…}` subscript, `^{…}` superscript,
- * the rest as is (Unicode: Σ, ∧, ∈, 𝟙, ÷…). Braces are counted
+ * the rest as is (Unicode: Σ, ∧, ∈, 𝟙, ÷…). Braces are matched
  * by depth, so a subscript can contain another one (`Σ_{s ∈ S_{m}}`);
  * a brace without `_` / `^` before it (`{yes, no}`) stays text.
  */
 export function tokenizeFormula(expression: string): FormulaToken[] {
-    const tokens: FormulaToken[] = [];
-    let text = "";
-    let i = 0;
-    while (i < expression.length) {
-        const c = expression[i];
-        if ((c === "_" || c === "^") && expression[i + 1] === "{") {
-            // Looks for the closing brace at the same depth.
-            let depth = 0;
-            let end = i + 1;
-            for (; end < expression.length; end++) {
-                if (expression[end] === "{") depth++;
-                else if (expression[end] === "}" && --depth === 0) break;
-            }
-            if (end < expression.length) {
-                if (text) tokens.push({ kind: "text", value: text });
-                text = "";
-                tokens.push({ kind: c === "_" ? "sub" : "sup", children: tokenizeFormula(expression.slice(i + 2, end)) });
-                i = end + 1;
-                continue;
-            }
+    const closing = matchBraces(expression);
+
+    const read = (from: number, to: number, depth: number): FormulaToken[] => {
+        const tokens: FormulaToken[] = [];
+        let textStart = from;
+        const endText = (end: number) => {
+            if (end > textStart) tokens.push({ kind: "text", value: expression.slice(textStart, end) });
+        };
+        for (let i = from; i < to; i++) {
+            const c = expression[i];
+            const end = c === "_" || c === "^" ? closing.get(i + 1) : undefined;
+            if (end === undefined || depth === MAX_DEPTH) continue;
+            endText(i);
+            tokens.push({ kind: c === "_" ? "sub" : "sup", children: read(i + 2, end, depth + 1) });
+            textStart = end + 1;
+            i = end;
         }
-        text += c;
-        i++;
-    }
-    if (text) tokens.push({ kind: "text", value: text });
-    return tokens;
+        endText(to);
+        return tokens;
+    };
+    return read(0, expression.length, 0);
 }
 
 function renderTokens(tokens: FormulaToken[], keyPrefix = ""): React.ReactNode[] {

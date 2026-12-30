@@ -57,4 +57,11 @@ describe("FormulaLib", () => {
     it("a brace without _ or ^ before it stays text", () => {
         expect(formulaToText("v ∈ {yes, no}")).toBe("v ∈ {yes, no}");
     });
+
+    it("braces never closed, or nested without end, stay text", () => {
+        expect(formulaToText("a_{b")).toBe("a_{b");
+        const unclosed = "_{".repeat(100_000);
+        expect(formulaToText(unclosed)).toBe(unclosed);
+        expect(formulaToText("_{".repeat(100_000) + "}".repeat(100_000))).toContain("_{_{");
+    });
 });

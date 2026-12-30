@@ -6,8 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `exportRows`: `jsonFields` chooses the fields written in a JSON file. Without it, the file still holds every field of the rows, even those the page does not show.
+
 ### Security
 
+- A link to a `javascript:`, `data:` or `vbscript:` address is ignored, also when `linkAs` replaces `<a>`: the text stays, without its link. Other addresses, those of mobile apps included, work as before.
+- `exportRows`: in a CSV file, a formula is also neutralised in the middle of a text, where a spreadsheet set to another separator starts a new cell, and when it is written with full-width signs.
+- `TimelineLib`: a date that is not valid no longer blocks the page. An axis of more than 200 years shows one year out of several.
+- `FormulaLib`: a very long expression no longer slows the page down. Beyond 50 levels, a subscript stays text.
+- `AvatarLib`: the site that hosts the photo no longer receives the address of the page. A component given to `imageComponent` chooses for itself.
 - A color given to a component (`color`, `tagColor`, `ink`, the colors of a badge or of a chart) can no longer add other styles to the page when it is rendered on the server. A value that is not a color, or that calls `url()`, is ignored: the component keeps its default color. Names, hexadecimal values, `var()`, `color-mix()` and the other color functions work as before.
 - Versions are published to npm without a stored token, by a job that does not run the code of the dependencies.
 

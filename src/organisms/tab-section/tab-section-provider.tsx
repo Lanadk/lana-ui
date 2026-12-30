@@ -1,5 +1,6 @@
 "use client";
 
+import { decodeHash } from "@/_core/utils/decode-hash";
 import { followAnchor } from "@/organisms/tab-section/follow-anchor";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
@@ -19,15 +20,7 @@ const subscribeHash = (onChange: () => void) => {
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
 };
-/** The browser encodes accents in the address; a malformed hash is read as is. */
-const readHash = () => {
-    const hash = window.location.hash.slice(1);
-    try {
-        return decodeURIComponent(hash);
-    } catch {
-        return hash;
-    }
-};
+const readHash = () => decodeHash(window.location.hash);
 // Server side, no URL: first tab, then the URL's one on hydration.
 const serverHash = () => "";
 

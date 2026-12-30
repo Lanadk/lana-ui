@@ -22,6 +22,8 @@ type ExportOptions<T> = {
 
     /** json: pretty print */
     jsonPretty?: boolean; // default true
+    /** json: fields to write. Without it, the file holds every field of the rows, even those the page does not show. */
+    jsonFields?: (keyof T)[];
 };
 
 export function exportRows<T>(
@@ -34,9 +36,11 @@ export function exportRows<T>(
     const base = `${opts.filenameBase}${dateSuffix}`;
 
     if (format === "json") {
+        const { jsonFields } = opts;
+        const content = jsonFields ? rows.map((row) => Object.fromEntries(jsonFields.map((field) => [field, row[field]]))) : rows;
         const json = opts.jsonPretty ?? true
-            ? JSON.stringify(rows, null, 2)
-            : JSON.stringify(rows);
+            ? JSON.stringify(content, null, 2)
+            : JSON.stringify(content);
 
         downloadTextFile(json, `${base}.json`, "application/json;charset=utf-8");
         return;

@@ -3,6 +3,7 @@
 import React, { Fragment, useState } from "react";
 import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
+import { safeHref } from "@/_core/utils/safe-href";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
 import { splitMatches } from "@/_core/utils/split-matches";
@@ -85,8 +86,8 @@ function Bubble({ message, first, last, linkAs: Anchor, highlight }: BubbleProps
                 {first && (
                     <span className="message-lib__author">
                         <span className="message-lib__author-avatar"><Avatar message={message} /></span>
-                        {message.href
-                            ? <Anchor href={message.href} className="message-lib__link">{message.author}</Anchor>
+                        {safeHref(message.href)
+                            ? <Anchor href={safeHref(message.href)} className="message-lib__link">{message.author}</Anchor>
                             : message.author}
                         {message.tag && (
                             <span className="person-lib__tag" style={{ "--person-tag-color": safeColor(message.tagColor) } as React.CSSProperties}>

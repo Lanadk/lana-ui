@@ -3,6 +3,7 @@
 import React, { useId, useState } from "react";
 import { cn } from "@/_core/utils/cn";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { safeHref } from "@/_core/utils/safe-href";
 import { AvatarLib } from "@/atoms/avatar/avatar-lib";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { InfoTipLib } from "@/molecules/info-tip/info-tip-lib";
@@ -83,8 +84,8 @@ export type OrgChartLibProps = {
 const GRID_THRESHOLD = 3;
 
 function NodeCard({ node, isRoot }: { node: OrgChartNode; isRoot?: boolean }) {
-    const title = node.href
-        ? <a href={node.href} className="org-chart-lib__title" title={node.title}>{node.title}</a>
+    const title = safeHref(node.href)
+        ? <a href={safeHref(node.href)} className="org-chart-lib__title" title={node.title}>{node.title}</a>
         : <span className="org-chart-lib__title" title={node.title}>{node.title}</span>;
     return (
         <div className={`org-chart-lib__card${isRoot ? " org-chart-lib__card--root" : ""}`}>

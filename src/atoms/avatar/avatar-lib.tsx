@@ -25,7 +25,8 @@ const SIZE_MAP = {
 };
 
 const DefaultImage: React.FC<AvatarImageProps> = (props) => (
-    <img {...props} loading="lazy" decoding="async" />
+    // The photo is often on another site, which does not need to know the page being read.
+    <img {...props} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
 );
 
 export const AvatarLib: React.FC<AvatarLibProps> = ({ className,

@@ -75,4 +75,9 @@ describe("exportRows", () => {
         expect(() => exportRows(rows, "csv", { filenameBase: "list", csvColumns: [] })).toThrow('"csvColumns" is required');
         expect(downloads).toEqual([]);
     });
+
+    it("JSON: only the fields asked for", () => {
+        exportRows(rows, "json", { filenameBase: "list", jsonPretty: false, jsonFields: ["name"] });
+        expect(blobs[0]!.content).toBe('[{"name":"Alex"},{"name":"Sam"}]');
+    });
 });

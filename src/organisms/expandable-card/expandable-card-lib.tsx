@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { safeHref } from "@/_core/utils/safe-href";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
 import { cn } from "@/_core/utils/cn";
@@ -94,8 +95,8 @@ export const ExpandableCardLib: React.FC<ExpandableCardLibProps> = ({
     return (
         <article className={cn("expandable-card-lib", className)} aria-label={title}>
             <header className="expandable-card-lib__header">
-                {href ? (
-                    <a className="expandable-card-lib__title" href={href} target="_blank" rel="noopener noreferrer">
+                {safeHref(href) ? (
+                    <a className="expandable-card-lib__title" href={safeHref(href)} target="_blank" rel="noopener noreferrer">
                         {title}
                     </a>
                 ) : (
@@ -209,8 +210,8 @@ function ItemList({ items: all }: { items: ExpandableCardItem[] }) {
             {items.map((item) => (
                 <li key={item.id} className="expandable-card-lib__item">
                     <div className="expandable-card-lib__item-head">
-                        {item.media ?? (item.href ? (
-                            <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+                        {item.media ?? (safeHref(item.href) ? (
+                            <a href={safeHref(item.href)} target="_blank" rel="noopener noreferrer">{item.label}</a>
                         ) : (
                             <span>{item.label}</span>
                         ))}

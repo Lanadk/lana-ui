@@ -17,13 +17,20 @@ function escapeCsvCell(input: string, delimiter: string) {
     return mustQuote ? `"${escaped}"` : escaped;
 }
 
-/** What a spreadsheet may run as a formula, except a number such as "-5" or "+3.2 %". */
-const FORMULA = /^[=+\-@\t\r]/;
+/** What a spreadsheet may run as a formula, full-width signs included, except a number such as "-5" or "+3.2 %". */
+const FORMULA = /^[=+\-@\t\r\uFF1D\uFF0B\uFF0D\uFF20]/;
+/**
+ * The same, after a character where a spreadsheet may start a new cell: one set to "," cuts a file made with ";".
+ * A dash followed by a space is left alone: it starts the items of a list.
+ */
+const INNER_FORMULA = /([,;\t\r\n])((?:[=+@\uFF1D\uFF0B\uFF0D\uFF20]|-(?! ))[^,;\t\r\n]*)/g;
 const NUMBER = /^[+-]?\d[\d\s.,]*%?$/;
 
 /** Text typed by a third party must not run when the file is opened: an apostrophe makes it plain text. */
 function neutraliseFormula(text: string) {
-    return FORMULA.test(text) && !NUMBER.test(text) ? `'${text}` : text;
+    if (NUMBER.test(text)) return text;
+    const inner = text.replace(INNER_FORMULA, (all: string, separator: string, cell: string) => (NUMBER.test(cell) ? all : `${separator}'${cell}`));
+    return FORMULA.test(text) ? `'${inner}` : inner;
 }
 
 export function toCsv<T>(
@@ -41,7 +48,7 @@ export function toCsv<T>(
         columns
             .map((c) => {
                 const v = c.value(row);
-                const s = v === null || v === undefined ? "" : typeof v === "string" ? text(v) : String(v);
+                const s = v === null || v === undefined ? "" : typeof v === "number" || typeof v === "boolean" ? String(v) : text(String(v));
                 return escapeCsvCell(s, delimiter);
             })
             .join(delimiter)

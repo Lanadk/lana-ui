@@ -5,6 +5,7 @@ import React, { useEffect, useRef } from "react";
 import { PrismAsyncLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { ErrorStateLib } from "@/molecules/error-state/error-state-lib";
+import { safeHref } from "@/_core/utils/safe-href";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { cn } from "@/_core/utils/cn";
@@ -56,7 +57,7 @@ export function CodeViewerLib({ code, language, fileName, link, highlight = null
         <div className={cn("overflow-hidden rounded-lg border border-main", className)} style={{ background: BASE?.background, color: BASE?.color }}>
             <div className="flex items-center justify-between gap-3 border-b border-main px-3 py-2 text-xs">
                 <span className="truncate font-mono">{fileName.split("/").at(-1)}</span>
-                {link && <a href={link.href} target="_blank" rel="noopener noreferrer" className="shrink-0 hover:underline">{link.label}</a>}
+                {link && <a href={safeHref(link.href)} target="_blank" rel="noopener noreferrer" className="shrink-0 hover:underline">{link.label}</a>}
             </div>
             {error && <div className="bg-main p-3"><ErrorStateLib message={labels.error} onRetry={onRetry} /></div>}
             {!error && code === null && <p className={excerpt ? "p-3 text-xs" : "h-80 p-3 text-xs"}>{labels.loading}</p>}
