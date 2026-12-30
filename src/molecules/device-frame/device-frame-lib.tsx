@@ -1,5 +1,6 @@
 import React from "react";
 import { BatteryFull, Signal, Wifi } from "lucide-react";
+import { cn } from "@/_core/utils/cn";
 
 export type DeviceFrameKind = "phone" | "tablet";
 
@@ -21,9 +22,9 @@ export type DeviceFrameLibProps = {
  * readers, the content keeps its own accessibility. Width adjustable with
  * `--device-width`.
  */
-export function DeviceFrameLib({ children, device = "phone", time = "9:41", className = "", style }: DeviceFrameLibProps) {
+export function DeviceFrameLib({ children, device = "phone", time = "9:41", className, style }: DeviceFrameLibProps) {
     return (
-        <div className={`device-frame device-frame--${device} ${className}`} style={style}>
+        <div className={cn(`device-frame device-frame--${device}`, className)} style={style}>
             {device === "phone" ? (
                 <>
                     <span className="device-frame__button device-frame__button--action" aria-hidden="true" />

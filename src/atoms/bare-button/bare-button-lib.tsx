@@ -1,4 +1,5 @@
 import React from "react";
+import { cn } from "@/_core/utils/cn";
 
 export type BareButtonLibProps = Omit<React.ComponentPropsWithRef<"button">, "type"> & {
     /** Clickable content (badge, image…), rendered as is. */
@@ -12,9 +13,9 @@ export type BareButtonLibProps = Omit<React.ComponentPropsWithRef<"button">, "ty
  * (TooltipLib passes its listeners to it). For a button with text or an icon,
  * use ButtonLib.
  */
-export function BareButtonLib({ children, className = "", ...props }: BareButtonLibProps) {
+export function BareButtonLib({ children, className, ...props }: BareButtonLibProps) {
     return (
-        <button type="button" {...props} className={`bare-button-lib ${className}`.trim()}>
+        <button type="button" {...props} className={cn("bare-button-lib", className)}>
             {children}
         </button>
     );

@@ -3,6 +3,7 @@
 import React from "react";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 
 export type ChartLegendItem = {
     /** Series id, required for a clickable legend (otherwise the label). */
@@ -20,6 +21,7 @@ interface ChartLegendLibProps {
     selected?: string[];
     onToggle?: (id: string) => void;
     onReset?: () => void;
+    className?: string;
 }
 
 /**
@@ -31,13 +33,13 @@ interface ChartLegendLibProps {
  * (`flex-wrap`) that pushes the card height instead of overflowing —
  * see `.chart-legend-lib` in chart-legend-lib.css.
  */
-export const ChartLegendLib: React.FC<ChartLegendLibProps> = ({ items, selected = [], onToggle, onReset }) => {
+export const ChartLegendLib: React.FC<ChartLegendLibProps> = ({ items, selected = [], onToggle, onReset, className }) => {
     const labels = useLanaLabels().chart;
     if (items.length === 0) return null;
 
     if (!onToggle) {
         return (
-            <div className="chart-legend-lib">
+            <div className={cn("chart-legend-lib", className)}>
                 {items.map((item, i) => (
                     <div className="chart-legend-lib__item" key={`${item.label}-${i}`}>
                         <span className="chart-legend-lib__swatch" style={{ backgroundColor: item.color }} />
@@ -50,7 +52,7 @@ export const ChartLegendLib: React.FC<ChartLegendLibProps> = ({ items, selected 
 
     const filtering = selected.length > 0;
     return (
-        <div className="chart-legend-lib" role="group" aria-label={labels.legendGroup}>
+        <div className={cn("chart-legend-lib", className)} role="group" aria-label={labels.legendGroup}>
             {items.map((item, i) => {
                 const id = item.id ?? item.label;
                 const isPicked = selected.includes(id);

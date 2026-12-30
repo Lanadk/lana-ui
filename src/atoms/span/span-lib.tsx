@@ -1,6 +1,7 @@
 "use client"
 
 import React from 'react';
+import { cn } from "@/_core/utils/cn";
 
 export interface SpanLibProps {
     id?: string;
@@ -21,7 +22,7 @@ export const SpanLib: React.FC<SpanLibProps> = ({
                                                     children,
                                                     onClick,
                                                     ariaLabel,
-                                                    className = '',
+                                                    className,
                                                     style,
                                                 }) => {
     if (onClick) {
@@ -29,7 +30,7 @@ export const SpanLib: React.FC<SpanLibProps> = ({
             <button
                 id={id}
                 type="button"
-                className={`span-lib span-lib--clickable ${className}`}
+                className={cn("span-lib span-lib--clickable", className)}
                 style={style}
                 onClick={onClick}
                 aria-label={ariaLabel}
@@ -40,7 +41,7 @@ export const SpanLib: React.FC<SpanLibProps> = ({
     }
 
     return (
-        <span id={id} className={`span-lib ${className}`} style={style}>
+        <span id={id} className={cn("span-lib", className)} style={style}>
             {children}
         </span>
     );

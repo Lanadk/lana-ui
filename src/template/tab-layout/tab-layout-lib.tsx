@@ -14,6 +14,7 @@ type TabLayoutLibProps = LayoutHeaderProps & {
     tabsLabel?: string;
     /** Content: one `TabPanelLib` per section, same `id` */
     children: React.ReactNode;
+    className?: string;
 };
 
 /**
@@ -29,10 +30,10 @@ type TabLayoutLibProps = LayoutHeaderProps & {
  *     ))}
  *   </TabLayoutLib>
  */
-export function TabLayoutLib({ sections, tabsLabel, children, ...header }: TabLayoutLibProps) {
+export function TabLayoutLib({ sections, tabsLabel, children, className, ...header }: TabLayoutLibProps) {
     return (
         <TabSectionProvider ids={sections.map((s) => s.id)}>
-            <BaseLayoutLib>
+            <BaseLayoutLib className={className}>
                 <LayoutHeaderLib {...header} />
 
                 <TabBarLib sections={sections} label={tabsLabel} />

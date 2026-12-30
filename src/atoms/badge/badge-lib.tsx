@@ -1,14 +1,15 @@
 import React from "react";
+import { cn } from "@/_core/utils/cn";
 
 export type BaseProps = {
     /** Badge text */
     text: string;
+    className?: string;
 };
 
 export type VariantProps = BaseProps & {
     /** Badge colors (default: primary). */
     variant?: 'primary' | 'secondary' | 'tertiary';
-    className?: never;
     style?: never;
 };
 
@@ -24,17 +25,14 @@ export const BadgeLib: React.FC<BadgeLibProps> = ({
                                                       text,
                                                       variant = 'primary',
                                                       style,
+                                                      className,
                                                   }) => {
     // Custom badge: colors passed through `style`, no variant class.
     const isCustom = !!style;
 
     return (
         <span
-            className={
-                isCustom
-                    ? `badge-lib`
-                    : `badge-lib badge-lib--${variant}`
-            }
+            className={cn("badge-lib", !isCustom && `badge-lib--${variant}`, className)}
             style={style}
         >
             {text}

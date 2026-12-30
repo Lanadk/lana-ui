@@ -1,3 +1,5 @@
+import { cn } from "@/_core/utils/cn";
+
 export type KpiBarCardItem = {
     label: string;
     value: number;
@@ -30,12 +32,12 @@ export const KpiBarCardLib: React.FC<KpiBarCardLibProps> = ({
                                                                 maxValue = 100,
                                                                 footer,
                                                                 showFooterDivider = true,
-                                                                className = "",
+                                                                className,
                                                             }) => {
     const safeMax = maxValue <= 0 ? 100 : maxValue;
 
     return (
-        <div className={`border border-main rounded-lg bg-surface-2 p-5 ${className}`}>
+        <div className={cn("border border-main rounded-lg bg-surface-2 p-5", className)}>
             {title && (
                 <h3 className="text-sm font-bold uppercase tracking-wide mb-5">
                     {title}

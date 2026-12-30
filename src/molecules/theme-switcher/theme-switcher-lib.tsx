@@ -5,6 +5,7 @@ import { useEffect, useId, useState, type CSSProperties } from 'react'
 import type { IconType } from "react-icons"
 import { FaAccessibleIcon, FaLightbulb, FaMoon } from "react-icons/fa"
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider"
+import { cn } from "@/_core/utils/cn";
 
 type Theme = "light" | "dark" | "accessible"
 
@@ -61,7 +62,7 @@ function switchTheme(setTheme: (theme: Theme) => void, theme: Theme) {
  * with an indicator sliding to the chosen theme. No panel to open:
  * it fits in the sidebar, expanded (horizontal) or collapsed (vertical).
  */
-export function ThemeSwitcherLib({ orientation = "horizontal", className = "" }: ThemeSwitcherLibProps) {
+export function ThemeSwitcherLib({ orientation = "horizontal", className }: ThemeSwitcherLibProps) {
     const [mounted, setMounted] = useState(false)
     const { theme, setTheme } = useTheme()
     const name = useId()
@@ -80,7 +81,7 @@ export function ThemeSwitcherLib({ orientation = "horizontal", className = "" }:
             role="radiogroup"
             aria-label={labels.ariaLabel}
             aria-orientation={orientation}
-            className={`theme-switch ${orientation === "vertical" ? "theme-switch--vertical" : ""} ${className}`}
+            className={cn("theme-switch", orientation === "vertical" && "theme-switch--vertical", className)}
         >
             {activeIndex >= 0 && (
                 // Remounted on orientation change, otherwise it would slide diagonally from one axis to the other.

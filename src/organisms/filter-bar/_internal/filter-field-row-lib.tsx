@@ -8,12 +8,13 @@ import { SelectLib } from "@/molecules/select/select-lib";
 import type { ActiveFieldFilter, FilterField } from "@/_core/filtering/filter-bar.types";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { operatorsFor } from "../filter-bar-lib.operators";
+import { cn } from "@/_core/utils/cn";
 
 export function FilterFieldRowLib({
                                    field,
                                    active,
                                    onChangeAction,
-                                   className = "",
+                                   className,
                                }: {
     field: FilterField;
     active: ActiveFieldFilter | undefined;
@@ -28,7 +29,7 @@ export function FilterFieldRowLib({
     const valueLabel = l.valueLabel(field.label);
 
     return (
-        <div className={`fb-field-row ${className}`}>
+        <div className={cn("fb-field-row", className)}>
             <SpanLib className="fb-field-row__label">{field.label}</SpanLib>
 
             <div className="fb-field-row__operator">

@@ -2,6 +2,7 @@
 
 import React, { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { cn } from "@/_core/utils/cn";
 
 export interface AccordionLibItem {
     id: string;
@@ -28,7 +29,7 @@ interface AccordionLibProps {
  * between headers, Enter / Space to open or close, up / down
  * arrows, Home / End to move from one header to another.
  */
-export function AccordionLib({ items, multiple = true, defaultOpenIds = [], className = "" }: AccordionLibProps) {
+export function AccordionLib({ items, multiple = true, defaultOpenIds = [], className }: AccordionLibProps) {
     const prefix = useId();
     const [open, setOpen] = useState<Set<string>>(() => new Set(defaultOpenIds));
 
@@ -55,7 +56,7 @@ export function AccordionLib({ items, multiple = true, defaultOpenIds = [], clas
     };
 
     return (
-        <div className={`flex flex-col divide-y rounded-lg border border-main bg-surface-2 ${className}`} style={{ borderColor: "var(--lana-border-main)" }}>
+        <div className={cn("flex flex-col divide-y rounded-lg border border-main bg-surface-2", className)} style={{ borderColor: "var(--lana-border-main)" }}>
             {items.map((item, i) => {
                 const expanded = open.has(item.id);
                 const headerId = `${prefix}-header-${item.id}`;
