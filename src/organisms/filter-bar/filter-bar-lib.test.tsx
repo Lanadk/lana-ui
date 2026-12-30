@@ -119,3 +119,59 @@ describe("FilterBarLib — numeric defaults", () => {
         expect(onQueryChange).toHaveBeenLastCalledWith(defaultQuery);
     });
 });
+
+describe("FilterBarLib — notifications", () => {
+    const EMPTY: FilterBarQuery = { orderBy: [], where: {} };
+    const FIELDS: FilterField[] = [{ field: "name", label: "Name", type: "string" }];
+
+    /** A page that keeps the query in state. It stops updating after 50 calls, so that a loop fails instead of hanging. */
+    function renderPage(props: Partial<React.ComponentProps<typeof FilterBarLib>>, inlineSort = false) {
+        const onQueryChange = jest.fn();
+        const onDraftChange = jest.fn();
+        function Page() {
+            const [, setQuery] = React.useState<FilterBarQuery>(EMPTY);
+            const [, setDraft] = React.useState<FilterBarQuery>(EMPTY);
+            const sort = inlineSort ? { sortOptions: [{ id: "name-asc", label: "By name", field: "name", direction: "asc" as const }] } : {};
+            return (
+                <FilterBarLib
+                    filterFields={FIELDS}
+                    {...sort}
+                    {...props}
+                    onQueryChange={(query) => {
+                        onQueryChange(query);
+                        if (onQueryChange.mock.calls.length < 50) setQuery(query);
+                    }}
+                    onDraftChange={(draft) => {
+                        onDraftChange(draft);
+                        if (onDraftChange.mock.calls.length < 50) setDraft(draft);
+                    }}
+                />
+            );
+        }
+        render(<Page />);
+        return { onQueryChange, onDraftChange };
+    }
+
+    it("does not loop without sortOptions", () => {
+        const { onQueryChange, onDraftChange } = renderPage({});
+        expect(onQueryChange.mock.calls).toEqual([[EMPTY]]);
+        expect(onDraftChange.mock.calls).toEqual([[EMPTY]]);
+    });
+
+    it("does not loop with inline sortOptions, and sends each change once", async () => {
+        const { onQueryChange, onDraftChange } = renderPage({}, true);
+        await userEvent.click(screen.getByRole("button", { name: "By name" }));
+        const sorted = { orderBy: [{ name: "asc" }], where: {} };
+        expect(onQueryChange.mock.calls).toEqual([[EMPTY], [sorted]]);
+        expect(onDraftChange.mock.calls).toEqual([[EMPTY], [sorted]]);
+    });
+
+    it("does not loop on the draft in manual mode", async () => {
+        const { onQueryChange, onDraftChange } = renderPage({ applyMode: "manual" }, true);
+        expect(onDraftChange.mock.calls).toEqual([[EMPTY]]);
+        await userEvent.click(screen.getByRole("button", { name: "By name" }));
+        expect(onQueryChange).not.toHaveBeenCalled();
+        await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+        expect(onQueryChange.mock.calls).toEqual([[{ orderBy: [{ name: "asc" }], where: {} }]]);
+    });
+});

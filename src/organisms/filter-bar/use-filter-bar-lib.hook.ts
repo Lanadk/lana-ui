@@ -1,13 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { ActiveFieldFilter, FilterBarQuery, FilterField } from "@/_core/filtering/filter-bar.types";
+import type { ActiveFieldFilter, FilterBarQuery, FilterField, SortOption } from "@/_core/filtering/filter-bar.types";
 import { buildQuery } from "./filter-bar-lib.query";
 import { whereConditions } from "@/_core/filtering/filter-bar-where";
 import type { FilterBarProps } from "./filter-bar-lib.types";
 
 
+// Outside the component: a new array on every render would recompute the query every time.
 const EMPTY_QUERY: FilterBarQuery = { orderBy: [], where: {} };
+const NO_SORT_OPTIONS: SortOption[] = [];
+const NO_FILTER_FIELDS: FilterField[] = [];
 
 function parseDefaultQuery(
     defaultQuery: FilterBarQuery,
@@ -53,8 +56,8 @@ function parseDefaultQuery(
 
 export function useFilterBar(props: FilterBarProps) {
     const {
-        sortOptions = [],
-        filterFields = [],
+        sortOptions = NO_SORT_OPTIONS,
+        filterFields = NO_FILTER_FIELDS,
         onQueryChange,
         onDraftChange,
         applyMode = "auto",
@@ -123,14 +126,28 @@ export function useFilterBar(props: FilterBarProps) {
         onDraftChangeRef.current = onDraftChange;
     }, [onDraftChange]);
 
-    useEffect(() => {
-        onDraftChangeRef.current?.(draftQuery);
+    // Content of the last query and draft sent. With inline `sortOptions`, the draft is a new
+    // object on every render: sending it again would make the page render without end.
+    const sentQueryRef = useRef<string | null>(null);
+    const sentDraftRef = useRef<string | null>(null);
 
-        if (applyMode === "auto") {
-            // in auto mode, the effective query = draft
-            onQueryChangeRef.current(draftQuery);
-        }
-    }, [draftQuery, applyMode]);
+    const sendQuery = useCallback((query: FilterBarQuery) => {
+        sentQueryRef.current = JSON.stringify(query);
+        onQueryChangeRef.current(query);
+    }, []);
+
+    const sendDraft = useCallback((draft: FilterBarQuery) => {
+        sentDraftRef.current = JSON.stringify(draft);
+        onDraftChangeRef.current?.(draft);
+    }, []);
+
+    useEffect(() => {
+        const content = JSON.stringify(draftQuery);
+        if (content !== sentDraftRef.current) sendDraft(draftQuery);
+
+        // in auto mode, the effective query = draft
+        if (applyMode === "auto" && content !== sentQueryRef.current) sendQuery(draftQuery);
+    }, [draftQuery, applyMode, sendDraft, sendQuery]);
 
     // query used by the consumer (useful to show a “pending” badge)
     const effectiveQuery = applyMode === "auto" ? draftQuery : appliedQuery;
@@ -139,9 +156,9 @@ export function useFilterBar(props: FilterBarProps) {
         // in auto mode, apply is useless (left without side effects)
         if (applyMode === "manual") {
             setAppliedQuery(draftQuery);
-            onQueryChangeRef.current(draftQuery);
+            sendQuery(draftQuery);
         }
-    }, [applyMode, draftQuery]);
+    }, [applyMode, draftQuery, sendQuery]);
 
     const reset = useCallback(() => {
         setActiveId(null);
@@ -153,11 +170,11 @@ export function useFilterBar(props: FilterBarProps) {
 
         // in auto mode, the default query is pushed too
         if (applyMode === "auto") {
-            onQueryChangeRef.current(defaultQuery);
+            sendQuery(defaultQuery);
         } else {
-            onDraftChangeRef.current?.(defaultQuery);
+            sendDraft(defaultQuery);
         }
-    }, [applyMode, defaultQuery]);
+    }, [applyMode, defaultQuery, sendDraft, sendQuery]);
 
     const hasPendingChanges = useMemo(() => {
         if (applyMode === "auto") return false;

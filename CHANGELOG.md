@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - `FilterBarLib`: compare numeric fields as numbers, preserve the types of default query values, and label inclusive number and date bounds accurately in English and French ([#24]).
 - `applyFilterBarQueryClient`: number filters accept thousands spaces, and an incomplete or invalid number is ignored instead of matching no row. A date without a time covers the whole day of a row that has one, as written in the row ([#47]).
+- `FilterBarLib`: no more endless rendering when `sortOptions` is missing or written inline. `onQueryChange` and `onDraftChange` are only called when the content changes ([#22]).
 
 ## [0.5.0] - 2026-12-30
 
@@ -108,6 +109,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#11]: https://github.com/Lanadk/lana-ui/issues/11
 [#12]: https://github.com/Lanadk/lana-ui/issues/12
 [#17]: https://github.com/Lanadk/lana-ui/issues/17
+[#22]: https://github.com/Lanadk/lana-ui/issues/22
 [#23]: https://github.com/Lanadk/lana-ui/issues/23
 [#24]: https://github.com/Lanadk/lana-ui/issues/24
 [#26]: https://github.com/Lanadk/lana-ui/issues/26
