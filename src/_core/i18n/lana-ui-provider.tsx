@@ -20,7 +20,13 @@ export function mergeLabels(base: LanaLabels, override?: LanaLabelsOverride): La
     for (const [key, value] of Object.entries(override)) {
         if (value === undefined) continue;
         const current = merged[key];
-        merged[key] = typeof value === "object" && typeof current === "object" ? { ...current, ...value } : value;
+        if (typeof value === "object" && typeof current === "object") {
+            // An undefined label would erase the base one and leave an empty button.
+            const labels = Object.entries(value).filter(([, label]) => label !== undefined);
+            merged[key] = { ...current, ...Object.fromEntries(labels) };
+        } else {
+            merged[key] = value;
+        }
     }
     return merged as unknown as LanaLabels;
 }

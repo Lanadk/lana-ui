@@ -34,6 +34,17 @@ describe("mergeLabels", () => {
         expect(LANA_LABELS_FR.common.loading).toBe("Chargement…");
     });
 
+    it("an undefined label inside a group is ignored", () => {
+        const merged = mergeLabels(LANA_LABELS_FR, { common: { apply: undefined, loading: "Patientez" } });
+        expect(merged.common).toEqual({ ...LANA_LABELS_FR.common, loading: "Patientez" });
+    });
+
+    it("the French set translates the themes and the code buttons", () => {
+        const { themeSwitcher, codeBlock } = LANA_LABELS_FR;
+        expect([themeSwitcher.light, themeSwitcher.dark]).toEqual(["Clair", "Sombre"]);
+        expect(codeBlock).toEqual({ show: "▶ Afficher le code", hide: "▼ Masquer le code" });
+    });
+
     it("an undefined group in the overrides is ignored", () => {
         const merged = mergeLabels(LANA_LABELS_FR, { common: undefined });
         expect(merged.common).toEqual(LANA_LABELS_FR.common);

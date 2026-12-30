@@ -1,5 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { LANA_LABELS_FR } from "@/_core/i18n/lana-labels";
+import { LanaUIProvider } from "@/_core/i18n/lana-ui-provider";
 import { TargetTotalLib } from "./target-total-lib";
 
 function renderLib(total: number, dirty = true) {
@@ -36,5 +38,14 @@ describe("TargetTotalLib", () => {
     it("does not show the actions without a change", () => {
         renderLib(100, false);
         expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    });
+
+    it("writes the percentage as the provider's locale does", () => {
+        const props = { hint: "", dirty: false, applyLabel: "Apply", onApply: jest.fn(), onCancel: jest.fn() };
+        const { rerender } = render(<TargetTotalLib total={57.5} {...props} />);
+        expect(screen.getByText("Total: 57.5%")).toBeInTheDocument();
+
+        rerender(<LanaUIProvider base={LANA_LABELS_FR} locale="fr-FR"><TargetTotalLib total={57.5} {...props} /></LanaUIProvider>);
+        expect(screen.getByText("Total : 57,5 %")).toBeInTheDocument();
     });
 });

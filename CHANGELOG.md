@@ -28,6 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- Translations: `TargetTotalLib` writes percentages as the locale does ("100%" in English), `LANA_LABELS_FR` translates the light and dark themes and the code buttons, and an `undefined` label in the `labels` prop no longer erases the default one ([#35](https://github.com/Lanadk/lana-ui/issues/35)).
 - `FilterBarLib`: compare numeric fields as numbers, preserve the types of default query values, and label inclusive number and date bounds accurately in English and French ([#24]).
 - `applyFilterBarQueryClient`: number filters accept thousands spaces, and an incomplete or invalid number is ignored instead of matching no row. A date without a time covers the whole day of a row that has one, as written in the row ([#47]).
 - `useNotifications`: `notify` returns the id of the notification already shown when the message is repeated, so that `dismiss` closes it ([#31](https://github.com/Lanadk/lana-ui/issues/31)).
