@@ -11,6 +11,11 @@ type ExportOptions<T> = {
     /** csv options */
     delimiter?: string;   // default ";"
     includeBom?: boolean; // default true
+    /**
+     * Writes an apostrophe before a text a spreadsheet would run as a formula (`=`, `+`, `-`, `@`…); numbers are left alone.
+     * Default true; `false` for a file read by a program.
+     */
+    escapeFormulas?: boolean;
 
     /** when true, appends _YYYY-MM-DD to the filename */
     addDateSuffix?: boolean; // default true
@@ -46,6 +51,7 @@ export function exportRows<T>(
     const csv = toCsv(rows, cols, {
         delimiter: opts.delimiter ?? ";",
         includeBom: opts.includeBom ?? true,
+        escapeFormulas: opts.escapeFormulas ?? true,
     });
 
     downloadTextFile(csv, `${base}.csv`, "text/csv;charset=utf-8");

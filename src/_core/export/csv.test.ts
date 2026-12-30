@@ -53,4 +53,13 @@ describe("toCsv", () => {
         const csv = toCsv<Row>([], columns);
         expect(csv).toBe("﻿name;value");
     });
+
+    it("neutralises the texts a spreadsheet would run as a formula", () => {
+        const cells = (names: string[], options = {}) => toCsv<Row>(names.map((name) => ({ name, value: -1 })), columns, { includeBom: false, delimiter: ",", ...options })
+            .split("\n").slice(1).map((line) => line.replace(/,-1$/, ""));
+        const formulas = ["=1+1", "+cmd", "-cmd", "@SUM(A1)", "\tx"];
+        expect(cells(formulas)).toEqual(formulas.map((formula) => `'${formula}`));
+        expect(cells(formulas, { escapeFormulas: false })).toEqual(formulas);
+        expect(cells(["-5", "+3.2 %", "-1 234,5", "a=b"], { delimiter: ";" }).map((line) => line.replace(/;-1$/, ""))).toEqual(["-5", "+3.2 %", "-1 234,5", "a=b"]);
+    });
 });
