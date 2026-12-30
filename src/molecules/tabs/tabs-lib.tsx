@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
+import { useTabList } from "@/_core/hooks/use-tab-list";
 import { cn } from "@/_core/utils/cn";
 
 export type TabLibItem = {
@@ -47,41 +48,19 @@ export function tabPanelProps(idPrefix: string, id: string) {
  * tabs. The content is rendered by the caller, with `tabPanelProps`.
  */
 export function TabsLib({ className, tabs, activeId, onChange, ariaLabel, idPrefix, variant = "underline", fullWidth = false }: TabsLibProps) {
-    const refs = useRef<(HTMLButtonElement | null)[]>([]);
-
-    const select = (index: number) => {
-        const tab = tabs[(index + tabs.length) % tabs.length];
-        if (!tab) return;
-        onChange(tab.id);
-        refs.current[(index + tabs.length) % tabs.length]?.focus();
-    };
-
-    const onKeyDown = (e: React.KeyboardEvent, index: number) => {
-        if (e.key === "ArrowRight") select(index + 1);
-        else if (e.key === "ArrowLeft") select(index - 1);
-        else if (e.key === "Home") select(0);
-        else if (e.key === "End") select(tabs.length - 1);
-        else return;
-        e.preventDefault();
-    };
+    const tabProps = useTabList(tabs.map((tab) => tab.id), activeId, onChange);
 
     return (
         <div className={cn(`tabs-lib tabs-lib--${variant}`, fullWidth && "tabs-lib--full", className)} role="tablist" aria-label={ariaLabel}>
-            {tabs.map((tab, i) => {
+            {tabs.map((tab) => {
                 const active = tab.id === activeId;
                 return (
                     <button
                         key={tab.id}
-                        ref={(el) => { refs.current[i] = el; }}
-                        type="button"
-                        role="tab"
+                        {...tabProps(tab.id)}
                         id={`${idPrefix}-tab-${tab.id}`}
-                        aria-selected={active}
                         aria-controls={`${idPrefix}-panel-${tab.id}`}
-                        tabIndex={active ? 0 : -1}
                         className={`tabs-lib__tab ${active ? "tabs-lib__tab--active" : ""}`}
-                        onClick={() => onChange(tab.id)}
-                        onKeyDown={(e) => onKeyDown(e, i)}
                     >
                         {/* Invisible bold copy of the label, overlaid: the tab has the width of its active state,
                             neighboring tabs do not move a pixel when it becomes active. */}
