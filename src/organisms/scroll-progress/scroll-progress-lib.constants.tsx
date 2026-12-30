@@ -24,7 +24,8 @@ const SECTIONS_DEMO = [
 
 export const getScrollProgressSections = () => [
     {
-        title: "In the flow (fixed={false}): follows this page's scrolling; hover a dot, click to go there",
+        title: "Follow the reading",
+        description: "One dot per section: hover it to read its name, click to go there. The bar is stuck to the edge of the screen by default; `fixed={false}` leaves it in the page, as here.",
         code: SCROLL_PROGRESS_CODE,
         component: (
             <div className="flex items-start gap-6">

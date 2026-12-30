@@ -58,12 +58,14 @@ const sample = (id: number, variant: "error" | "warning" | "success" | "info", m
 
 export const getNotificationSections = () => [
     {
-        title: "Trigger a notification (useNotifications)",
+        title: "Send a notification",
+        description: "Try the buttons: the message shows at the bottom of the screen, then leaves by itself. It stays while the mouse or the focus is on it.",
         code: CODE_SETUP,
         component: <NotifyDemo />,
     },
     {
-        title: "Variants: error (with action), warning, success, info",
+        title: "Variants",
+        description: "Four tones. An error is announced at once by screen readers, the others wait for their turn.",
         code: CODE_VARIANTS,
         component: (
             <div className="flex max-w-sm flex-col gap-2">

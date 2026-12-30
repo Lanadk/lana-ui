@@ -10,11 +10,13 @@ const people = [
 export const getPersonSections = () => [
     {
         title: "One person",
+        description: "`tag` is the affiliation, `tagColor` the color of its dot. Without `avatarSrc`, the initials are shown.",
         code: `<PersonLib name="Alice Martin" tag="Design" tagColor="var(--lana-chart-1)" />`,
         component: <PersonLib name="Alice Martin" tag="Design" tagColor="var(--lana-chart-1)" />,
     },
     {
-        title: "A list, side by side",
+        title: "Several people",
+        description: "`PersonListLib` wraps people when space is short. `more` announces those that are not shown, “+4” for instance.",
         code: `<PersonListLib ariaLabel="Team" people={people} />`,
         component: <PersonListLib ariaLabel="Team" people={people} />,
     },

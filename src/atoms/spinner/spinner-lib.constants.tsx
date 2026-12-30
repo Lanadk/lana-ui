@@ -18,12 +18,14 @@ export const SPINNER_CODE_USE_CASE = `<div className="flex items-center justify-
 
 export const getSpinnerSections = () => [
     {
-        title: "Default (32 px)",
+        title: "Default size",
+        description: "32 px, in the accent color of the theme.",
         code: SPINNER_CODE_DEFAULT,
         component: <SpinnerLib />,
     },
     {
         title: "Sizes",
+        description: "`size` is in pixels: small inside a line of text, large for a whole area.",
         code: SPINNER_CODE_SIZES,
         component: (
             <div className="flex items-center gap-6">
@@ -34,7 +36,8 @@ export const getSpinnerSections = () => [
         ),
     },
     {
-        title: "Use case: a section being loaded",
+        title: "In a section being loaded",
+        description: "Center it in the place of the content to come, and keep the height of that content to avoid a jump.",
         code: SPINNER_CODE_USE_CASE,
         component: (
             <div className="flex items-center justify-center gap-3 py-12">

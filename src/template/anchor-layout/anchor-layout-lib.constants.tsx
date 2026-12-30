@@ -204,31 +204,31 @@ const CODE_ANCHOR_LAYOUT_FIX_HEADER = `
 //Section export
 export const getAnchorLayoutSections = () => [
     {
-        title: "AnchorLayoutLib — Overall structure",
+        title: "Overall structure",
         description: "Generic layout with a full-width header, sticky anchor navigation on the left and a main content area.",
         code: CODE_ANCHOR_LAYOUT,
         component: <WireframeAnchorLayout />,
     },
     {
-        title: "AnchorSectionBlockLib — Section block",
+        title: "Section block",
         description: "Section wrapper with HTML anchor, icon + title + description header, and an N-column responsive grid.",
         code: CODE_ANCHOR_SECTION_BLOCK,
         component: <WireframeAnchorSectionBlock />,
     },
     {
-        title: "AnchorNavLib — Anchor navigation",
+        title: "Side navigation",
         description: "Real render. On a page, the visible section becomes active while scrolling and a click scrolls to the section. Must be inside an AnchorSectionProvider (provided by the layouts).",
         code: CODE_ANCHOR_NAV,
         component: <AnchorNavDemo />,
     },
     {
-        title: "AnchorMenuLib — Table of contents on small screens",
+        title: "Table of contents on small screens",
         description: "Below xl, where the side nav disappears: a sticky bar tells where you are and opens the table of contents at the bottom of the screen. Enabled with AnchorLayoutLib's mobileMenu option.",
         code: CODE_ANCHOR_MENU,
         component: <AnchorMenuDemo />,
     },
     {
-        title: "AnchorLayoutLib — Custom header and bar above the content",
+        title: "Your own header, and a bar above the content",
         description: "The header prop replaces the title and subtitle, and fixedBar puts a bar (search, filters) above the content. Without sections, the side nav disappears.",
         code: CODE_ANCHOR_LAYOUT_FIX_HEADER,
         component: <WireframeAnchorLayoutFixHeader />,

@@ -84,7 +84,8 @@ const memberActivityData = [
 
 export const getActivityCalendarSections = () => [
     {
-        title: "Basic usage",
+        title: "One year of activity",
+        description: "Give a list of days, each with its `count` and a `level` from 0 to 4 for the color. Include the first and the last day to set the period.",
         code: ACTIVITY_CALENDAR_CODE_BASIC,
         component: (
             <ActivityCalendarLib
@@ -94,6 +95,7 @@ export const getActivityCalendarSections = () => [
     },
     {
         title: "With a tooltip",
+        description: "`tooltips.activity.text` writes the bubble of each day.",
         code: ACTIVITY_CALENDAR_CODE_WITH_TOOLTIP,
         component: (
             <ActivityCalendarLib
@@ -115,7 +117,8 @@ export const getActivityCalendarSections = () => [
         )
     },
     {
-        title: "With an event handler (click)",
+        title: "React to a click on a day",
+        description: "`renderBlock` gives you the square to clone: add the handlers you need.",
         code: ACTIVITY_CALENDAR_CODE_WITH_CLICK,
         component: (
             <ActivityCalendarLib
@@ -131,7 +134,8 @@ export const getActivityCalendarSections = () => [
         )
     },
     {
-        title: "Use case (a person's activity)",
+        title: "The activity of a person",
+        description: "A title above and a sentence below tell what is counted: the colors do not say it.",
         code: ACTIVITY_CALENDAR_CODE_USE_CASE,
         component: (
             <div className="space-y-4">

@@ -19,7 +19,8 @@ const CODE_BLUR = `<ComingSoonLib blur={2}>   // light: the content can be guess
 
 export const getComingSoonSections = () => [
     {
-        title: "Default — “Coming soon” over a blurred preview",
+        title: "Default",
+        description: "Wrap the preview: it is blurred, cannot be clicked, and only the label is read by a screen reader.",
         code: CODE_DEFAULT,
         component: (
             <div className="w-64">
@@ -30,7 +31,8 @@ export const getComingSoonSections = () => [
         ),
     },
     {
-        title: "Custom label",
+        title: "Your own label",
+        description: "`label` can give a date or a reason.",
         code: CODE_LABEL,
         component: (
             <div className="w-64">
@@ -41,7 +43,8 @@ export const getComingSoonSections = () => [
         ),
     },
     {
-        title: "Blur strength — `blur` in px (2 light, 6 default, 10 strong)",
+        title: "Blur strength",
+        description: "`blur` is in pixels: 2 lets the content be guessed, 6 is the default, 10 hides it.",
         code: CODE_BLUR,
         component: (
             <div className="flex flex-wrap gap-4">

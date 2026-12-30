@@ -12,7 +12,7 @@ const CODE_PAGE_CONTENT = `<PageContentLib>
 export const getPageContentSections = () => [
     {
         title: "Vertical stack",
-        description: "Stacks its children with even spacing (space-y-8). Every page of this library uses it to align its demo sections.",
+        description: "Stacks its children with even spacing (`space-y-8`): no margin to set in each section.",
         code: CODE_PAGE_CONTENT,
         component: (
             <PageContentLib>

@@ -1,21 +1,17 @@
-"use client"
+"use client";
 
 import { useState } from "react";
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
+import { DemoPage } from "@/_demo/demo-page";
 import { getToggleSwitchSections } from "@/atoms/toggle-switch/toggle-switch-lib.constants";
-import {PageContentLib} from "@/template/page-content/page-content-lib";
-import {
-    ComponentSectionCodeBlockLib
-} from "@/template/sections/code-block-section/component-section-code-block-lib";
 
-export default function ToggleSwitchPage() {
+export default function ToggleSwitchDemo() {
     const [isWifiOn, setIsWifiOn] = useState(false);
     const [isBluetoothOn, setIsBluetoothOn] = useState(true);
     const [isNotificationsOn, setIsNotificationsOn] = useState(false);
     const [isSmall, setIsSmall] = useState(false);
     const [isMedium, setIsMedium] = useState(false);
 
-    const sections = getToggleSwitchSections(
+    return <DemoPage sections={getToggleSwitchSections(
         isSmall,
         setIsSmall,
         isMedium,
@@ -26,26 +22,5 @@ export default function ToggleSwitchPage() {
         setIsBluetoothOn,
         isNotificationsOn,
         setIsNotificationsOn
-    );
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="Toggle Switch"
-                subtitle="iOS-style toggle switch to turn options on/off"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+    )} />;
 }

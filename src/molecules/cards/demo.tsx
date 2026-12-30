@@ -1,33 +1,8 @@
-"use client"
+"use client";
 
-import {PageHeaderLib} from "@/organisms/page-header/page-header-lib";
-import {getCardsSections} from "@/molecules/cards/cards-lib.constants";
-export default function KpiCardPage() {
-    const sections = getCardsSections();
-    return (
-        <div>
-            <PageHeaderLib
-                title="KPI Cards"
-                subtitle="KPI cards, KPI with bars and summary list"
-            />
+import { DemoPage } from "@/_demo/demo-page";
+import { getCardsSections } from "@/molecules/cards/cards-lib.constants";
 
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function KpiCardDemo() {
+    return <DemoPage sections={getCardsSections()} />;
 }
-import {
-    ComponentSectionCodeBlockLib
-} from "@/template/sections/code-block-section/component-section-code-block-lib";
-
-
-import {PageContentLib} from "@/template/page-content/page-content-lib";

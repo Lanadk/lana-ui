@@ -52,7 +52,8 @@ const OnPhone = ({ children }: { children: React.ReactNode }) => (
 
 export const getInstallPromptSections = () => [
     {
-        title: "iPhone mode — numbered steps, arrow towards the Safari bar",
+        title: "On an iPhone",
+        description: "Safari has no install button: `steps` explains what to do and `pointsDown` shows where the Share button is.",
         code: CODE_IPHONE,
         component: (
             <OnPhone>
@@ -61,7 +62,8 @@ export const getInstallPromptSections = () => [
         ),
     },
     {
-        title: "Android mode — the browser installs in one tap",
+        title: "On Android",
+        description: "With `action`, a button starts the installation. Call the `beforeinstallprompt` event you kept.",
         code: CODE_ANDROID,
         component: (
             <OnPhone>

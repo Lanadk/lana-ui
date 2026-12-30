@@ -11,9 +11,9 @@ export interface InputLibProps {
   id?: string;
   /** Optional label shown above the input */
   label?: string;
-  /** Placeholder de l'input */
+  /** Example shown while the field is empty. */
   placeholder?: string;
-  /** Valeur de l'input */
+  /** Text of the field. */
   value: string;
   /** Callback when the value changes */
   onChange: (value: string) => void;

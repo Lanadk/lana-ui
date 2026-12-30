@@ -43,7 +43,8 @@ const CODE = `<TimelineLib
 
 export const getTimelineSections = () => [
     {
-        title: "Parallel lanes, periods to scale, events",
+        title: "Lanes and events",
+        description: "Each lane holds periods; `end: null` means still in progress. `events` are numbered above the axis and repeated in the legend.",
         code: CODE,
         component: (
             <TimelineLib

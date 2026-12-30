@@ -3,7 +3,7 @@
 import React from "react";
 import { DeviceFrameLib } from "@/molecules/device-frame/device-frame-lib";
 
-export const DEVICE_FRAME_TABLET_CODE = `<DeviceFrameLib device="tablet">
+export const DEVICE_FRAME_TABLET_CODE = `<DeviceFrameLib device="tablet" style={{ "--device-width": "min(560px, 76vw)" } as React.CSSProperties}>
     <div className="p-4">Screen content</div>
 </DeviceFrameLib>
 `;
@@ -26,16 +26,18 @@ const Screen = ({ heading, columns }: { heading: string; columns: number }) => (
 
 export const getDeviceFrameSections = () => [
     {
-        title: "Tablet (landscape)",
+        title: "Tablet",
+        description: "`device=\"tablet\"` gives a landscape frame. Your content fills the screen. The frame is 560 px wide by default: limit `--device-width` so that it fits on a phone.",
         code: DEVICE_FRAME_TABLET_CODE,
         component: (
-            <DeviceFrameLib device="tablet">
+            <DeviceFrameLib device="tablet" style={{ "--device-width": "min(560px, 76vw)" } as React.CSSProperties}>
                 <Screen heading="My app" columns={2} />
             </DeviceFrameLib>
         ),
     },
     {
-        title: "Phone, custom width and time",
+        title: "Phone",
+        description: "The default frame. `--device-width` sets its width, `time` the clock of the status bar.",
         code: DEVICE_FRAME_PHONE_CODE,
         component: (
             <DeviceFrameLib device="phone" time="18:30" style={{ "--device-width": "220px" } as React.CSSProperties}>

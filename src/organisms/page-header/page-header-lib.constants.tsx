@@ -2,25 +2,25 @@
 
 import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 
-export const PAGE_HEADER_CODE_BASIC = `<PageHeader
+export const PAGE_HEADER_CODE_BASIC = `<PageHeaderLib
   title="Page title"
   subtitle="Page description or subtitle"
 />`;
 
 export const PAGE_HEADER_CODE_USE_CASE = `// In the Button page
-<PageHeader
+<PageHeaderLib
   title="Button"
   subtitle="Button component with several variants and options"
 />
 
 // In the Input page
-<PageHeader
+<PageHeaderLib
   title="Input"
   subtitle="Input component for search, filters and data entry"
 />
 
 // In the Avatar page
-<PageHeader
+<PageHeaderLib
   title="Avatar"
   subtitle="Round avatar component with a photo or initials as fallback"
 />`;
@@ -35,7 +35,8 @@ export const PAGE_HEADER_CODE_COLLAPSIBLE = `<PageHeaderLib
 
 export const getPageHeaderSections = () => [
     {
-        title: "Basic usage",
+        title: "Title and subtitle",
+        description: "The subtitle says what the page offers, in one sentence.",
         code: PAGE_HEADER_CODE_BASIC,
         component: (
             <PageHeaderLib
@@ -45,7 +46,8 @@ export const getPageHeaderSections = () => [
         )
     },
     {
-        title: "Collapsible subtitle on phones (list pages, shrink the window below 640 px)",
+        title: "Collapsible subtitle",
+        description: "On phones, `collapsible` limits the subtitle to two lines with “Read more”: the list comes first. Shrink the window below 640 px to see it.",
         code: PAGE_HEADER_CODE_COLLAPSIBLE,
         component: (
             <PageHeaderLib
@@ -56,7 +58,8 @@ export const getPageHeaderSections = () => [
         )
     },
     {
-        title: "Real examples (component pages)",
+        title: "More examples",
+        description: "A short title, and a subtitle that completes it rather than repeats it.",
         code: PAGE_HEADER_CODE_USE_CASE,
         component: (
             <div className="space-y-8">

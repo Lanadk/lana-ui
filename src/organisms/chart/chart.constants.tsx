@@ -78,12 +78,12 @@ const CODE_BAR_CHART_MULTI_DEFAULT = `const monthlyComparison = [
 ];
 
 <BarChartLib
-  title="Comparaison mensuelle"
+  title="Monthly comparison"
   subtitle="Multi-series, default palette"
   data={monthlyComparison}
   series={[
     { dataKey: "online", label: "Online" },
-    { dataKey: "store", label: "En magasin" },
+    { dataKey: "store", label: "In store" },
   ]}
 />`;
 
@@ -108,7 +108,7 @@ const CODE_BAR_CHART_MULTI_COLOR_BY_LABEL = `const monthlyByRegion = [
 
 const CODE_PIE_CHART_DEFAULT = `const channelData = [
   { label: "Online", value: 421 },
-  { label: "En magasin", value: 156 },
+  { label: "In store", value: 156 },
   { label: "By phone", value: 23 },
 ];
 
@@ -183,7 +183,7 @@ const CODE_LINE_CHART_MULTI_DEFAULT = `const lineComparison = [
   data={lineComparison}
   series={[
     { dataKey: "online", label: "Online" },
-    { dataKey: "store", label: "En magasin" },
+    { dataKey: "store", label: "In store" },
   ]}
 />`;
 
@@ -288,7 +288,7 @@ const CODE_SCATTER_CHART_DEFAULT = `const genericScatterSeries = [
 ];
 
 <ScatterChartLib
-  title="Nuage de points"
+  title="Scatter plot"
   subtitle="Default palette"
   xLabel="X axis"
   yLabel="Y axis"
@@ -452,7 +452,7 @@ const regionSeries = [
 
 const channelData = [
     { label: "Online", value: 421 },
-    { label: "En magasin", value: 156 },
+    { label: "In store", value: 156 },
     { label: "By phone", value: 23 },
 ];
 
@@ -596,7 +596,8 @@ const storeSeries = [
 
 export const getChartSection = () => [
     {
-        title: "Bar chart · simple · default",
+        title: "Bar chart",
+        description: "One bar per item: a `label` and a `value`. The colors come from the theme.",
         code: CODE_BAR_CHART_DEFAULT,
         component: (
             <BarChartLib
@@ -607,7 +608,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Bar chart · simple · colorByLabel",
+        title: "Bar chart, one color per category",
+        description: "`colorByLabel` gives a category the same color in every chart of the application, whatever the order of the data.",
         code: CODE_BAR_CHART_COLOR_BY_LABEL,
         component: (
             <BarChartLib
@@ -619,22 +621,24 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Bar chart · multi-series · default",
+        title: "Bar chart, several series",
+        description: "Each item holds one value per series; `series` says which keys to draw and how to name them. A click on the legend filters the series.",
         code: CODE_BAR_CHART_MULTI_DEFAULT,
         component: (
             <BarChartLib
-                title="Comparaison mensuelle"
+                title="Monthly comparison"
                 subtitle="Multi-series, default palette"
                 data={monthlyComparison}
                 series={[
                     { dataKey: "online", label: "Online" },
-                    { dataKey: "store", label: "En magasin" },
+                    { dataKey: "store", label: "In store" },
                 ]}
             />
         ),
     },
     {
-        title: "Bar chart · multi-series · colorByLabel",
+        title: "Bar chart, series with fixed colors",
+        description: "With several series, `colorByLabel` applies to the names of the series.",
         code: CODE_BAR_CHART_MULTI_COLOR_BY_LABEL,
         component: (
             <BarChartLib
@@ -647,7 +651,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Pie chart · default",
+        title: "Pie chart",
+        description: "The parts of a whole, for five or six slices at most.",
         code: CODE_PIE_CHART_DEFAULT,
         component: (
             <PieChartLib
@@ -658,7 +663,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Pie chart · colorByLabel",
+        title: "Pie chart, one color per category",
+        description: "The same function as for bars: a category keeps its color.",
         code: CODE_PIE_CHART_COLOR_BY_LABEL,
         component: (
             <PieChartLib
@@ -670,7 +676,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Donut chart · default",
+        title: "Donut chart",
+        description: "A pie with a hole; `innerRadius` and `outerRadius` set its thickness.",
         code: CODE_DONUT_CHART_DEFAULT,
         component: (
             <DonutChartLib
@@ -680,7 +687,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Donut chart · colorByLabel · explicit color",
+        title: "Donut chart, color set in the data",
+        description: "A `color` written in an item wins over `colorByLabel`.",
         code: CODE_DONUT_CHART_COLOR_BY_LABEL,
         component: (
             <DonutChartLib
@@ -692,7 +700,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Line chart · simple · default",
+        title: "Line chart",
+        description: "A trend over time, one point per item.",
         code: CODE_LINE_CHART_DEFAULT,
         component: (
             <LineChartLib
@@ -703,7 +712,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Line chart · simple · color",
+        title: "Line chart with a chosen color",
+        description: "`color` sets the color of a single line.",
         code: CODE_LINE_CHART_COLOR,
         component: (
             <LineChartLib
@@ -715,7 +725,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Line chart · multi-series · default",
+        title: "Line chart, several series",
+        description: "`series` lists the lines to compare.",
         code: CODE_LINE_CHART_MULTI_DEFAULT,
         component: (
             <LineChartLib
@@ -724,13 +735,14 @@ export const getChartSection = () => [
                 data={lineComparison}
                 series={[
                     { dataKey: "online", label: "Online" },
-                    { dataKey: "store", label: "En magasin" },
+                    { dataKey: "store", label: "In store" },
                 ]}
             />
         ),
     },
     {
-        title: "Line chart · multi-series · colorByLabel",
+        title: "Line chart, series with fixed colors",
+        description: "Each line takes the color of its category.",
         code: CODE_LINE_CHART_MULTI_COLOR_BY_LABEL,
         component: (
             <LineChartLib
@@ -744,6 +756,7 @@ export const getChartSection = () => [
     },
     {
         title: "Stacked bar chart",
+        description: "The total and its parts at once. The order of `series` is the order of the stack.",
         code: CODE_STACKED_CHART,
         component: (
             <StackedBarChartLib
@@ -755,7 +768,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Dashed line chart · default",
+        title: "Dashed line chart",
+        description: "Same props as the line chart. The dashes suit estimates and projections.",
         code: CODE_DASHED_LINE_CHART_DEFAULT,
         component: (
             <DashedLineChartLib
@@ -766,7 +780,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Dashed line chart · color",
+        title: "Dashed line chart with a chosen color",
+        description: "Use the color of the real data the projection extends.",
         code: CODE_DASHED_LINE_CHART_COLOR,
         component: (
             <DashedLineChartLib
@@ -778,7 +793,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Dashed line chart · multi-series · default",
+        title: "Dashed line chart, several series",
+        description: "Compare several scenarios.",
         code: CODE_DASHED_LINE_CHART_MULTI_DEFAULT,
         component: (
             <DashedLineChartLib
@@ -793,7 +809,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Dashed line chart · multi-series · colorByLabel",
+        title: "Dashed line chart, series with fixed colors",
+        description: "One projection per category, each in its own color.",
         code: CODE_DASHED_LINE_CHART_MULTI_COLOR_BY_LABEL,
         component: (
             <DashedLineChartLib
@@ -806,11 +823,12 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Scatter chart · default",
+        title: "Scatter chart",
+        description: "Each point has an `x` and a `y`: look for a relation between two measures. Name both axes.",
         code: CODE_SCATTER_CHART_DEFAULT,
         component: (
             <ScatterChartLib
-                title="Nuage de points"
+                title="Scatter plot"
                 subtitle="Default palette"
                 xLabel="X axis"
                 yLabel="Y axis"
@@ -819,7 +837,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Scatter chart · colorByLabel",
+        title: "Scatter chart, one color per series",
+        description: "Group the points in series to tell the categories apart.",
         code: CODE_SCATTER_CHART_COLOR_BY_LABEL,
         component: (
             <ScatterChartLib
@@ -833,7 +852,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Scatter chart · rows and thresholds",
+        title: "Scatter chart with rows and thresholds",
+        description: "`yTicks` replaces the scale with named rows, and `referenceLines` draws dashed thresholds.",
         code: CODE_SCATTER_CHART_THRESHOLDS,
         component: (
             <ScatterChartLib
@@ -851,7 +871,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Scatter chart · thresholds on both axes, color choice",
+        title: "Scatter chart with a choice of colors",
+        description: "`colorings` lets the reader choose what the colors mean: the same points, grouped another way.",
         code: CODE_SCATTER_CHART_TWO_AXES,
         component: (
             <ScatterChartLib
@@ -875,7 +896,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Radar chart · default",
+        title: "Radar chart",
+        description: "The profile of an item over several dimensions, at least three, from 0 in the center to `max` at the edge.",
         code: CODE_RADAR_CHART_DEFAULT,
         component: (
             <RadarChartLib
@@ -890,7 +912,8 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "Radar chart · colorByLabel · selectable",
+        title: "Radar chart with a selection",
+        description: "With many series, `selectable` shows a chip for each one and draws the chosen ones only, up to `maxSelected`.",
         code: CODE_RADAR_CHART_COLOR_BY_LABEL,
         component: (
             <RadarChartLib
@@ -908,14 +931,16 @@ export const getChartSection = () => [
         ),
     },
     {
-        title: "On-demand loading · LazyBarChartLib",
+        title: "Load a chart on demand",
+        description: "Every chart has a `Lazy…` version with the same props: its code is downloaded when the chart is first shown. Prefer it as a rule.",
         code: CODE_LAZY_CHART,
         component: (
             <LazyBarChartLib title="Sales per month" subtitle="Chart code loaded on first render" data={monthlySales} />
         ),
     },
     {
-        title: "Loading frame · ChartLoadingFrameLib",
+        title: "While the data loads",
+        description: "The frame of a chart at its final height, without downloading the chart code.",
         code: CODE_CHART_LOADING_FRAME,
         component: <ChartLoadingFrameLib title="Sales per month" subtitle="Waiting for data" />,
     },

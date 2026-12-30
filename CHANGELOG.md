@@ -26,6 +26,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Every visual component now ends in `Lib` ([#21]). The old names still work in this version and will be removed in the next one: `BaseLayout`, `AnchorLayout`, `TabLayout`, `AnchorSpacer`, `TableExportActions`, `PageHeaderCollapsibleSubtitle` and `ChartLoadingFrame` become `BaseLayoutLib`, `AnchorLayoutLib`, `TabLayoutLib`, `AnchorSpacerLib`, `TableExportActionsLib`, `PageHeaderCollapsibleSubtitleLib` and `ChartLoadingFrameLib`.
 - `AnchorLayoutFixHeader`: use `AnchorLayoutLib`, which has the same props ([#16]).
 
+### Removed
+
+- `lana-ui/styles.css`: the `lib-catalog-*` and `nav-link` classes, which only served the former catalogue site.
+
 ### Fixed
 
 - Translations: `TargetTotalLib` writes percentages as the locale does ("100%" in English), `LANA_LABELS_FR` translates the light and dark themes and the code buttons, and an `undefined` label in the `labels` prop no longer erases the default one ([#35](https://github.com/Lanadk/lana-ui/issues/35)).

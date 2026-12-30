@@ -1,34 +1,8 @@
-"use client"
+"use client";
 
-import {PageHeaderLib} from "@/organisms/page-header/page-header-lib";
-import {PageContentLib} from "@/template/page-content/page-content-lib";
-import {
-    ComponentSectionCodeBlockLib
-} from "@/template/sections/code-block-section/component-section-code-block-lib";
-import {getFilterBarSections} from "@/organisms/filter-bar/filter-bar-lib.constants";
+import { DemoPage } from "@/_demo/demo-page";
+import { getFilterBarSections } from "@/organisms/filter-bar/filter-bar-lib.constants";
 
-export default function FilterBarPage() {
-
-    const sections = getFilterBarSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title= "Filter Bar"
-                subtitle="Filter bar"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    )
+export default function FilterBarDemo() {
+    return <DemoPage sections={getFilterBarSections()} />;
 }

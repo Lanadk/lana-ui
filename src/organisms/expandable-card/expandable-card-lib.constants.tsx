@@ -35,7 +35,7 @@ const delay = <T,>(value: T, ms = 600) => new Promise<T>((resolve) => setTimeout
 
 export const EXPANDABLE_CARD_CODE_DEFAULT = `<ExpandableCardLib
   title="2025 annual budget plan"
-  href="https://example.com/projets/42"
+  href="https://example.com/projects/42"
   subtitle="Yearly budget plan"
   badges={["Reviewer · round 1"]}
   stats={[
@@ -64,7 +64,8 @@ export const EXPANDABLE_CARD_CODE_ERROR = `<ExpandableCardLib
 
 export const getExpandableCardSections = () => [
     {
-        title: "Default (details loaded on expand, grouped by plan)",
+        title: "Details loaded on demand",
+        description: "`loadItems` is only called the first time the card is opened. Items in a row with the same `group` are gathered under one heading.",
         code: EXPANDABLE_CARD_CODE_DEFAULT,
         component: (
             <ExpandableCardLib
@@ -84,6 +85,7 @@ export const getExpandableCardSections = () => [
     },
     {
         title: "Empty details",
+        description: "When `loadItems` returns an empty list, `emptyLabel` says so.",
         code: EXPANDABLE_CARD_CODE_EMPTY,
         component: (
             <ExpandableCardLib
@@ -97,6 +99,7 @@ export const getExpandableCardSections = () => [
     },
     {
         title: "Loading error",
+        description: "When `loadItems` fails, the card shows an error in place of the details.",
         code: EXPANDABLE_CARD_CODE_ERROR,
         component: (
             <ExpandableCardLib

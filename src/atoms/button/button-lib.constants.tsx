@@ -20,6 +20,9 @@ export const BUTTON_CODE_LUCIDE_ICON = `import { Plus } from "lucide-react";
 export const BUTTON_CODE_REACT_ICON = `import { FaUser } from "react-icons/fa";
 
 <ButtonLib text="Profile" icon={FaUser} />`;
+export const BUTTON_CODE_ICON_ONLY = `<ButtonLib icon={Plus} ariaLabel="Add" size="small" />
+<ButtonLib icon={FaUser} ariaLabel="Profile" size="medium" />
+<ButtonLib icon={Plus} ariaLabel="Add" size="large" />`;
 export const BUTTON_CODE_ON_CLICK = `const [message, setMessage] = useState('');
 
 <ButtonLib
@@ -32,6 +35,7 @@ export const BUTTON_CODE_ON_CLICK = `const [message, setMessage] = useState('');
 export const getButtonSections = (message: string, setMessage: (msg: string) => void) => [
     {
         title: "Variants",
+        description: "One `primary` button per area, for the main action. `secondary` for the alternative, `tertiary` for the rest.",
         code: BUTTON_CODE_VARIANTS,
         component: (
             <div className="flex gap-4 flex-wrap">
@@ -43,6 +47,7 @@ export const getButtonSections = (message: string, setMessage: (msg: string) => 
     },
     {
         title: "Sizes",
+        description: "`medium` by default. `small` fits toolbars and tables, `large` a call to action.",
         code: BUTTON_CODE_SIZES,
         component: (
             <div className="flex gap-4 items-center flex-wrap">
@@ -53,28 +58,32 @@ export const getButtonSections = (message: string, setMessage: (msg: string) => 
         )
     },
     {
-        title: "With Icon (Lucide)",
+        title: "With a Lucide icon",
+        description: "Pass the icon component itself, not an element: `icon={Plus}`, not `icon={<Plus />}`.",
         code: BUTTON_CODE_LUCIDE_ICON,
         component: <ButtonLib text="Add" icon={Plus} />
     },
     {
-        title: "With Icon (React Icons)",
+        title: "With an icon from react-icons",
+        description: "Icons of `react-icons` work the same way.",
         code: BUTTON_CODE_REACT_ICON,
         component: <ButtonLib text="Profile" icon={FaUser} />
     },
     {
-        title: "With Icon , no text",
-        code: BUTTON_CODE_ON_CLICK,
+        title: "Icon only",
+        description: "Without `text`, `ariaLabel` is required: it is the only name the button has for a screen reader.",
+        code: BUTTON_CODE_ICON_ONLY,
         component: (
             <div className="flex gap-4 items-center flex-wrap">
-                <ButtonLib icon={Plus} size="small" />
-                <ButtonLib icon={FaUser} size="medium" />
-                <ButtonLib icon={Plus} size="large" />
+                <ButtonLib icon={Plus} ariaLabel="Add" size="small" />
+                <ButtonLib icon={FaUser} ariaLabel="Profile" size="medium" />
+                <ButtonLib icon={Plus} ariaLabel="Add" size="large" />
             </div>
         )
     },
     {
-        title: "With onClick",
+        title: "React to a click",
+        description: "Every native `<button>` attribute is accepted: `onClick`, `type`, `disabled`…",
         code: BUTTON_CODE_ON_CLICK,
         component: (
             <div className="space-y-2">

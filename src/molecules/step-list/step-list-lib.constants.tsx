@@ -11,5 +11,5 @@ function Demo() {
 }
 
 export const getStepListSections = () => [
-    { title: "Two steps", code: `<StepListLib steps={steps} active={active} onSelect={setActive} />`, component: <Demo /> },
+    { title: "Choose a step", description: "`active` is the index of the highlighted step. `onSelect` also gives the element of the row, to scroll it into view.", code: `<StepListLib steps={steps} active={active} onSelect={setActive} />`, component: <Demo /> },
 ];

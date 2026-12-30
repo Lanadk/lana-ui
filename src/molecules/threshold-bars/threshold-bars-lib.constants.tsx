@@ -6,6 +6,7 @@ const BARS = [{ name: "Example A", value: 80, tone: "strong" as const, display: 
 export const getThresholdBarsSections = () => [
     {
         title: "Two values against a threshold",
+        description: "The dashed line is the `threshold`; its name is written under the bars. `display` is the text of each value, `tone` its emphasis.",
         code: `<ThresholdBarsLib bars={bars} threshold={{ value: 66.7, name: "the threshold" }} />`,
         component: <ThresholdBarsLib bars={BARS} threshold={{ value: 66.7, name: "the threshold" }} />,
     },

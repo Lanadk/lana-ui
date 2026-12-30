@@ -1,32 +1,8 @@
-"use client"
+"use client";
 
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import { ComponentSectionCodeBlockLib } from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
+import { DemoPage } from "@/_demo/demo-page";
 import { getBaseLayoutSections } from "@/template/base-layout/base-layout-lib.constants";
 
-export default function BaseLayoutPage() {
-    const sections = getBaseLayoutSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="Base Layout"
-                subtitle="Common page container: background, max width and margins"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib
-                        key={index}
-                        title={section.title}
-                        code={section.code}
-                        description={section.description}
-                    >
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function BaseLayoutDemo() {
+    return <DemoPage sections={getBaseLayoutSections()} />;
 }

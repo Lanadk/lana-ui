@@ -17,17 +17,20 @@ const noop = () => {};
 
 export const getErrorStateSections = () => [
     {
-        title: "Default — generic message and “Retry” button",
+        title: "Default",
+        description: "With `onRetry`, a button lets the user try again. The default message suits any content.",
         code: CODE_DEFAULT,
         component: <ErrorStateLib onRetry={noop} />,
     },
     {
-        title: "Content-specific message",
+        title: "Name what is missing",
+        description: "`message` says what could not be loaded: the user knows whether the rest of the page can be trusted.",
         code: CODE_MESSAGE,
         component: <ErrorStateLib message="Could not load the articles right now." onRetry={noop} />,
     },
     {
         title: "Without a retry",
+        description: "Without `onRetry`, there is no button. Use it when trying again would change nothing.",
         code: CODE_NO_RETRY,
         component: <ErrorStateLib message="Update date unavailable." />,
     },

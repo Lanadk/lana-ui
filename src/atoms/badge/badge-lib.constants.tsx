@@ -26,21 +26,25 @@ export const BADGE_CODE_USE_CASE = `<div className="flex items-center gap-2">
 export const getBadgeSections = () => [
     {
         title: "Primary",
+        description: "The default variant, for the main status.",
         code: BADGE_CODE_PRIMARY,
         component: <BadgeLib text="Primary" variant="primary"/>
     },
     {
         title: "Secondary",
+        description: "A second color, to tell another kind of label apart.",
         code: BADGE_CODE_SECONDARY,
         component: <BadgeLib text="Secondary" variant="secondary"/>
     },
     {
         title: "Tertiary",
+        description: "The quietest one, for metadata.",
         code: BADGE_CODE_TERTIARY,
         component: <BadgeLib text="Tertiary" variant="tertiary"/>
     },
     {
-        title: "Multiple badges",
+        title: "Several badges",
+        description: "Keep the same variant for the same meaning across the application.",
         code: BADGE_CODE_MULTIPLE,
         component: (
             <div className="flex gap-2">
@@ -51,7 +55,8 @@ export const getBadgeSections = () => [
         )
     },
     {
-        title: "Use case",
+        title: "Status and tags",
+        description: "A word before the badges says what they describe: the color alone is not enough.",
         code: BADGE_CODE_USE_CASE,
         component: (
             <div className="space-y-4">

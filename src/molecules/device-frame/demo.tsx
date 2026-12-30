@@ -1,29 +1,8 @@
-"use client"
+"use client";
 
+import { DemoPage } from "@/_demo/demo-page";
 import { getDeviceFrameSections } from "@/molecules/device-frame/device-frame-lib.constants";
-import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
-import {
-    ComponentSectionCodeBlockLib
-} from "@/template/sections/code-block-section/component-section-code-block-lib";
-import { PageContentLib } from "@/template/page-content/page-content-lib";
 
-export default function DeviceFramePage() {
-    const sections = getDeviceFrameSections();
-
-    return (
-        <div>
-            <PageHeaderLib
-                title="Device Frame"
-                subtitle="Tablet or phone frame around some content: an app mockup for a landing page"
-            />
-
-            <PageContentLib>
-                {sections.map((section, index) => (
-                    <ComponentSectionCodeBlockLib key={index} title={section.title} code={section.code}>
-                        {section.component}
-                    </ComponentSectionCodeBlockLib>
-                ))}
-            </PageContentLib>
-        </div>
-    );
+export default function DeviceFrameDemo() {
+    return <DemoPage sections={getDeviceFrameSections()} />;
 }

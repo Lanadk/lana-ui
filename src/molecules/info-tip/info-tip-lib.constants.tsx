@@ -18,7 +18,8 @@ const CODE_RICH = `<InfoTipLib subject="Treasury" align="end">
 
 export const getInfoTipSections = () => [
     {
-        title: "Icon alone, next to a label (click or Enter: opens; Escape or click elsewhere: closes)",
+        title: "Next to a label",
+        description: "A click or Enter opens the bubble; Escape or a click elsewhere closes it. `subject` names what is defined, for screen readers.",
         code: CODE_ICON,
         component: (
             <p className="text-sm">
@@ -27,7 +28,8 @@ export const getInfoTipSections = () => [
         ),
     },
     {
-        title: "With a text before the icon (label)",
+        title: "With its own text",
+        description: "With `label`, the text and the icon make a single button.",
         code: CODE_LABEL,
         component: (
             <InfoTipLib label="Definition: assistant treasurer" subject="Assistant treasurer">
@@ -36,7 +38,8 @@ export const getInfoTipSections = () => [
         ),
     },
     {
-        title: "Free content (definition + source) and bubble anchored to the right (align=\"end\")",
+        title: "Rich content, aligned to the right",
+        description: "The bubble accepts links and lists. Near the right edge of the page, `align=\"end\"` makes it open towards the left.",
         code: CODE_RICH,
         component: (
             <div className="flex justify-end">

@@ -14,7 +14,7 @@ export interface FormulaLegendItem {
 export interface FormulaLibProps {
     /** Indicator name, above the formula (e.g. "Attendance rate"). */
     label?: string;
-    /** Membre de gauche (ex: `τ`). */
+    /** Left-hand side (e.g. `τ`). */
     result: string;
     /** Numerator — or the whole expression when there is no denominator. */
     numerator: string;
