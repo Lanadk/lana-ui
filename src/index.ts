@@ -103,7 +103,6 @@ export * from "./organisms/table/components/table-export-actions-lib";
 export * from "./organisms/table/components/table-pagination-lib";
 export * from "./organisms/table/table-lib";
 export * from "./organisms/timeline/timeline-lib";
-export * from "./template/anchor-layout/anchor-layout-fix-header";
 export * from "./template/anchor-layout/anchor-layout-lib";
 export * from "./template/base-layout/base-layout-lib";
 export * from "./template/debug/wireframe/wire-frame.utils";

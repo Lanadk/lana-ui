@@ -63,6 +63,3 @@ export const TableExportActionsLib: React.FC<TableExportActionsLibProps> = ({
         </div>
     );
 };
-
-/** @deprecated Renamed `TableExportActionsLib`. */
-export const TableExportActions = TableExportActionsLib;

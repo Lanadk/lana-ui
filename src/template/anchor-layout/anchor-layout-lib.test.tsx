@@ -1,7 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { Users } from "lucide-react";
 import type { AnchorSection } from "@/organisms/anchor-section/anchor.types";
-import { AnchorLayoutFixHeader } from "@/template/anchor-layout/anchor-layout-fix-header";
 import { AnchorLayoutLib } from "@/template/anchor-layout/anchor-layout-lib";
 import { TabLayoutLib } from "@/template/tab-layout/tab-layout-lib";
 
@@ -41,13 +40,5 @@ describe("AnchorLayoutLib", () => {
         // @ts-expect-error neither title nor header
         const tabs = <TabLayoutLib sections={SECTIONS}>Content</TabLayoutLib>;
         expect([anchors, tabs]).toHaveLength(2);
-    });
-
-    it("renders the same page under its deprecated name", () => {
-        const props = { title: "Page", subtitle: "About it", collapsibleSubtitle: true, sections: SECTIONS, fixedBar: <p>Search</p>, children: "Content" };
-        const { container: merged } = render(<AnchorLayoutLib {...props} />);
-        const { container: old } = render(<AnchorLayoutFixHeader {...props} />);
-        const withoutIds = (html: string) => html.replace(/(id|aria-controls)="[^"]*"/g, "");
-        expect(withoutIds(old.innerHTML)).toBe(withoutIds(merged.innerHTML));
     });
 });

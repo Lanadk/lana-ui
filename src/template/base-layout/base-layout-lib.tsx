@@ -18,6 +18,3 @@ export const BaseLayoutLib: React.FC<BaseLayoutLibProps> = ({ className, childre
         </div>
     );
 };
-
-/** @deprecated Renamed `BaseLayoutLib`. */
-export const BaseLayout = BaseLayoutLib;

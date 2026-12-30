@@ -59,6 +59,3 @@ export const LazyPieChartLib = lazyChart<React.ComponentProps<typeof PieChart>>(
 export const LazyDonutChartLib = lazyChart<React.ComponentProps<typeof DonutChart>>(() => chartModules.donut().then((m) => m.DonutChartLib), CHART_DEFAULT_HEIGHT);
 export const LazyScatterChartLib = lazyChart<React.ComponentProps<typeof ScatterChart>>(() => chartModules.scatter().then((m) => m.ScatterChartLib), SCATTER_DEFAULT_HEIGHT);
 export const LazyRadarChartLib = lazyChart<React.ComponentProps<typeof RadarChart>>(() => chartModules.radar().then((m) => m.RadarChartLib), RADAR_DEFAULT_HEIGHT);
-
-/** @deprecated Renamed `ChartLoadingFrameLib`. */
-export const ChartLoadingFrame = ChartLoadingFrameLib;
