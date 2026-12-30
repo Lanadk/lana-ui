@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The public API is now an explicit list. Components, the types of their props and the documented helpers are still exported; only the internal names below are not ([#20]).
 - **Breaking** (types): `ButtonLib` without `text` requires `ariaLabel`; its icon is hidden from screen readers ([#4]).
 - **Breaking** (types): an object that implements the whole `LanaLabels` interface must provide `table.region` and no longer has `codeBlock`.
+- `exportRows`: in a CSV file, a text that a spreadsheet would run as a formula (`=`, `+`, `-`, `@`…) starts with an apostrophe. Numbers do not change; `escapeFormulas: false` turns it off ([#33]).
 
 ### Deprecated
 
@@ -182,5 +183,6 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#27]: https://github.com/Lanadk/lana-ui/issues/27
 [#28]: https://github.com/Lanadk/lana-ui/issues/28
 [#29]: https://github.com/Lanadk/lana-ui/issues/29
+[#33]: https://github.com/Lanadk/lana-ui/issues/33
 [#34]: https://github.com/Lanadk/lana-ui/issues/34
 [#47]: https://github.com/Lanadk/lana-ui/issues/47

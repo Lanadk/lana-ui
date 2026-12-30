@@ -17,21 +17,31 @@ function escapeCsvCell(input: string, delimiter: string) {
     return mustQuote ? `"${escaped}"` : escaped;
 }
 
+/** What a spreadsheet may run as a formula, except a number such as "-5" or "+3.2 %". */
+const FORMULA = /^[=+\-@\t\r]/;
+const NUMBER = /^[+-]?\d[\d\s.,]*%?$/;
+
+/** Text typed by a third party must not run when the file is opened: an apostrophe makes it plain text. */
+function neutraliseFormula(text: string) {
+    return FORMULA.test(text) && !NUMBER.test(text) ? `'${text}` : text;
+}
+
 export function toCsv<T>(
     rows: T[],
     columns: CsvColumn<T>[],
-    opts?: { delimiter?: string; includeBom?: boolean }
+    opts?: { delimiter?: string; includeBom?: boolean; escapeFormulas?: boolean }
 ) {
     const delimiter = opts?.delimiter ?? ";";
     const includeBom = opts?.includeBom ?? true;
+    const text = opts?.escapeFormulas ?? true ? neutraliseFormula : (value: string) => value;
 
-    const headerLine = columns.map((c) => escapeCsvCell(String(c.header ?? ""), delimiter)).join(delimiter);
+    const headerLine = columns.map((c) => escapeCsvCell(text(String(c.header ?? "")), delimiter)).join(delimiter);
 
     const lines = rows.map((row) =>
         columns
             .map((c) => {
                 const v = c.value(row);
-                const s = v === null || v === undefined ? "" : String(v);
+                const s = v === null || v === undefined ? "" : typeof v === "string" ? text(v) : String(v);
                 return escapeCsvCell(s, delimiter);
             })
             .join(delimiter)
