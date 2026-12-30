@@ -53,7 +53,7 @@ export const AnchorLayout: React.FC<AnchorLayoutProps> = ({
                 {/* Header — soit custom, soit PageHeaderLib */}
                 {header ?? (
                     <div className="border-b border-main pb-6 mb-8">
-                        <PageHeaderLib title={title!} subtitle={subtitle!} />
+                        <PageHeaderLib title={title!} subtitle={subtitle} />
                     </div>
                 )}
 

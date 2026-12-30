@@ -2,8 +2,9 @@
 
 import { ActivityCalendar, ThemeInput } from "react-activity-calendar";
 import { useTheme } from "next-themes";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import type { Props as ActivityCalendarProps } from "react-activity-calendar";
+import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
 
 // var() rather than values read with getComputedStyle: the browser resolves them
 // in the active theme, and the cells change color at the same time as the rest of the page.
@@ -21,6 +22,17 @@ function countWeeks(data: ActivityCalendarProps["data"]): number {
     return Math.max(1, Math.ceil(days / 7) + 1);
 }
 
+/** Short names of the months and days (Sunday first) in `locale`, in UTC so as not to shift with the time zone. */
+function dateNames(locale: string): { months: string[]; weekdays: string[] } {
+    const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+    const weekday = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+    return {
+        months: Array.from({ length: 12 }, (_, i) => month.format(Date.UTC(2023, i, 1))),
+        // January 1, 2023 is a Sunday.
+        weekdays: Array.from({ length: 7 }, (_, i) => weekday.format(Date.UTC(2023, 0, 1 + i))),
+    };
+}
+
 export interface ActivityCalendarLibProps extends Omit<ActivityCalendarProps, 'theme' | 'colorScheme'> {
     customTheme?: ThemeInput;
     /** Stretches the calendar over the full width of the parent container (default: false) */
@@ -33,6 +45,9 @@ export const ActivityCalendarLib: React.FC<ActivityCalendarLibProps> = ({
                                                                             ...props
                                                                         }) => {
     const { resolvedTheme } = useTheme();
+    const lanaLabels = useLanaLabels();
+    const locale = useLanaLocale();
+    const names = useMemo(() => dateNames(locale), [locale]);
     const [mounted, setMounted] = useState(false);
     const [containerEl, setContainerEl] = useState<HTMLDivElement | null>(null);
     const [containerWidth, setContainerWidth] = useState<number | null>(null);
@@ -53,6 +68,11 @@ export const ActivityCalendarLib: React.FC<ActivityCalendarLibProps> = ({
         return () => observer.disconnect();
     }, [fullWidth, containerEl]);
 
+    const firstDay = props.data[0];
+    if (!firstDay && !props.loading) {
+        return <p className="text-sm text-subtitle-accent">{lanaLabels.common.noData}</p>;
+    }
+
     if (!mounted) {
         return <div style={{ height: 130 }} />;
     }
@@ -68,10 +88,20 @@ export const ActivityCalendarLib: React.FC<ActivityCalendarLibProps> = ({
         sizingProps = { blockSize, blockMargin: BLOCK_MARGIN };
     }
 
+    const { less, more, total } = lanaLabels.activityCalendar;
+    const count = props.data.reduce((sum, day) => sum + day.count, 0);
+    const labels: ActivityCalendarProps["labels"] = {
+        ...names,
+        ...(firstDay && { totalCount: total(count, count.toLocaleString(locale), Number(firstDay.date.slice(0, 4))) }),
+        ...props.labels,
+        legend: { less, more, ...props.labels?.legend },
+    };
+
     const calendar = (
         <ActivityCalendar
             {...props}
             {...sizingProps}
+            labels={labels}
             theme={calendarTheme}
             colorScheme={colorScheme}
         />

@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useId } from 'react';
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";
 
@@ -10,6 +10,8 @@ export interface SelectOption {
 }
 
 export interface SelectLibProps {
+  /** Id of the field (default: generated). */
+  id?: string;
   /** Optional label shown above the select */
   label?: string;
   /** Options list */
@@ -30,6 +32,7 @@ export interface SelectLibProps {
 }
 
 export const SelectLib: React.FC<SelectLibProps> = ({
+                                                      id,
                                                       label,
                                                       ariaLabel,
                                                       options,
@@ -42,15 +45,18 @@ export const SelectLib: React.FC<SelectLibProps> = ({
                                                     }) => {
   const labels = useLanaLabels().select;
   placeholder ??= labels.placeholder;
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   return (
       <div className={cn("select-wrapper", className)}>
         {label && (
-            <label className="select-label">
+            <label htmlFor={fieldId} className="select-label">
               {label}
-              {required && <span className="select-required">*</span>}
+              {required && <span className="select-required" aria-hidden="true">*</span>}
             </label>
         )}
         <select
+            id={fieldId}
             aria-label={ariaLabel}
             value={value}
             onChange={(e) => onChange(e.target.value)}

@@ -17,6 +17,27 @@ describe('ToggleSwitchLib', () => {
         expect(screen.getByText('Wi-Fi')).toBeInTheDocument();
     });
 
+    it('is named by its label, which also toggles it', () => {
+        const handleToggle = jest.fn();
+        render(<ToggleSwitchLib isActive={false} onToggle={handleToggle} label="Wi-Fi" />);
+        expect(screen.getByRole('switch', { name: 'Wi-Fi' })).toBeInTheDocument();
+        fireEvent.click(screen.getByText('Wi-Fi'));
+        expect(handleToggle).toHaveBeenCalledTimes(1);
+    });
+
+    it('is named by ariaLabel without a visible label', () => {
+        render(<ToggleSwitchLib isActive={false} onToggle={() => {}} ariaLabel="Wi-Fi" />);
+        expect(screen.getByRole('switch', { name: 'Wi-Fi' })).toBeInTheDocument();
+    });
+
+    it('does nothing when disabled, label included', () => {
+        const handleToggle = jest.fn();
+        render(<ToggleSwitchLib isActive={false} onToggle={handleToggle} label="Wi-Fi" disabled />);
+        fireEvent.click(screen.getByRole('switch'));
+        fireEvent.click(screen.getByText('Wi-Fi'));
+        expect(handleToggle).not.toHaveBeenCalled();
+    });
+
     it('applies active class when isActive is true', () => {
         const handleToggle = jest.fn();
         render(<ToggleSwitchLib isActive={true} onToggle={handleToggle} />);

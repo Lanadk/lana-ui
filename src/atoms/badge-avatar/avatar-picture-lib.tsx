@@ -19,6 +19,7 @@ export interface AvatarLibProps {
     src?: string;
     name: string;
     size?: 'small' | 'medium' | 'large' | 'picture';
+    /** Alternative text (default: `name`); empty when the name is written next to the avatar. */
     alt?: string;
     /** Image component to use instead of `<img>`; defaults to the one given to `LanaUIProvider`. */
     imageComponent?: React.ComponentType<AvatarImageProps>;
@@ -42,25 +43,26 @@ export const AvatarLib: React.FC<AvatarLibProps> = ({ className,
                                                         alt,
                                                         imageComponent,
                                                     }) => {
-    const [imageError, setImageError] = React.useState(false);
+    // The image that failed, not a flag: a new `src` is tried again.
+    const [failedSrc, setFailedSrc] = React.useState<string>();
     const initials = getInitials(name);
     const sharedImage = useLanaImage();
     const Image = imageComponent ?? sharedImage ?? DefaultImage;
 
     return (
         <div className={cn(`avatar-lib avatar-lib--${size}`, className)}>
-            {!src || imageError ? (
-                <div className="avatar-lib__initials">
+            {!src || src === failedSrc ? (
+                <div className="avatar-lib__initials" aria-hidden={alt === "" || undefined}>
                     {initials}
                 </div>
             ) : (
                 <Image
                     src={src}
-                    alt={alt || name}
+                    alt={alt ?? name}
                     width={SIZE_MAP[size].width}
                     height={SIZE_MAP[size].height}
                     className="avatar-lib__image"
-                    onError={() => setImageError(true)}
+                    onError={() => setFailedSrc(src)}
                 />
             )}
         </div>

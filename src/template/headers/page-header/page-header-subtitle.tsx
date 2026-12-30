@@ -20,7 +20,7 @@ export function PageHeaderCollapsibleSubtitle({ children, more }: Props) {
     return (
         <>
             <div id={id}>
-                <p ref={textRef} className={`subtitle mt-2 ${expanded ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
+                <p ref={textRef} className={`page-header-lib__subtitle mt-2 ${expanded ? "" : "line-clamp-2 sm:line-clamp-none"}`}>
                     {children}
                 </p>
                 {expanded && more && <div className="mt-3 sm:hidden">{more}</div>}

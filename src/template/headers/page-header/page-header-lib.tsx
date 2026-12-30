@@ -6,8 +6,8 @@ import { PageHeaderCollapsibleSubtitle } from './page-header-subtitle';
 export interface PageHeaderProps {
     /** Page title */
     title: string;
-    /** Subtitle / description */
-    subtitle: string;
+    /** (optional) Subtitle / description */
+    subtitle?: string;
     /** (optional) Icon shown to the left of the title (same style as AnchorSectionBlockLib) */
     icon?: LucideIcon | IconType;
     /** (optional) Extra CSS class to customize the header style */
@@ -38,12 +38,12 @@ export const PageHeaderLib: React.FC<PageHeaderProps> = ({
                     </div>
                 )}
                 <div className="min-w-0">
-                    <h2>{title}</h2>
-                    {collapsible ? (
+                    <h2 className="page-header-lib__title">{title}</h2>
+                    {subtitle && (collapsible ? (
                         <PageHeaderCollapsibleSubtitle more={collapsibleMore}>{subtitle}</PageHeaderCollapsibleSubtitle>
                     ) : (
-                        <p className="subtitle mt-2">{subtitle}</p>
-                    )}
+                        <p className="page-header-lib__subtitle mt-2">{subtitle}</p>
+                    ))}
                 </div>
             </div>
         </div>

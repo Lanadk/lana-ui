@@ -54,7 +54,7 @@ export const KpiBarCardLib: React.FC<KpiBarCardLibProps> = ({
                                 {item.label}
                             </span>
 
-                            <div className="h-2 w-full rounded-full bg-surface-2 overflow-hidden">
+                            <div className="h-2 w-full rounded-full bg-surface-3 overflow-hidden">
                                 <div
                                     className="h-full rounded-full"
                                     style={{
