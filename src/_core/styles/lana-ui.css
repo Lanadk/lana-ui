@@ -3743,4 +3743,27 @@
     --lana-toggle-slider-bg: #f0f0f8;
     --lana-ui-warning: #e8912d;
 }
+
+/* High contrast: black on white, borders at 7:1. A variable missing here keeps its light value. */
+.accessible {
+    --lana-accent: #00309c;
+    --lana-background: #ffffff;
+    --lana-border-header: #595959;
+    --lana-border-main: #595959;
+    --lana-btn-primary-bg: #00309c;
+    --lana-card-text-muted: #262626;
+    --lana-foreground: #000000;
+    --lana-subtitle-accent: #262626;
+    --lana-text-muted: #262626;
+    --lana-title-accent: #00309c;
+}
+}
+
+/* ThemeSwitcherLib: no transition while the new colors are painted, so that everything changes at once.
+   Outside any layer and `!important`, to win over the unlayered transitions of MUI X Charts (`fill`).
+   Except for the indicator of the switcher, which slides to the chosen theme. */
+:root.theme-switching *:not(.theme-switch__indicator),
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+    transition: none !important;
 }

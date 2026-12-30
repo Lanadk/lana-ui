@@ -15,20 +15,6 @@
 }
 .dark { --site-panel: #1b2937; }
 
-/* The library leaves the colors of the “Accessible” theme to each project: here, higher contrasts. */
-.accessible {
-    --lana-background: #ffffff;
-    --lana-foreground: #000000;
-    --lana-subtitle-accent: #262626;
-    --lana-text-muted: #262626;
-    --lana-card-text-muted: #262626;
-    --lana-title-accent: #00309c;
-    --lana-accent: #00309c;
-    --lana-border-main: #595959;
-    --lana-border-header: #595959;
-    --lana-btn-primary-bg: #00309c;
-}
-
 html { scroll-padding-top: calc(var(--site-header) + 24px); }
 
 body {

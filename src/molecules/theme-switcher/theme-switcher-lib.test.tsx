@@ -26,6 +26,12 @@ describe("ThemeSwitcherLib", () => {
         expect(mockSetTheme).toHaveBeenCalledWith("dark");
     });
 
+    it("only offers the given themes", () => {
+        render(<ThemeSwitcherLib themes={["light", "dark"]} />);
+
+        expect(screen.getAllByRole("radio").map((radio) => (radio as HTMLInputElement).value)).toEqual(["light", "dark"]);
+    });
+
     it("vertical: announced as such", () => {
         render(<ThemeSwitcherLib orientation="vertical" />);
 

@@ -72,6 +72,17 @@ Colors go through `--lana-*` variables, defined for `:root` (light) and `.dark` 
 
 The dark theme is enabled by the `dark` class on an ancestor (for example `<html class="dark">`, or `next-themes` with `attribute="class"`).
 
+`ThemeSwitcherLib` lets the reader choose between light, dark and a high-contrast theme (`accessible` class). It needs the provider of `next-themes`, once at the top of the app (on `<html>`, add `suppressHydrationWarning`: the class is set before React starts):
+
+```tsx
+import { ThemeProvider } from "next-themes";
+import { ThemeSwitcherLib } from "lana-ui";
+
+<ThemeProvider attribute="class" themes={["light", "dark", "accessible"]} defaultTheme="light" enableSystem={false}>
+    <ThemeSwitcherLib />
+</ThemeProvider>
+```
+
 Every component accepts `className`, merged with its own classes (yours win).
 
 ## Labels and locale

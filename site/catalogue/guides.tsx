@@ -89,8 +89,10 @@ export const GUIDES: Guide[] = [
                 <CodeSample code={`import { ThemeProvider } from "next-themes";\nimport { ThemeSwitcherLib } from "lana-ui";\n\n<ThemeProvider attribute="class" themes={["light", "dark", "accessible"]} defaultTheme="light" enableSystem={false}>\n    <ThemeSwitcherLib />\n</ThemeProvider>`} />
 
                 <h2 id="accessible-theme" data-toc="">Accessible theme</h2>
-                <Text>The switcher also offers “Accessible”. It sets an `accessible` class, but the library does not decide its colors: define them in your stylesheet, or the light theme stays. This site uses higher contrasts:</Text>
-                <CodeSample language="css" code={`.accessible {\n    --lana-background: #ffffff;\n    --lana-foreground: #000000;\n    --lana-subtitle-accent: #262626;\n    --lana-accent: #00309c;\n    --lana-border-main: #595959;\n}`} />
+                <Text>The switcher also offers “Accessible”: black on white with darker borders, under an `accessible` class. As with the other themes, your variables win over the ones of the library.</Text>
+                <CodeSample language="css" code={`.accessible {\n    --lana-accent: #00309c;\n}`} />
+                <Text>To offer other themes, give the same list to the provider and to the switcher:</Text>
+                <CodeSample code={`<ThemeProvider attribute="class" themes={["light", "dark"]} defaultTheme="light" enableSystem={false}>\n    <ThemeSwitcherLib themes={["light", "dark"]} />\n</ThemeProvider>`} />
             </>
         ),
     },

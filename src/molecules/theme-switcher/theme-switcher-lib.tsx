@@ -7,15 +7,17 @@ import { FaAccessibleIcon, FaLightbulb, FaMoon } from "react-icons/fa"
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider"
 import { cn } from "@/_core/utils/cn";
 
-type Theme = "light" | "dark" | "accessible"
+export type ThemeSwitcherTheme = "light" | "dark" | "accessible"
 
-const THEMES: { value: Theme; icon: IconType }[] = [
+const THEMES: { value: ThemeSwitcherTheme; icon: IconType }[] = [
     { value: "light", icon: FaLightbulb },
     { value: "dark", icon: FaMoon },
     { value: "accessible", icon: FaAccessibleIcon },
 ]
 
 export interface ThemeSwitcherLibProps {
+    /** Themes offered, among those given to the `ThemeProvider` of `next-themes` (default: all three). */
+    themes?: ThemeSwitcherTheme[];
     /** `vertical` for a narrow column (e.g. collapsed sidebar). */
     orientation?: "horizontal" | "vertical";
     className?: string;
@@ -24,12 +26,12 @@ export interface ThemeSwitcherLibProps {
 /**
  * Switches theme without transitions: otherwise every animated element (button, tile, and above all
  * MUI charts, which animate `fill`) fades to its new colors at its own speed.
- * The `theme-switching` class (application stylesheet) turns transitions off; it is removed only after
+ * The `theme-switching` class turns transitions off; it is removed only after
  * a forced style recalculation (`offsetHeight`) with the new theme class set. Removed
  * before that recalculation (after a few frames, or with `disableTransitionOnChange` from
  * next-themes), the browser sees the color change with transitions back on.
  */
-function switchTheme(setTheme: (theme: Theme) => void, theme: Theme) {
+function switchTheme(setTheme: (theme: ThemeSwitcherTheme) => void, theme: ThemeSwitcherTheme) {
     const root = document.documentElement;
     const finish = () => {
         void root.offsetHeight;
@@ -58,11 +60,11 @@ function switchTheme(setTheme: (theme: Theme) => void, theme: Theme) {
 }
 
 /**
- * Theme selector (Light, Dark, Accessible): three icon radio buttons,
+ * Theme selector (Light, Dark, Accessible): icon radio buttons,
  * with an indicator sliding to the chosen theme. No panel to open:
  * it fits in the sidebar, expanded (horizontal) or collapsed (vertical).
  */
-export function ThemeSwitcherLib({ orientation = "horizontal", className }: ThemeSwitcherLibProps) {
+export function ThemeSwitcherLib({ themes, orientation = "horizontal", className }: ThemeSwitcherLibProps) {
     const [mounted, setMounted] = useState(false)
     const { theme, setTheme } = useTheme()
     const name = useId()
@@ -74,7 +76,8 @@ export function ThemeSwitcherLib({ orientation = "horizontal", className }: Them
     }, [])
 
     // The theme is only known on mount (localStorage): nothing is checked before, for an identical server render.
-    const activeIndex = mounted ? THEMES.findIndex((t) => t.value === theme) : -1
+    const offered = themes ? THEMES.filter((t) => themes.includes(t.value)) : THEMES
+    const activeIndex = mounted ? offered.findIndex((t) => t.value === theme) : -1
 
     return (
         <div
@@ -92,7 +95,7 @@ export function ThemeSwitcherLib({ orientation = "horizontal", className }: Them
                     style={{ "--theme-index": activeIndex } as CSSProperties}
                 />
             )}
-            {THEMES.map(({ value, icon: Icon }) => {
+            {offered.map(({ value, icon: Icon }) => {
                 const label = labels[value]
                 return (
                 <label key={value} title={label} className="theme-switch__option">
