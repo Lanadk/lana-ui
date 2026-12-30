@@ -10,7 +10,7 @@ export interface TargetTotalLibProps {
     total: number;
     /** Total to reach to be able to validate (default: 100). */
     target?: number;
-    /** Total formatting (default: "100%"). */
+    /** Total formatting (default: "100%", as written in the provider's locale). */
     formatTotal?: (n: number) => string;
     /** Formatting of the gap to the target total (default: "3 points"). */
     formatGap?: (n: number) => string;
@@ -51,7 +51,7 @@ export function TargetTotalLib({
     const locale = useLanaLocale();
     const l = labels.targetTotal;
     const num = (n: number) => formatNumber(n, { max: 1, locale });
-    formatTotal ??= (n) => `${num(n)} %`;
+    formatTotal ??= (n) => (n / 100).toLocaleString(locale, { style: "percent", maximumFractionDigits: 1 });
     formatGap ??= (n) => l.points(num(n), n);
     cancelLabel ??= labels.common.cancel;
     const delta = Math.round((total - target) * 10) / 10;

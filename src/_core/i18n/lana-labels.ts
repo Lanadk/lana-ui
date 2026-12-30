@@ -137,7 +137,7 @@ export const LANA_LABELS_FR: LanaLabels = {
         radarSelect: "Afficher",
     },
     callout: { note: "Remarque", info: "Info", warning: "Attention" },
-    codeBlock: { show: "▶ Show Code", hide: "▼ Hide Code" },
+    codeBlock: { show: "▶ Afficher le code", hide: "▼ Masquer le code" },
     comingSoon: "Disponible bientôt",
     difficulty: {
         levels: ["Facile", "Accessible", "Modéré", "Avancé", "Expert"],
@@ -215,7 +215,7 @@ export const LANA_LABELS_FR: LanaLabels = {
         missing: (formatted) => ` · il manque ${formatted}`,
         points: (formatted, n) => `${formatted} point${n >= 2 ? "s" : ""}`,
     },
-    themeSwitcher: { ariaLabel: "Thème", light: "Light", dark: "Dark", accessible: "Accessible" },
+    themeSwitcher: { ariaLabel: "Thème", light: "Clair", dark: "Sombre", accessible: "Accessible" },
     timeline: {
         ariaLabel: "Frise chronologique",
         between: (start, end) => `du ${start} au ${end}`,
