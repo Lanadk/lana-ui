@@ -139,7 +139,7 @@ export const ExpandableCardLib: React.FC<ExpandableCardLibProps> = ({
             {expanded && items && items.length > 0 && groupItems(items).map(({ group, items: groupItemsList }, index) =>
                 group ? (
                     <section
-                        key={group}
+                        key={`${group}-${index}`}
                         role="group"
                         aria-label={`${group} (${groupItemsList.length})`}
                         className="expandable-card-lib__group"

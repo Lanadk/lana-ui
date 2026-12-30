@@ -154,4 +154,15 @@ describe("OrgChartLib", () => {
         fireEvent.click(screen.getByRole("button", { name: "Expand all" }));
         expect(screen.getByText("Bruno")).toBeInTheDocument();
     });
+
+    it.each(["tree", "pyramid"] as const)("%s: two charts of the same nodes on a page do not share ids", (layout) => {
+        const root = { id: "r", title: "Management", children: [{ id: "a", title: "Team A", children: [{ id: "a1", title: "Bruno" }] }] };
+        render(<><OrgChartLib root={root} layout={layout} /><OrgChartLib root={root} layout={layout} /></>);
+
+        const toggles = screen.getAllByRole("button", { name: /^Collapse/ });
+        const ids = toggles.map((toggle) => toggle.getAttribute("aria-controls")!);
+        expect(ids).toHaveLength(4);
+        expect(new Set(ids).size).toBe(4);
+        for (const id of ids) expect(document.getElementById(id)).toBeInTheDocument();
+    });
 });

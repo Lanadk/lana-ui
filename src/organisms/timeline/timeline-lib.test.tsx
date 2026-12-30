@@ -89,4 +89,15 @@ describe("TimelineLib — rendering", () => {
         expect(markers).toEqual(["0", "1"]);
         expect(lines).toEqual(markers);
     });
+
+    it("shows two events of the same date without duplicate keys", () => {
+        const errors = jest.spyOn(console, "error").mockImplementation(() => {});
+        const events = [{ date: "2023-03-01", label: "Vote" }, { date: "2023-03-01", label: "Speech" }];
+        render(<TimelineLib start="2022-05-01" end="2026-11-22" lanes={lanes} events={events} />);
+
+        expect(screen.getByText("Vote")).toBeInTheDocument();
+        expect(screen.getByText("Speech")).toBeInTheDocument();
+        expect(errors).not.toHaveBeenCalled();
+        errors.mockRestore();
+    });
 });

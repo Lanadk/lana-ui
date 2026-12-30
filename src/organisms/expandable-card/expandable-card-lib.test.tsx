@@ -127,4 +127,18 @@ describe("ExpandableCardLib", () => {
 
         expect(await screen.findByText("Nothing to show.")).toBeInTheDocument();
     });
+
+    it("shows a group that comes back later without duplicate keys", async () => {
+        const errors = jest.spyOn(console, "error").mockImplementation(() => {});
+        renderCard(jest.fn().mockResolvedValue([
+            { id: "1", label: "First", group: "Title I" },
+            { id: "2", label: "Second", group: "Title II" },
+            { id: "3", label: "Third", group: "Title I" },
+        ]));
+        fireEvent.click(screen.getByRole("button", { name: "Submitted proposals" }));
+
+        expect(await screen.findAllByRole("group", { name: "Title I (1)" })).toHaveLength(2);
+        expect(errors).not.toHaveBeenCalled();
+        errors.mockRestore();
+    });
 });
