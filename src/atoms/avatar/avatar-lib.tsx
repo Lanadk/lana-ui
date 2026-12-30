@@ -48,6 +48,7 @@ export const AvatarLib: React.FC<AvatarLibProps> = ({ className,
                     {initials}
                 </span>
             ) : (
+                // eslint-disable-next-line react-hooks/static-components -- chosen among existing components, not created here
                 <Image
                     src={src}
                     alt={alt ?? name}

@@ -16,13 +16,11 @@ const className = "mt-4 mine";
 const sections = [{ id: "a", label: "A", icon: Gauge }];
 
 type Component = { [K in keyof typeof lib]: K extends `${string}Lib` ? K : never }[keyof typeof lib];
-/** Without a box of its own: an invisible spacer. */
-const WITHOUT_CLASS_NAME = ["AnchorSpacerLib"] as const;
-/** Tested below: its box only exists once open. */
-const ON_DEMAND = ["TooltipLib"] as const;
+/** An invisible spacer has no box of its own; the bubble of a tooltip only exists once open, and is tested below. */
+type Special = "AnchorSpacerLib" | "TooltipLib";
 
 // A new component missing here is a type error.
-const ELEMENTS: Record<Exclude<Component, (typeof WITHOUT_CLASS_NAME)[number] | (typeof ON_DEMAND)[number]>, React.ReactElement> = {
+const ELEMENTS: Record<Exclude<Component, Special>, React.ReactElement> = {
     AvatarLib: <lib.AvatarLib className={className} name="Ada Lovelace" />,
     BackLinkLib: <lib.BackLinkLib className={className} href="#" label="Back" />,
     BadgeLib: <lib.BadgeLib className={className} text="New" />,

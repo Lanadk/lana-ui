@@ -1,8 +1,14 @@
 # lana-ui
 
-React 19 component library for Tailwind CSS v4: atoms, molecules, organisms and page templates, light/dark theme through CSS variables, translatable labels, optional MUI X charts.
+[![npm](https://img.shields.io/npm/v/lana-ui)](https://www.npmjs.com/package/lana-ui)
+[![CI](https://github.com/Lanadk/lana-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lanadk/lana-ui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/lana-ui)](https://github.com/Lanadk/lana-ui/blob/main/LICENSE)
 
-Component catalogue: https://lanadk.github.io/lana-ui/
+React 19 component library for Tailwind CSS v4: atoms, molecules, organisms and page templates, light, dark and high-contrast themes through CSS variables, translatable labels, optional MUI X charts.
+
+**[See every component, with its examples and props](https://lanadk.github.io/lana-ui/)**
+
+[![Home page of the catalogue](https://raw.githubusercontent.com/Lanadk/lana-ui/main/.github/preview.png)](https://lanadk.github.io/lana-ui/)
 
 ## Installation
 
@@ -120,44 +126,9 @@ const NextAvatarImage = (props: AvatarImageProps) => <Image {...props} unoptimiz
 
 A single `AvatarLib` can also take its own `imageComponent`.
 
-## Development
+## Contributing
 
-```bash
-npm install
-npm run site             # local catalogue (site/), http://localhost:5173
-npm test                 # jest
-npm run typecheck
-npm run check:levels     # no component imports a higher level
-npm run check:readme     # the examples of this file compile
-npm run build            # dist/ (ESM + .d.ts) and a check that lana-ui does not import MUI
-```
-
-Components are sorted by level, one folder each in `src/`:
-
-| Level | Folder | What goes there | Examples |
-|---|---|---|---|
-| Atom | `atoms/` | a single element | `ButtonLib`, `CheckboxLib`, `SpinnerLib` |
-| Molecule | `molecules/` | a small assembly with one purpose, even if it holds some state | `InputLib`, `AccordionLib`, `TooltipLib` |
-| Organism | `organisms/` | a self-contained block with its own data or several areas | `FilterBarLib`, charts, `PageHeaderLib` |
-| Template | `template/` | the layout of a page, without content | `BaseLayoutLib`, `AnchorLayoutLib` |
-
-A component only imports from its own level or a lower one, `_core/` being the lowest. When in doubt between two levels, choose the lower one.
-
-Names: every visual component ends in `Lib`. Its file has the same name in kebab-case (`AnchorSpacerLib` in `anchor-spacer-lib.tsx`), with `.test` and `.constants` for its tests and demos, and its folder drops the suffix (`avatar/` for `AvatarLib`); components of one family share a folder. Providers, hooks and functions have no suffix (`LanaUIProvider`, `useBreakpoint`, `gridColsClass`). A renamed component keeps its old name as a `@deprecated` alias until the next major version.
-
-The public API is written by hand in `src/index.ts` and, for charts, `src/charts.ts`: what is not listed there stays internal. List a new component with the types of its props, but not its helpers; a component that only serves another one goes in an `_internal/` folder. A test fails when a component is forgotten. Removing or renaming a listed name needs a major version.
-
-Each component has its `demo.tsx`, opened by the catalogue (`?page=<folder>`). To document a new component:
-
-1. write its examples in `<name>-lib.constants.tsx`: a title, a `description` that says what the example shows, the code and the component;
-2. add its page to `site/catalogue/catalog.ts`: a summary, when to use it, what to use instead;
-3. add a preview to `site/catalogue/component-previews.tsx`.
-
-A test checks that nothing is missing. The table of props is read from the types: a comment above each prop is enough.
-
-## Publishing
-
-Describe each change under `Unreleased` in [CHANGELOG.md](https://github.com/Lanadk/lana-ui/blob/main/CHANGELOG.md), in the pull request that makes it. To publish, give that section its version and date, update `version` in `package.json`, then push a `v<version>` tag: the `release.yml` workflow tests, builds and publishes to npm (`NPM_TOKEN` secret).
+Bug reports and pull requests are welcome: [CONTRIBUTING.md](https://github.com/Lanadk/lana-ui/blob/main/CONTRIBUTING.md) explains how to run the project and add a component. To report a vulnerability, see [SECURITY.md](https://github.com/Lanadk/lana-ui/blob/main/SECURITY.md).
 
 ## License
 
