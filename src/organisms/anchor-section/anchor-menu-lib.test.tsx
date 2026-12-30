@@ -76,4 +76,15 @@ describe("AnchorMenuLib", () => {
         expect(panel().open).toBe(false);
         largeScreen.matches = false;
     });
+
+    it("gives the page back the overflow set by the application", () => {
+        document.body.style.overflow = "scroll";
+        renderMenu("s-one");
+        fireEvent.click(bar());
+        expect(document.body.style.overflow).toBe("hidden");
+
+        fireEvent.click(screen.getByRole("button", { name: "Close" }));
+        expect(document.body.style.overflow).toBe("scroll");
+        document.body.style.overflow = "";
+    });
 });

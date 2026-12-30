@@ -32,6 +32,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `FilterBarLib`: Reset goes back to `defaultQuery`, or to an empty bar without one, and applies it at once in manual mode ([#6]).
 - `FilterBarLib`: Apply and Reset are also shown when there are only sort options ([#25]).
 - `RangeStepperLib`: the − / + buttons count steps from `min`, like the slider, and no longer get stuck on decimal steps ([#29]).
+- `TabSectionProvider` opens a tab whose id has an accent; `AnchorMenuLib` restores the `overflow` of the page; `MatchNavigatorLib` counts matches in an area mounted after it; `AvatarLib`, and so `PersonLib`, only use `span` elements, valid inside a paragraph ([#36](https://github.com/Lanadk/lana-ui/issues/36)).
 
 ## [0.5.0] - 2026-12-30
 

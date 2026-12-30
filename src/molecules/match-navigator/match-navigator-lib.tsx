@@ -23,12 +23,16 @@ export function MatchNavigatorLib({ targetRef, query }: Readonly<MatchNavigatorL
     const active = query.trim() !== "";
 
     useEffect(() => {
-        const zone = targetRef.current;
-        if (!zone || !active) return;
-        const count = () => setTotal(marksOf(zone).length);
+        if (!active) return;
+        let zone: HTMLElement | null = null;
+        const count = () => {
+            zone = targetRef.current;
+            setTotal(marksOf(zone).length);
+        };
         const frame = requestAnimationFrame(count);
+        // The whole page, not the area alone: it may be mounted, or replaced, after this bar.
         const observer = new MutationObserver(count);
-        observer.observe(zone, { childList: true, subtree: true });
+        observer.observe(document.body, { childList: true, subtree: true });
         return () => {
             cancelAnimationFrame(frame);
             observer.disconnect();

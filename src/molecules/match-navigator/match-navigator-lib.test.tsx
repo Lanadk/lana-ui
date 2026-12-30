@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MatchNavigatorLib } from "@/molecules/match-navigator/match-navigator-lib";
 
@@ -32,5 +32,27 @@ describe("MatchNavigatorLib", () => {
         expect(screen.getByText("2 of 2")).toBeInTheDocument();
         expect(screen.getByText("two")).toHaveClass("is-current-match");
         expect(screen.getByText("one")).not.toHaveClass("is-current-match");
+    });
+
+    it("counts the matches of a target mounted after it", async () => {
+        function LatePage() {
+            const zone = useRef<HTMLDivElement>(null);
+            const [loaded, setLoaded] = useState(false);
+            return (
+                <>
+                    <button type="button" onClick={() => setLoaded(!loaded)}>Load</button>
+                    {loaded && <div ref={zone}><mark>one</mark></div>}
+                    <MatchNavigatorLib targetRef={zone} query="x" />
+                </>
+            );
+        }
+        render(<LatePage />);
+        expect(screen.getByText("0 match")).toBeInTheDocument();
+
+        fireEvent.click(screen.getByText("Load"));
+        expect(await screen.findByText("1 match")).toBeInTheDocument();
+
+        fireEvent.click(screen.getByText("Load"));
+        expect(await screen.findByText("0 match")).toBeInTheDocument();
     });
 });
