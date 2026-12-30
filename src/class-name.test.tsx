@@ -5,6 +5,12 @@ import "@testing-library/jest-dom";
 import { Gauge } from "lucide-react";
 import * as lib from "@/index";
 
+// Highlights at once: the real one downloads the grammar, after the end of the test.
+jest.mock("react-syntax-highlighter", () => {
+    const actual = jest.requireActual("react-syntax-highlighter");
+    return { ...actual, PrismAsyncLight: actual.PrismLight };
+});
+
 const noop = () => {};
 const className = "mt-4 mine";
 const sections = [{ id: "a", label: "A", icon: Gauge }];

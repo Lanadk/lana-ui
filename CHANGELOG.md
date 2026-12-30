@@ -197,4 +197,5 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#38]: https://github.com/Lanadk/lana-ui/issues/38
 [#39]: https://github.com/Lanadk/lana-ui/issues/39
 [#40]: https://github.com/Lanadk/lana-ui/issues/40
+[#42]: https://github.com/Lanadk/lana-ui/issues/42
 [#47]: https://github.com/Lanadk/lana-ui/issues/47

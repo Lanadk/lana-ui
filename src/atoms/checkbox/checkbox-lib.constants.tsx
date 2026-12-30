@@ -7,6 +7,7 @@ export const CHECKBOX_CODE_BASIC = `const [checked, setChecked] = useState(false
 <CheckboxLib
   isChecked={checked}
   onToggle={() => setChecked(!checked)}
+  ariaLabel="Select the row"
 />`;
 
 export const CHECKBOX_CODE_LABEL = `const [checked, setChecked] = useState(true);
@@ -47,7 +48,7 @@ export const getCheckboxSections = (
         description: "When the meaning is given elsewhere, in a table header for instance, name the box with `ariaLabel`.",
         code: CHECKBOX_CODE_BASIC,
         component: (
-            <CheckboxLib isChecked={checked} onToggle={() => setChecked(!checked)} />
+            <CheckboxLib isChecked={checked} onToggle={() => setChecked(!checked)} ariaLabel="Select the row" />
         )
     },
     {
