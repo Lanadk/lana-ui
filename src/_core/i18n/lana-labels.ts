@@ -79,6 +79,8 @@ export interface LanaLabels {
         layouts: { tree: string; pyramid: string };
     };
     pageHeader: { readMore: string; readLess: string };
+    /** Accessible names of the − / + buttons, `label` being the name of the setting. */
+    rangeStepper: { decrease: (label: string) => string; increase: (label: string) => string };
     scrollProgress: { ariaLabel: string };
     sections: { navLabel: string; navAriaLabel: (label: string) => string };
     select: { placeholder: string };
@@ -190,6 +192,7 @@ export const LANA_LABELS_FR: LanaLabels = {
         layouts: { tree: "Arbre", pyramid: "Pyramide" },
     },
     pageHeader: { readMore: "En savoir plus", readLess: "Réduire" },
+    rangeStepper: { decrease: (label) => `${label} : diminuer`, increase: (label) => `${label} : augmenter` },
     scrollProgress: { ariaLabel: "Progression dans la page" },
     sections: { navLabel: "Sections", navAriaLabel: (label) => `Navigation — ${label}` },
     select: { placeholder: "Sélectionner une option" },
@@ -302,6 +305,7 @@ export const LANA_LABELS_EN: LanaLabels = {
         layouts: { tree: "Tree", pyramid: "Pyramid" },
     },
     pageHeader: { readMore: "Read more", readLess: "Show less" },
+    rangeStepper: { decrease: (label) => `${label}: decrease`, increase: (label) => `${label}: increase` },
     scrollProgress: { ariaLabel: "Reading progress" },
     sections: { navLabel: "Sections", navAriaLabel: (label) => `Navigation — ${label}` },
     select: { placeholder: "Select an option" },

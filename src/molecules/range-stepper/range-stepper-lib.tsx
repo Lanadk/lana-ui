@@ -2,6 +2,7 @@
 
 import React, { useId } from "react";
 import { Minus, Plus } from "lucide-react";
+import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { ButtonLib } from "@/atoms/button/button-lib";
 
 export interface RangeStepperLibProps {
@@ -22,9 +23,9 @@ export interface RangeStepperLibProps {
     muted?: boolean;
     /** Value read by screen readers (default: `valueLabel`). */
     valueText?: string;
-    /** Accessible name of the − button (default: "<label>: decrease"). */
+    /** Accessible name of the − button (default: "<label>: decrease", in the provider's language). */
     decrementLabel?: string;
-    /** Accessible name of the + button (default: "<label>: increase"). */
+    /** Accessible name of the + button (default: "<label>: increase", in the provider's language). */
     incrementLabel?: string;
     className?: string;
 }
@@ -66,6 +67,7 @@ export function RangeStepperLib({
     className = "",
 }: RangeStepperLibProps) {
     const id = useId();
+    const l = useLanaLabels().rangeStepper;
     const clampValue = (v: number) => Math.min(max, Math.max(min, v));
     const shownValue = clampValue(value);
     const fill = max > min ? ((shownValue - min) / (max - min)) * 100 : 0;
@@ -83,7 +85,7 @@ export function RangeStepperLib({
                     variant="secondary"
                     size="small"
                     className="range-stepper__step"
-                    ariaLabel={decrementLabel ?? `${label}: decrease`}
+                    ariaLabel={decrementLabel ?? l.decrease(label)}
                     disabled={value <= min}
                     onClick={() => onChange(clampValue(neighborStep(value, min, step, -1)))}
                 />
@@ -104,7 +106,7 @@ export function RangeStepperLib({
                     variant="secondary"
                     size="small"
                     className="range-stepper__step"
-                    ariaLabel={incrementLabel ?? `${label}: increase`}
+                    ariaLabel={incrementLabel ?? l.increase(label)}
                     disabled={value >= max}
                     onClick={() => onChange(clampValue(neighborStep(value, min, step, 1)))}
                 />
