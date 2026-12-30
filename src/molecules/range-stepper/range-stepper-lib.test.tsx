@@ -32,6 +32,26 @@ describe("RangeStepperLib", () => {
         expect(onChange).toHaveBeenLastCalledWith(5);
     });
 
+    it.each([
+        { min: 0, max: 1, step: 0.1, expected: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] },
+        { min: 5, max: 45, step: 10, expected: [5, 15, 25, 35, 45] },
+        { min: -0.25, max: 0.75, step: 0.5, expected: [-0.25, 0.25, 0.75] },
+        { min: 0, max: 3e-7, step: 1e-7, expected: [0, 1e-7, 2e-7, 3e-7] },
+    ])("goes through every step from $min to $max by $step, both ways", ({ min, max, step, expected }) => {
+        const seen: number[] = [];
+        function Setting() {
+            const [value, setValue] = React.useState(min);
+            seen.push(value);
+            return <RangeStepperLib label="Weight" value={value} onChange={setValue} min={min} max={max} step={step} valueLabel="" />;
+        }
+        render(<Setting />);
+        for (let i = 1; i < expected.length; i++) fireEvent.click(screen.getByRole("button", { name: /increase/ }));
+        expect(seen).toEqual(expected);
+        seen.length = 0;
+        for (let i = 1; i < expected.length; i++) fireEvent.click(screen.getByRole("button", { name: /decrease/ }));
+        expect(seen).toEqual(expected.slice(0, -1).reverse());
+    });
+
     it("disables − at the minimum and + at the maximum", () => {
         renderLib(0, { decrementLabel: "one less" });
         expect(screen.getByRole("button", { name: "one less" })).toBeDisabled();
