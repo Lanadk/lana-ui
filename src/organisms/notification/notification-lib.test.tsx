@@ -88,4 +88,30 @@ describe("NotificationLib", () => {
 
         expect(screen.getByRole("alert")).toBeInTheDocument();
     });
+
+    it("a repeated message returns the id of the notification already shown", () => {
+        const ids: number[] = [];
+        function Repeat() {
+            const { notify, dismiss } = useNotifications();
+            return (
+                <>
+                    <button type="button" onClick={() => ids.push(notify({ message: "Offline." }), notify({ message: "Offline." }))}>Notify</button>
+                    <button type="button" onClick={() => dismiss(ids.at(-1)!)}>Dismiss</button>
+                </>
+            );
+        }
+        render(<NotificationProvider><Repeat /></NotificationProvider>);
+
+        fireEvent.click(screen.getByText("Notify"));
+        fireEvent.click(screen.getByText("Notify"));
+        expect(screen.getAllByRole("status")).toHaveLength(1);
+        expect(new Set(ids).size).toBe(1);
+
+        fireEvent.click(screen.getByText("Dismiss"));
+        expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+        // Once closed, the message can be shown again.
+        fireEvent.click(screen.getByText("Notify"));
+        expect(screen.getByRole("status")).toHaveTextContent("Offline.");
+    });
 });

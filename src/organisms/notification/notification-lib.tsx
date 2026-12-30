@@ -18,6 +18,7 @@ export type Notification = Required<Pick<NotificationInput, "message" | "variant
     Pick<NotificationInput, "action"> & { id: number; duration: number };
 
 type NotificationContextValue = {
+    /** Returns the id to give to `dismiss`; for a message already shown, the id of its notification. */
     notify: (input: NotificationInput) => number;
     dismiss: (id: number) => void;
 };
@@ -113,12 +114,21 @@ export function NotificationStackLib({
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const nextId = useRef(1);
+    // Up to date between two renders: `notify` must know at once what is already shown.
+    const shown = useRef<Notification[]>([]);
 
-    const dismiss = useCallback((id: number) => {
-        setNotifications((list) => list.filter((n) => n.id !== id));
+    const update = useCallback((list: Notification[]) => {
+        shown.current = list;
+        setNotifications(list);
     }, []);
 
+    const dismiss = useCallback((id: number) => update(shown.current.filter((n) => n.id !== id)), [update]);
+
     const notify = useCallback((input: NotificationInput) => {
+        // No duplicates: a message already shown is not stacked a second time.
+        const existing = shown.current.find((n) => n.message === input.message);
+        if (existing) return existing.id;
+
         const id = nextId.current++;
         const duration = input.duration ?? (input.action ? ACTION_NOTIFICATION_DURATION_MS : DEFAULT_NOTIFICATION_DURATION_MS);
         const notification: Notification = {
@@ -128,10 +138,9 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
             action: input.action,
             duration,
         };
-        // No duplicates: a message already shown is not stacked a second time.
-        setNotifications((list) => (list.some((n) => n.message === notification.message) ? list : [...list, notification]));
+        update([...shown.current, notification]);
         return id;
-    }, []);
+    }, [update]);
 
     const value = useMemo(() => ({ notify, dismiss }), [notify, dismiss]);
 
