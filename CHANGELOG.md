@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Components are sorted into atoms, molecules, organisms and templates ([#11]), and CI checks that none imports a higher level ([#12]). Imports from `lana-ui` and `lana-ui/charts` do not change; the catalogue has an Organisms tab and new page addresses.
 - The required mark of `InputLib` and `SelectLib` has the `form-field__required` class instead of `input-required` and `select-required`.
+- `TableExportActionsLib`: the buttons are disabled while `exporting`, and keep their format in their text ([#32](https://github.com/Lanadk/lana-ui/issues/32)).
 - `AnchorLayoutLib` gains `fixedBar` and `collapsibleSubtitle`, and hides its navigation without sections. `TabLayoutLib` gains `collapsibleSubtitle`. Their default header is more compact on phones ([#16]).
 - **Breaking** (types): `AnchorLayoutLib`, `AnchorLayoutFixHeader` and `TabLayoutLib` require `title` when there is no `header` ([#16]).
 - **Breaking** (types): an object that implements the whole `LanaLabels` interface must provide `rangeStepper`. Nothing to do with `LANA_LABELS_EN`, `LANA_LABELS_FR` or the `labels` prop ([#9]).
