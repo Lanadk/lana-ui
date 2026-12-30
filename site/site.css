@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../src/_core/styles/lana-ui.css";
+@import "../src/styles.css";
 @import "./landing/landing.css";
 
 @source "../src";

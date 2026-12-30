@@ -81,7 +81,7 @@ export const GUIDES: Guide[] = [
                 </ul>
                 <p>
                     Charts take their colors from <code className="site-code">--lana-chart-1</code> to <code className="site-code">--lana-chart-8</code>. The full list is
-                    in <a href="https://github.com/Lanadk/lana-ui/blob/main/src/_core/styles/lana-ui.css">the stylesheet of the library</a>.
+                    in <a href="https://github.com/Lanadk/lana-ui/blob/main/src/_core/styles/theme.css">the stylesheet of the library</a>.
                 </p>
 
                 <h2 id="dark-theme" data-toc="">Dark theme</h2>

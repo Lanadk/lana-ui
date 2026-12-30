@@ -1,0 +1,39 @@
+@layer components {
+    /* ComingSoonLib: blurred preview of upcoming content, label in the middle. */
+    .coming-soon {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+
+    .coming-soon__preview {
+        filter: blur(var(--coming-soon-blur, 6px)); /* adjustable: `blur` prop */
+        opacity: .7;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .coming-soon__veil {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        /* Tint of the background the content sits on: page background by default,
+           card background when inside a card (--coming-soon-tint). */
+        background: color-mix(in srgb, var(--coming-soon-tint, var(--lana-background)) 25%, transparent);
+    }
+
+    .coming-soon__mention {
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--lana-border-main);
+        background: var(--lana-surface-2);
+        box-shadow: 0 4px 14px rgb(0 0 0 / .15);
+        font-size: var(--text-body);
+        font-weight: 700;
+        text-align: center;
+        color: var(--lana-foreground);
+    }
+}

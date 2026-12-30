@@ -1,0 +1,126 @@
+@layer components {
+    /* Table lib */
+    .table-lib {
+        border: 1px solid var(--lana-border-main);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--lana-surface-2);
+    }
+
+    .table-lib__wrap {
+        overflow-x: auto;
+    }
+
+    /* Fixed layout: columns without a width share the space equally,
+       instead of the longest one taking all the free space. */
+    .table-lib__table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        min-width: var(--table-lib-min-width, 0);
+    }
+
+    .table-lib__td-label {
+        display: none;
+    }
+
+    .table-lib__th {
+        padding: 10px 12px;
+        font-size: var(--text-caption);
+        font-weight: 700;
+        color: var(--lana-subtitle-accent);
+        background: var(--lana-surface-1);
+        border-bottom: 1px solid var(--lana-border-main);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .table-lib__td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--lana-border-main);
+        font-size: var(--text-small);
+        color: var(--lana-foreground);
+    }
+
+    .table-lib__tr:last-child .table-lib__td {
+        border-bottom: none;
+    }
+
+    /* Striping: every other row on a contrasted background, to follow a row by eye */
+    .table-lib--striped .table-lib__tbody .table-lib__tr:nth-child(even) {
+        background: var(--lana-table-row-alt);
+    }
+
+    /* Highlighted row (highlightedRowKey): takes precedence over striping */
+    .table-lib .table-lib__tbody .table-lib__tr--highlight {
+        background: color-mix(in srgb, var(--lana-accent) 16%, transparent);
+        box-shadow: inset 3px 0 0 var(--lana-accent);
+    }
+
+    /* Small screen: each row becomes a card, each cell a “label | value” line.
+       Long text wraps in the value column instead of forcing a horizontal scroll. */
+    @media (max-width: 639px) {
+        .table-lib--mobile-cards .table-lib__table {
+            min-width: 0;
+        }
+
+        .table-lib--mobile-cards .table-lib__table,
+        .table-lib--mobile-cards .table-lib__tbody,
+        .table-lib--mobile-cards .table-lib__tr,
+        .table-lib--mobile-cards .table-lib__td {
+            display: block;
+            width: 100%;
+        }
+
+        .table-lib--mobile-cards .table-lib__thead {
+            display: none;
+        }
+
+        .table-lib--mobile-cards .table-lib__tr {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--lana-border-main);
+        }
+
+        .table-lib--mobile-cards .table-lib__tr:last-child {
+            border-bottom: none;
+        }
+
+        .table-lib--mobile-cards .table-lib__td {
+            display: grid;
+            grid-template-columns: minmax(5.5rem, 35%) minmax(0, 1fr);
+            column-gap: 12px;
+            align-items: baseline;
+            width: auto;
+            margin: 0 12px;
+            padding: 6px 0;
+            border-bottom: none;
+            overflow-wrap: anywhere;
+        }
+
+        /* Thin line between two cells of a card, lighter than the separation between cards */
+        .table-lib--mobile-cards .table-lib__td + .table-lib__td {
+            border-top: 1px solid color-mix(in srgb, var(--lana-border-main) 30%, transparent);
+        }
+
+        .table-lib--mobile-cards .table-lib__td-label {
+            display: block;
+            font-size: var(--text-caption);
+            font-weight: 700;
+            color: var(--lana-subtitle-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-align: left;
+        }
+
+        .table-lib--mobile-cards .table-lib__td-value {
+            grid-column: 2;
+            text-align: right;
+        }
+
+        /* Cell without a header (actions…) or loading / empty row: the value takes the full width */
+        .table-lib--mobile-cards .table-lib__td:not(:has(.table-lib__td-label)) .table-lib__td-value {
+            grid-column: 1 / -1;
+            text-align: left;
+        }
+    }
+}

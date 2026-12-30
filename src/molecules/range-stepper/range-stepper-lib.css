@@ -1,0 +1,73 @@
+@layer components {
+    /* RangeStepperLib: slider whose track is filled up to the thumb
+       (--range-fill), 24 px thumb for fingers, round − / + buttons. */
+    .range-stepper { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+    .range-stepper__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .range-stepper__name { font-size: var(--text-small); font-weight: 600; }
+
+    .range-stepper__value {
+        font-size: var(--text-small);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        color: var(--lana-accent);
+    }
+
+    .range-stepper__value--muted { font-weight: 400; color: var(--lana-subtitle-accent); }
+    .range-stepper__text { font-size: var(--text-caption); line-height: 1.35; color: var(--lana-subtitle-accent); }
+    .range-stepper__controls { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+
+    .btn-lib.range-stepper__step {
+        flex-shrink: 0;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 999px;
+    }
+
+    .range-stepper__slider {
+        flex: 1;
+        min-width: 0;
+        height: 28px;
+        background: transparent;
+        appearance: none;
+        cursor: pointer;
+    }
+
+    .range-stepper__slider:focus-visible { outline: 2px solid var(--lana-accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+    .range-stepper__slider::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(to right, var(--lana-accent) var(--range-fill, 0%), var(--lana-surface-3) var(--range-fill, 0%));
+    }
+
+    .range-stepper__slider::-moz-range-track { height: 6px; border-radius: 999px; background: var(--lana-surface-3); }
+    .range-stepper__slider::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--lana-accent); }
+
+    .range-stepper__slider::-webkit-slider-thumb {
+        width: 24px;
+        height: 24px;
+        margin-top: -9px;
+        border: 2px solid var(--lana-accent);
+        border-radius: 999px;
+        background: var(--lana-surface-2);
+        appearance: none;
+    }
+
+    .range-stepper__slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--lana-accent);
+        border-radius: 999px;
+        background: var(--lana-surface-2);
+    }
+}

@@ -1,0 +1,21 @@
+@layer components {
+    /* StatusBannerLib: which setting applies. Colored edge (accent) for a
+       user choice. */
+    .status-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        padding: 10px 12px;
+        border: 1px solid var(--lana-border-main);
+        border-left: 4px solid var(--lana-border-main);
+        border-radius: var(--radius-lg);
+        background: var(--lana-surface-3);
+    }
+
+    .status-banner--chosen { border-left-color: var(--lana-accent); }
+    .status-banner__label { font-size: var(--text-body); font-weight: 700; }
+    .status-banner--chosen .status-banner__label { color: var(--lana-accent); }
+    .status-banner__text { font-size: var(--text-small); line-height: 1.4; color: var(--lana-subtitle-accent); }
+}

@@ -1,0 +1,17 @@
+@layer components {
+    /* InputLib */
+    /* Label and control. `input-wrapper`, `input-label`, `select-wrapper` and `select-label`
+       are set along with these classes, for applications that target them. */
+    .form-field {
+        @apply flex flex-col gap-2;
+    }
+
+    .form-field__label {
+        color: var(--lana-foreground);
+    }
+
+    .form-field__required {
+        color: var(--lana-accent-danger);
+        margin-left: 2px;
+    }
+}

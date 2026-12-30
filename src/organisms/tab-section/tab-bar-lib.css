@@ -1,0 +1,45 @@
+@layer components {
+    /* TabLayoutLib tab bar (TabBarLib): same colors as AnchorLayoutLib's side
+       nav. On small screens, it scrolls horizontally
+       (finger, trackpad, Shift + wheel) without a visible scrollbar. Nothing
+       overflows vertically: the active tab's underline is an inset
+       shadow, not a border shifted onto the bar's. */
+    .section-tabs {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin-bottom: 8px;
+        box-shadow: inset 0 -1px 0 var(--lana-border-main);
+        scrollbar-width: none;
+    }
+
+    .section-tabs::-webkit-scrollbar { display: none; }
+
+    .section-tabs__tab {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: var(--text-body);
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--lana-subtitle-accent);
+        transition: color .15s, box-shadow .15s;
+    }
+
+    .section-tabs__tab:hover { color: var(--lana-accent); }
+
+    .section-tabs__tab[aria-selected="true"] {
+        color: var(--lana-accent);
+        box-shadow: inset 0 -2px 0 var(--lana-accent);
+    }
+
+    .section-tabs__tab:focus-visible {
+        outline: 3px solid var(--lana-accent);
+        outline-offset: -3px;
+        border-radius: var(--radius-md);
+    }
+}

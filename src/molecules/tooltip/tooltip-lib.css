@@ -1,0 +1,34 @@
+@keyframes tooltip-lib-in { from { opacity: 0; } }
+
+@layer components {
+    /* TooltipLib — help bubble (rendered in body, fixed position)
+       left / top (set by the component) = anchor point at the trigger's
+       edge; translate shifts the bubble to the right side. */
+    .tooltip-lib {
+        position: fixed;
+        /* Width of the text, whatever the room right of the anchor: otherwise the
+           bubble of a trigger near the right edge stretches in height. */
+        width: max-content;
+        z-index: var(--lana-z-overlay); /* above the sidebar (z-50) */
+        max-width: min(280px, calc(100vw - 16px)); /* never wider than the screen (mobile) */
+        padding: 6px 10px;
+        border: 1px solid var(--lana-border-main);
+        border-radius: var(--radius-md);
+        background-color: var(--lana-surface-1);
+        box-shadow: 0 4px 12px rgb(0 0 0 / .1);
+        color: var(--lana-foreground);
+        font-size: var(--text-caption);
+        line-height: 1.4;
+        pointer-events: none;
+        animation: tooltip-lib-in .12s ease-out;
+    }
+
+    .tooltip-lib--top { translate: -50% -100%; }
+    .tooltip-lib--bottom { translate: -50% 0; }
+    .tooltip-lib--right { translate: 0 -50%; }
+    .tooltip-lib--left { translate: -100% -50%; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tooltip-lib { animation: none; }
+    }
+}

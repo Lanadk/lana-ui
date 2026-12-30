@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `LineChartLib`: `dashed` draws dashed lines, with `markers` too. `PieChartLib`: `innerRadius` and `outerRadius`. `StackedBarChartLib`: `colorByLabel` ([#14]).
 - `className` on every component: `BadgeLib`, `SummaryListCardLib`, `MatchNavigatorLib`, `TooltipLib` (its bubble), `NotificationLib`, `ChartLegendLib`, `ChartLoadingFrameLib`, `AnchorLayoutLib` and `TabLayoutLib` had none ([#18]).
 - High-contrast colors for the `accessible` theme, which an app had to write itself; `ThemeSwitcherLib`: `themes` chooses the themes offered ([#40]).
+- `--text-title` (18px) in the text scale, and `--lana-z-sticky`, `--lana-z-fixed`, `--lana-z-popover` and `--lana-z-overlay`, to place the library among the layers of an app ([#19]).
 
 ### Changed
 
@@ -24,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - A Tailwind class in `className` replaces the component's own class for the same property (`p-2` over `p-5`), in every component ([#18]).
 - `CodeViewerLib` downloads the grammar of its language only: 27 kB instead of 319 kB (compressed) for the component. The code shows at once, its colors follow ([#39]).
 - Only the components that need the browser carry `"use client"`: the others are rendered on the server without sending JavaScript, and accept an icon there. `cn`, `tabPanelProps`, `gridColsClass` and the default chart heights can be called in a Server Component ([#38]).
+- Texts and corners follow a scale: no text below 12px, corners from the `--radius-*` variables of Tailwind. Some elements change by one or two pixels ([#19]).
 
 ### Deprecated
 
@@ -182,6 +184,7 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#16]: https://github.com/Lanadk/lana-ui/issues/16
 [#17]: https://github.com/Lanadk/lana-ui/issues/17
 [#18]: https://github.com/Lanadk/lana-ui/issues/18
+[#19]: https://github.com/Lanadk/lana-ui/issues/19
 [#20]: https://github.com/Lanadk/lana-ui/issues/20
 [#21]: https://github.com/Lanadk/lana-ui/issues/21
 [#22]: https://github.com/Lanadk/lana-ui/issues/22

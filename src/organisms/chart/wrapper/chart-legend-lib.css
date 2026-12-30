@@ -1,0 +1,69 @@
+@layer components {
+    .chart-legend-lib {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        padding-top: 4px;
+    }
+
+    .chart-legend-lib__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .chart-legend-lib__swatch {
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+        margin-top: 4px;
+        border-radius: var(--radius-xs);
+    }
+
+    .chart-legend-lib__label {
+        font-size: var(--text-caption);
+        color: var(--lana-foreground);
+        /* Long labels (e.g. occupational categories): let them
+           wrap rather than truncate them — the point
+           of this legend is precisely to keep all the info readable. */
+        overflow-wrap: break-word;
+    }
+
+    /* Clickable legend: each item filters the displayed series */
+    .chart-legend-lib__item--toggle {
+        padding: 2px 6px;
+        margin: -2px -6px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-md);
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        transition: opacity 0.15s, border-color 0.15s;
+    }
+
+    .chart-legend-lib__item--toggle:hover,
+    .chart-legend-lib__item--toggle:focus-visible {
+        border-color: var(--lana-border-main);
+    }
+
+    .chart-legend-lib__item--toggle[aria-pressed="true"] {
+        border-color: var(--lana-border-main);
+        font-weight: 700;
+    }
+
+    .chart-legend-lib__item--off {
+        opacity: 0.4;
+    }
+
+    .chart-legend-lib__reset {
+        font-size: var(--text-caption);
+        font-weight: 600;
+        color: var(--lana-subtitle-accent);
+        background: transparent;
+        border: none;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+}
