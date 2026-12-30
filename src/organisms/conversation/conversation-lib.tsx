@@ -7,6 +7,7 @@ import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
 import { splitMatches } from "@/_core/utils/split-matches";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export interface ConversationMessage {
     id: string;
@@ -88,7 +89,7 @@ function Bubble({ message, first, last, linkAs: Anchor, highlight }: BubbleProps
                             ? <Anchor href={message.href} className="message-lib__link">{message.author}</Anchor>
                             : message.author}
                         {message.tag && (
-                            <span className="person-lib__tag" style={{ "--person-tag-color": message.tagColor } as React.CSSProperties}>
+                            <span className="person-lib__tag" style={{ "--person-tag-color": safeColor(message.tagColor) } as React.CSSProperties}>
                                 {message.tag}
                             </span>
                         )}

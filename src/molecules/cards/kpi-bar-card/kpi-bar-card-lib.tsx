@@ -1,4 +1,5 @@
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type KpiBarCardItem = {
     label: string;
@@ -61,7 +62,7 @@ export const KpiBarCardLib: React.FC<KpiBarCardLibProps> = ({
                                     className="h-full rounded-full"
                                     style={{
                                         width: `${percentage}%`,
-                                        backgroundColor: item.color ?? "var(--lana-accent)",
+                                        backgroundColor: safeColor(item.color) ?? "var(--lana-accent)",
                                     }}
                                 />
                             </div>

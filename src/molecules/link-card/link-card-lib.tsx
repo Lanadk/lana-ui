@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export interface LinkCardLibProps {
     href: string;
@@ -23,8 +24,9 @@ export interface LinkCardLibProps {
 
 /** A fully clickable card. */
 export function LinkCardLib({
-    href, title, subtitle, media, description, footer, action, linkAs: Anchor = "a", color, className,
+    href, title, subtitle, media, description, footer, action, linkAs: Anchor = "a", color: requestedColor, className,
 }: Readonly<LinkCardLibProps>) {
+    const color = safeColor(requestedColor);
     return (
         <Anchor
             href={href}

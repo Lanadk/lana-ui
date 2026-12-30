@@ -16,6 +16,7 @@ import {
 import {defaultChartColors} from "@/organisms/chart/theme/chart-default-theme";
 import { useChartValueFormatter } from "@/organisms/chart/theme/chart-number-format";
 import type {ChartColorByLabel} from "@/organisms/chart/theme/chart-colors";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type LineChartDatum = {
     label: string;
@@ -66,7 +67,7 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
                                                               height = 320,
                                                               emptyLabel,
                                                               className,
-                                                              color,
+                                                              color: requestedColor,
                                                               colorByLabel,
                                                               series,
                                                               dashed = false,
@@ -74,6 +75,7 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
                                                           }) => {
     const labels = useLanaLabels().common;
     const formatValue = useChartValueFormatter();
+    const color = safeColor(requestedColor);
     const empty = data.length === 0;
     const axisLabels = new Set(data.map((d) => d.label));
     const visibleMarkers = markers.filter((m) => axisLabels.has(m.at));
@@ -81,7 +83,7 @@ export const LineChartLib: React.FC<LineChartLibProps> = ({
 
     const resolvedSeries = isMultiSeries
         ? series.map((item) => {
-            const seriesColor = item.color ?? colorByLabel?.(item.label);
+            const seriesColor = safeColor(item.color) ?? safeColor(colorByLabel?.(item.label));
             return {
                 dataKey: item.dataKey,
                 label: item.label,
