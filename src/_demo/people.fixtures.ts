@@ -3,7 +3,7 @@ import type {
     FilterField,
     SortOption,
 } from "@/_core/filtering/filter-bar.types";
-import { applyFilterBarQueryClient } from "@/molecules/filter-bar/filter-bar-lib.client-query";
+import { applyFilterBarQueryClient } from "@/organisms/filter-bar/filter-bar-lib.client-query";
 
 /** Fictional people for the library demos: no real data, no network call. */
 export type DemoPerson = {

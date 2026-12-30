@@ -1,10 +1,10 @@
 import React from "react";
 import { Activity, BarChart3, Users } from "lucide-react";
 import {WireBox, WireLabel} from "@/template/debug/wireframe/wire-frame.utils";
-import { AnchorMenuLib } from "@/template/sections/anchor-section/anchor-menu-lib";
-import { AnchorNavLib } from "@/template/sections/anchor-section/anchor-nav-lib";
-import { AnchorSectionProvider } from "@/template/sections/anchor-section/anchor-section-provider";
-import { AnchorSection } from "@/template/sections/anchor-section/anchor.types";
+import { AnchorMenuLib } from "@/organisms/anchor-section/anchor-menu-lib";
+import { AnchorNavLib } from "@/organisms/anchor-section/anchor-nav-lib";
+import { AnchorSectionProvider } from "@/organisms/anchor-section/anchor-section-provider";
+import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
 
 const DEMO_NAV_SECTIONS: AnchorSection[] = [
     { id: "demo-audience", label: "Audience", icon: Users },

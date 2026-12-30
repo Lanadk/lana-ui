@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react'
-import { PageHeaderLib } from "@/template/headers/page-header/page-header-lib";
+import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import { getInputSections } from "@/molecules/input/input-lib.constants";
 import {PageContentLib} from "@/template/page-content/page-content-lib";
 import {

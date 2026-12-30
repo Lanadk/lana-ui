@@ -2,17 +2,9 @@
 
 import React from 'react';
 import { cn } from "@/_core/utils/cn";
+import type { AvatarImageProps } from "@/_core/i18n/avatar-image.types";
 import { useLanaImage } from "@/_core/i18n/lana-ui-provider";
 import { getInitials } from '@/_core/utils/format';
-
-export type AvatarImageProps = {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    className: string;
-    onError: () => void;
-};
 
 export interface AvatarLibProps {
     className?: string;

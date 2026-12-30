@@ -1,6 +1,6 @@
 "use client"
 
-import { PageHeaderLib } from "@/template/headers/page-header/page-header-lib";
+import { PageHeaderLib } from "@/organisms/page-header/page-header-lib";
 import { getFilterGroupSections } from "@/molecules/filter-group/filter-group-lib.constants";
 import { PageContentLib } from "@/template/page-content/page-content-lib";
 import {

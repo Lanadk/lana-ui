@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src");
 const PRIVATE = /(\.test\.|\.stories\.|constants|\.mock\.|\.fixtures\.|(^|\/)demo\.tsx$|\.d\.ts$)/;
 const PRIVATE_DIRS = new Set(["_demo"]);
-const CHARTS = "molecules/chart/";
+const CHARTS = "organisms/chart/";
 
 const main = [];
 const charts = [];

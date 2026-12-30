@@ -1,6 +1,6 @@
 # lana-ui
 
-React 19 component library for Tailwind CSS v4: atoms, molecules and page templates, light/dark theme through CSS variables, translatable labels, optional MUI X charts.
+React 19 component library for Tailwind CSS v4: atoms, molecules, organisms and page templates, light/dark theme through CSS variables, translatable labels, optional MUI X charts.
 
 Component catalogue: https://lanadk.github.io/lana-ui/
 
@@ -112,10 +112,22 @@ npm install
 npm run site             # local catalogue (site/), http://localhost:5173
 npm test                 # jest
 npm run typecheck
+npm run check:levels     # no component imports a higher level
 npm run build            # dist/ (ESM + .d.ts) and a check that lana-ui does not import MUI
 ```
 
-The entry points `src/index.ts` and `src/charts.ts` are generated (`npm run barrels`): every module of `src/` except demos, tests and constants is exported; those of `molecules/chart/` go to `lana-ui/charts`.
+Components are sorted by level, one folder each in `src/`:
+
+| Level | Folder | What goes there | Examples |
+|---|---|---|---|
+| Atom | `atoms/` | a single element | `ButtonLib`, `CheckboxLib`, `SpinnerLib` |
+| Molecule | `molecules/` | a small assembly with one purpose, even if it holds some state | `InputLib`, `AccordionLib`, `TooltipLib` |
+| Organism | `organisms/` | a self-contained block with its own data or several areas | `FilterBarLib`, charts, `PageHeaderLib` |
+| Template | `template/` | the layout of a page, without content | `BaseLayout`, `AnchorLayout` |
+
+A component only imports from its own level or a lower one, `_core/` being the lowest. When in doubt between two levels, choose the lower one.
+
+The entry points `src/index.ts` and `src/charts.ts` are generated (`npm run barrels`): every module of `src/` except demos, tests and constants is exported; those of `organisms/chart/` go to `lana-ui/charts`.
 
 Each component has its `demo.tsx`, opened by the catalogue (`?page=<folder>`). A new component is also added to the grid (`site/catalogue/catalog-page.tsx`) and to its previews (`component-previews.tsx`).
 

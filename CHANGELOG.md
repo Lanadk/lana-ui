@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `FormFieldLib`, a label tied to any control, and the bare `InputControlLib` and `SelectControlLib`. `InputLib` and `SelectLib` are built with them and keep their props.
+
+### Changed
+
+- Components are sorted into atoms, molecules, organisms and templates ([#11]), and CI checks that none imports a higher level ([#12]). Imports from `lana-ui` and `lana-ui/charts` do not change; the catalogue has an Organisms tab and new page addresses.
+- The required mark of `InputLib` and `SelectLib` has the `form-field__required` class instead of `input-required` and `select-required`.
+
 ### Fixed
 
 - `FilterBarLib`: compare numeric fields as numbers, preserve the types of default query values, and label inclusive number and date bounds accurately in English and French ([#24]).
@@ -95,6 +104,8 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#5]: https://github.com/Lanadk/lana-ui/issues/5
 [#8]: https://github.com/Lanadk/lana-ui/issues/8
 [#10]: https://github.com/Lanadk/lana-ui/issues/10
+[#11]: https://github.com/Lanadk/lana-ui/issues/11
+[#12]: https://github.com/Lanadk/lana-ui/issues/12
 [#17]: https://github.com/Lanadk/lana-ui/issues/17
 [#23]: https://github.com/Lanadk/lana-ui/issues/23
 [#24]: https://github.com/Lanadk/lana-ui/issues/24

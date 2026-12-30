@@ -1,10 +1,10 @@
 import React from "react";
 import { Activity, BarChart3, Users } from "lucide-react";
 import { WireBox, WireLabel } from "@/template/debug/wireframe/wire-frame.utils";
-import { AnchorSection } from "@/template/sections/anchor-section/anchor.types";
-import { TabSectionProvider } from "@/template/sections/tab-section/tab-section-provider";
-import { TabBarLib } from "@/template/sections/tab-section/tab-bar-lib";
-import { TabPanelLib } from "@/template/sections/tab-section/tab-panel-lib";
+import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
+import { TabSectionProvider } from "@/organisms/tab-section/tab-section-provider";
+import { TabBarLib } from "@/organisms/tab-section/tab-bar-lib";
+import { TabPanelLib } from "@/organisms/tab-section/tab-panel-lib";
 
 const DEMO_SECTIONS: AnchorSection[] = [
     { id: "demo-tab-audience", label: "Audience", icon: Users },

@@ -1,0 +1,32 @@
+import {PageHeaderLib} from "@/organisms/page-header/page-header-lib";
+import {PageContentLib} from "@/template/page-content/page-content-lib";
+import {
+    ComponentSectionCodeBlockLib
+} from "@/template/sections/code-block-section/component-section-code-block-lib";
+import {getChartSection} from "@/organisms/chart/chart.constants";
+
+export default function FilterBarPage() {
+
+    const sections = getChartSection();
+
+    return (
+        <div>
+            <PageHeaderLib
+                title= "Chart"
+                subtitle="All data visualization components"
+            />
+
+            <PageContentLib>
+                {sections.map((section, index) => (
+                    <ComponentSectionCodeBlockLib
+                        key={index}
+                        title={section.title}
+                        code={section.code}
+                    >
+                        {section.component}
+                    </ComponentSectionCodeBlockLib>
+                ))}
+            </PageContentLib>
+        </div>
+    )
+}

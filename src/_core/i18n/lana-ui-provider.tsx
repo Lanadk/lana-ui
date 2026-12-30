@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useMemo } from "react";
 import { DEFAULT_LOCALE } from "@/_core/utils/format";
-import type { AvatarImageProps } from "@/atoms/badge-avatar/avatar-picture-lib";
+import type { AvatarImageProps } from "@/_core/i18n/avatar-image.types";
 import { LANA_LABELS_EN, type LanaLabels } from "@/_core/i18n/lana-labels";
 
 /** Partial override: each label group is merged into the one of the base set. */
