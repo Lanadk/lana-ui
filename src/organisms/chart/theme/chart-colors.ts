@@ -1,3 +1,5 @@
+import { safeColor } from "@/_core/utils/safe-color";
+
 /**
  * Color specific to a label (category, series, axis): the consumer
  * provides its own color table. `undefined` = default palette.
@@ -15,6 +17,6 @@ export function withLabelColors<T extends { label: string; color?: string }>(
 ): Array<T & { color: string }> {
     return items.map((item, i) => ({
         ...item,
-        color: item.color ?? colorByLabel?.(item.label) ?? palette[i % palette.length] ?? "",
+        color: safeColor(item.color) ?? safeColor(colorByLabel?.(item.label)) ?? palette[i % palette.length] ?? "",
     }));
 }

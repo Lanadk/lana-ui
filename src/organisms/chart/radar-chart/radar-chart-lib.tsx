@@ -13,6 +13,7 @@ import {
     initialRadarSelection,
     toggleRadarSelection,
 } from "@/organisms/chart/radar-chart/radar-chart-lib.helpers";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type RadarSeriesLib = {
     id: string;
@@ -162,7 +163,7 @@ export const RadarChartLib: React.FC<RadarChartLibProps> = ({
     const axisColors = useMemo(() => {
         if (!coloredAxes) return null;
         const byLabel = new Map(colored.map((s) => [s.label, s.color]));
-        return axes.map((axisName) => byLabel.get(axisName) ?? colorByLabel?.(axisName));
+        return axes.map((axisName) => byLabel.get(axisName) ?? safeColor(colorByLabel?.(axisName)));
     }, [coloredAxes, colored, axes, colorByLabel]);
 
     const displayed = selectable ? colored.filter((s) => effectiveSelected.includes(s.id)) : colored;

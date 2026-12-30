@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/_core/utils/cn";
+import { safeColor } from "@/_core/utils/safe-color";
 
 export type BentoGridLibProps = {
     children: React.ReactNode;
@@ -83,12 +84,14 @@ export function BentoTileLib({
     rowSpan = 1,
     href,
     variant = "glass",
-    color,
-    ink,
+    color: requestedColor,
+    ink: requestedInk,
     loading = false,
     className,
     style,
 }: BentoTileLibProps) {
+    const color = safeColor(requestedColor);
+    const ink = safeColor(requestedInk);
     const classes = `bento-tile bento-tile--${variant} bento-tile--c${colSpan} bento-tile--r${rowSpan}${color ? " bento-tile--tinted" : ""}${loading ? " is-loading" : ""} ${className}`;
     const styles = color
         ? ({ ...style, "--bento-tile-color": color, ...(ink ? { "--bento-tile-ink": ink } : {}) } as React.CSSProperties)
