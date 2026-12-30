@@ -65,7 +65,7 @@ export { StepListLib, type StepListLibProps } from "./molecules/step-list/step-l
 export { StepperLib, type StepperLibProps } from "./molecules/stepper/stepper-lib";
 export { tabPanelProps, TabsLib, type TabLibItem, type TabsLibVariant } from "./molecules/tabs/tabs-lib";
 export { TargetTotalLib, type TargetTotalLibProps } from "./molecules/target-total/target-total-lib";
-export { ThemeSwitcherLib, type ThemeSwitcherLibProps } from "./molecules/theme-switcher/theme-switcher-lib";
+export { ThemeSwitcherLib, type ThemeSwitcherTheme, type ThemeSwitcherLibProps } from "./molecules/theme-switcher/theme-switcher-lib";
 export { ThresholdBarsLib, type ThresholdBar, type ThresholdBarsLibProps } from "./molecules/threshold-bars/threshold-bars-lib";
 export { TileGridLib, type TileGridItem, type TileGridLibProps } from "./molecules/tile-grid/tile-grid-lib";
 export { TooltipLib, type TooltipPlacement, type TooltipLibProps } from "./molecules/tooltip/tooltip-lib";

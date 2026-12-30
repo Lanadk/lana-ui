@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `TableLib`: `ariaLabel` names the table ([#34]).
 - `LineChartLib`: `dashed` draws dashed lines, with `markers` too. `PieChartLib`: `innerRadius` and `outerRadius`. `StackedBarChartLib`: `colorByLabel` ([#14]).
 - `className` on every component: `BadgeLib`, `SummaryListCardLib`, `MatchNavigatorLib`, `TooltipLib` (its bubble), `NotificationLib`, `ChartLegendLib`, `ChartLoadingFrameLib`, `AnchorLayoutLib` and `TabLayoutLib` had none ([#18]).
+- High-contrast colors for the `accessible` theme, which an app had to write itself; `ThemeSwitcherLib`: `themes` chooses the themes offered ([#40]).
 
 ### Changed
 
@@ -40,6 +41,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Accessibility ([#34]): `SpinnerLib` says that something is loading; `FilterGroupLib` ties its label to its controls; `AnchorNavLib` marks the current link and lets Ctrl or Cmd + click open a tab; `TableLib` scrolls with the keyboard when it is wider than the screen, and ties its cells to their headers; the colors of `ScatterChartLib` are chosen with buttons, no longer with tabs without a panel; periods of `TimelineLib`, badges of `OrgChartLib` and areas of `CodeViewerLib` are always read; `AnchorNavLib` and `CodeViewerLib` no longer scroll smoothly when animations are refused.
 - `cn` keeps the library's text sizes next to a color: `text-main` removed `text-caption` ([#18]).
+- `ThemeSwitcherLib`: the rule that stops transitions while the theme changes ships with the styles. Without a copy in the app, each element faded at its own speed ([#40]).
 
 ## [1.0.0] - 2026-12-30
 
@@ -190,4 +192,5 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#29]: https://github.com/Lanadk/lana-ui/issues/29
 [#33]: https://github.com/Lanadk/lana-ui/issues/33
 [#34]: https://github.com/Lanadk/lana-ui/issues/34
+[#40]: https://github.com/Lanadk/lana-ui/issues/40
 [#47]: https://github.com/Lanadk/lana-ui/issues/47
