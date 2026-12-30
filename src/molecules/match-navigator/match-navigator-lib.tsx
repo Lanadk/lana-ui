@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 export interface MatchNavigatorLibProps {
@@ -60,12 +61,12 @@ export function MatchNavigatorLib({ targetRef, query }: Readonly<MatchNavigatorL
             <span className="match-navigator-lib__count" aria-live="polite">
                 {index < 0 ? labels.total(total) : labels.position(index + 1, total)}
             </span>
-            <button type="button" className="match-navigator-lib__button" aria-label={labels.previous} disabled={total === 0} onClick={() => go(-1)}>
+            <BareButtonLib className="match-navigator-lib__button" aria-label={labels.previous} disabled={total === 0} onClick={() => go(-1)}>
                 <ChevronUp aria-hidden="true" size={20} />
-            </button>
-            <button type="button" className="match-navigator-lib__button" aria-label={labels.next} disabled={total === 0} onClick={() => go(1)}>
+            </BareButtonLib>
+            <BareButtonLib className="match-navigator-lib__button" aria-label={labels.next} disabled={total === 0} onClick={() => go(1)}>
                 <ChevronDown aria-hidden="true" size={20} />
-            </button>
+            </BareButtonLib>
         </div>
     );
 }

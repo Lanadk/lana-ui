@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { cn } from "@/_core/utils/cn";
 
@@ -19,9 +20,9 @@ export function MobileDisclosureLib({ children, showLabel, hideLabel, className 
     const labels = useLanaLabels().mobileDisclosure;
     return (
         <div className={cn("flex flex-col", className)}>
-            <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="self-start text-xs font-medium text-accent lg:hidden">
+            <BareButtonLib aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="self-start text-xs font-medium text-accent lg:hidden">
                 {open ? (hideLabel ?? labels.hide) : (showLabel ?? labels.show)}
-            </button>
+            </BareButtonLib>
             <div id={id} className={cn(!open && "hidden lg:block")}>{children}</div>
         </div>
     );

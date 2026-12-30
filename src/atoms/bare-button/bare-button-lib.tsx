@@ -1,6 +1,6 @@
 import React from "react";
 
-export type BareButtonLibProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type"> & {
+export type BareButtonLibProps = Omit<React.ComponentPropsWithRef<"button">, "type"> & {
     /** Clickable content (badge, image…), rendered as is. */
     children: React.ReactNode;
 };

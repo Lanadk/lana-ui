@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
+import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { ButtonLib } from "@/atoms/button/button-lib";
 import { MEDIA_QUERIES } from "@/_core/hooks/use-breakpoint";
 import { useMediaQuery } from "@/_core/hooks/use-media-query";
@@ -87,17 +88,16 @@ export function FilterPanelLib({
 
     return (
         <>
-            <button
+            <ButtonLib
                 ref={triggerRef}
-                type="button"
-                className="filter-panel-lib__trigger btn-lib btn-lib--secondary btn-lib--medium gap-2"
+                text={labels.filterPanel.trigger(activeCount)}
+                icon={SlidersHorizontal}
+                variant="secondary"
+                className="filter-panel-lib__trigger"
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpen(true)}
-            >
-                <SlidersHorizontal size={18} aria-hidden="true"/>
-                <span>{labels.filterPanel.trigger(activeCount)}</span>
-            </button>
+            />
 
             <div className={`filter-panel-lib${open ? " filter-panel-lib--open" : ""} ${className}`}>
                 <div className="filter-panel-lib__backdrop" aria-hidden="true" onClick={close}/>
@@ -112,9 +112,9 @@ export function FilterPanelLib({
                 >
                     <div className="filter-panel-lib__head">
                         <h2 id={titleId} className="filter-panel-lib__title">{title ?? labels.filterBar.filtersTitle}</h2>
-                        <button type="button" className="filter-panel-lib__close" aria-label={labels.common.close} onClick={close}>
+                        <BareButtonLib className="filter-panel-lib__close" aria-label={labels.common.close} onClick={close}>
                             <X size={20} aria-hidden="true"/>
-                        </button>
+                        </BareButtonLib>
                     </div>
 
                     <div className="filter-panel-lib__body">{children}</div>
