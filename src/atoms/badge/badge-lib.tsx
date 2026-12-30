@@ -6,6 +6,7 @@ export type BaseProps = {
 };
 
 export type VariantProps = BaseProps & {
+    /** Badge colors (default: primary). */
     variant?: 'primary' | 'secondary' | 'tertiary';
     className?: never;
     style?: never;
@@ -21,7 +22,7 @@ export type BadgeLibProps = VariantProps | CustomProps;
 
 export const BadgeLib: React.FC<BadgeLibProps> = ({
                                                       text,
-                                                      variant = '',
+                                                      variant = 'primary',
                                                       style,
                                                   }) => {
     // Custom badge: colors passed through `style`, no variant class.

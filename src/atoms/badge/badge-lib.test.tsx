@@ -17,4 +17,10 @@ describe("BadgeLib", () => {
         expect(badge).toHaveAttribute("class", "badge-lib");
         expect(badge).toHaveStyle({ backgroundColor: "rgb(22, 163, 74)" });
     });
+
+    it("is a primary badge without a variant", () => {
+        render(<BadgeLib text="Done" />);
+
+        expect(screen.getByText("Done")).toHaveAttribute("class", "badge-lib badge-lib--primary");
+    });
 });
