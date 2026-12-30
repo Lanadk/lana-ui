@@ -41,6 +41,3 @@ export function TabLayoutLib({ sections, tabsLabel, children, ...header }: TabLa
         </TabSectionProvider>
     );
 }
-
-/** @deprecated Renamed `TabLayoutLib`. */
-export const TabLayout = TabLayoutLib;

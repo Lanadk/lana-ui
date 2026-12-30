@@ -2,9 +2,13 @@
 
 All notable changes to `lana-ui` are listed here.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor version may contain breaking changes: they are marked **Breaking**.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/). Breaking changes are marked **Breaking**: since 1.0.0, only a major version contains any; before, a minor version could.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-30
+
+First stable version. To upgrade from 0.5.0, rename the components listed under Removed, and check the two type changes marked **Breaking**.
 
 ### Added
 
@@ -13,21 +17,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
-- Components are sorted into atoms, molecules, organisms and templates ([#11]), and CI checks that none imports a higher level ([#12]). Imports from `lana-ui` and `lana-ui/charts` do not change; the catalogue has an Organisms tab and new page addresses.
+- Components are sorted into atoms, molecules, organisms and templates ([#11]), and CI checks that none imports a higher level ([#12]). Imports from `lana-ui` and `lana-ui/charts` do not change.
+- The [catalogue](https://lanadk.github.io/lana-ui/) is redone: a presentation page, components sorted by use, every example explained and the props of each component.
 - The required mark of `InputLib` and `SelectLib` has the `form-field__required` class instead of `input-required` and `select-required`.
 - `TableExportActionsLib`: the buttons are disabled while `exporting`, and keep their format in their text ([#32](https://github.com/Lanadk/lana-ui/issues/32)).
 - `AnchorLayoutLib` gains `fixedBar` and `collapsibleSubtitle`, and hides its navigation without sections. `TabLayoutLib` gains `collapsibleSubtitle`. Their default header is more compact on phones ([#16]).
 - `BadgeLib`: a badge without `variant` nor `style` is `primary`; it had no colors ([#7](https://github.com/Lanadk/lana-ui/issues/7)).
-- **Breaking** (types): `AnchorLayoutLib`, `AnchorLayoutFixHeader` and `TabLayoutLib` require `title` when there is no `header` ([#16]).
+- **Breaking** (types): `AnchorLayoutLib` and `TabLayoutLib` require `title` when there is no `header` ([#16]).
 - **Breaking** (types): an object that implements the whole `LanaLabels` interface must provide `rangeStepper`. Nothing to do with `LANA_LABELS_EN`, `LANA_LABELS_FR` or the `labels` prop ([#9]).
-
-### Deprecated
-
-- Every visual component now ends in `Lib` ([#21]). The old names still work in this version and will be removed in the next one: `BaseLayout`, `AnchorLayout`, `TabLayout`, `AnchorSpacer`, `TableExportActions`, `PageHeaderCollapsibleSubtitle` and `ChartLoadingFrame` become `BaseLayoutLib`, `AnchorLayoutLib`, `TabLayoutLib`, `AnchorSpacerLib`, `TableExportActionsLib`, `PageHeaderCollapsibleSubtitleLib` and `ChartLoadingFrameLib`.
-- `AnchorLayoutFixHeader`: use `AnchorLayoutLib`, which has the same props ([#16]).
 
 ### Removed
 
+- **Breaking**: every visual component now ends in `Lib` ([#21]). `BaseLayout`, `AnchorLayout`, `TabLayout`, `AnchorSpacer`, `TableExportActions`, `PageHeaderCollapsibleSubtitle` and `ChartLoadingFrame` become `BaseLayoutLib`, `AnchorLayoutLib`, `TabLayoutLib`, `AnchorSpacerLib`, `TableExportActionsLib`, `PageHeaderCollapsibleSubtitleLib` and `ChartLoadingFrameLib`, with the same props.
+- **Breaking**: `AnchorLayoutFixHeader`. Use `AnchorLayoutLib`, which has the same props ([#16]).
 - `lana-ui/styles.css`: the `lib-catalog-*` and `nav-link` classes, which only served the former catalogue site.
 
 ### Fixed
@@ -121,7 +123,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 First version of this library: React 19 and Tailwind CSS v4 components, optional MUI X charts in `lana-ui/charts`, and the `npx lana-ui init` command. Earlier versions on npm (0.0.x and 0.1.x) are not covered here.
 
-[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Lanadk/lana-ui/compare/v0.5.0...v1.0.0
 [0.5.0]: https://github.com/Lanadk/lana-ui/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Lanadk/lana-ui/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Lanadk/lana-ui/compare/v0.3.0...v0.3.1

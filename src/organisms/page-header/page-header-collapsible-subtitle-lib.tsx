@@ -39,6 +39,3 @@ export function PageHeaderCollapsibleSubtitleLib({ children, more }: Props) {
         </>
     );
 }
-
-/** @deprecated Renamed `PageHeaderCollapsibleSubtitleLib`. */
-export const PageHeaderCollapsibleSubtitle = PageHeaderCollapsibleSubtitleLib;

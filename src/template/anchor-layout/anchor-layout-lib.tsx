@@ -64,6 +64,3 @@ export function AnchorLayoutLib({ sections, navLabel, mobileMenu = false, fixedB
         </AnchorSectionProvider>
     );
 }
-
-/** @deprecated Renamed `AnchorLayoutLib`. */
-export const AnchorLayout = AnchorLayoutLib;

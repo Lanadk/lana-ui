@@ -35,6 +35,3 @@ export function AnchorSpacerLib({ sections }: { sections: AnchorSection[] }) {
 
     return <div ref={spacer} aria-hidden="true" style={{ height }} />;
 }
-
-/** @deprecated Renamed `AnchorSpacerLib`. */
-export const AnchorSpacer = AnchorSpacerLib;
