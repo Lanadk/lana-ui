@@ -2,6 +2,7 @@ import React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
+import { ButtonLib } from "@/atoms/button/button-lib";
 import { tooltipAnchor, tooltipShift, TooltipLib } from "@/molecules/tooltip/tooltip-lib";
 
 const renderTip = (props: Partial<React.ComponentProps<typeof TooltipLib>> = {}) => {
@@ -138,5 +139,21 @@ describe("TooltipLib", () => {
 
         rerender(<TooltipLib content="Messages" delay={0}><a href="#">x</a></TooltipLib>);
         expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    });
+
+    it("works around a ButtonLib, on hover and on keyboard focus", async () => {
+        const user = userEvent.setup();
+        render(<TooltipLib content="Help" delay={0}><ButtonLib text="Save" /></TooltipLib>);
+        const button = screen.getByRole("button", { name: "Save" });
+
+        fireEvent.mouseEnter(button);
+        expect(screen.getByRole("tooltip")).toHaveTextContent("Help");
+        expect(button).toHaveAccessibleDescription("Help");
+        fireEvent.mouseLeave(button);
+        expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+
+        await user.tab();
+        expect(button).toHaveFocus();
+        expect(screen.getByRole("tooltip")).toBeInTheDocument();
     });
 });

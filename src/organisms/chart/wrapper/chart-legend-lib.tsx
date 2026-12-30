@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 export type ChartLegendItem = {
@@ -67,9 +68,9 @@ export const ChartLegendLib: React.FC<ChartLegendLibProps> = ({ items, selected 
                 );
             })}
             {filtering && onReset && (
-                <button type="button" className="chart-legend-lib__reset" onClick={onReset}>
+                <BareButtonLib className="chart-legend-lib__reset" onClick={onReset}>
                     {labels.showAll}
-                </button>
+                </BareButtonLib>
             )}
         </div>
     );

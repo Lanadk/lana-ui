@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
 import { cn } from "@/_core/utils/cn";
+import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { BadgeLib } from "@/atoms/badge/badge-lib";
 
 export type ExpandableCardStat = {
@@ -130,7 +131,7 @@ export const ExpandableCardLib: React.FC<ExpandableCardLibProps> = ({
             {expanded && failed && (
                 <p className="expandable-card-lib__state">
                     {labels.expandableCard.loadError}{" "}
-                    <button type="button" className="expandable-card-lib__retry" onClick={load}>{labels.errorState.retry}</button>
+                    <BareButtonLib className="expandable-card-lib__retry" onClick={load}>{labels.errorState.retry}</BareButtonLib>
                 </p>
             )}
 
@@ -189,9 +190,9 @@ function Summary({ item }: { item: ExpandableCardItem }) {
                 {item.summary}
             </p>
             {long && (
-                <button type="button" className="expandable-card-lib__more" aria-expanded={open} onClick={() => setOpen(!open)}>
+                <BareButtonLib className="expandable-card-lib__more" aria-expanded={open} onClick={() => setOpen(!open)}>
                     {open ? labels.readLess : labels.readMore}
-                </button>
+                </BareButtonLib>
             )}
         </>
     );
@@ -226,9 +227,9 @@ function ItemList({ items: all }: { items: ExpandableCardItem[] }) {
             ))}
         </ul>
         {remaining > 0 && (
-            <button type="button" className="expandable-card-lib__more" onClick={() => setVisible(visible + BATCH_SIZE)}>
+            <BareButtonLib className="expandable-card-lib__more" onClick={() => setVisible(visible + BATCH_SIZE)}>
                 {labels.showMore(remaining)}
-            </button>
+            </BareButtonLib>
         )}
         </>
     );

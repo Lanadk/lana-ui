@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import { useExceedsLines } from "@/_core/hooks/use-exceeds-lines";
 
@@ -26,15 +27,14 @@ export function PageHeaderCollapsibleSubtitleLib({ children, more }: Props) {
                 {expanded && more && <div className="mt-3 sm:hidden">{more}</div>}
             </div>
             {(exceeds || more) && (
-                <button
-                    type="button"
+                <BareButtonLib
                     className="page-header-lib__more sm:hidden"
                     aria-expanded={expanded}
                     aria-controls={id}
                     onClick={() => setExpanded((value) => !value)}
                 >
                     {expanded ? labels.readLess : labels.readMore}
-                </button>
+                </BareButtonLib>
             )}
         </>
     );

@@ -18,4 +18,10 @@ describe("BareButtonLib", () => {
         expect(onFocus).toHaveBeenCalledTimes(1);
         expect(button).toHaveClass("bare-button-lib", "extra");
     });
+
+    it("gives access to the button through ref", () => {
+        const ref = React.createRef<HTMLButtonElement>();
+        render(<BareButtonLib ref={ref}>x</BareButtonLib>);
+        expect(ref.current).toBe(screen.getByRole("button"));
+    });
 });

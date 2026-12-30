@@ -33,6 +33,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `applyFilterBarQueryClient`: number filters accept thousands spaces, and an incomplete or invalid number is ignored instead of matching no row. A date without a time covers the whole day of a row that has one, as written in the row ([#47]).
 - `useNotifications`: `notify` returns the id of the notification already shown when the message is repeated, so that `dismiss` closes it ([#31](https://github.com/Lanadk/lana-ui/issues/31)).
 - `FilterBarLib`: no more endless rendering when `sortOptions` is missing or written inline. `onQueryChange` and `onDraftChange` are only called when the content changes ([#22]).
+- `BareButtonLib`: `ref` is accepted by the types. The buttons of `FilterPanelLib`, `MatchNavigatorLib`, `StepperLib`, `MobileDisclosureLib`, the chart legend and the “Read more” links are built with the library buttons, and all show the keyboard focus ring ([#17]).
 - `FilterBarLib`: Reset goes back to `defaultQuery`, or to an empty bar without one, and applies it at once in manual mode ([#6]).
 - `FilterBarLib`: Apply and Reset are also shown when there are only sort options ([#25]).
 - `TimelineLib` and `ExpandableCardLib`: no more duplicate keys for events of the same date or a group that comes back. `OrgChartLib` and `PageStateLib`: unique ids with several of them on a page; the fixed `page-state-title` id is gone ([#30](https://github.com/Lanadk/lana-ui/issues/30)).
