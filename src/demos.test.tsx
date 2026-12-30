@@ -35,9 +35,9 @@ it("finds the demos", () => expect(demos.length).toBeGreaterThan(60));
 
 it.each(demos)("%s: no accessibility violation, no React error", async (file) => {
     const { default: Demo } = await import(path.join(__dirname, file)) as { default: React.ComponentType };
-    const { container } = render(<ThemeProvider attribute="class"><Demo /></ThemeProvider>);
-    await act(async () => {});
-    const { violations } = await axe.run(container, {
+    const { container, unmount } = render(<ThemeProvider attribute="class"><Demo /></ThemeProvider>);
+    // Inside `act`: a component may update while axe reads the page.
+    const { violations } = await act(() => axe.run(container, {
         rules: {
             // jsdom has no layout: colors cannot be measured.
             "color-contrast": { enabled: false },
@@ -45,6 +45,7 @@ it.each(demos)("%s: no accessibility violation, no React error", async (file) =>
             region: { enabled: false },
             "landmark-unique": { enabled: false },
         },
-    });
+    }));
+    unmount();
     expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.html.slice(0, 160)).join(" | ")}`)).toEqual([]);
 });
