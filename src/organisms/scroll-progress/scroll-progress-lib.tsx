@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 export type ScrollProgressSection = {
@@ -100,8 +101,7 @@ export function ScrollProgressLib({ sections, ariaLabel, fixed = true, className
         const element = document.getElementById(id);
         if (!element) return;
         e.preventDefault();
-        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        element.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        element.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     };
 
     const lastIndex = Math.max(sections.length - 1, 1);

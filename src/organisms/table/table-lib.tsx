@@ -3,6 +3,7 @@
 import React from "react";
 import { SpanLib } from "@/atoms/span/span-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { useOverflowsX } from "@/_core/hooks/use-overflows-x";
 import { cn } from "@/_core/utils/cn";
 
 export type ColumnDef<T> = {
@@ -30,6 +31,8 @@ type TableLibProps<T> = {
      * `scroll` keeps the table and scrolls it horizontally.
      */
     mobileLayout?: "cards" | "scroll";
+    /** Name of the table for screen readers (e.g. "Orders"). */
+    ariaLabel?: string;
     className?: string;
 };
 
@@ -61,9 +64,11 @@ export function TableLib<T>({
                                 striped = false,
                                 highlightedRowKey = null,
                                 mobileLayout = "cards",
+                                ariaLabel,
                                 className,
                             }: TableLibProps<T>) {
     const labels = useLanaLabels();
+    const [wrapRef, scrolls] = useOverflowsX();
     const tableStyle = { "--table-lib-min-width": `${tableMinWidth(columns)}px` } as React.CSSProperties;
     return (
         <div
@@ -74,8 +79,13 @@ export function TableLib<T>({
                 className,
             )}
         >
-            <div className="table-lib__wrap">
-                <table className="table-lib__table" style={tableStyle}>
+            {/* Wider than its frame: focusable, so that the arrow keys can scroll it. */}
+            <div
+                ref={wrapRef}
+                className="table-lib__wrap"
+                {...(scrolls ? { tabIndex: 0, role: "region", "aria-label": ariaLabel ?? labels.table.region } : {})}
+            >
+                <table aria-label={ariaLabel} className="table-lib__table" style={tableStyle}>
                     <colgroup>
                         {columns.map((c) => <col key={c.id} style={{ width: c.width }} />)}
                     </colgroup>
@@ -84,6 +94,7 @@ export function TableLib<T>({
                         {columns.map((c) => (
                             <th
                                 key={c.id}
+                                scope="col"
                                 className="table-lib__th"
                                 style={{ textAlign: c.align ?? "center" }}
                             >

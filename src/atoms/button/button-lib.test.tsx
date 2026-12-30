@@ -44,10 +44,17 @@ describe('ButtonLib', () => {
         expect(handleClick).toHaveBeenCalledTimes(1);
     });
 
-    it('renders without text (icon only)', () => {
-        render(<ButtonLib icon={Plus} />);
-        const button = screen.getByRole('button');
-        expect(button).toBeInTheDocument();
+    it('names an icon-only button and hides its icon', () => {
+        render(<ButtonLib icon={Plus} ariaLabel="Add" />);
+        const button = screen.getByRole('button', { name: 'Add' });
+        expect(button.querySelector('svg')!.closest('[aria-hidden="true"]')).toBeInTheDocument();
+    });
+
+    it('requires a name for an icon-only button', () => {
+        // @ts-expect-error neither text nor accessible name
+        const unnamed = <ButtonLib icon={Plus} />;
+        const named = <ButtonLib icon={Plus} aria-label="Add" />;
+        expect([unnamed, named]).toHaveLength(2);
     });
 
     it('renders with both icon and text', () => {

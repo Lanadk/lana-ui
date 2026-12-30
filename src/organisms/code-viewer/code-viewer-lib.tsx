@@ -5,6 +5,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { ErrorStateLib } from "@/molecules/error-state/error-state-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
+import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { cn } from "@/_core/utils/cn";
 
 export interface CodeViewerLibProps {
@@ -44,7 +45,7 @@ export function CodeViewerLib({ code, language, fileName, link, highlight = null
         const zone = box.current;
         const line = zone?.querySelector<HTMLElement>(`[data-line="${start}"]`);
         if (!zone || !line) return;
-        zone.scrollTo?.({ top: zone.scrollTop + line.getBoundingClientRect().top - zone.getBoundingClientRect().top - 40, behavior: "smooth" });
+        zone.scrollTo?.({ top: zone.scrollTop + line.getBoundingClientRect().top - zone.getBoundingClientRect().top - 40, behavior: scrollBehavior() });
     }, [start, code]);
 
     const excerptRange = excerpt ? highlight : null;
@@ -59,7 +60,7 @@ export function CodeViewerLib({ code, language, fileName, link, highlight = null
             {!error && code === null && <p className={excerpt ? "p-3 text-xs" : "h-80 p-3 text-xs"}>{labels.loading}</p>}
             {code !== null && notice && <p className="border-b border-main px-3 py-2 text-xs text-inherit">{notice}</p>}
             {code !== null && excerptRange && (
-                <div aria-label={labels.excerptOf(fileName, ...excerptRange)}>
+                <div role="group" aria-label={labels.excerptOf(fileName, ...excerptRange)}>
                     <p className="px-3 pt-2 text-xs text-inherit opacity-70">{labels.lines(...excerptRange)}</p>
                     <SyntaxHighlighter language={language} style={vscDarkPlus} wrapLongLines customStyle={{ margin: 0, fontSize: "0.75rem", background: "transparent" }} codeTagProps={{ style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }}>
                         {extract(code, excerptRange)}
@@ -67,7 +68,7 @@ export function CodeViewerLib({ code, language, fileName, link, highlight = null
                 </div>
             )}
             {code !== null && !excerptRange && (
-                <div key={fileName} ref={box} tabIndex={0} aria-label={fileName} className="code-viewer-lib__scroll">
+                <div key={fileName} ref={box} tabIndex={0} role="region" aria-label={fileName} className="code-viewer-lib__scroll">
                     <SyntaxHighlighter
                         language={language}
                         style={vscDarkPlus}

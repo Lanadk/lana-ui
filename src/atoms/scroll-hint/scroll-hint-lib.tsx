@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { ChevronDown } from "lucide-react";
 
 export type ScrollHintLibProps = {
@@ -23,8 +24,7 @@ export function ScrollHintLib({ target, label, className = "" }: ScrollHintLibPr
         const element = document.getElementById(target);
         if (!element) return;
         e.preventDefault();
-        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        element.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        element.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     };
 
     return (

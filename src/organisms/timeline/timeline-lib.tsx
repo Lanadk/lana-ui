@@ -136,7 +136,8 @@ export function TimelineLib({ start, end, lanes, events = [], ariaLabel, locale,
                                             <li key={p.id} className="timeline-lib__period" style={{ left: `${left}%`, width: `${width}%` }} title={describe(p, day, l)}>
                                                 {p.href
                                                     ? <a href={p.href} aria-label={describe(p, day, l)}>{content}</a>
-                                                    : <span aria-label={describe(p, day, l)}>{content}</span>}
+                                                    // A name on a plain `span` may be ignored: the text itself is there, hidden.
+                                                    : <><span aria-hidden="true">{content}</span><span className="sr-only">{describe(p, day, l)}</span></>}
                                             </li>
                                         );
                                     })}

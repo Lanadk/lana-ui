@@ -31,7 +31,7 @@ export { InputControlLib, type InputControlLibProps } from "./atoms/input-contro
 export { ScrollHintLib, type ScrollHintLibProps } from "./atoms/scroll-hint/scroll-hint-lib";
 export { SelectControlLib, type SelectControlLibProps } from "./atoms/select-control/select-control-lib";
 export { SpanLib, type SpanLibProps } from "./atoms/span/span-lib";
-export { SpinnerLib } from "./atoms/spinner/spinner-lib";
+export { SpinnerLib, type SpinnerLibProps } from "./atoms/spinner/spinner-lib";
 export { ToggleSwitchLib, type ToggleSwitchLibProps } from "./atoms/toggle-switch/toggle-switch-lib";
 
 // Molecules

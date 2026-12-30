@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useState } from "react";
 import { useLanaLabels, useLanaLocale } from "@/_core/i18n/lana-ui-provider";
+import { cn } from "@/_core/utils/cn";
 import { useBreakpoint } from "@/_core/hooks/use-breakpoint";
 import { ScatterChart } from "@mui/x-charts/ScatterChart";
 import { ChartsReferenceLine } from "@mui/x-charts/ChartsReferenceLine";
@@ -16,7 +17,6 @@ import {defaultChartColors} from "@/organisms/chart/theme/chart-default-theme";
 import { useChartValueFormatter } from "@/organisms/chart/theme/chart-number-format";
 import { type ChartColorByLabel, withLabelColors } from "@/organisms/chart/theme/chart-colors";
 import { ChartLegendLib, buildLegendItems, toggleLegendSelection } from "@/organisms/chart/wrapper/chart-legend-lib";
-import { TabsLib } from "@/molecules/tabs/tabs-lib";
 
 export type ScatterPoint = {
     id: string | number;
@@ -114,7 +114,6 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
     locale ??= contextLocale;
     const formatValue = useChartValueFormatter(locale);
     const phone = useBreakpoint() === "phone";
-    const idPrefix = useId();
     const [coloringId, setColoringId] = useState(colorings[0]?.id);
     const canChooseColoring = colorings.length >= 2;
     const coloring = canChooseColoring ? colorings.find((c) => c.id === coloringId) ?? colorings[0] : undefined;
@@ -165,14 +164,19 @@ export const ScatterChartLib: React.FC<ScatterChartLibProps> = ({
                 </>
             )}
             toolbar={canChooseColoring && coloring ? (
-                <TabsLib
-                    tabs={colorings.map(({ id, label }) => ({ id, label }))}
-                    activeId={coloring.id}
-                    onChange={setColoringId}
-                    ariaLabel={labels.pointColor}
-                    idPrefix={idPrefix}
-                    variant="segmented"
-                />
+                <div role="group" aria-label={labels.pointColor} className="tabs-lib tabs-lib--segmented">
+                    {colorings.map(({ id, label }) => (
+                        <button
+                            key={id}
+                            type="button"
+                            aria-pressed={id === coloring.id}
+                            className={cn("tabs-lib__tab", id === coloring.id && "tabs-lib__tab--active")}
+                            onClick={() => setColoringId(id)}
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
             ) : undefined}
         >
             <ScatterChart

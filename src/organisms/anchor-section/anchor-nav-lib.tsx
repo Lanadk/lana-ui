@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 import {activeAnchor} from "@/organisms/anchor-section/active-anchor";
 import {useAnchorSection} from "@/organisms/anchor-section/anchor-section-provider";
@@ -85,12 +86,14 @@ export const AnchorNavLib: React.FC<AnchorNavLibProps> = ({ className,
     }, [activeId]);
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+        // Open in a new tab or window: left to the browser.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         const el = document.getElementById(id);
         if (!el) return;
         pinnedRef.current = id;
         onNavigate?.();
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         setActiveId(id);
     };
 
@@ -99,6 +102,7 @@ export const AnchorNavLib: React.FC<AnchorNavLibProps> = ({ className,
         return (
             <a
                 href={`#${id}`}
+                aria-current={isActive ? "location" : undefined}
                 onClick={(e) => handleClick(e, id)}
                 className={`
                     flex items-center gap-2.5 px-2.5 py-2 max-xl:min-h-11 rounded-lg

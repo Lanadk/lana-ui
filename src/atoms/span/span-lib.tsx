@@ -3,6 +3,7 @@
 import React from 'react';
 
 export interface SpanLibProps {
+    id?: string;
     /** Content to display */
     children?: React.ReactNode;
     /** Click callback (optional): the text becomes a real `<button>` */
@@ -16,6 +17,7 @@ export interface SpanLibProps {
 }
 
 export const SpanLib: React.FC<SpanLibProps> = ({
+                                                    id,
                                                     children,
                                                     onClick,
                                                     ariaLabel,
@@ -25,6 +27,7 @@ export const SpanLib: React.FC<SpanLibProps> = ({
     if (onClick) {
         return (
             <button
+                id={id}
                 type="button"
                 className={`span-lib span-lib--clickable ${className}`}
                 style={style}
@@ -37,7 +40,7 @@ export const SpanLib: React.FC<SpanLibProps> = ({
     }
 
     return (
-        <span className={`span-lib ${className}`} style={style}>
+        <span id={id} className={`span-lib ${className}`} style={style}>
             {children}
         </span>
     );

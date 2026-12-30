@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { scrollBehavior } from "@/_core/utils/scroll-behavior";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { BareButtonLib } from "@/atoms/bare-button/bare-button-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
@@ -49,10 +50,9 @@ export function MatchNavigatorLib({ targetRef, query }: Readonly<MatchNavigatorL
         const start = index < 0 && step < 0 ? 0 : index;
         const next = (start + step + marks.length) % marks.length;
         marks.forEach((mark, i) => mark.classList.toggle(CURRENT, i === next));
-        const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         const mark = marks[next];
         // In a clamped text, its block is what gets scrolled to.
-        (mark?.closest("[data-match-folded]") ?? mark)?.scrollIntoView?.({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+        (mark?.closest("[data-match-folded]") ?? mark)?.scrollIntoView?.({ block: "center", behavior: scrollBehavior() });
         setPosition({ query, index: next });
     };
 

@@ -47,7 +47,24 @@ describe("AnchorNavLib", () => {
         await scroll();
 
         expect(active("Section two")).toHaveClass("sidebar-link--active");
+        expect(active("Section two")).toHaveAttribute("aria-current", "location");
         expect(active("Section one")).not.toHaveClass("sidebar-link--active");
+        expect(active("Section one")).not.toHaveAttribute("aria-current");
+    });
+
+    it("leaves Ctrl or Cmd + click to the browser", async () => {
+        const scrolled = (Element.prototype.scrollIntoView = jest.fn());
+        await load();
+        for (const key of ["ctrlKey", "metaKey"]) {
+            const click = new MouseEvent("click", { bubbles: true, cancelable: true, [key]: true });
+            // jsdom cannot open a tab: only what the component does is observed.
+            window.addEventListener("click", (event) => {
+                expect(event.defaultPrevented).toBe(false);
+                event.preventDefault();
+            }, { once: true });
+            act(() => void active("Section one")!.dispatchEvent(click));
+        }
+        expect(scrolled).not.toHaveBeenCalled();
     });
 
     it("keeps the clicked entry until the user scrolls", async () => {

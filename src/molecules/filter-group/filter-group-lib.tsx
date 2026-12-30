@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { SpanLib } from "@/atoms/span/span-lib";
 
 export interface FilterGroupLibProps {
@@ -20,9 +20,10 @@ export interface FilterGroupLibProps {
  * are wrapped without changing their logic, only the "what" is added.
  */
 export const FilterGroupLib: React.FC<FilterGroupLibProps> = ({ label, children, className }) => {
+    const labelId = useId();
     return (
-        <div className="filter-group-lib">
-            <SpanLib className="filter-group-lib__label">{label}</SpanLib>
+        <div role="group" aria-labelledby={labelId} className="filter-group-lib">
+            <SpanLib id={labelId} className="filter-group-lib__label">{label}</SpanLib>
             <div className={`filter-group-lib__content flex flex-wrap gap-2 ${className ?? ""}`}>
                 {children}
             </div>
