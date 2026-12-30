@@ -39,7 +39,6 @@ import { getComingSoonSections } from "@/molecules/coming-soon/coming-soon-lib.c
 import { getNotificationSections } from "@/organisms/notification/notification-lib.constants";
 import { getSpinnerSections } from "@/atoms/spinner/spinner-lib.constants";
 import { getThemeSwitcherSections } from "@/molecules/theme-switcher/theme-switcher-lib.constants";
-import { getCodeBlockSections } from "@/molecules/code-block/code-block-lib.constants";
 import { getTabsSections } from "@/molecules/tabs/tabs-lib.constants";
 import { getBareButtonSections } from "@/atoms/bare-button/bare-button-lib.constants";
 import { getHeadingInfoSections } from "@/molecules/heading-info/heading-info-lib.constants";
@@ -114,7 +113,6 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     "molecules/callout": { width: 420, render: () => getCalloutSections()[0]?.component },
     "molecules/coming-soon": { width: 320, render: () => getComingSoonSections()[0]?.component },
     "molecules/theme-switcher": { width: 170, render: () => getThemeSwitcherSections()[0]?.component },
-    "molecules/code-block": { width: 420, render: () => getCodeBlockSections()[0]?.component },
     "molecules/tabs": { width: 380, render: () => getTabsSections()[1]?.component },
     "molecules/accordion": { width: 460, render: () => getAccordionSections()[1]?.component },
     "molecules/link-card": { width: 320, render: () => getLinkCardSections()[0]?.component },

@@ -31,13 +31,10 @@ describe("catalogue", () => {
 
     it("only gives imports the library exports", () => {
         const api = readComponentApi(root);
-        const exported = fs.readdirSync(path.join(root, "src"), { recursive: true, encoding: "utf8" })
-            .filter((file) => /\.tsx?$/.test(file) && !/\.test\./.test(file))
-            .map((file) => fs.readFileSync(path.join(root, "src", file), "utf8"))
-            .join("\n");
+        const exported = ["index.ts", "charts.ts"].map((file) => fs.readFileSync(path.join(root, "src", file), "utf8")).join("\n");
         for (const entry of ENTRIES) {
             for (const name of entry.imports ?? [`${entry.name}Lib`]) {
-                expect(exported).toMatch(new RegExp(`export (default )?(function|const) ${name}\\b`));
+                expect(exported).toMatch(new RegExp(`export \\{[^}]*\\b${name}\\b`));
             }
             expect(api[entry.path]?.components.length).toBeGreaterThan(0);
         }

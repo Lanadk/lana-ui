@@ -1,6 +1,6 @@
 import React from "react";
 import { Activity, BarChart3, Users } from "lucide-react";
-import { WireBox, WireLabel } from "@/template/debug/wireframe/wire-frame.utils";
+import { WireBox, WireLabel } from "@/_demo/wire-frame";
 import { AnchorSection } from "@/organisms/anchor-section/anchor.types";
 import { TabSectionProvider } from "@/organisms/tab-section/tab-section-provider";
 import { TabBarLib } from "@/organisms/tab-section/tab-bar-lib";

@@ -1,5 +1,5 @@
 import React from "react";
-import { WireBox, WireLabel } from "@/template/debug/wireframe/wire-frame.utils";
+import { WireBox, WireLabel } from "@/_demo/wire-frame";
 
 /*
  * Wireframe rather than a real render: BaseLayoutLib takes the full screen

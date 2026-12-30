@@ -1,7 +1,7 @@
 "use client"
 
 import { PageContentLib } from "@/template/page-content/page-content-lib";
-import { WireBox } from "@/template/debug/wireframe/wire-frame.utils";
+import { WireBox } from "@/_demo/wire-frame";
 
 const CODE_PAGE_CONTENT = `<PageContentLib>
     <SectionA />
