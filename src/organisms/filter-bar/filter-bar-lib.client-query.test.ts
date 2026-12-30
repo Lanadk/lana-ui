@@ -35,10 +35,41 @@ describe("applyFilterBarQueryClient", () => {
         expect(applyFilterBarQueryClient([{ values: [9, 10] }, { values: [9, 100] }], { orderBy: [], where: { values: { gte: "20" } } })).toEqual([{ values: [9, 100] }]);
     });
 
-    it.each(["no", " ", true, Infinity, NaN])("does not coerce invalid numeric bounds %j", (value) => {
+    it.each(["no", "-", "2,5", "1,000", " ", true, Infinity, NaN])("ignores the incomplete or invalid numeric bound %j", (value) => {
         const amounts = [{ amount: 0 }, { amount: 20 }];
-        expect(applyFilterBarQueryClient(amounts, { orderBy: [], where: { amount: { gte: value } } })).toEqual([]);
-        expect(applyFilterBarQueryClient(amounts, { orderBy: [], where: { amount: { lte: value } } })).toEqual([]);
+        for (const operator of ["equals", "gte", "lte"]) {
+            expect(applyFilterBarQueryClient(amounts, { orderBy: [], where: { amount: { [operator]: value } } })).toEqual(amounts);
+        }
+    });
+
+    it("keeps the other conditions when a numeric bound is ignored", () => {
+        const query = { orderBy: [], where: { AND: [{ rate: { gte: "-" } }, { label: { equals: "GREEN-PINK" } }] } };
+        expect(applyFilterBarQueryClient(rows, query).map((r) => r.id)).toEqual([2]);
+    });
+
+    it.each([
+        ["2.5", [2.5, 1000, 1234.5]],
+        ["-2.5", [-2.5, 2.5, 1000, 1234.5]],
+        ["1 000", [1000, 1234.5]],
+        ["1\u00a0234.5", [1234.5]],
+        ["1\u202f234.5", [1234.5]],
+    ])("reads the typed number %j", (value, expected) => {
+        const amounts = [-10, -2.5, 2.5, 1000, 1234.5].map((amount) => ({ amount }));
+        expect(applyFilterBarQueryClient(amounts, { orderBy: [], where: { amount: { gte: value } } }).map((r) => r.amount)).toEqual(expected);
+    });
+
+    it.each([
+        ["equals", ["2026-01-02", "2026-01-02T00:00:00Z", "2026-01-02 23:59:59"]],
+        ["gte", ["2026-01-02", "2026-01-02T00:00:00Z", "2026-01-02 23:59:59", "2026-01-03T00:00:00+02:00"]],
+        ["lte", ["2026-01-01T23:59:59Z", "2026-01-02", "2026-01-02T00:00:00Z", "2026-01-02 23:59:59"]],
+    ])("covers the whole written day when a date and time is compared with a date (%s)", (operator, expected) => {
+        const dates = ["2026-01-01T23:59:59Z", "2026-01-02", "2026-01-02T00:00:00Z", "2026-01-02 23:59:59", "2026-01-03T00:00:00+02:00"].map((date) => ({ date }));
+        expect(applyFilterBarQueryClient(dates, { orderBy: [], where: { date: { [operator]: "2026-01-02" } } }).map((r) => r.date)).toEqual(expected);
+    });
+
+    it("compares the time when the bound has one", () => {
+        const dates = ["2026-01-02T08:00:00Z", "2026-01-02T12:00:00Z"].map((date) => ({ date }));
+        expect(applyFilterBarQueryClient(dates, { orderBy: [], where: { date: { lte: "2026-01-02T10:00:00Z" } } }).map((r) => r.date)).toEqual(["2026-01-02T08:00:00Z"]);
     });
 
     it("keeps text equality exact and ISO date bounds inclusive", () => {
