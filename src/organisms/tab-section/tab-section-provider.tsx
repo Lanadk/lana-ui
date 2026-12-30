@@ -19,7 +19,15 @@ const subscribeHash = (onChange: () => void) => {
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
 };
-const readHash = () => window.location.hash.slice(1);
+/** The browser encodes accents in the address; a malformed hash is read as is. */
+const readHash = () => {
+    const hash = window.location.hash.slice(1);
+    try {
+        return decodeURIComponent(hash);
+    } catch {
+        return hash;
+    }
+};
 // Server side, no URL: first tab, then the URL's one on hydration.
 const serverHash = () => "";
 
@@ -44,7 +52,7 @@ export function TabSectionProvider({ ids, sectionTabs = {}, children }: { ids: s
 
     const select = useCallback((id: string) => {
         setChosen(id);
-        if (window.location.hash !== `#${id}`) window.history.replaceState(null, "", `#${id}`);
+        if (readHash() !== id) window.history.replaceState(null, "", `#${id}`);
     }, []);
 
     const tabOfHash = Object.hasOwn(sectionTabs, hash) ? sectionTabs[hash] : undefined;

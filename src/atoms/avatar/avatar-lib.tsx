@@ -42,11 +42,11 @@ export const AvatarLib: React.FC<AvatarLibProps> = ({ className,
     const Image = imageComponent ?? sharedImage ?? DefaultImage;
 
     return (
-        <div className={cn(`avatar-lib avatar-lib--${size}`, className)}>
+        <span className={cn(`avatar-lib avatar-lib--${size}`, className)}>
             {!src || src === failedSrc ? (
-                <div className="avatar-lib__initials" aria-hidden={alt === "" || undefined}>
+                <span className="avatar-lib__initials" aria-hidden={alt === "" || undefined}>
                     {initials}
-                </div>
+                </span>
             ) : (
                 <Image
                     src={src}
@@ -57,6 +57,6 @@ export const AvatarLib: React.FC<AvatarLibProps> = ({ className,
                     onError={() => setFailedSrc(src)}
                 />
             )}
-        </div>
+        </span>
     );
 };

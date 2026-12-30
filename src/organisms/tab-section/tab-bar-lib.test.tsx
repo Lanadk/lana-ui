@@ -144,4 +144,19 @@ describe("TabBarLib / TabPanelLib", () => {
         render(<Page />);
         visible("Overview content");
     });
+
+    it.each([
+        ["#présence", "présence"],
+        ["#100%", "overview"],
+    ])("address %s opens the tab %s", (hash, expected) => {
+        window.history.replaceState(null, "", `/profiles/P1${hash}`);
+        const ids = ["overview", "présence"];
+        render(
+            <TabSectionProvider ids={ids}>
+                {ids.map((id) => <TabPanelLib key={id} id={id}><p>{id}</p></TabPanelLib>)}
+            </TabSectionProvider>,
+        );
+
+        for (const id of ids) (id === expected ? visible : hidden)(id);
+    });
 });

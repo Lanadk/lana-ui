@@ -42,10 +42,11 @@ export function AnchorMenuLib({ sections, label, className }: { sections: Anchor
         const large = window.matchMedia?.("(min-width: 1280px)");
         const onLarge = () => large?.matches && node?.close();
         large?.addEventListener("change", onLarge);
+        const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
         return () => {
             large?.removeEventListener("change", onLarge);
-            document.body.style.overflow = "";
+            document.body.style.overflow = previousOverflow;
         };
     }, [open]);
 
