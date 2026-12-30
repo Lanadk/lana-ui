@@ -39,10 +39,9 @@ describe("mergeLabels", () => {
         expect(merged.common).toEqual({ ...LANA_LABELS_FR.common, loading: "Patientez" });
     });
 
-    it("the French set translates the themes and the code buttons", () => {
-        const { themeSwitcher, codeBlock } = LANA_LABELS_FR;
+    it("the French set translates the themes", () => {
+        const { themeSwitcher } = LANA_LABELS_FR;
         expect([themeSwitcher.light, themeSwitcher.dark]).toEqual(["Clair", "Sombre"]);
-        expect(codeBlock).toEqual({ show: "▶ Afficher le code", hide: "▼ Masquer le code" });
     });
 
     it("an undefined group in the overrides is ignored", () => {

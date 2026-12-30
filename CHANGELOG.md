@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- The public API is now an explicit list. Components, the types of their props and the documented helpers are still exported; only the internal names below are not ([#20]).
+
+### Removed
+
+- **Breaking**: components that only served the catalogue or debugging: `CodeBlockLib`, `ComponentSectionCodeBlockLib`, `WireBox`, `WireLabel`, `FilterBarLibDebug`, and the `codeBlock` group of `LanaLabels`. To show code, use `CodeViewerLib` ([#13]).
+- **Breaking**: internal names that were exported by accident ([#20]).
+  - Filters: `AddFieldDropdownLib`, `FilterBarActionsLib`, `FilterBarSectionLib`, `FilterFieldRowLib`, `FilterFieldsTableLib`, `useFilterBar`, `buildQuery`, `operatorsFor`, `whereConditions`, `WhereCondition`, `isPlainObject`.
+  - Formatting and labels: `formatNumber`, `formatDay`, `DEFAULT_LOCALE`, `mergeLabels`, `toCsv` (use `exportRows`).
+  - Charts: `formatChartValue` (use `useChartValueFormatter`), `axisTextColor`, `axisLineColor`, `gridColor`, `cartesianChartSx`, `polarChartSx`, `chartTooltipSlotProps`, `defaultChartColors`, `withLabelColors`, `buildLegendItems`, `toggleLegendSelection`, `initialRadarSelection`, `toggleRadarSelection`.
+  - Navigation, tables and timeline: `GRID_COLS_CLASS` (use `gridColsClass`), `followAnchor`, `tabId`, `tabPanelId` (use `tabPanelProps`), `scrollShare`, `sectionPositions`, `activeSectionIndex`, `tableMinWidth`, `MIN_FLEX_COLUMN_WIDTH`, `timelinePosition`, `yearTicks`, `eventMarkerRows`.
+  - Others: `tooltipAnchor`, `tooltipShift`, `tokenizeFormula`, `parseFormula`, `formulaToText`, `useMouseEnter`, `NotificationStackLib`, `DEFAULT_NOTIFICATION_DURATION_MS`, `ACTION_NOTIFICATION_DURATION_MS`, `DEFAULT_ERROR_MESSAGE`, and the `BaseProps`, `VariantProps` and `CustomProps` types of `BadgeLib` (use `BadgeLibProps`).
+
 ## [1.0.0] - 2026-12-30
 
 First stable version. To upgrade from 0.5.0, rename the components listed under Removed, and check the two type changes marked **Breaking**.
@@ -137,8 +151,10 @@ First version of this library: React 19 and Tailwind CSS v4 components, optional
 [#10]: https://github.com/Lanadk/lana-ui/issues/10
 [#11]: https://github.com/Lanadk/lana-ui/issues/11
 [#12]: https://github.com/Lanadk/lana-ui/issues/12
+[#13]: https://github.com/Lanadk/lana-ui/issues/13
 [#16]: https://github.com/Lanadk/lana-ui/issues/16
 [#17]: https://github.com/Lanadk/lana-ui/issues/17
+[#20]: https://github.com/Lanadk/lana-ui/issues/20
 [#21]: https://github.com/Lanadk/lana-ui/issues/21
 [#22]: https://github.com/Lanadk/lana-ui/issues/22
 [#23]: https://github.com/Lanadk/lana-ui/issues/23

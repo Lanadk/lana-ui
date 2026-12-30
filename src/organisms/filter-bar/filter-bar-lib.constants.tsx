@@ -1,7 +1,7 @@
 'use client';
 
 import { FilterBarLib } from "@/organisms/filter-bar/filter-bar-lib";
-import { FilterBarLibDebug } from "@/organisms/filter-bar/filter-bar-lib-debug";
+import { QueryPreview } from "@/_demo/query-preview";
 import { useEffect, useState } from "react";
 import { FilterBarQuery } from "@/_core/filtering/filter-bar.types";
 import {
@@ -70,7 +70,7 @@ function BasicSort() {
     return (
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             <FilterBarLib sortOptions={DEMO_PEOPLE_SORT_OPTIONS} onQueryChange={setQuery} />
-            <FilterBarLibDebug query={query} />
+            <QueryPreview query={query} />
         </div>
     );
 }
@@ -85,7 +85,7 @@ function AndSort() {
                 filterFields={DEMO_PEOPLE_FILTER_FIELDS}
                 onQueryChange={setQuery}
             />
-            <FilterBarLibDebug query={query} />
+            <QueryPreview query={query} />
         </div>
     );
 }

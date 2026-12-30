@@ -26,7 +26,6 @@ export interface LanaLabels {
         radarSelect: string;
     };
     callout: { note: string; info: string; warning: string };
-    codeBlock: { show: string; hide: string };
     comingSoon: string;
     difficulty: {
         levels: [string, string, string, string, string];
@@ -137,7 +136,6 @@ export const LANA_LABELS_FR: LanaLabels = {
         radarSelect: "Afficher",
     },
     callout: { note: "Remarque", info: "Info", warning: "Attention" },
-    codeBlock: { show: "▶ Afficher le code", hide: "▼ Masquer le code" },
     comingSoon: "Disponible bientôt",
     difficulty: {
         levels: ["Facile", "Accessible", "Modéré", "Avancé", "Expert"],
@@ -249,7 +247,6 @@ export const LANA_LABELS_EN: LanaLabels = {
         radarSelect: "Show",
     },
     callout: { note: "Note", info: "Info", warning: "Warning" },
-    codeBlock: { show: "▶ Show Code", hide: "▼ Hide Code" },
     comingSoon: "Coming soon",
     difficulty: {
         levels: ["Easy", "Accessible", "Moderate", "Advanced", "Expert"],

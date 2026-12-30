@@ -2,13 +2,13 @@
 
 import React from "react";
 import { ButtonLib } from "@/atoms/button/button-lib";
-import { FilterBarSectionLib } from "./components/filter-bar-section-lib";
-import { FilterFieldsTableLib } from "./components/filter-fields-table-lib";
+import { FilterBarSectionLib } from "./_internal/filter-bar-section-lib";
+import { FilterFieldsTableLib } from "./_internal/filter-fields-table-lib";
 import { useFilterBar } from "./use-filter-bar-lib.hook";
-import { AddFieldDropdownLib } from "./components/add-field-dropdown-lib";
+import { AddFieldDropdownLib } from "./_internal/add-field-dropdown-lib";
 import type { SortOption } from "@/_core/filtering/filter-bar.types";
 import type { FilterBarProps } from "./filter-bar-lib.types";
-import { FilterBarActionsLib } from "./components/filter-bar-actions-lib";
+import { FilterBarActionsLib } from "./_internal/filter-bar-actions-lib";
 import { useLanaLabels } from "@/_core/i18n/lana-ui-provider";
 
 export const FilterBarLib: React.FC<FilterBarProps> = (props) => {

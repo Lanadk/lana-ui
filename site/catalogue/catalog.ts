@@ -253,12 +253,6 @@ export const CATALOG: CatalogCategory[] = [
             {
                 path: "organisms/code-viewer", name: "CodeViewer", summary: "A source file, with a passage highlighted or on its own.",
                 when: ["Show the code behind a result, and the lines that matter in it."],
-                instead: [{ need: "An example next to its result", use: "molecules/code-block" }],
-            },
-            {
-                path: "molecules/code-block", name: "CodeBlock", summary: "A component and, on demand, the code that renders it.",
-                when: ["Document your own components."],
-                instead: [{ need: "A whole file", use: "organisms/code-viewer" }],
             },
         ],
     },
