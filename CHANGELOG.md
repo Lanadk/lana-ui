@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-31
+
+Tell how something unfolded over time, and pick a date. Nothing to change in your code to upgrade.
+
 ### Added
 
 - `JourneyLib`: the stages something goes through, and where it stands now. With `lanes`, each team has its row and the line goes from one to the other.
@@ -203,7 +207,8 @@ First stable version. To upgrade from 0.5.0, rename the components listed under 
 
 First version of this library: React 19 and Tailwind CSS v4 components, optional MUI X charts in `lana-ui/charts`, and the `npx lana-ui init` command. Earlier versions on npm (0.0.x and 0.1.x) are not covered here.
 
-[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/Lanadk/lana-ui/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/Lanadk/lana-ui/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Lanadk/lana-ui/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Lanadk/lana-ui/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/Lanadk/lana-ui/compare/v0.5.0...v1.0.0
