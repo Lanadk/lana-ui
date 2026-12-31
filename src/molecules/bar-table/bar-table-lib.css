@@ -1,0 +1,20 @@
+@layer components {
+    /* BarTableLib */
+    .bar-table-lib { overflow-x: auto; border: 1px solid var(--lana-border-main); border-radius: var(--radius-2xl); background: var(--lana-surface-2); }
+    .bar-table-lib:focus-visible { outline: 3px solid var(--lana-accent); outline-offset: 2px; }
+    .bar-table-lib__table { width: 100%; border-collapse: collapse; text-align: left; }
+    .bar-table-lib__table :is(th, td) { padding: 12px 16px; vertical-align: top; }
+    .bar-table-lib__table thead th { font-size: var(--text-small); font-weight: 700; color: var(--lana-text-muted); }
+    .bar-table-lib__table :is(tbody, tfoot) tr { border-top: 1px solid var(--lana-border-main); }
+    .bar-table-lib__table :is(tbody, tfoot) th { font-weight: 700; }
+    .bar-table-lib__value { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bar-table-lib__bar { display: block; min-width: 3px; height: 6px; margin: 4px 0; border-radius: 999px; background: var(--lana-accent); }
+    .bar-table-lib__detail { display: block; font-size: var(--text-small); font-weight: 400; color: var(--lana-text-muted); }
+    .bar-table-lib__none { color: var(--lana-text-muted); }
+
+    @media (max-width: 639px) {
+        .bar-table-lib__table { font-size: var(--text-small); }
+        .bar-table-lib__table :is(th, td) { padding: 10px 8px; }
+        .bar-table-lib__detail { font-size: var(--text-caption); }
+    }
+}

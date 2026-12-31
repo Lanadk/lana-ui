@@ -52,6 +52,7 @@ export { FormulaLib, type FormulaLegendItem, type FormulaLibProps } from "./mole
 export { HeadingInfoLib, type HeadingInfoLibProps } from "./molecules/heading-info/heading-info-lib";
 export { InfoTipLib, type InfoTipLibProps } from "./molecules/info-tip/info-tip-lib";
 export { InputLib, type InputLibProps } from "./molecules/input/input-lib";
+export { BarTableLib, type BarTableColumn, type BarTableLibProps, type BarTableRow } from "./molecules/bar-table/bar-table-lib";
 export { JourneyLib, type JourneyStep, type JourneyLibProps } from "./molecules/journey/journey-lib";
 export { LinkCardLib, type LinkCardLibProps } from "./molecules/link-card/link-card-lib";
 export { MatchNavigatorLib, type MatchNavigatorLibProps } from "./molecules/match-navigator/match-navigator-lib";
@@ -76,7 +77,6 @@ export { TooltipLib, type TooltipPlacement, type TooltipLibProps } from "./molec
 
 // Organisms
 export { ActivityCalendarLib, type ActivityCalendarLibProps } from "./organisms/activity-calendar/activity-calendar-lib";
-export { ActivityTracksLib, type ActivityPoint, type ActivityTrack, type ActivityTracksLibProps } from "./organisms/activity-tracks/activity-tracks-lib";
 export { activeAnchor, type AnchorPosition } from "./organisms/anchor-section/active-anchor";
 export { AnchorMenuLib } from "./organisms/anchor-section/anchor-menu-lib";
 export { AnchorNavLib } from "./organisms/anchor-section/anchor-nav-lib";

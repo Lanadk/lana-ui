@@ -58,7 +58,7 @@ import { getStepListSections } from "@/molecules/step-list/step-list-lib.constan
 import { getStepperSections } from "@/molecules/stepper/stepper-lib.constants";
 import { getThresholdBarsSections } from "@/molecules/threshold-bars/threshold-bars-lib.constants";
 import { getTileGridSections } from "@/molecules/tile-grid/tile-grid-lib.constants";
-import { getActivityTracksSections } from "@/organisms/activity-tracks/activity-tracks-lib.constants";
+import { getBarTableSections } from "@/molecules/bar-table/bar-table-lib.constants";
 import { getDatedListSections } from "@/molecules/dated-list/dated-list-lib.constants";
 import { getJourneySections } from "@/molecules/journey/journey-lib.constants";
 import { getQuoteSections } from "@/molecules/quote/quote-lib.constants";
@@ -133,7 +133,7 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     "molecules/dated-list": { width: 420, render: () => getDatedListSections()[0]?.component },
     "molecules/quote": { width: 460, render: () => getQuoteSections()[0]?.component },
     // Organisms
-    "organisms/activity-tracks": { width: 700, render: () => getActivityTracksSections()[0]?.component },
+    "molecules/bar-table": { width: 620, render: () => getBarTableSections()[0]?.component },
     "organisms/filter-panel": { width: 660, render: () => getFilterPanelSections()[0]?.component },
     "organisms/filter-bar": { width: 760, render: () => getFilterBarSections()[0]?.component },
     "organisms/table": { width: 640, render: () => getTableSections()[1]?.component },

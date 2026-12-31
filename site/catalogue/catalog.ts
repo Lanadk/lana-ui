@@ -219,9 +219,9 @@ export const CATALOG: CatalogCategory[] = [
                 instead: [{ need: "Something counted day by day", use: "organisms/activity-calendar" }],
             },
             {
-                path: "organisms/activity-tracks", name: "ActivityTracks", summary: "Several activities on the same time axis, one row each.",
-                when: ["See when things happened, and what happened together.", "Over a long period, bars add up per week, then per month."],
-                instead: [{ need: "A single activity over a year", use: "organisms/activity-calendar" }, { need: "Compare the values", use: "organisms/chart" }],
+                path: "molecules/bar-table", name: "BarTable", summary: "Every figure in writing, with a bar to spot the largest ones.",
+                when: ["Compare a few rows on several counts, with exact values.", "Show a total with `totalLabel`."],
+                instead: [{ need: "Sort, filter or page through many rows", use: "organisms/table" }, { need: "Break down a single total", use: "molecules/proportion-bar" }],
             },
             {
                 path: "molecules/journey", name: "Journey", summary: "The stages something goes through, and where it stands now.",

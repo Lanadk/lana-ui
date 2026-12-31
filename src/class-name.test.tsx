@@ -71,7 +71,7 @@ const ELEMENTS: Record<Exclude<Component, Special>, React.ReactElement> = {
     ThemeSwitcherLib: <lib.ThemeSwitcherLib className={className} />,
     ThresholdBarsLib: <lib.ThresholdBarsLib className={className} bars={[]} />,
     TileGridLib: <lib.TileGridLib className={className} items={[]} />,
-    ActivityTracksLib: <lib.ActivityTracksLib className={className} tracks={[]} start="2026-01-01" end="2026-02-01" ariaLabel="Activity" />,
+    BarTableLib: <lib.BarTableLib className={className} columns={[]} rows={[]} rowHeader="Phase" ariaLabel="Activity" />,
     ActivityCalendarLib: <lib.ActivityCalendarLib className={className} data={[{ date: "2026-01-01", count: 1, level: 1 }]} />,
     AnchorMenuLib: <lib.AnchorMenuLib className={className} sections={sections} />,
     AnchorNavLib: <lib.AnchorNavLib className={className} sections={sections} />,

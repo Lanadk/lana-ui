@@ -45,7 +45,7 @@
 @import "./molecules/theme-switcher/theme-switcher-lib.css";
 @import "./molecules/tooltip/tooltip-lib.css";
 
-@import "./organisms/activity-tracks/activity-tracks-lib.css";
+@import "./molecules/bar-table/bar-table-lib.css";
 @import "./organisms/anchor-section/anchor-menu-lib.css";
 @import "./organisms/anchor-section/anchor-nav-lib.css";
 @import "./organisms/chart/radar-chart/radar-chart-lib.css";
