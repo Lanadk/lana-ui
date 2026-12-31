@@ -1,0 +1,23 @@
+@layer components {
+    /* DatedListLib */
+    .dated-list-lib { margin: 0; padding: 0; list-style: none; }
+    .dated-list-lib__item { --dated-list-color: var(--lana-accent); display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 20px; }
+    .dated-list-lib__item--success { --dated-list-color: color-mix(in srgb, var(--lana-ui-success) 80%, var(--lana-foreground)); }
+    .dated-list-lib__item--danger { --dated-list-color: color-mix(in srgb, var(--lana-ui-danger) 80%, var(--lana-foreground)); }
+    .dated-list-lib__item--muted { --dated-list-color: var(--lana-text-muted); }
+
+    .dated-list-lib__date { display: flex; flex-direction: column; text-align: right; font-size: var(--text-caption); color: var(--lana-text-muted); }
+    .dated-list-lib__day { font-size: var(--text-title); font-weight: 700; line-height: 1.1; color: var(--lana-foreground); }
+
+    .dated-list-lib__event { position: relative; display: flex; flex-direction: column; gap: 6px; border-left: 3px solid var(--lana-border-main); padding: 0 0 28px 22px; }
+    .dated-list-lib__event::before { content: ""; position: absolute; top: 4px; left: -9px; width: 15px; height: 15px; border-radius: 999px; background: var(--dated-list-color); }
+    .dated-list-lib__item:last-child .dated-list-lib__event { border-left-color: transparent; padding-bottom: 0; }
+
+    .dated-list-lib__title { font-size: var(--text-lead); font-weight: 700; }
+    .dated-list-lib__description { font-size: var(--text-body); color: var(--lana-text-muted); }
+
+    @media (max-width: 639px) {
+        .dated-list-lib__item { grid-template-columns: 3.75rem minmax(0, 1fr); gap: 12px; }
+        .dated-list-lib__event { padding-left: 16px; }
+    }
+}

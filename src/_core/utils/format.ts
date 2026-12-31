@@ -19,6 +19,14 @@ export function formatDay(iso: string, locale: string = DEFAULT_LOCALE): string 
     return utcDay(iso).toLocaleDateString(locale, { timeZone: "UTC" });
 }
 
+/** Day, month in full and year of an ISO date, each written on its own; empty when the date is not valid. */
+export function dayParts(iso: string, locale: string = DEFAULT_LOCALE): { day: string; month: string; year: string } {
+    const date = utcDay(iso);
+    if (Number.isNaN(date.getTime())) return { day: "", month: "", year: "" };
+    const write = (options: Intl.DateTimeFormatOptions) => date.toLocaleDateString(locale, { ...options, timeZone: "UTC" });
+    return { day: write({ day: "numeric" }), month: write({ month: "long" }), year: write({ year: "numeric" }) };
+}
+
 /**
  * A person's initials, to stand in for a missing photo: first letter of the
  * first and last words ("Paul Bernard" → "PB", "Zoé Martin-Dubois" → "ZM"),

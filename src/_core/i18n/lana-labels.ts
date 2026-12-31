@@ -9,6 +9,8 @@
  */
 export interface LanaLabels {
     activityCalendar: { less: string; more: string; total: (count: number, formattedCount: string, year: number) => string };
+    /** Name of the period a bar stands for, `date` being its first day. */
+    activityTracks: { day: (date: string) => string; week: (date: string) => string; month: (date: string) => string };
     backLink: { ariaLabel: (destination: string) => string };
     mobileDisclosure: { show: string; hide: string };
     stepper: { previous: string; next: string; position: (step: number, total: number) => string };
@@ -43,6 +45,7 @@ export interface LanaLabels {
         showMore: (remaining: number) => string;
     };
     errorState: { message: string; retry: string };
+    journey: { current: string; upcoming: string };
     matchNavigator: {
         previous: string;
         next: string;
@@ -121,6 +124,7 @@ export interface LanaLabels {
 /** French labels, for a French-speaking project: `<LanaUIProvider base={LANA_LABELS_FR} locale="fr-FR">`. */
 export const LANA_LABELS_FR: LanaLabels = {
     activityCalendar: { less: "Moins", more: "Plus", total: (n, formatted, year) => `${formatted} activité${n >= 2 ? "s" : ""} en ${year}` },
+    activityTracks: { day: (date) => date, week: (date) => `Semaine du ${date}`, month: (date) => `Mois du ${date}` },
     backLink: { ariaLabel: (destination) => `Retour : ${destination}` },
     mobileDisclosure: { show: "Le détail +", hide: "Masquer le détail −" },
     stepper: { previous: "Étape précédente", next: "Étape suivante", position: (step, total) => `Étape ${step} sur ${total}` },
@@ -155,6 +159,7 @@ export const LANA_LABELS_FR: LanaLabels = {
         showMore: (n) => `Afficher la suite (${n})`,
     },
     errorState: { message: "Impossible de charger ces données pour le moment.", retry: "Réessayer" },
+    journey: { current: "en cours", upcoming: "à venir" },
     matchNavigator: {
         previous: "Occurrence précédente", next: "Occurrence suivante",
         total: (n) => `${n} occurrence${n > 1 ? "s" : ""}`, position: (i, n) => `${i} sur ${n}`,
@@ -233,6 +238,7 @@ export const LANA_LABELS_FR: LanaLabels = {
 /** English labels, the default set. */
 export const LANA_LABELS_EN: LanaLabels = {
     activityCalendar: { less: "Less", more: "More", total: (n, formatted, year) => `${formatted} activit${n === 1 ? "y" : "ies"} in ${year}` },
+    activityTracks: { day: (date) => date, week: (date) => `Week of ${date}`, month: (date) => `Month of ${date}` },
     backLink: { ariaLabel: (destination) => `Back to ${destination}` },
     mobileDisclosure: { show: "Details +", hide: "Hide details −" },
     stepper: { previous: "Previous step", next: "Next step", position: (step, total) => `Step ${step} of ${total}` },
@@ -267,6 +273,7 @@ export const LANA_LABELS_EN: LanaLabels = {
         showMore: (n) => `Show more (${n})`,
     },
     errorState: { message: "This data cannot be loaded right now.", retry: "Retry" },
+    journey: { current: "in progress", upcoming: "to come" },
     matchNavigator: {
         previous: "Previous match", next: "Next match",
         total: (n) => `${n} match${n > 1 ? "es" : ""}`, position: (i, n) => `${i} of ${n}`,
