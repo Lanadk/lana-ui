@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { InputLib } from "@/molecules/input/input-lib";
 
@@ -39,5 +39,15 @@ describe("InputLib", () => {
         render(<InputLib label="Name" value="" onChange={onChange} />);
         await userEvent.type(screen.getByLabelText("Name"), "a");
         expect(onChange).toHaveBeenCalledWith("a");
+    });
+
+    it("picks a day, within the bounds given", () => {
+        const onChange = jest.fn();
+        render(<InputLib label="From" type="date" min="2026-01-01" max="2026-12-31" value="" onChange={onChange} />);
+        const field = screen.getByLabelText("From");
+        expect(field).toHaveAttribute("min", "2026-01-01");
+        expect(field).toHaveAttribute("max", "2026-12-31");
+        fireEvent.change(field, { target: { value: "2026-03-04" } });
+        expect(onChange).toHaveBeenCalledWith("2026-03-04");
     });
 });

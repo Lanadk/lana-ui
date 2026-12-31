@@ -6,6 +6,11 @@
         border-color: var(--lana-border-main);
     }
 
+    /* The browser draws the date icon and calendar itself: without this, they stay black. */
+    .dark .input-lib {
+        color-scheme: dark;
+    }
+
     .input-lib::placeholder {
         color: var(--lana-text-muted);
         opacity: 0.9;
