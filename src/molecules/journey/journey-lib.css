@@ -13,6 +13,7 @@
         position: relative;
         padding: 30px 12px 0 0;
     }
+    .journey-lib__step--warning { --journey-color: color-mix(in srgb, var(--lana-ui-warning) 80%, var(--lana-foreground)); }
     .journey-lib__step--danger { --journey-color: color-mix(in srgb, var(--lana-ui-danger) 80%, var(--lana-foreground)); }
     .journey-lib__step--neutral, .journey-lib__step--current { --journey-color: var(--lana-accent); }
     .journey-lib__step--upcoming { --journey-color: var(--lana-text-muted); }

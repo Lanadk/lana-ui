@@ -3,6 +3,7 @@
     .dated-list-lib { margin: 0; padding: 0; list-style: none; }
     .dated-list-lib__item { --dated-list-color: var(--lana-accent); display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 20px; }
     .dated-list-lib__item--success { --dated-list-color: color-mix(in srgb, var(--lana-ui-success) 80%, var(--lana-foreground)); }
+    .dated-list-lib__item--warning { --dated-list-color: color-mix(in srgb, var(--lana-ui-warning) 80%, var(--lana-foreground)); }
     .dated-list-lib__item--danger { --dated-list-color: color-mix(in srgb, var(--lana-ui-danger) 80%, var(--lana-foreground)); }
     .dated-list-lib__item--muted { --dated-list-color: var(--lana-text-muted); }
 

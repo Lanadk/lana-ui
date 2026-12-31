@@ -12,7 +12,7 @@ export type DatedListItem = {
     title: string;
     description?: React.ReactNode;
     /** Color of the dot (default: `accent`). */
-    tone?: "accent" | "success" | "danger" | "muted";
+    tone?: "accent" | "success" | "warning" | "danger" | "muted";
     /** Below the description: links, a card, figures. */
     children?: React.ReactNode;
 };

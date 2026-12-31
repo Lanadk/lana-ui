@@ -24,6 +24,11 @@ describe("JourneyLib", () => {
         expect(items[1]).toHaveTextContent("Team BSecond");
     });
 
+    it("marks a setback apart from a failure", () => {
+        render(<JourneyLib ariaLabel="Order" steps={[{ id: "1", label: "Talks", detail: "No agreement", state: "done", tone: "warning" }]} />);
+        expect(screen.getByRole("listitem")).toHaveClass("journey-lib__step--warning");
+    });
+
     it("keeps a step whose lane is unknown", () => {
         render(<JourneyLib ariaLabel="Order" steps={[{ id: "1", lane: "x", label: "Lost", state: "done" }]} lanes={[{ id: "a", label: "Team A" }]} />);
         expect(screen.getByRole("listitem")).toHaveTextContent("Lost");

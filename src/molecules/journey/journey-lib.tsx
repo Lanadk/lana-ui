@@ -12,7 +12,7 @@ export type JourneyStep = {
     detail?: string;
     state: "done" | "current" | "upcoming";
     /** Outcome of a finished step (default: `success`). */
-    tone?: "success" | "danger" | "neutral";
+    tone?: "success" | "warning" | "danger" | "neutral";
     /** Id of the lane the step takes place in, when there are `lanes`. */
     lane?: string;
 };
