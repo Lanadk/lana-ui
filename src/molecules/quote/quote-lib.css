@@ -1,0 +1,16 @@
+@layer components {
+    /* QuoteLib */
+    .quote-lib { display: flex; align-items: flex-start; gap: 16px; margin: 0; border: 1px solid var(--lana-border-main); border-radius: var(--radius-2xl); background: var(--lana-surface-2); padding: 18px 20px; }
+    /* Neutral background: a cut-out photo shows what is behind it. */
+    .quote-lib .avatar-lib { width: 64px; height: 64px; background: var(--lana-surface-3); }
+    .quote-lib .avatar-lib__image { object-position: top; }
+    .quote-lib .avatar-lib__initials { color: var(--lana-foreground); }
+    .quote-lib__body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .quote-lib__text { margin: 0; font-size: var(--text-lead); line-height: 1.6; }
+    /* Browsers leave out the no-break space French puts inside its quotation marks. */
+    .quote-lib__text:lang(fr) q { quotes: "\AB\A0" "\A0\BB" "\201C" "\201D"; }
+    .quote-lib__caption { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--text-small); color: var(--lana-text-muted); }
+    .quote-lib__author { font-weight: 700; color: var(--lana-foreground); }
+
+    @media (max-width: 639px) { .quote-lib { flex-direction: column; } }
+}

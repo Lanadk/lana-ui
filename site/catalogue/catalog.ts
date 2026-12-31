@@ -66,6 +66,11 @@ export const CATALOG: CatalogCategory[] = [
                 imports: ["PersonLib", "PersonListLib"],
             },
             {
+                path: "molecules/quote", name: "Quote", summary: "Someone's words, with their portrait and where they come from.",
+                when: ["Let a person explain something in their own words."],
+                instead: [{ need: "A whole exchange", use: "organisms/conversation" }, { need: "A remark of yours", use: "molecules/callout" }],
+            },
+            {
                 path: "molecules/heading-info", name: "HeadingInfo", summary: "A block heading with an information bubble on its right.",
                 when: ["Explain a block without adding a paragraph above it."],
                 instead: [{ need: "The bubble next to any text", use: "molecules/info-tip" }],
@@ -212,6 +217,21 @@ export const CATALOG: CatalogCategory[] = [
                 path: "organisms/timeline", name: "Timeline", summary: "Periods in parallel lanes, on the same time scale.",
                 when: ["See what was in place on a given date: teams, contracts, versions."],
                 instead: [{ need: "Something counted day by day", use: "organisms/activity-calendar" }],
+            },
+            {
+                path: "molecules/bar-table", name: "BarTable", summary: "Every figure in writing, with a bar to spot the largest ones.",
+                when: ["Compare a few rows on several counts, with exact values.", "Show a total with `totalLabel`."],
+                instead: [{ need: "Sort, filter or page through many rows", use: "organisms/table" }, { need: "Break down a single total", use: "molecules/proportion-bar" }],
+            },
+            {
+                path: "molecules/journey", name: "Journey", summary: "The stages something goes through, and where it stands now.",
+                when: ["Follow an order, a request or a file.", "Give each team its row with `lanes` when it goes back and forth."],
+                instead: [{ need: "Tell each event in a few lines", use: "molecules/dated-list" }, { need: "Move the reader through the steps of a form", use: "molecules/stepper" }],
+            },
+            {
+                path: "molecules/dated-list", name: "DatedList", summary: "What happened, one event under the other, each next to its day.",
+                when: ["Tell a story in order, with links and details for each event."],
+                instead: [{ need: "The stages at a glance", use: "molecules/journey" }, { need: "Periods that overlap", use: "organisms/timeline" }],
             },
             {
                 path: "organisms/org-chart", name: "OrgChart", summary: "A hierarchy as a tree or a pyramid, each branch foldable.",

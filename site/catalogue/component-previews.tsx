@@ -58,6 +58,10 @@ import { getStepListSections } from "@/molecules/step-list/step-list-lib.constan
 import { getStepperSections } from "@/molecules/stepper/stepper-lib.constants";
 import { getThresholdBarsSections } from "@/molecules/threshold-bars/threshold-bars-lib.constants";
 import { getTileGridSections } from "@/molecules/tile-grid/tile-grid-lib.constants";
+import { getBarTableSections } from "@/molecules/bar-table/bar-table-lib.constants";
+import { getDatedListSections } from "@/molecules/dated-list/dated-list-lib.constants";
+import { getJourneySections } from "@/molecules/journey/journey-lib.constants";
+import { getQuoteSections } from "@/molecules/quote/quote-lib.constants";
 import { getBaseLayoutSections } from "@/template/base-layout/base-layout-lib.constants";
 import { getPageContentSections } from "@/template/page-content/page-content-lib.constants";
 import { getPageHeaderSections } from "@/organisms/page-header/page-header-lib.constants";
@@ -125,7 +129,11 @@ export const COMPONENT_PREVIEWS: Record<string, ComponentPreview> = {
     "molecules/threshold-bars": { width: 440, render: () => getThresholdBarsSections()[0]?.component },
     "molecules/tile-grid": { width: 340, render: () => getTileGridSections()[0]?.component },
     "molecules/form-field": { width: 260, render: () => getFormFieldSections()[0]?.component },
+    "molecules/journey": { width: 760, render: () => getJourneySections()[1]?.component },
+    "molecules/dated-list": { width: 420, render: () => getDatedListSections()[0]?.component },
+    "molecules/quote": { width: 460, render: () => getQuoteSections()[0]?.component },
     // Organisms
+    "molecules/bar-table": { width: 620, render: () => getBarTableSections()[0]?.component },
     "organisms/filter-panel": { width: 660, render: () => getFilterPanelSections()[0]?.component },
     "organisms/filter-bar": { width: 760, render: () => getFilterBarSections()[0]?.component },
     "organisms/table": { width: 640, render: () => getTableSections()[1]?.component },

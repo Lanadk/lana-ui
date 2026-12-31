@@ -43,6 +43,7 @@ export { KpiBarCardLib, type KpiBarCardItem } from "./molecules/cards/kpi-bar-ca
 export { KpiCardLib, type KpiCardSize } from "./molecules/cards/kpi-card/kpi-card-lib";
 export { SummaryListCardLib, type SummaryListItem } from "./molecules/cards/summary-list-card/summary-list-card-lib";
 export { ComingSoonLib } from "./molecules/coming-soon/coming-soon-lib";
+export { DatedListLib, type DatedListItem, type DatedListLibProps } from "./molecules/dated-list/dated-list-lib";
 export { DeviceFrameLib, type DeviceFrameKind, type DeviceFrameLibProps } from "./molecules/device-frame/device-frame-lib";
 export { ErrorStateLib, type ErrorStateLibProps } from "./molecules/error-state/error-state-lib";
 export { FilterGroupLib, type FilterGroupLibProps } from "./molecules/filter-group/filter-group-lib";
@@ -51,11 +52,14 @@ export { FormulaLib, type FormulaLegendItem, type FormulaLibProps } from "./mole
 export { HeadingInfoLib, type HeadingInfoLibProps } from "./molecules/heading-info/heading-info-lib";
 export { InfoTipLib, type InfoTipLibProps } from "./molecules/info-tip/info-tip-lib";
 export { InputLib, type InputLibProps } from "./molecules/input/input-lib";
+export { BarTableLib, type BarTableColumn, type BarTableLibProps, type BarTableRow } from "./molecules/bar-table/bar-table-lib";
+export { JourneyLib, type JourneyStep, type JourneyLibProps } from "./molecules/journey/journey-lib";
 export { LinkCardLib, type LinkCardLibProps } from "./molecules/link-card/link-card-lib";
 export { MatchNavigatorLib, type MatchNavigatorLibProps } from "./molecules/match-navigator/match-navigator-lib";
 export { MobileDisclosureLib, type MobileDisclosureLibProps } from "./molecules/mobile-disclosure/mobile-disclosure-lib";
 export { PersonLib, PersonListLib, type PersonLibProps, type PersonListLibProps } from "./molecules/person/person-lib";
 export { ProportionBarLib, type ProportionSegment, type ProportionBarLibProps } from "./molecules/proportion-bar/proportion-bar-lib";
+export { QuoteLib, type QuoteLibProps } from "./molecules/quote/quote-lib";
 export { RadioCardsLib, type RadioCardOption, type RadioCardsLibProps } from "./molecules/radio-cards/radio-cards-lib";
 export { RangeStepperLib, type RangeStepperLibProps } from "./molecules/range-stepper/range-stepper-lib";
 export { SelectLib, type SelectOption, type SelectLibProps } from "./molecules/select/select-lib";

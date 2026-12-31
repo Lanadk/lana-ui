@@ -9,6 +9,7 @@
  */
 export interface LanaLabels {
     activityCalendar: { less: string; more: string; total: (count: number, formattedCount: string, year: number) => string };
+    /** Name of the period a bar stands for, `date` being its first day. */
     backLink: { ariaLabel: (destination: string) => string };
     mobileDisclosure: { show: string; hide: string };
     stepper: { previous: string; next: string; position: (step: number, total: number) => string };
@@ -43,6 +44,7 @@ export interface LanaLabels {
         showMore: (remaining: number) => string;
     };
     errorState: { message: string; retry: string };
+    journey: { current: string; upcoming: string };
     matchNavigator: {
         previous: string;
         next: string;
@@ -155,6 +157,7 @@ export const LANA_LABELS_FR: LanaLabels = {
         showMore: (n) => `Afficher la suite (${n})`,
     },
     errorState: { message: "Impossible de charger ces données pour le moment.", retry: "Réessayer" },
+    journey: { current: "en cours", upcoming: "à venir" },
     matchNavigator: {
         previous: "Occurrence précédente", next: "Occurrence suivante",
         total: (n) => `${n} occurrence${n > 1 ? "s" : ""}`, position: (i, n) => `${i} sur ${n}`,
@@ -267,6 +270,7 @@ export const LANA_LABELS_EN: LanaLabels = {
         showMore: (n) => `Show more (${n})`,
     },
     errorState: { message: "This data cannot be loaded right now.", retry: "Retry" },
+    journey: { current: "in progress", upcoming: "to come" },
     matchNavigator: {
         previous: "Previous match", next: "Next match",
         total: (n) => `${n} match${n > 1 ? "es" : ""}`, position: (i, n) => `${i} of ${n}`,

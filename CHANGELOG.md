@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `JourneyLib`: the stages something goes through, and where it stands now. With `lanes`, each team has its row and the line goes from one to the other.
+- `DatedListLib`: what happened, one event under the other, each next to its day.
+- `BarTableLib`: every figure in writing, with a bar per value to spot the largest ones, and an optional row of totals. A figure can link to what it counts.
+- `QuoteLib`: someone's words, with their portrait and where they come from.
+- `InputLib`: `type="date"` opens the browser's date picker, with `min` and `max`.
+- `InputControlLib`: the browser's own icons and calendar follow the dark theme.
+- `SummaryListCardLib`: `linkAs` uses the link of your router; links then open in the same tab.
+
 ## [2.1.0] - 2026-12-31
 
 Components that stay safe with data from someone else. Nothing to change in your code to upgrade.

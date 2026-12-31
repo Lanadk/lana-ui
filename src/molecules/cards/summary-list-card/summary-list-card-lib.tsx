@@ -16,10 +16,15 @@ export type SummaryListItem =
 type SummaryListCardLibProps = {
     title?: string;
     items: SummaryListItem[];
+    /** Link component of the application (routing without a reload): links then open in the same tab. */
+    linkAs?: React.ElementType;
     className?: string;
 };
 
-export const SummaryListCardLib: React.FC<SummaryListCardLibProps> = ({title, items, className}) => (
+export const SummaryListCardLib: React.FC<SummaryListCardLibProps> = ({title, items, linkAs, className}) => {
+    const Anchor = linkAs ?? "a";
+    const target = linkAs ? {} : { target: "_blank", rel: "noopener noreferrer" };
+    return (
     <div className={cn("chart-lib border border-main rounded-lg bg-surface-2 p-5", className)}>
         {title && (
             <h3 className="text-xs font-bold uppercase tracking-wide text-subtitle-accent mb-4">
@@ -31,9 +36,9 @@ export const SummaryListCardLib: React.FC<SummaryListCardLibProps> = ({title, it
                 <div key={i} className="flex items-center justify-between gap-3 py-2.5">
                     <span className="flex flex-col gap-0.5">
                         {safeHref(item.href) ? (
-                            <a className="summary-list-card__link text-sm text-main" href={safeHref(item.href)} target="_blank" rel="noopener noreferrer">
+                            <Anchor className="summary-list-card__link text-sm text-main" href={safeHref(item.href)} {...target}>
                                 {item.label}
-                            </a>
+                            </Anchor>
                         ) : (
                             <span className="text-sm text-main">{item.label}</span>
                         )}
@@ -51,4 +56,5 @@ export const SummaryListCardLib: React.FC<SummaryListCardLibProps> = ({title, it
             ))}
         </div>
     </div>
-);
+    );
+};
