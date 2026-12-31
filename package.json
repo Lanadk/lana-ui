@@ -50,6 +50,7 @@
     "check:levels": "node scripts/check-levels.mjs",
     "check:readme": "node scripts/check-readme.mjs",
     "test": "jest",
+    "test:coverage": "jest --coverage",
     "site": "vite",
     "build-site": "vite build",
     "prepublishOnly": "npm run build"

@@ -21,5 +21,8 @@ module.exports = {
         "^@/(.*)$": "<rootDir>/src/$1",
         "\\.(css|less|scss|sass)$": "identity-obj-proxy",
     },
+    collectCoverageFrom: ["src/**/*.{ts,tsx}", "!src/**/*.test.{ts,tsx}", "!src/**/*.d.ts"],
+    // lcov.info is read by SonarQube Cloud.
+    coverageReporters: ["lcovonly", "text-summary"],
     testPathIgnorePatterns: ["/node_modules/", "/dist/", "/storybook-static/"],
 };

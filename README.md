@@ -1,7 +1,7 @@
 # lana-ui
 
 [![npm](https://img.shields.io/npm/v/lana-ui)](https://www.npmjs.com/package/lana-ui)
-[![CI](https://github.com/Lanadk/lana-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lanadk/lana-ui/actions/workflows/ci.yml)
+[![CI](https://github.com/Lanadk/lana-ui/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/Lanadk/lana-ui/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/npm/l/lana-ui)](https://github.com/Lanadk/lana-ui/blob/main/LICENSE)
 
 React 19 component library for Tailwind CSS v4: atoms, molecules, organisms and page templates, light, dark and high-contrast themes through CSS variables, translatable labels, optional MUI X charts.
