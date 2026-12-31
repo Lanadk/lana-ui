@@ -52,6 +52,6 @@ The code, its comments and the documentation are in English.
 
 ## Publish (maintainers)
 
-In `CHANGELOG.md`, give `Unreleased` its version and date, update `version` in `package.json`, then push a `v<version>` tag: the `release.yml` workflow tests, builds and publishes to npm.
+In `CHANGELOG.md`, give `Unreleased` its version and date, update `version` in `package.json`, then push a `v<version>` tag: the `release.yml` workflow tests, builds and publishes to npm. The same workflow checks pull requests and, on `main`, deploys the catalogue.
 
 No token is stored: npm trusts the workflow itself ([trusted publishing](https://docs.npmjs.com/trusted-publishers)). On npmjs.com, the settings of the package name `Lanadk`, `lana-ui` and `release.yml`, and allow `npm publish`. Renaming the workflow or the repository means creating this connection again; npm drops a new one that has not published within two days.
